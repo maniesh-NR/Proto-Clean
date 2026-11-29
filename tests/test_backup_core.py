@@ -264,6 +264,11 @@ def test_judge_target_refuses_urls_synthetic():
         "\n".join(v.messages))
 
 
+@pytest.mark.skipif(os.name != "posix",
+                    reason="the file://+prod spelling is POSIX-shaped "
+                           "(a Windows drive path has no POSIX file-URL "
+                           "form the bash entrypoint would ever see; the "
+                           "lane judges the REAL identity)")
 def test_judge_target_file_url_prod_token_preserved():
     """The message-token rule for prod-under-file:// spellings (3b
     edit (c), exit-criterion item 6): the v7-E15 and machine-L962
