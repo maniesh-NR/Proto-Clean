@@ -220,10 +220,21 @@ Steward-C2 / Steward-M1 / Arch-m2 / Arch-M1)
     machine-r3 shape);
   - a FAILURE lane: push to an EXISTING-but-REJECTING local target
     — the v5-E8 hook-rejection shape (a scratch bare whose
-    pre-receive hook rejects the ref update; the push executes
-    against a real git endpoint and fails) — and assert the
-    "credentials redacted" label plus zero credential material on
-    the captured failing stderr (the label only ever prints on
+    pre-receive hook rejects the ref update AND ECHOES A FIXED
+    FAKE TOKEN on the rejecting stderr — assembled by the lane AT
+    RUNTIME to match the push helpers' sed redaction pattern,
+    never a stored token-shaped literal, which the backup secret
+    scan would rightly refuse — so the failing stderr EMBEDS
+    redactable material; ADDED at S8-PG1-iter4-i1, RT-i4-M1: a
+    hook-rejecting LOCAL bare carries no credential material, so
+    "assert zero credential material on the failing stderr" was
+    trivially true and pinned nothing — the push helpers' sed
+    (L754/767) had lost its only end-to-end witness with
+    redactable material in its failure path); the assertions: the
+    "credentials redacted" label prints AND the fake sentinel
+    token is ABSENT from the captured failing stderr (a misrouted
+    or skipped sed now fails the lane). The push executes against
+    a real git endpoint and fails (the label only ever prints on
     failure). Re-specified at cap closure (RT-C1/Steward-C2): the
     earlier "unreachable LOCAL target" wording was the
     non-existent-operand shape, which the pre-correction exit
