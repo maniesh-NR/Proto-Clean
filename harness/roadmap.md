@@ -202,6 +202,26 @@ its results before the NEXT stage proceeds. Status legend:
   NO disposition pre-recorded; while the escalation is pending,
   NO remaining roadmap item is owner-input-free — the daily
   session chain pauses here until the owner disposes.**
+  **Disposition RECORDED (2026-11-29, decision #24; the owner
+  instructed "d1:a" + "Fold the dependency bumps into s6"): option
+  (a) — START THE PORT.** The pre-gate's function is DISCHARGED:
+  four gate rounds judged the two STAGE-1 deliverables to
+  convergence of the spec line (every iter4-i1 finding resolved in
+  substance with both technical roles EXECUTING the amended spec;
+  the sole iter4-i2 BLOCK was a landing-placement defect of
+  already-agreed pins, fixed in the closing remediation `79fb4e2`);
+  further pre-gate rounds are NOT ordered. The port stages —
+  STAGE 3a (parity port + delegation, per the ledgered 3a edit
+  list items (1)–(6)), 3b, 3c, 4a, 4b, 5 — now execute per the
+  amended `harness/process/s8-execution-plan.md` with
+  per-stage-boundary verification (full suite + all six matrices +
+  the module unit tests at each stage commit), and the
+  parity-oracle question becomes an executed green/red fact
+  judged by the **STAGE-6 closing gate** (S8's own gate, before
+  S2's stage gate). The daily 20:00 UTC session chain resumes from
+  the execution session. D2 of the same disposition: the
+  dependency bumps fold into S6 (see the S6 row). No outcome for
+  any stage is pre-recorded.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in
@@ -241,7 +261,13 @@ its results before the NEXT stage proceeds. Status legend:
   (G1-iter6 Architect minor #5): credential storage at rest (keyring
   + the chmod-0600 JSON fallback), TOTP secret storage, session
   persistence, the browser-scrape login relay, API TLS
-  verification**; the bash→Python port of the backup
+  verification**; **the DEPENDENCY-BUMP FOLD (decision #24 D2,
+  2026-11-29): the 54 dependabot vulnerabilities GitHub reports on
+  the default branch (4 critical / 34 high / 16 moderate;
+  dependabot PR branches exist, none merged) ride THIS stage's
+  gate — triage the advisories, land the bumps, and verify as part
+  of the security pass; nothing bumps sooner absent a further
+  owner order**; the bash→Python port of the backup
   merge/alarm/guard core is stage **S8** (split out at G1-iter6,
   decision #19; corrected at G1-iter6-i2 — Architect major #3):
   ledger row #9, the property-based exit criterion (decisions

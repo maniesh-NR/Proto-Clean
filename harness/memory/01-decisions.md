@@ -330,3 +330,37 @@ Format: **decision** — context — date. Newest last.
     escalation returns to the owner with the split/descope options
     re-tabled per the owner-side escalation rule. (2026-11-27, owner
     disposition on the S8-PG1-iter3 cap-closure escalation)
+
+24. **Owner disposition of the S8-PG1-iter4 cap-closure escalation —
+    the SPLIT DEFAULT is ordered: the port starts; the dependency
+    bumps fold into S6 (2026-11-29).** Presented with the
+    S8-PG1-iter4 cap-closure escalation (commit `79fb4e2` — the
+    third consecutive cap-exhaustion on the same pre-gate, options
+    re-tabled per the owner-side escalation rule), the owner
+    instructed **"d1:a"** plus **"Fold the dependency bumps into
+    s6"** (chat, 2026-11-29, alongside the standing daily-session
+    directive): **D1 = option (a)** — further split: START THE PORT.
+    S8-PG1's pre-gate function is DISCHARGED (four gate rounds —
+    S8-PG1, iter3, iter4 — judged the two STAGE-1 deliverables to
+    convergence of the spec line; every iter4-i1 finding resolved in
+    substance with the roles EXECUTING the amended spec, and the
+    sole iter4-i2 BLOCK was a landing-placement defect of
+    already-agreed pins, fixed in the closing remediation that
+    landed with the record); the port stages (STAGE 3a → 5 of
+    `harness/process/s8-execution-plan.md`) now execute per the
+    amended plan with their per-stage-boundary verification (full
+    suite + all six matrices + the module unit tests at each stage
+    commit), and the parity-oracle question becomes an executed
+    green/red fact per stage boundary, judged by the **STAGE-6
+    closing gate** (S8's own gate, before S2's stage gate). The
+    daily 20:00 UTC session chain resumes from the execution
+    session per the owner's standing directive. **D2 = the
+    dependency bumps fold into S6**: the 54 dependabot
+    vulnerabilities GitHub reports on the default branch (4
+    critical / 34 high / 16 moderate; dependabot PR branches exist,
+    none merged — disclosed to the owner in the iter4 execution
+    session log) are folded into S6's security/threat-model review
+    scope; dependency-bump handling rides S6's own gate; nothing
+    bumps sooner absent a further owner order. No outcome for any
+    stage is pre-recorded (hard rule 7). (2026-11-29, owner
+    disposition on the S8-PG1-iter4 cap-closure escalation)
