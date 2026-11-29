@@ -362,6 +362,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 34,
+      "timestamp": "2026-11-29T13:13:51Z",
+      "trigger": "event",
+      "message": "Decision #24 recorded (d1:a port starts + S6 dependency fold): disposition commit 046ee99; baseline re-verified 728+9 / integrity 16 / matrices 121/0",
+      "git_head": "046ee99",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true

@@ -1,6 +1,29 @@
 # Project State (living snapshot)
 
-Last updated: 2026-11-29 (**S8-PG1-iter4 CLOSED AT ITS 2-ITERATION
+Last updated: 2026-11-29 (**Owner disposition of the S8-PG1-iter4
+cap-closure escalation RECORDED — decision #24 (the owner
+instructed "d1:a" + "Fold the dependency bumps into s6", chat,
+2026-11-29): D1 = option (a) — START THE PORT. The pre-gate's
+function is DISCHARGED (four gate rounds — S8-PG1, iter3, iter4 —
+judged the two STAGE-1 deliverables to convergence of the spec
+line; every iter4-i1 finding resolved in substance with both
+technical roles EXECUTING the amended spec; the sole iter4-i2
+BLOCK was a landing-placement defect of already-agreed pins, fixed
+in the closing remediation `79fb4e2`); further pre-gate rounds are
+NOT ordered. The port stages 3a→5 of
+`harness/process/s8-execution-plan.md` now execute with
+per-stage-boundary verification (full suite + all six matrices +
+the module unit tests at each stage commit), the parity-oracle
+question becomes an executed green/red fact judged by the STAGE-6
+closing gate, and the daily 20:00 UTC session chain resumes. D2 =
+the dependency bumps (54 dependabot alerts: 4 critical / 34 high /
+16 moderate, PR branches unmerged) fold into S6's
+security/threat-model review. Baseline at the disposition commit
+re-verified GREEN: suite 728+9 (97.17 s), integrity 16, matrices
+v5–v10 20/22/25/19/26/9 = 121 checks 0 failed. Execution of the
+port (STAGE 3a first) follows in THIS session; its record lands in
+`session-log/2026-11-29-decision-24-port-start.md`.) Earlier on
+2026-11-29 (**S8-PG1-iter4 CLOSED AT ITS 2-ITERATION
 CAP — NO CONSENSUS — ESCALATED TO THE PROJECT OWNER (2026-11-29):
 iteration 2 on the remediation `0c372fb`: Devil's Architect BLOCK
 on the header-only landing of the STAGE-4b pin cluster (the i1
