@@ -88,8 +88,18 @@ rc=$(run_bk e14 "e14 clean" "$S/e14/bare.git")
 # -- E15: physical production-path compares ----------------------------
 # (needs the production checkout to exist — dev sandbox; this is the
 #  matrix the CI machine tests cannot run, which is why it lives here)
+# S8 STAGE 3a (ledgered 3a item (2), Arch-M6): the hand-copied PROD
+# de-hardcodes to the DERIVED identity (the module's
+# resolve_prod_checkout — the same single source the guard consumes).
 mk_lane e15
-PROD=/home/z/my-project/cleanroom
+PROD="$(python3 -c '
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("backup_core", sys.argv[1])
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+ident = mod.resolve_prod_checkout()
+assert ident is not None, "identity derivation failed"
+print(str(ident))
+' "$ROOT/scripts/backup_core.py")" || { bad "E15 identity derivation failed"; PROD=""; }
 ln -sfn "$PROD" "$S/e15/prodlink"
 for t in \
   "$PROD" \
@@ -175,9 +185,18 @@ fi
 # content). The real script's scan POSITION is pinned by the machine
 # suite (test_backup_script_index_rescan_positions); this probe proves
 # the scan's BEHAVIOR when the window is real.
+# S8 STAGE 3a — PROBE-DIR RELOCATION (ledgered 3a item (4), layout
+# pinned at S8-PG1-iter4-i1): the instrumented copies + the module
+# copy land at $lane/probe/scripts/ (DEPTH-MIRRORING) so the
+# $0-relative module lookup resolves and the location-derived
+# identity ($lane/probe) stays DISJOINT from the lane's operands
+# ($lane/clone, $lane/bare.git — siblings of probe/). The plant
+# insertion anchors and the ASSERTIONS are UNCHANGED.
 mk_lane e18
-cp "$SCRIPT" "$S/e18/instrumented.sh"
-python3 - "$S/e18/instrumented.sh" "$FAKE" <<'PY'
+mkdir -p "$S/e18/probe/scripts"
+cp "$ROOT/scripts/backup_core.py" "$S/e18/probe/scripts/backup_core.py"
+cp "$SCRIPT" "$S/e18/probe/scripts/instrumented.sh"
+python3 - "$S/e18/probe/scripts/instrumented.sh" "$FAKE" <<'PY'
 import sys, pathlib
 p = pathlib.Path(sys.argv[1]); fake = sys.argv[2]
 src = p.read_text(encoding="utf-8")
@@ -189,11 +208,11 @@ i = src.index(anchor)
 src = src[:i] + plant + src[i:]
 p.write_text(src, encoding="utf-8")
 PY
-bash -n "$S/e18/instrumented.sh" || { bad "E18 instrumented copy does not parse"; exit 1; }
+bash -n "$S/e18/probe/scripts/instrumented.sh" || { bad "E18 instrumented copy does not parse"; exit 1; }
 d="$S/e18"
 env PC_BACKUP_REPO="$d/clone" PC_SANDBOX_HOME="$d/home" \
   PC_BACKUP_PUSH_REMOTE="$d/bare.git" \
-  bash "$S/e18/instrumented.sh" "e18 toctou probe" >"$d/out" 2>&1
+  bash "$S/e18/probe/scripts/instrumented.sh" "e18 toctou probe" >"$d/out" 2>&1
 rc=$?
 if [ "$rc" = 4 ] && grep -q "staged content" "$d/out"; then
   ok "E18 post-scan plant caught by the INDEX re-scan (exit 4)"
@@ -202,8 +221,8 @@ else
 fi
 # negative control: the same plant BEFORE the worktree scan is caught
 # by the worktree scan (proves the plant itself is the trigger)
-cp "$SCRIPT" "$S/e18/instrumented2.sh"
-python3 - "$S/e18/instrumented2.sh" "$FAKE" <<'PY'
+cp "$SCRIPT" "$S/e18/probe/scripts/instrumented2.sh"
+python3 - "$S/e18/probe/scripts/instrumented2.sh" "$FAKE" <<'PY'
 import sys, pathlib
 p = pathlib.Path(sys.argv[1]); fake = sys.argv[2]
 src = p.read_text(encoding="utf-8")
@@ -215,7 +234,7 @@ p.write_text(src, encoding="utf-8")
 PY
 env PC_BACKUP_REPO="$d/clone" PC_SANDBOX_HOME="$d/home" \
   PC_BACKUP_PUSH_REMOTE="$d/bare.git" \
-  bash "$S/e18/instrumented2.sh" "e18 pre-scan control" >"$d/out2" 2>&1
+  bash "$S/e18/probe/scripts/instrumented2.sh" "e18 pre-scan control" >"$d/out2" 2>&1
 rc=$?
 if [ "$rc" = 4 ]; then
   ok "E18 negative control: pre-scan plant caught by the worktree scan"

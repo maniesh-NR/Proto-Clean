@@ -123,18 +123,35 @@ echo "=== E4: canary self-test sabotage regression ==="
 #  correctly refuses exit 6 before the self-test runs; the stale lanes
 #  had not been re-run since v6. The sabotage now runs against a
 #  scratch clone, as every other lane always has.)
+# S8 STAGE 3a — PROBE-DIR RELOCATION (ledgered 3a item (4), layout
+# pinned at S8-PG1-iter4-i1 RT-i4-C1/A-C1): the mutated script copy
+# AND the module copy land together in a probe subdirectory that
+# DEPTH-MIRRORS the repo layout — $lane/probe/scripts/ — so the
+# $0-relative module lookup resolves AND the location-derived
+# identity (two-up from the module = $lane/probe) stays DISJOINT
+# from the lane's operands ($lane/clone, $lane/nope.git — siblings
+# of probe/, NOT descendants). A FLAT probe layout (the module
+# directly in $lane/probe/) is FORBIDDEN: two-up from it derives
+# $lane — the operand parent — and the guard refuses the lanes' own
+# operands rc 6 ≠ the expected 5 (the executed falsification both
+# iter3 iterations BLOCKed on). The ASSERTIONS and the script
+# mutations themselves are UNCHANGED — only the copy destination
+# moved (the sabotage lanes prove the self-test canary catch; the
+# guard passing the scratch operands is the precondition).
 d4="$S/e4"; mkdir -p "$d4"
 git clone -q "$ROOT" "$d4/clone"
-sed 's/gho_\[A-Za-z0-9\]{30,}/ghx_[A-Za-z0-9]{30,}/' "$SCRIPT" > "$d4/sabotaged1.sh"
+mkdir -p "$d4/probe/scripts"
+cp "$ROOT/scripts/backup_core.py" "$d4/probe/scripts/backup_core.py"
+sed 's/gho_\[A-Za-z0-9\]{30,}/ghx_[A-Za-z0-9]{30,}/' "$SCRIPT" > "$d4/probe/scripts/sabotaged1.sh"
 ( export $(base_env) PC_BACKUP_REPO="$d4/clone" PC_SANDBOX_HOME="$d4" \
     PC_BACKUP_PUSH_REMOTE="$d4/nope.git"
-  cd "$d4/clone" && bash "$d4/sabotaged1.sh" "sabotage canary" ) > "$d4/out1" 2>&1
+  cd "$d4/clone" && bash "$d4/probe/scripts/sabotaged1.sh" "sabotage canary" ) > "$d4/out1" 2>&1
 RC=$?
 if [ "$RC" = 5 ]; then ok "E4 pattern sabotage (gho_ branch) exits 5"; else bad "E4 pattern sabotage rc=$RC"; fi
-sed 's/grep -rEn/grep -rn/' "$SCRIPT" > "$d4/sabotaged2.sh"
+sed 's/grep -rEn/grep -rn/' "$SCRIPT" > "$d4/probe/scripts/sabotaged2.sh"
 ( export $(base_env) PC_BACKUP_REPO="$d4/clone" PC_SANDBOX_HOME="$d4" \
     PC_BACKUP_PUSH_REMOTE="$d4/nope.git"
-  cd "$d4/clone" && bash "$d4/sabotaged2.sh" "sabotage flags" ) > "$d4/out2" 2>&1
+  cd "$d4/clone" && bash "$d4/probe/scripts/sabotaged2.sh" "sabotage flags" ) > "$d4/out2" 2>&1
 RC=$?
 if [ "$RC" = 5 ]; then ok "E4 flag drift (-rEn -> -rn) exits 5"; else bad "E4 flag drift rc=$RC"; fi
 

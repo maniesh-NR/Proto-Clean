@@ -52,10 +52,13 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the G1-iter6-i2 fix cycle): local 728 passed +
-  9 skipped; CI 737 per POSIX leg (windows 605 passed + 132
-  platform skips). A changed skip count on a leg means a test
-  silently changed behavior — check before/after when adding tests.
+- Baseline (after the S8 STAGE-3a parity-port session): local 747
+  passed + 9 skipped (728 + the 19-test backup_core module battery);
+  CI expected 756 per POSIX leg (windows 614 + 142 — 9 of the 19
+  module tests are pure/CLI, the 10 end-to-end lanes are
+  POSIX-marked; CI confirmation recorded in the state file). A
+  changed skip count on a leg means a test silently changed
+  behavior — check before/after when adding tests.
   (One documented environmental variance: `517ad3f`'s ubuntu leg
   showed 736+1 — the bond-desktop loopback-alias skip, runner
   instance variance, not drift.)

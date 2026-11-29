@@ -60,9 +60,10 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (737 per
-  POSIX CI leg / 728+9 local at the time of writing — see
-  `memory/00-project-state.md` for the live number).
+- Verdicts are judged against the **current test baseline** (756 per
+  POSIX CI leg / 747+9 local at the time of writing — the S8 STAGE-3a
+  module battery added 19; see `memory/00-project-state.md` for the
+  live number).
 - **Fix-cycle doc checklist (G1-iter5, after the same stale-baseline
   class recurred in THREE consecutive gates — G1-iter4 A-m6,
   G1-iter4-i2 A-m4/S-m1, G1-iter5 A-m3/S-m1-3):** every fix cycle

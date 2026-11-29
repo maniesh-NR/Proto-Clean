@@ -53,6 +53,29 @@ planted-alias lane (i2-RT-m1/i2-Arch-M1); the `_alarms`
 magnitude corrected to the 52-line function with the region
 figure relabeled the combined 3c surface (i2-RT-m2/i2-Arch-m1);
 the 3b "need NO edits" sentence scoped 3b-relative (i2-RT-m3).**
+**LANDED — STAGE 3a EXECUTED (2026-11-29, decision #24 "d1:a",
+commit per the session log `session-log/2026-11-29-decision-24-port-start.md`):
+`scripts/backup_core.py` (3.8-clean, stdlib-only, repo-only) +
+the SAME-commit bash delegation ($0-relative lookup, key=value
+line protocol, fail-closed exit-6 seam-anomaly taxonomy,
+PC_TEST_NEUTRALIZE TEST-mode-only delivery, the PROD_CHECKOUT
+constant DELETED) + the COMPLETE ledgered 3a edit list items
+(1)–(6) + `tests/conftest.py` (the import seam DECIDED at 3a: the
+conftest inserts the repo root AND scripts/ on sys.path so
+`import backup_core` works on every leg) + the 19-test
+`tests/test_backup_core.py` battery (module units
+Windows-runnable; the seam-anomaly lane; the E20/E25/E29/E31
+neutralization twins; the item-(6) root-scope-protection lane;
+the clean-lane parity proof). ACTUAL numbers at the stage
+boundary: suite 747 passed + 9 skipped (728 + 19; 108.00 s),
+integrity 16, matrices v5–v10 = 20/22/25/19/26/9 = **121 checks
+0 failed — the 121 arithmetic preserved exactly** (the item-(6)
+lane is the ledgered integrity-lane +1, not a matrix lane). CI on
+the 3a line: expected 756 × 4 POSIX legs / 614 passed + 142
+skipped windows (9 pure/CLI-runnable of the 19; 10 POSIX-marked
+end-to-end lanes) — API confirmation recorded in the state file
+as it lands. NEXT: STAGE 3b.**
+
 **AMENDED at S8-PG1-iter4 ITERATION 1 (2026-11-29, record
 `memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md` — RT BLOCK +
 Architect BLOCK, both probe-backed on the same derivation class;
@@ -659,7 +682,7 @@ item (e) always has a stable expected number)
 | Surface | Today | After 3a (expected) | After 3b (expected) | After 3c/4/5 |
 |---|---|---|---|---|
 | Matrix checks (bash) | v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9 = 121 | 121 total preserved; the five re-homed demo lanes (v8 E20, v9 E25/E29, v10 E31/E34) re-point at module seams, still 121 | **122** total: quartet lanes re-shaped in place (E3/E28/r2 → refusal expectations); E11 → the two-lane re-homing, BOTH lanes INSIDE v6 — v6 = 22−1+2 = **23 checks** (lane map: −1 old E11, +1 success lane, +1 hook-rejection failure lane) — CORRECTED at S8-PG1-iter3, RT-M1/Arch-M1/Steward-M1: all three roles derived 122 and the prior "121 preserved / (22, re-shaped)" cell was off by one and underivable; message-token rule keeps L989/L1151/L1187 + the matrix twins green unedited | unchanged **122** through the STAGE-6 gate; retirement BY that gate's finding (or later), with the per-lane table as the count map |
-| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | 16 + module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins — FOUR of the five at 3a; v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + scrub/redaction unit pins + pattern-parity lanes + the `_git`-wrapper sabotage lane (count recorded at the 3b commit) | 3c: +1 — v10 E34's pytest twin lands with the 3c commit per the After-3a cell's staging (count recorded at the 3c commit; the heredoc cutover itself is behavior-preserving); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
+| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + scrub/redaction unit pins + pattern-parity lanes + the `_git`-wrapper sabotage lane (count recorded at the 3b commit) | 3c: +1 — v10 E34's pytest twin lands with the 3c commit per the After-3a cell's staging (count recorded at the 3c commit; the heredoc cutover itself is behavior-preserving); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
 | The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a |
 
 Every stage commit records its ACTUAL numbers beside these expected

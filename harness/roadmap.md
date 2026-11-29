@@ -222,6 +222,18 @@ its results before the NEXT stage proceeds. Status legend:
   the execution session. D2 of the same disposition: the
   dependency bumps fold into S6 (see the S6 row). No outcome for
   any stage is pre-recorded.**
+  **STAGE 3a (the parity port + delegation) — LANDED 2026-11-29
+  (the decision-#24 execution session): `scripts/backup_core.py`
+  (the guard + identity core, behavior-preserving, refusal messages
+  identical) + the SAME-commit bash delegation (the PROD_CHECKOUT
+  constant deleted — decision #19c holds from this commit; the
+  $0-relative module lookup, the key=value line protocol, the
+  fail-closed exit-6 seam-anomaly taxonomy, PC_TEST_NEUTRALIZE
+  TEST-mode-only) + the COMPLETE ledgered 3a edit list (1)–(6) +
+  `tests/conftest.py` + the 19-test module battery. Stage-boundary
+  verification GREEN: suite 747+9 (728 + 19), integrity 16, ALL SIX
+  matrices 121/0 — the 121 arithmetic preserved exactly. STAGE 3b
+  (inversion + lane conversion) is next.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

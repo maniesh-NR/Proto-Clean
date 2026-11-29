@@ -133,7 +133,15 @@ PUSH_URL="${PC_BACKUP_PUSH_REMOTE:-origin}"
 BRANCH="sandbox/backups"
 SANDBOX_SCRIPTS="$SANDBOX_HOME/scripts"
 LOCK="/tmp/pc-sandbox-backup.lock"
-PROD_CHECKOUT="/home/z/my-project/cleanroom"
+# S8 STAGE 3a (decision #19c — single-source the guarded identity):
+# the bash PROD_CHECKOUT constant is DELETED; the module derives the
+# identity from ITS OWN location. MODULE-LOOKUP RULE (pinned at
+# S8-PG1-iter3 RT-C1; spelling corrected at the iter3 cap closure,
+# i2-RT-M1 — the cwd-relative form is the rejected candidate (b); it
+# would red v5 E5's `cd / && run` lane): $0-RELATIVE, no absolute
+# paths, no cwd-dependence; a missing module maps to the fail-closed
+# refusal exit 6 (the seam protocol below).
+PC_MODULE="$(dirname "$0")/backup_core.py"
 
 MSG="${1:-checkpoint}"
 if [ "$#" -gt 1 ]; then
@@ -186,6 +194,85 @@ if [ "$TEST_MODE" = 0 ] && [ "$ALLOW_PRODUCTION" != "1" ]; then
   exit 6
 fi
 
+# -- PC_TEST_NEUTRALIZE (S8 STAGE 3a module contract — the
+#    refusal-neutralization test hook's delivery path): the shim
+#    translates the TEST-mode-only environment variable into the
+#    module's --test-neutralize flag, honored ONLY when the script
+#    itself is in TEST mode (never PROD; refused otherwise), passed
+#    as one extra argv token on the guard delegation below. The
+#    E20/E25/E29/E31-class mechanism lanes drive the hook
+#    end-to-end through THIS entrypoint.
+_PC_NEUT=""
+if [ -n "${PC_TEST_NEUTRALIZE:-}" ]; then
+  if [ "$TEST_MODE" = 1 ]; then
+    _PC_NEUT="$PC_TEST_NEUTRALIZE"
+  else
+    echo "!! refusing: PC_TEST_NEUTRALIZE is a TEST-mode-only test hook —" >&2
+    echo "   never honored in production mode (see harness/backups/README.md)." >&2
+    exit 6
+  fi
+fi
+
+# -- the module seam (S8 STAGE 3a; the s8-execution-plan module
+#    contract): a FIXED-SCHEMA key=value line protocol on stdout
+#    (bash reads lines directly — no jq dependency on the legacy
+#    legs), refusal messages on stderr, and the fail-closed
+#    taxonomy — ANY seam anomaly (module crash / non-zero python
+#    exit, python3 missing (127), malformed or truncated output)
+#    maps to the refusal exit 6 with a loud seam-anomaly label; a
+#    missing module maps to exit 6 the same way.
+_pc_seam_anomaly() {
+  echo "!! SEAM ANOMALY: $1 — refusing fail-closed (exit 6). The backup core" >&2
+  echo "   module lives beside this script (scripts/backup_core.py, resolved" >&2
+  echo "   \$0-relative); see harness/backups/README.md." >&2
+  exit 6
+}
+_pc_resolve_prod() {
+  # the guarded identity, single-sourced in the module
+  # (resolve_prod_checkout: canonicalized TWO-UP from the module
+  # file, ancestor-canonicalized, fail-closed. The ONE-UP derivation
+  # is FORBIDDEN — it would silently narrow the guarded area to
+  # scripts/, invisible to the parity oracle; the item-(6)
+  # root-scope-protection integrity lane detects the narrowing).
+  local _out _rc
+  _rc=0
+  _out="$(python3 "$PC_MODULE" resolve)" || _rc=$?
+  if [ "$_rc" -eq 0 ]; then
+    case "$_out" in
+      identity=*) _PROD_ID="${_out#identity=}" ; return 0 ;;
+      *) : ;;
+    esac
+  fi
+  _pc_seam_anomaly "the backup core module could not derive the guarded identity (rc=$_rc)"
+}
+_pc_judge_target() {
+  # the both-directions guard block, DELEGATED at S8 STAGE 3a:
+  # judge_target resolves each direction's effective target and
+  # applies every per-target refusal against the module-derived
+  # identity, printing the same refusal messages on stderr (the
+  # resolved values are NEVER printed — they may embed a
+  # credential). Verdicts on stdout: verdict=allow | verdict=refuse.
+  local _operand="$1" _out _rc
+  _rc=0
+  if [ -n "$_PC_NEUT" ]; then
+    _out="$(python3 "$PC_MODULE" judge-target "--test-neutralize=$_PC_NEUT" -- "$_operand")" || _rc=$?
+  else
+    _out="$(python3 "$PC_MODULE" judge-target -- "$_operand")" || _rc=$?
+  fi
+  if [ "$_rc" -eq 0 ]; then
+    case "$_out" in
+      *verdict=allow*) return 0 ;;
+    esac
+    _pc_seam_anomaly "the backup core module exited 0 without a well-formed verdict"
+  elif [ "$_rc" -eq 6 ]; then
+    case "$_out" in
+      *verdict=refuse*) exit 6 ;;
+    esac
+    _pc_seam_anomaly "the backup core module exited 6 without a refusal verdict"
+  fi
+  _pc_seam_anomaly "the backup core module failed (rc=$_rc)"
+}
+
 # -- a TEST run never operates on the PRODUCTION CHECKOUT either
 #    (G1-iter4-i2 RT major #2, belt-and-braces with the all-or-none
 #    rule): test traffic must never commit onto the production repo's
@@ -195,6 +282,10 @@ fi
 #    symlinked and // spellings where the path exists (G1-iter5 RT
 #    critical #2: the logical-pwd compare let symlinks and // through).
 if [ "$TEST_MODE" = 1 ]; then
+  # S8 STAGE 3a: the guarded identity is module-derived here (the
+  # bash PROD_CHECKOUT constant is DELETED — decision #19c; the
+  # checks below are UNCHANGED, they consume the single source).
+  _pc_resolve_prod
   _nrepo="${REPO%/}"
   # PHYSICAL canonicalization (G1-iter5 RT critical #2): bash's
   # plain `pwd` is LOGICAL — it preserves symlinks and a leading //,
@@ -211,7 +302,7 @@ if [ "$TEST_MODE" = 1 ]; then
   # production .git and wrote refs/remotes/pcbk/* and a scratch
   # sandbox/backups lineage into it (executed E2E on a stand-in).
   case "$_nrepo" in
-    "$PROD_CHECKOUT"|"$PROD_CHECKOUT"/*)
+    "$_PROD_ID"|"$_PROD_ID"/*)
       echo "!! refusing: env overrides mark this as a TEST run, but PC_BACKUP_REPO" >&2
       echo "   is the production checkout (or inside it) — test traffic never" >&2
       echo "   touches it (clone to scratch first; see harness/backups/README.md)." >&2
@@ -219,7 +310,7 @@ if [ "$TEST_MODE" = 1 ]; then
       ;;
   esac
   case "$_crepo" in
-    "$PROD_CHECKOUT"|"$PROD_CHECKOUT"/*)
+    "$_PROD_ID"|"$_PROD_ID"/*)
       echo "!! refusing: env overrides mark this as a TEST run, but PC_BACKUP_REPO" >&2
       echo "   resolves to the production checkout (or inside it) — test traffic" >&2
       echo "   never touches it (clone to scratch first; see harness/backups/README.md)." >&2
@@ -285,7 +376,7 @@ if [ "$TEST_MODE" = 1 ]; then
   # the discovered git dir must not BE or sit under the production
   # checkout or its .git, literally or physically.
   case "$_ccgd" in
-    "$PROD_CHECKOUT"|"$PROD_CHECKOUT"/*|"$PROD_CHECKOUT/.git"|"$PROD_CHECKOUT/.git"/*)
+    "$_PROD_ID"|"$_PROD_ID"/*|"$_PROD_ID/.git"|"$_PROD_ID/.git"/*)
       echo "!! refusing: PC_BACKUP_REPO's git dir resolves into the production" >&2
       echo "   checkout — test traffic never operates on it (see" >&2
       echo "   harness/backups/README.md)." >&2
@@ -357,292 +448,31 @@ _GITDIR="$(git -C "$REPO" rev-parse --absolute-git-dir)"
 # -- production-target refusal for TEST runs (G1-iter3-i2 RT major;
 #    NORMALIZED at G1-iter4 after the Red Team bypassed v4's
 #    case-sensitive spelling grep with :443, //, case, scp and
-#    trailing-dot variants — one executed end-to-end on a decoy; and
-#    WIDENED at G1-iter4-i2 after the Red Team proved github
-#    SUBDOMAINS are live git endpoints that sailed through v5's
-#    enumerated host list — `git ls-remote https://www.github.com/<the
-#    production repo>` returned production HEAD anonymously, and a
-#    full run with a gist.github.com target passed the guard
-#    end-to-end). Two rules:
+#    trailing-dot variants; WIDENED at G1-iter4-i2 to every github
+#    SUBDOMAIN; hardened through G1-iter6/-i2: percent-encoding,
+#    helper transports, the first-colon/post-@ host cut, raw-IP and
+#    trailing dots, ANY pushInsteadOf key, include/includeIf by
+#    file CONTENT, and BOTH directions' effective targets). Two
+#    rules:
 #      1. a TEST run never pushes to ANY github host — github.com,
 #         ssh.github.com and EVERY subdomain (gist., www., api.,
 #         education., …), however spelled and whatever the repo; the
 #         HOST is extracted from the normalized target and matched by
 #         SUFFIX, not enumerated
-#      2. a TEST run never pushes to the production repo, however
-#         spelled (canonical comparison after normalization).
-#    The resolved URL is NEVER printed (it may embed a token); nor is
-#    the normalized form. Off-domain redirectors remain outside any
-#    client-side spelling check (documented residual, G1-iter4 RT).
-_norm_url() {
-  printf '%s\n' "$1" | tr 'A-Z' 'a-z' | sed -E \
-    -e 's#^[a-z0-9+.-]+://##' \
-    -e 's#^/+##' \
-    -e ':a' -e 's#^[^/@]*@##' -e 'ta' \
-    -e 's#:443(/|$)#\1#g' \
-    -e 's#:22(/|$)#\1#g' \
-    -e 's#^([^/]+):(/|$)#\1\2#' \
-    -e 's#^([^/]+):([^/].*)$#\1/\2#' \
-    -e 's#//+#/#g' \
-    -e 's#^([^/]+)\./#\1/#' \
-    -e 's#\.git$##' \
-    -e 's#/$##' \
-    -e 's#^\./##'
-}
-_judge_target() {
-  # G1-iter6-i2: judge ONE direction's EFFECTIVE target ($1), labeled
-  # $2 ("push"/"fetch"). Every per-target refusal that v9 ran ONCE
-  # on the push-side resolution now runs on EACH direction's
-  # effective target — RT critical #2 (the fetch side of a named
-  # remote was never judged: a clone with url=<github-spelled> +
-  # pushurl=<local bare> FETCHED from github in TEST mode, 3×
-  # CONNECT github.com:443 observed at a local sink with all guards
-  # green) plus the URL-operand insteadOf sibling found by
-  # orchestrator analysis during this fix cycle (a TYPED
-  # github-spelled operand under an url.*.insteadOf rewrite resolves
-  # fetch-side to the clean rewritten target while the PUSH travels
-  # the TYPED operand unrewritten — insteadOf never applies to push
-  # operands). The config-level refusals below (pushInsteadOf,
-  # include/includeIf) are idempotent and run per-direction. The
-  # value is NEVER printed (it may embed a credential).
-  local _tgt="$1" _dir="$2" _pct _nt _host _ptgt _cpt
-  # url.*.pushInsteadOf refusal (G1-iter6 RT critical #3, executed
-  # E2E): git 2.47.3 DOES rewrite DIRECT URL/path push operands at
-  # push time — the typed operand …/innocent.git landed the checkpoint
-  # in a reconfigured …/B4.git while this guard had judged only
-  # innocent.git (the G1-iter5-i2 "phantom" finding was probed via the
-  # file:// spelling, the ONE form git does not rewrite — the residual
-  # list's "verified non-residual" entry was wrong and is corrected).
-  # The guard resolves fetch-side (ls-remote --get-url applies
-  # insteadOf, never pushInsteadOf), so rather than chase the
-  # push-side rewrites, ANY pushInsteadOf key in visible config
-  # refuses the run fail-closed — no scratch setup needs one.
-  if git config --get-regexp '^url\..+\.pushinsteadof$' >/dev/null 2>&1; then
-    echo "!! refusing: a url.*.pushInsteadOf key exists in visible git config —" >&2
-    echo "   push-time rewrites are invisible to fetch-side resolution, so a" >&2
-    echo "   TEST run refuses outright. Remove the key or use a clean scratch" >&2
-    echo "   repo (see harness/backups/README.md)." >&2
-    exit 6
-  fi
-  # include/includeIf refusal (G1-iter6-i2 RT critical #1, executed
-  # E2E): an includeIf "onbranch:sandbox/backups" section is
-  # INACTIVE in the guard's context (the repo sits on main while the
-  # guard judges) and ACTIVE in the push context (the temporary
-  # worktree on sandbox/backups) — a pushInsteadOf key carried by the
-  # included file materializes exactly at push time, after the guard
-  # judged; the full TEST checkpoint landed in the unjudged rewrite
-  # target, rc 0, zero refusals. No visibility check can enumerate
-  # every conditional (onbranch:, gitdir:, hasconfig:…), so the CLASS
-  # refuses: any [include]/[includeIf …] section in any config FILE
-  # visible to the run — the repo's own config, the user's global
-  # config, the XDG config, the system config — refuses a TEST run
-  # outright. CONTENT inspection, not resolution: the section exists
-  # in the file whether or not its condition matches in this context
-  # (GIT_CONFIG_GLOBAL/SYSTEM env redirection and GIT_CONFIG_KEY*
-  # injection are already scrubbed above).
-  for _cf in "$(git rev-parse --git-path config)" \
-             "$HOME/.gitconfig" \
-             "${XDG_CONFIG_HOME:-$HOME/.config}/git/config" \
-             /etc/gitconfig; do
-    [ -f "$_cf" ] || continue
-    if grep -qiE '^[[:space:]]*\[include' "$_cf" 2>/dev/null; then
-      echo "!! refusing: an [include]/[includeIf] section exists in git config" >&2
-      echo "   ($_cf) — include conditions (onbranch:, gitdir:, hasconfig:) are" >&2
-      echo "   invisible to the guard's context and materialize at push time," >&2
-      echo "   so a TEST run refuses the class outright (see" >&2
-      echo "   harness/backups/README.md)." >&2
-      exit 6
-    fi
-  done
-  # helper-TRANSPORT refusal (G1-iter6 RT critical #5, executed E2E):
-  # a remote named ext::git-receive-pack <path> pushed the checkpoint
-  # by EXECUTING that command against the path — the destination lives
-  # inside the operand, invisible to URL normalization (fd::/vendor::/
-  # any future remote helper is the same shape). IPv6-literal hosts
-  # ([::1]) also carry :: and are refused with it — raw-IP targets are
-  # refused as a class below. No scratch target contains a double
-  # colon.
-  case "$_tgt" in
-    *::*)
-      echo "!! refusing: the $_dir target carries a helper-transport (::) spelling" >&2
-      echo "   — ext::/fd::/vendor::/… execute an arbitrary command as the push" >&2
-      echo "   itself. Point PC_BACKUP_PUSH_REMOTE at a scratch bare repo (see" >&2
-      echo "   harness/backups/README.md)." >&2
-      exit 6
-      ;;
-  esac
-  # PERCENT-ENCODED host refusal (G1-iter6 RT critical #4, executed at
-  # a local CONNECT sink): curl percent-decodes the host BEFORE
-  # connecting — %67ithub.com and github%2ecom both emitted
-  # CONNECT github.com:443 — while the normalizer compares the raw
-  # spelling, so the suffix match saw neither. No scratch target needs
-  # percent-encoding; refuse any % in the authority.
-  _pct="${_tgt#*://}"
-  _pct="${_pct%%/*}"
-  case "$_pct" in
-    *%*)
-      echo "!! refusing: the $_dir target carries percent-encoding — the transport" >&2
-      echo "   decodes it before connecting, so the guard cannot judge what it" >&2
-      echo "   reaches. Point PC_BACKUP_PUSH_REMOTE at a scratch bare repo (see" >&2
-      echo "   harness/backups/README.md)." >&2
-      exit 6
-      ;;
-  esac
-  # EVERY relative target refused (G1-iter5-i2 RT critical #1 for the
-  # ./ ../ forms; G1-iter6 RT critical #2 for the rest, executed E2E):
-  # the guard resolves and compares the target HERE, at the REPO's
-  # cwd — but the pushes themselves execute from the temporary
-  # worktree under /tmp, so ANY relative form resolves to a DIFFERENT
-  # path at push time than the one judged. v8 refused only the ./ and
-  # ../ prefixes; a remote-carrying harness/../../… (interior .., no
-  # prefix) resolved at the worktree base and landed the checkpoint on
-  # an unjudged sink. Refuse every operand that is neither a URL nor
-  # an absolute path.
-  case "$_tgt" in
-    *://*) : ;;   # a URL — judged by the host rules below
-    /*)    : ;;   # an absolute path — canonicalized + compared below
-    *)
-      echo "!! refusing: the $_dir target (PC_BACKUP_PUSH_REMOTE) resolves to a RELATIVE target" >&2
-      echo "   (however carried — direct operand or a remote's URL) — the push" >&2
-      echo "   executes from a temporary worktree, so a relative target resolves" >&2
-      echo "   somewhere the guard never judged. Use an absolute scratch path" >&2
-      echo "   (see harness/backups/README.md)." >&2
-      exit 6
-      ;;
-  esac
-  _nt="$(_norm_url "$_tgt")"
-    # host-suffix denial (G1-iter4-i2 RT critical #1; empty-credential
-    # spellings normalized away at G1-iter5 RT critical #1; the
-    # EMPTY-AUTHORITY family — https:///github.com/…, whose leading
-    # slashes used to collapse the host away — at G1-iter5-i2 RT
-    # critical #2; multi-@ ssh userinfo — ssh://user@evil.com@
-    # github.com/… — at G1-iter5-i2 RT major #1). The HOST is cut from
-    # the normalized authority at the FIRST colon (G1-iter6 RT major
-    # #1: the greedy cut read git@github.com:22:repo as host
-    # github.com:22, which suffix-matches nothing, and the ssh handoff
-    # reached github.com — executed via a shim), AFTER the last @
-    # (G1-iter6 RT minor #2: an @ inside ssh userinfo —
-    # ssh://user/name@github.com/…, or its %2f-encoded form — left the
-    # host reading the userinfo prefix), with trailing dots collapsed
-    # (G1-iter6 RT minor #1: github.com.. suffix-matches nothing).
-    _host="${_nt%%/*}"
-    case "$_host" in *@*) _host="${_host##*@}" ;; esac
-    _host="${_host%%:*}"
-    while [ "${_host:0-1}" = "." ] && [ -n "$_host" ]; do _host="${_host%.}"; done
-    # raw-IP refusal (G1-iter6 RT minor #3): a digits-and-dots host is
-    # an IPv4 literal (github's own IP spelled directly) — the suffix
-    # denylist is a NAME check and never matches it. LOOPBACK is
-    # exempt: the guarded-push redaction lane pushes to a local
-    # http://127.0.0.1 sink by design. An empty host is refused with
-    # it (nothing legitimate normalizes to one).
-    case "$_host" in
-      127.*) : ;;
-      *[!0-9.]*) : ;;
-      *)
-        echo "!! refusing: the $_dir target is a raw-IP (or empty) host — test" >&2
-        echo "   traffic never targets IP literals; name a scratch path instead" >&2
-        echo "   (see harness/backups/README.md)." >&2
-        exit 6
-        ;;
-    esac
-    case "$_host" in
-      github.com|*.github.com)
-        echo "!! refusing: env overrides mark this as a TEST run, but the $_dir" >&2
-        echo "   target resolves to a github host — test traffic never reaches" >&2
-        echo "   github (github.com, ssh.github.com or ANY subdomain: gist.," >&2
-        echo "   www., api., …), whatever the spelling. Point PC_BACKUP_PUSH_REMOTE at a" >&2
-        echo "   scratch bare repo (see harness/backups/README.md)." >&2
-        exit 6
-        ;;
-    esac
-    # production-PATH refusal (G1-iter5 Architect major #1, sibling
-    # of RT critical #2; CONTAINMENT added at G1-iter6): a TEST run
-    # never pushes INTO the production checkout — or anything under
-    # it — either. v6 checked only the REPO operand; v8 compared the
-    # target only for equality; the compare is PHYSICAL (pwd -P +
-    # leading-// collapse — a logical-pwd compare let symlinked and //
-    # spellings through, G1-iter5 RT critical #2). file:// targets
-    # must be absolute (file://host/… or file://relative refuse — the
-    # push resolves them differently than any compare could). Network
-    # URLs were judged by the host rules above and carry no path to
-    # compare. (The v8 literal production-URL compare — unreachable
-    # for every github spelling because the host denial exits first —
-    # was removed at G1-iter6 as dead code that hardcoded the repo
-    # identity; the Python port re-derives it from the live remote.)
-    case "$_tgt" in
-      file:///*)
-        _ptgt="${_tgt#file://}"
-        _ptgt="${_ptgt%/}"
-        ;;
-      file://*)
-        echo "!! refusing: a file:// $_dir target that is not an absolute path —" >&2
-        echo "   the transport resolves it relative to a base the guard never" >&2
-        echo "   judged. Use a plain absolute scratch path (see" >&2
-        echo "   harness/backups/README.md)." >&2
-        exit 6
-        ;;
-      *://*)
-        _ptgt=""
-        ;;
-      *)
-        _ptgt="${_tgt%/}"
-        ;;
-    esac
-    if [ -n "$_ptgt" ]; then
-      _cpt="$(cd "$_ptgt" 2>/dev/null && pwd -P || true)"
-      while [ "${_cpt:0:2}" = "//" ]; do _cpt="${_cpt#/}"; done
-      case "$_ptgt" in
-        "$PROD_CHECKOUT"|"$PROD_CHECKOUT"/*|"$PROD_CHECKOUT/.git"|"$PROD_CHECKOUT/.git"/*)
-          echo "!! refusing: env overrides mark this as a TEST run, but the $_dir" >&2
-          echo "   target is the production checkout (or inside it / its .git) —" >&2
-          echo "   test traffic never touches it. Point PC_BACKUP_PUSH_REMOTE at a" >&2
-          echo "   scratch bare repo (see harness/backups/README.md)." >&2
-          exit 6
-          ;;
-      esac
-      case "$_cpt" in
-        "$PROD_CHECKOUT"|"$PROD_CHECKOUT"/*|"$PROD_CHECKOUT/.git"|"$PROD_CHECKOUT/.git"/*)
-          echo "!! refusing: env overrides mark this as a TEST run, but the $_dir" >&2
-          echo "   target resolves to the production checkout (or inside it / its" >&2
-          echo "   .git) — test traffic never touches it. Point PC_BACKUP_PUSH_REMOTE" >&2
-          echo "   at a scratch bare repo (see harness/backups/README.md)." >&2
-          exit 6
-          ;;
-      esac
-    fi
-}
-
+#      2. a TEST run never pushes to the production checkout (the
+#         module-derived guarded identity), however spelled.
+#    S8 STAGE 3a: the normalizer (_norm_url), the per-target refusal
+#    block (_judge_target) and the both-directions resolution below
+#    are DELEGATED to scripts/backup_core.py — judge_target,
+#    behavior-preserving, refusal messages identical; the module's
+#    --test-neutralize hook (delivered via PC_TEST_NEUTRALIZE,
+#    TEST-mode-only) is the ported form of the mechanism lanes'
+#    refusal-block deletion. The resolved URL is NEVER printed (it
+#    may embed a token); nor is the normalized form. Off-domain
+#    redirectors remain outside any client-side spelling check
+#    (documented residual, G1-iter4 RT).
 if [ "$TEST_MODE" = 1 ]; then
-  # BOTH-DIRECTIONS resolution (G1-iter6-i2 RT critical #2): resolve
-  # what each direction will ACTUALLY address, then judge both —
-  # remote NAMES: fetch = remote.<n>.url, push = remote.<n>.pushurl
-  # when set (G1-iter5 RT major #1 / Architect major #1); URL/path
-  # operands: fetch = the insteadOf-resolved form (ls-remote
-  # --get-url — local, no network), push = the TYPED operand
-  # (pushInsteadOf rewrites are refused at the config level inside
-  # _judge_target). Resolved values are NEVER printed (they may
-  # embed credentials).
-  _fetch_tgt="$PUSH_URL"
-  _push_tgt="$PUSH_URL"
-  if git remote get-url "$PUSH_URL" >/dev/null 2>&1; then
-    _fetch_tgt="$(git remote get-url "$PUSH_URL")"
-    _push_tgt="$(git remote get-url --push "$PUSH_URL")"
-  else
-    _fetch_tgt="$(git ls-remote --get-url "$PUSH_URL" 2>/dev/null || printf '%s' "$PUSH_URL")"
-  fi
-  # fail CLOSED on an unresolvable target (G1-iter5-i2 Architect
-  # minor #1: the v7 block wrapped every target check in
-  # `if [ -n "$_tgt" ]` — an empty resolution silently skipped them
-  # all) — EITHER direction unresolvable refuses the run.
-  if [ -z "${_fetch_tgt:-}" ] || [ -z "${_push_tgt:-}" ]; then
-    echo "!! refusing: the push target could not be resolved (fetch or push view) — a TEST run" >&2
-    echo "   never pushes to an unverifiable target. Point" >&2
-    echo "   PC_BACKUP_PUSH_REMOTE at a scratch bare repo (see" >&2
-    echo "   harness/backups/README.md)." >&2
-    exit 6
-  fi
-  _judge_target "$_push_tgt" "push"
-  _judge_target "$_fetch_tgt" "fetch"
+  _pc_judge_target "$PUSH_URL"
 fi
 
 # -- secret patterns (ERE — grep -E / grep -En everywhere) ------------
@@ -1129,7 +959,11 @@ else
   #       primary surface); machine-covered by a structural
   #       position test (honestly labeled — no deterministic
   #       behavioral lane exists for a sub-ms race) plus the
-  #       instrumented-window probe in scripts/verify_backup_v7.sh.
+  #       instrumented-window probe in
+  #       harness/backups/matrices/verify_backup_v7.sh (E18) — the
+  #       citation corrected at S8 STAGE 3a (ledgered 3a item (5),
+  #       S8-PG1-iter3 RT-m2: the matrix moved to harness/backups/
+  #       matrices/ at G1-iter6 and the comment had gone stale).
   if git grep --cached -q -E "$SECRET_PATTERNS" -- harness; then
     echo "!! SECRET DETECTED in staged content — ABORTED (nothing pushed)" >&2
     exit 4

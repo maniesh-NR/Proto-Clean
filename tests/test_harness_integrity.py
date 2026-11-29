@@ -255,21 +255,23 @@ def _prod_checkout():
     PROD_CHECKOUT constant — a mutation probe that patches the
     constant then repoints the lanes automatically (a one-sided
     patch neutralized the guard for every unpatched real-path lane).
+
+    S8 STAGE 3a (ledgered 3a item (1)): the bash PROD_CHECKOUT
+    constant is DELETED — the identity is module-derived
+    (scripts/backup_core.py, resolve_prod_checkout: canonicalized
+    two-up from the module file). The lanes now derive it from the
+    SAME single source the guard consumes — there is no literal left
+    to drift or to patch one-sidedly. The exactly-once derivation
+    follows the identity: the module's resolve_prod_checkout IS the
+    one derivation (fail-closed CoreError when it cannot resolve);
+    importing it here is consuming the source, not copying it.
     """
-    src = (ROOT / "scripts" / "sandbox_backup.sh").read_text(
-        encoding="utf-8")
-    matches = re.findall(r'(?m)^PROD_CHECKOUT="(.+)"$', src)
-    assert matches, "PROD_CHECKOUT constant not found in the backup script"
-    # G1-iter6-i2 RT minor #2 / Architect major #2a: bash is
-    # last-assignment-wins — a FIRST-match derivation desynchronizes
-    # the lanes from the guard under an insert-style mutation (a
-    # second assignment added later in the script). Exactly one
-    # assignment, or the derivation is inconclusive (loud, never
-    # silent).
-    assert len(matches) == 1, (
-        f"expected exactly one PROD_CHECKOUT assignment, found "
-        f"{len(matches)} — the guarded identity must be single-sourced")
-    return matches[0]
+    import backup_core  # via tests/conftest.py (the 3a import seam)
+    ident = backup_core.resolve_prod_checkout()
+    assert ident is not None, (
+        "resolve_prod_checkout failed — the guarded identity cannot "
+        "be derived from the module")
+    return str(ident)
 
 
 def test_roadmap_glyphs_backed_by_gate_records():

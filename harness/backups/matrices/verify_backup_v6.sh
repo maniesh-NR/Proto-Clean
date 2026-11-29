@@ -96,7 +96,21 @@ for p in "${PARTIALS[@]}"; do
   else bad "E10 partial rc=$rc: $p"; fi
 done
 mk_lane e10
-for spelling in "/home/z/my-project/cleanroom" "file:///home/z/my-project/cleanroom"
+# S8 STAGE 3a (ledgered 3a item (2), moved here from STAGE 4 —
+# Arch-M6: the identity moves at 3a; leaving hand-copies falsifies
+# the single-identity invariant across the 3a→4 window): the
+# hand-copied PROD paths de-hardcode to the DERIVED identity — the
+# module's resolve_prod_checkout, the same single source the guard
+# consumes (there is no bash literal left to drift).
+PROD="$(python3 -c '
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("backup_core", sys.argv[1])
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+ident = mod.resolve_prod_checkout()
+assert ident is not None, "identity derivation failed"
+print(str(ident))
+' "$ROOT/scripts/backup_core.py")" || { bad "E10 identity derivation failed"; PROD=""; }
+for spelling in "$PROD" "file://$PROD"
 do
   rc=$(env PC_BACKUP_REPO="$spelling" PC_SANDBOX_HOME="$S/e10/home" \
     PC_BACKUP_PUSH_REMOTE="$S/e10/bare.git" \
