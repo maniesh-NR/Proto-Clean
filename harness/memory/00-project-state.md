@@ -1,6 +1,34 @@
 # Project State (living snapshot)
 
-Last updated: 2026-11-29 (**S8-PG1-iter4 (decision #23) EXECUTED —
+Last updated: 2026-11-29 (**S8-PG1-iter4 CLOSED AT ITS 2-ITERATION
+CAP — NO CONSENSUS — ESCALATED TO THE PROJECT OWNER (2026-11-29):
+iteration 2 on the remediation `0c372fb`: Devil's Architect BLOCK
+on the header-only landing of the STAGE-4b pin cluster (the i1
+remediation's operative-block batch edit silently failed; the
+remediation commit message's "consolidated in the 4b block" claim
+was false as landed — disclosed, orchestrator-owned) vs Red Team +
+Ship Steward PROCEED-WITH-FINDINGS; ALL THREE roles confirmed
+EVERY iteration-1 finding resolved in substance (executed probes:
+the mirrored probe layout + two-up derivation satisfy all four
+relocated lanes; flat → rc 6; the one-up narrowing is reproduced
+and detected by the item-(6) independent-anchor lane; the
+fake-token witness is mechanically sound). Closing remediation
+landed WITH the record: the operative STAGE-4b(1) (a)–(c) pins +
+the exit-criterion item-2 sequencing pin + the byte/coverage/
+provenance/hermeticity fixes. CI green on the gate line (runs
+46252277067 on `c958c09`, 46253045239 on `0c372fb`, API-verified).
+ESCALATED — the THIRD consecutive cap-exhaustion on this pre-gate
+(S8-PG1 → iter3 → iter4); options re-tabled: (a) further split —
+start the port (the spec line is converged; the parity-oracle
+question becomes an executed fact at each stage boundary, judged
+by the STAGE-6 closing gate), (b) another fresh gate S8-PG1-iter5
+(justify against the split default — nine total cap-exhaustions),
+(c) owner-descoped S8→S2 ordering. While the escalation is
+pending, NO remaining roadmap item is owner-input-free — the
+daily session chain pauses here. Record:
+`memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md`; session
+log `session-log/2026-11-29-s8-pg1-iter4-execution.md`.) Earlier
+on 2026-11-29 (**S8-PG1-iter4 (decision #23) EXECUTED —
 iteration 1 NO CONSENSUS (2026-11-29, on `3beb3d1`; deliverables
 unchanged since `423230e`): Red Team BLOCK + Devil's Architect
 BLOCK on the probe-copy identity-derivation satisfiability

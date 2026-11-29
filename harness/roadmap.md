@@ -167,6 +167,41 @@ its results before the NEXT stage proceeds. Status legend:
   remediation (documents only) lands in the next commit; iteration
   2 — FINAL within this gate's own cap — re-judges the remediation
   line.**
+  **S8-PG1-iter4 ITERATION 2 — FINAL (2026-11-29, on the
+  remediation `0c372fb`): NO CONSENSUS AT THE 2-ITERATION CAP —
+  Devil's Architect BLOCK on the header-only landing of the
+  STAGE-4b pin cluster (the i1 remediation's operative-block
+  batch edit silently failed; the header carried the pins; the
+  remediation commit message's "consolidated in the 4b block"
+  was FALSE as landed — disclosed, orchestrator-owned) vs Red
+  Team + Ship Steward PROCEED-WITH-FINDINGS; ALL THREE roles
+  confirmed EVERY iteration-1 finding resolved in substance —
+  both technical roles EXECUTED the amended spec (the mirrored
+  probe layout + two-up derivation satisfy all four relocated
+  lanes; flat → rc 6; the one-up narrowing is reproduced and
+  detected by the item-(6) independent-anchor lane; the
+  fake-token witness is mechanically sound against the live
+  sed). Closing remediation landed WITH the record (the
+  cap-closure precedent): the operative STAGE-4b(1) (a)–(c)
+  pins + the exit-criterion item-2 sequencing pin, the literal
+  `\n` byte fix, the item-(6) +1 moved into the After-3a
+  integrity cell, the evaluation-header provenance clause, the
+  HERMETICITY CAVEAT for the global backup lock. CI green on the
+  gate line (46252277067 on `c958c09`, 46253045239 on
+  `0c372fb`). Record:
+  `memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md`.
+  **ESCALATED TO THE PROJECT OWNER — the THIRD consecutive
+  cap-exhaustion on this pre-gate (S8-PG1 → iter3 → iter4);
+  options re-tabled per the owner-side escalation rule: (a)
+  further split — START THE PORT (the spec line is converged;
+  the parity-oracle question becomes an executed green/red fact
+  at each stage boundary, judged by the STAGE-6 closing gate),
+  (b) another fresh gate S8-PG1-iter5 (must be justified
+  against the split default — nine total cap-exhaustions across
+  S1 + the S8 pre-gates), (c) owner-descoped S8→S2 ordering.
+  NO disposition pre-recorded; while the escalation is pending,
+  NO remaining roadmap item is owner-input-free — the daily
+  session chain pauses here until the owner disposes.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

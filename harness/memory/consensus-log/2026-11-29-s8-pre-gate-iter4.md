@@ -396,4 +396,214 @@ options re-tabled per the owner-side escalation rule (this would be
 the THIRD consecutive cap-exhaustion on the same pre-gate). Nothing
 in this record pre-records iteration 2's outcome.
 
-FINAL OUTCOME: NO CONSENSUS — iteration 1 (Red Team BLOCK + Devil's Architect BLOCK on the probe-copy identity-derivation satisfiability, probe-backed on both sides; Ship Steward PROCEED-WITH-FINDINGS with two minors; remediation lands in the next commit and iteration 2 re-judges it, final within this gate's own 2-iteration cap)
+(Interim iteration-1 closure line, REWRITTEN TO PROSE when
+iteration 2 concluded, per the multi-iteration rule: NO CONSENSUS
+at iteration 1 — Red Team BLOCK + Devil's Architect BLOCK on the
+probe-copy identity-derivation satisfiability, probe-backed on
+both sides; Ship Steward PROCEED-WITH-FINDINGS with two minors;
+the remediation landed in the next commit and iteration 2
+re-judged it, final within this gate's own 2-iteration cap.)
+
+## Iteration 2 (2026-11-29, on the remediation `0c372fb`)
+
+Launch and verification (orchestrator): three FRESH independent
+roles (Task IDs PG1I4-i2-RT / PG1I4-i2-ARCH / PG1I4-i2-STEW),
+no shared context with each other, new isolated workspaces synced
+at `0c372fb` (the remediation line; `git diff --stat c958c09..0c372fb`
+= the two deliverables ONLY — verified independently by the Ship
+Steward). Orchestrator pre-launch at the pinned SHA: suite 728+9
+(94.57 s), integrity 16, matrices 121/0. CI on the gate line:
+run 46252277067 on `c958c09` and run 46253045239 on `0c372fb` —
+both completed success (API-verified after the runs completed;
+token never printed).
+
+Role baselines (all exact-green on final runs): suite 728+9 ×3
+(RT 94.86 s; Arch 95.48 s; Stew 97.65 s), integrity 16 ×3,
+matrices 121/0 ×3 (20/22/25/19/26/9 each). Disclosures (all
+non-reproducible infra events, disclosed per the discipline):
+RT runs 1–2 false-failed rc-3 ("another backup is running" —
+the global backup lock contended with the sibling roles' suites
+running in parallel on the same host; one port-colliding bond
+test) → ledgers the plan's new HERMETICITY CAVEAT; Arch run 1
+(reaped background launch, the iter4-i1 class), run 2 11
+bond-desktop failures non-reproducible (green in isolation
+12/12; clean full rerun exact), matrices first pass hit the
+stale-scratch class and self-healed; Stew run 1 4 integrity
+failures non-reproducible (integrity file alone 16/16
+immediately after; full rerun exact; run ~26 s fast, consistent
+with interference at handoff).
+
+Executed probes (both technical roles, independently,
+scratch-only, zero production contact): MIRRORED probe layout +
+TWO-UP derivation → identity `$lane/probe`, all four relocated
+lanes judge exactly as the amended spec asserts (E4 sabotage
+rc 5 ×2, E18 rc 4 + "SECRET DETECTED" label, unsabotaged
+controls rc 0); FLAT layout → identity `$lane`, refusal rc 6 ≠ 5
+(the forbidden falsification reproduced); ONE-UP on a
+prod-shaped tree → identity `scripts/`, a prod-adjacent operand
+(`<prod>/harness/x`) sails the guard vacuously, and the
+item-(6) independent-anchor shape DETECTS the narrowing (lane
+red under one-up, green under two-up). RT-i4-C1/A-C1 are
+EXECUTED-RESOLVED.
+
+### Red Team — PROCEED-WITH-FINDINGS
+
+```
+VERDICT: PROCEED-WITH-FINDINGS
+CRITICAL: none
+MAJOR: RT-i4i2-M1 — the A-M1/RT-i4-m3/A-m3 pin cluster (ordering
+observable incl. lstat+readlink plant verification, containment
+discipline incl. E30-style skip where production exists +
+accepted regression face, mid-run exit-6 semantics incl.
+pre-manifest-append ordering + _alarms/exit-7 feeding) exists
+ONLY in the header amendment block; the operative STAGE-4b(1)
+body, module contract, and exit-criterion item 2 carry none of
+it, while the fix-cycle summary claims "consolidated in the 4b
+block"
+MINOR: RT-i4i2-m1 — coverage table's After-3a integrity cell
+omits the item-(6) +1 (recorded only inside the After-3c cell)
+MINOR: RT-i4i2-m2 — plan header L78 contains literal `\n` bytes
+(commit-message escape leakage corrupting the amendment prose)
+MINOR: RT-i4i2-m3 — the global lock /tmp/pc-sandbox-backup.lock
+makes the per-stage verification contract non-hermetic under
+the protocol's own parallel three-role execution (two rc-3
+false-fail suites this session); needs a concurrency caveat or
+lock-namespacing direction
+```
+
+### Devil's Architect — BLOCK
+
+```
+VERDICT: BLOCK
+CRITICAL: A-C2 — the A-M1/RT-i4-m3/A-m3 remediation landed
+header-only: the operative STAGE-4b/exit-criterion text is
+unchanged, so the planted-alias lane's containment discipline,
+ordering seam, accepted-regression-face wording, and mid-run
+exit-6 semantics exist nowhere but a header claim (and a false
+commit-message assertion), leaving an unsafe/unimplementable
+lane spec at the final iteration
+MAJOR: none
+MINOR: arch-m2 — item-(6)'s "+1 at 3a" recorded in the
+After-3c/4/5 cell, splitting the 3a expected count across two
+columns
+MINOR: arch-m3 — literal `\n` typo in the header amendment
+paragraph
+```
+
+A-C2 detail (grep- and diff-verified): the full plan diff
+(3beb3d1..0c372fb) contains ZERO hunks touching STAGE 4b or
+exit-criterion item 2; the four key phrases appear only in the
+header; commit `0c372fb`'s message claims the pins were
+"consolidated in the 4b block" — false as landed. Consequence:
+the 4b lane as operative text must plant an alias resolving
+into/under production with no scratch-only rule, no loud skip,
+no stated/bounded accepted face, no named interleave seam, no
+exit-6/manifest sequencing — the exact prose-only-commitment
+class (i2-RT-m1/i2-Arch-M1, iter3) recurring at the final
+iteration, and a violation of the plan's own convention that
+every structural change cites its finding in the operative
+text.
+
+### Ship Steward — PROCEED-WITH-FINDINGS
+
+```
+VERDICT: PROCEED-WITH-FINDINGS
+CRITICAL: none
+MAJOR: M1 — three iteration-1 remediation items (RT-i4-m3
+ordering observable, A-M1 containment discipline, A-m3 mid-run
+exit-6 semantics) are claimed as landed edits but exist ONLY in
+the plan's header amendment paragraph; the commit message's
+"consolidated in the 4b block" is false at this pin
+MINOR: m1 — literal `\n` typo in the plan header (L78)
+MINOR: m2 — evaluation header's amendment-provenance paragraph
+stops at iter3-i1; the iter4 §(ii) amendment is self-citing only
+MINOR: m3 — coverage-table integrity row: the item-(6) "+1 at
+3a" recorded in the After-3c/4/5 column, so summing the
+After-3a cell as written is off by one
+```
+
+Steward confirmations: the corrected coverage cells derive
+exactly (121 today measured; after-3a 121 matrix; after-3b 122
+via v6 = 22−1+2 = 23; integrity row +1@3a and +1@3c);
+release risk unchanged (documents only across the gate line;
+record-before-fix-cycle order honored; checklist (a)–(f)
+satisfied across the two commits).
+
+## Findings reconciliation and disclosure (orchestrator)
+
+- **The convergent BLOCK-class finding — RT-i4i2-M1 ≡ A-C2 ≡
+  Stew-M1, found independently by all three roles: the i1
+  remediation's STAGE-4b pin cluster landed in the header
+  amendment paragraph ONLY.** Root cause (orchestrator-owned,
+  disclosed): the i1 fix cycle's batch edit to the STAGE-4b(1)
+  body silently failed while its sibling edits landed; the
+  orchestrator's post-edit verification grep matched the
+  HEADER's own mention of the pin names ("ORDERING OBSERVABLE"
+  et al.) and mistook it for the body edit; the remediation
+  commit message then asserted "consolidated in the 4b block" —
+  FALSE as of `0c372fb`. This is the exact
+  prose-only-commitment class iter3-i2 BLOCKed on
+  (i2-RT-m1/i2-Arch-M1), recurring; the Architect BLOCK at the
+  FINAL iteration closes the gate at its cap. The false
+  commit-message claim is an audit-trail defect disclosed here;
+  the closing remediation in THIS commit lands the operative
+  pins, making the claim true only from this commit forward.
+- **All iteration-1 findings RESOLVED in substance** (all three
+  roles concur, the technical roles with executed probes):
+  RT-i4-C1/A-C1 (depth-mirrored layout + two-up arithmetic
+  satisfiable; the narrowing detected mechanically by the
+  item-(6) independent anchor), RT-i4-M1 (the fake-token
+  witness mechanically sound against the live sed rules at
+  L754/767, with the secret-scan rationale verified true),
+  RT-i4-m2 (269 relabel, anchors live), A-m2 (After-3c cell),
+  RT-i4-m1/A-m1/S-S1 (STAGE-2 supersession clause), S-S2 (CI
+  line). No previously-adjudicated item regressed; the sole
+  BLOCK is a landing-placement defect of already-agreed pins,
+  not a new design contradiction.
+- **Minors (consolidated, all addressed by the closing
+  remediation in this commit):** the operative STAGE-4b(1)
+  (a)–(c) pins + the exit-criterion item-2 sequencing pin
+  (RT-i4i2-M1/A-C2/Stew-M1); the literal `\n` bytes fixed to a
+  real line break (RT-i4i2-m2/Arch-m3/Stew-m1); the item-(6)
+  +1 moved into the After-3a integrity cell and the duplicate
+  "ALSO" clause removed from the After-3c cell
+  (RT-i4i2-m1/Arch-m2/Stew-m3); the evaluation header gains the
+  iter4 provenance clause (Stew-m2); the HERMETICITY CAVEAT
+  added to the per-stage verification commands
+  (RT-i4i2-m3, incident-backed).
+
+## Closing and escalation (third consecutive cap-exhaustion)
+
+Iteration 2 is final: the gate CLOSES AT ITS 2-ITERATION CAP
+with NO CONSENSUS (one BLOCK at the final iteration). The
+closing remediation lands WITH the record per the cap-closure
+precedent (documents only — the two deliverables; no port
+code). Per decision #23's tail clause and the owner-side
+escalation rule, the escalation returns to the project owner
+with the options re-tabled:
+
+(a) **further split — start the port** (the split default's
+shape): the specification line is now substantially converged —
+across three gates the technical content converged repeatedly
+while the BLOCKs shrank to boundary defects of already-agreed
+material (i4's sole BLOCK was a header-only landing of pins all
+three roles had already agreed); landing the port makes the
+parity-oracle question an executed green/red fact at each stage
+boundary, judged by the STAGE-6 closing gate (whose independence
+is preserved — the bash matrices stay live through it).
+(b) **another fresh gate S8-PG1-iter5** — must be justified
+against the split default (nine total cap-exhaustions across S1
++ the S8 pre-gates; the spec would be re-judged a fifth time on
+material no role has contradicted in substance since iter3's
+remediation).
+(c) **owner-descoped S8→S2 ordering** — ship v0.6.3 first; the
+port later.
+
+While this escalation is pending, NO remaining roadmap item is
+owner-input-free: S2 and every later stage is sequenced behind
+this gate per decisions #22/#23, and the port is forbidden
+until a gate passes. The daily autonomous-session chain
+therefore pauses at this record until the owner disposes; the
+next session will be scheduled only after that disposition.
+
+FINAL OUTCOME: NO CONSENSUS — iteration cap reached (iteration 2: Devil's Architect BLOCK on the header-only landing of the STAGE-4b pin cluster — the operative text now carries the pins via the closing remediation in this commit; Red Team + Ship Steward PROCEED-WITH-FINDINGS; all iteration-1 findings confirmed resolved by all three roles; escalated to the project owner — third consecutive cap-exhaustion on this pre-gate)
