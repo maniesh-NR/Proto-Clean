@@ -81,50 +81,24 @@ if git --git-dir="$S/e31/rewrite-target.git" rev-parse --verify \
 else
   ok "E31 rewrite target untouched"
 fi
-# mechanism demo: the include-refusal REMOVED from a mutated copy —
-# the guard (on main) never sees the branch-conditional key, the push
-# (from the temporary worktree on sandbox/backups) is rewritten, and
-# the checkpoint lands in the unjudged rewrite target. PROD patched
-# to a stand-in with LOUD anchors (both-sides rule; scratch paths
-# only).
-python3 - "$SCRIPT" > "$S/patched-e31.sh" <<'PY'
-import pathlib, sys
-src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
-prod = 'PROD_CHECKOUT="/home/z/my-project/cleanroom"'
-assert src.count(prod) == 1, "PROD_CHECKOUT anchor missing or not unique"
-src = src.replace(prod, 'PROD_CHECKOUT="/tmp/pc-v10-verify/standin-prod"')
-old = '''  for _cf in "$(git rev-parse --git-path config)" \\
-             "$HOME/.gitconfig" \\
-             "${XDG_CONFIG_HOME:-$HOME/.config}/git/config" \\
-             /etc/gitconfig; do
-    [ -f "$_cf" ] || continue
-    if grep -qiE '^[[:space:]]*\\[include' "$_cf" 2>/dev/null; then
-      echo "!! refusing: an [include]/[includeIf] section exists in git config" >&2
-      echo "   ($_cf) — include conditions (onbranch:, gitdir:, hasconfig:) are" >&2
-      echo "   invisible to the guard's context and materialize at push time," >&2
-      echo "   so a TEST run refuses the class outright (see" >&2
-      echo "   harness/backups/README.md)." >&2
-      exit 6
-    fi
-  done
-'''
-assert old in src, "include-refusal anchor not found"
-src = src.replace(old, "")
-pathlib.Path("/tmp/pc-v10-verify/patched-e31.sh").write_text(src, encoding="utf-8")
-PY
-if [ -s "$S/patched-e31.sh" ] && bash -n "$S/patched-e31.sh"; then
-  mkdir -p "$S/standin-prod"
-  env PC_BACKUP_REPO="$S/e31/clone" PC_SANDBOX_HOME="$S/e31/home" \
-    PC_BACKUP_PUSH_REMOTE="$S/e31/bare.git" \
-    bash "$S/patched-e31.sh" "e31 mechanism demo" >"$S/e31/out-demo" 2>&1 || true
-  if git --git-dir="$S/e31/rewrite-target.git" rev-parse --verify \
-       sandbox/backups >/dev/null 2>&1; then
-    ok "E31 mechanism demo: refusal removed -> the rewrite target received the checkpoint (the refusal is load-bearing)"
-  else
-    bad "E31 mechanism demo did not reach the rewrite target (out=$(tail -2 "$S/e31/out-demo"))"
-  fi
+# mechanism demo (S8 STAGE 3a RE-HOME - module-seam stub form, per
+# the ledgered 3a item (3)): the patched-copy demo's bash anchors
+# (the PROD literal + the include-refusal loop) are exactly what the
+# 3a delegation DELETED - the lane now drives PC_TEST_NEUTRALIZE=include
+# through the REAL entrypoint (TEST-mode-only). With the include
+# refusal NEUTRALIZED, the guard (on main) never sees the
+# branch-conditional key, the push (from the temporary worktree on
+# sandbox/backups) is rewritten, and the checkpoint lands in the
+# unjudged rewrite target.
+env PC_BACKUP_REPO="$S/e31/clone" PC_SANDBOX_HOME="$S/e31/home" \
+  PC_BACKUP_PUSH_REMOTE="$S/e31/bare.git" \
+  PC_TEST_NEUTRALIZE=include \
+  bash "$SCRIPT" "e31 mechanism demo" >"$S/e31/out-demo" 2>&1 || true
+if git --git-dir="$S/e31/rewrite-target.git" rev-parse --verify \
+     sandbox/backups >/dev/null 2>&1; then
+  ok "E31 mechanism demo: refusal neutralized -> the rewrite target received the checkpoint (the refusal is load-bearing)"
 else
-  bad "E31 patched copy missing or does not parse (anchor drift)"
+  bad "E31 mechanism demo did not reach the rewrite target (out=$(tail -2 "$S/e31/out-demo"))"
 fi
 
 # -- E32: fetch-side divergence ----------------------------------------
@@ -170,18 +144,27 @@ fi
 # the third run (back onto the second remote) diverges, the union
 # fires, and OURS — the LOCAL entry — must win, with the collision
 # audited. PROD patched to a stand-in (both-sides rule).
-python3 - "$SCRIPT" > "$S/patched-e34.sh" <<'PY'
+# S8 STAGE 3a RE-HOME: the PROD-literal patch anchor is DELETED from
+# the script (the constant is gone - the identity is module-derived);
+# the TS pin stays in bash until STAGE 3c (merge_union is 3c surface;
+# this lane's pytest twin lands at 3c per the coverage table). The
+# patched copy + the module land in the DEPTH-MIRRORED probe dir
+# ($lane/probe/scripts/) so the $0-relative module lookup resolves
+# and the derived identity ($lane/probe) stays disjoint from the
+# lane's operands (c1/c2/r1/r2 - siblings of probe/).
+mkdir -p "$S/e34/probe/scripts"
+cp "$ROOT/scripts/backup_core.py" "$S/e34/probe/scripts/backup_core.py"
+cp "$SCRIPT" "$S/e34/probe/scripts/patched-e34.sh"
+python3 - "$S/e34/probe/scripts/patched-e34.sh" <<'PY'
 import pathlib, sys
 src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
-prod = 'PROD_CHECKOUT="/home/z/my-project/cleanroom"'
-assert src.count(prod) == 1, "PROD_CHECKOUT anchor missing or not unique"
-src = src.replace(prod, 'PROD_CHECKOUT="/tmp/pc-v10-verify/standin-prod"')
 ts = 'TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"'
 assert src.count(ts) == 1, "TS anchor missing or not unique"
 src = src.replace(ts, 'TS="2077-01-01T00:00:00Z"')
-pathlib.Path("/tmp/pc-v10-verify/patched-e34.sh").write_text(src, encoding="utf-8")
+pathlib.Path(sys.argv[1]).write_text(src, encoding="utf-8")
 PY
-if [ -s "$S/patched-e34.sh" ] && bash -n "$S/patched-e34.sh"; then
+if [ -s "$S/e34/probe/scripts/patched-e34.sh" ] \
+   && bash -n "$S/e34/probe/scripts/patched-e34.sh"; then
   mkdir -p "$S/standin-prod"
   git clone -q "$ROOT" "$S/e34/c1" 2>/dev/null
   git clone -q "$ROOT" "$S/e34/c2" 2>/dev/null
@@ -192,19 +175,19 @@ if [ -s "$S/patched-e34.sh" ] && bash -n "$S/patched-e34.sh"; then
   # run 1 (C1 -> R1): the local branch's first entry, head = C1's HEAD
   env PC_BACKUP_REPO="$S/e34/c1" PC_SANDBOX_HOME="$S/e34/home" \
     PC_BACKUP_PUSH_REMOTE="$S/e34/r1.git" \
-    bash "$S/patched-e34.sh" "union demo" >"$S/e34/out1" 2>&1 || true
+    bash "$S/e34/probe/scripts/patched-e34.sh" "union demo" >"$S/e34/out1" 2>&1 || true
   # run 2 (C2 -> R2): a SEPARATE lineage — C2's head deliberately
   # differs, so the same triple carries different git_head content
   git -C "$S/e34/c2" -c user.email=t@t -c user.name=t commit \
     --allow-empty -qm "e34 head bump"
   env PC_BACKUP_REPO="$S/e34/c2" PC_SANDBOX_HOME="$S/e34/home" \
     PC_BACKUP_PUSH_REMOTE="$S/e34/r2.git" \
-    bash "$S/patched-e34.sh" "union demo" >"$S/e34/out2" 2>&1 || true
+    bash "$S/e34/probe/scripts/patched-e34.sh" "union demo" >"$S/e34/out2" 2>&1 || true
   # run 3 (C1 -> R2): C1's branch vs R2's branch diverge -> the
   # self-heal union fires on the same triple
   env PC_BACKUP_REPO="$S/e34/c1" PC_SANDBOX_HOME="$S/e34/home" \
     PC_BACKUP_PUSH_REMOTE="$S/e34/r2.git" \
-    bash "$S/patched-e34.sh" "union demo" >"$S/e34/out3" 2>&1 || true
+    bash "$S/e34/probe/scripts/patched-e34.sh" "union demo" >"$S/e34/out3" 2>&1 || true
   _c1head="$(git -C "$S/e34/c1" rev-parse --short HEAD)"
   _c2head="$(git -C "$S/e34/c2" rev-parse --short HEAD)"
   _verdict="$(python3 - "$S/e34/r2.git" "$_c1head" "$_c2head" <<'PY'

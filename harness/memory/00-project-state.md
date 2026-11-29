@@ -1,6 +1,43 @@
 # Project State (living snapshot)
 
-Last updated: 2026-11-29 (**Owner disposition of the S8-PG1-iter4
+Last updated: 2026-11-29 (**S8 STAGE 3a — THE PARITY PORT + DELEGATION —
+LANDED (decision #24, "d1:a"): `scripts/backup_core.py` (Python
+3.8-clean, stdlib-only, repo-only) implements the GUARD + IDENTITY
+core behavior-preserving — `judge_target` (both-directions
+resolution + every per-target refusal, messages byte-identical),
+`resolve_prod_checkout` (canonicalized TWO-UP from the module file,
+fail-closed; ONE-UP forbidden), `sanitize_env`/`redact` pure
+functions, the injectable target-resolver/config-reader seams, and
+the `--test-neutralize=<check>` refusal-neutralization hook
+(NEUTRALIZABLE: pushinsteadof / include / relative; unknown names
+refuse loud). `scripts/sandbox_backup.sh` DELEGATES its guard block
+in the SAME commit: the PROD_CHECKOUT constant is DELETED (decision
+#19c holds from this commit), the $0-relative module lookup +
+key=value line protocol + fail-closed exit-6 seam-anomaly taxonomy
+landed, PC_TEST_NEUTRALIZE delivers TEST-mode-only (refused in
+PROD), the L1132 stale citation fixed (ledgered item (5)). The
+ledgered 3a edit list is COMPLETE: (1) `_prod_checkout()`/v9 E30
+re-pointed at the module; (2) v6 E10 + v7 E15 de-hardcoded to the
+derived identity; (3) the five anchor-patching demo lanes re-homed
+— E20/E25/E29/E31 to PC_TEST_NEUTRALIZE drives through the real
+entrypoint, E34 to the probe-dir + TS-pin form (its pytest twin
+lands at 3c); (4) the four mutated-copy probe sites (v5 E4 ×2, v7
+E18 ×2) re-located DEPTH-MIRRORED ($lane/probe/scripts/); (6) the
+root-scope-protection integrity lane landed (independently
+anchored via the git toplevel). The battery:
+`tests/test_backup_core.py` (19 tests — module units
+Windows-runnable, seam-anomaly lane, the four neutralization twins,
+the item-(6) lane, the clean-lane parity proof) +
+`tests/conftest.py` (the import seam — decided at 3a as the plan
+requires). PARITY ORACLE GREEN: full suite **747 passed + 9
+skipped** (728 + 19; 108.00 s), integrity 16, ALL SIX matrices
+re-run in full **20/22/25/19/26/9 = 121 checks 0 failed** — the
+121 arithmetic is PRESERVED exactly (the matrix counts unchanged;
+the item-(6) lane is an integrity-lane +1 as ledgered). CI on the
+3a line: expected 756 × 4 POSIX / 614+142 windows — the API
+confirmation lands as an addendum per the checklist. Stage
+boundary complete; STAGE 3b (inversion + lane conversion) is NEXT.)
+Earlier 2026-11-29 (**Owner disposition of the S8-PG1-iter4
 cap-closure escalation RECORDED — decision #24 (the owner
 instructed "d1:a" + "Fold the dependency bumps into s6", chat,
 2026-11-29): D1 = option (a) — START THE PORT. The pre-gate's
@@ -161,9 +198,14 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **728 passed + 9 skipped** (16
-  integrity tests; unchanged by the v8 cycle — all new coverage
-  extended existing tests). CI **confirmed on `1f3d1cf`** (run
+- **Test baseline**: local sandbox **747 passed + 9 skipped** (the
+  728 baseline + the 19-test `tests/test_backup_core.py` module
+  battery landed at S8 STAGE 3a; the 16 integrity tests unchanged —
+  `_prod_checkout()` re-pointed at the module per ledgered 3a item
+  (1)). CI **expected 756 × 4 POSIX legs / 614 + 142 windows** (9
+  of the 19 module tests pure/CLI-runnable, 10 POSIX-marked
+  end-to-end lanes; confirmation on the 3a line recorded below as
+  the API check lands). Historical confirmations: **`1f3d1cf`** (run
   44358063985, job-log-verified): **737 × 4 POSIX legs, 605 passed
   + 132 skipped on windows**, wheel + Android green; `517ad3f`
   (docs-only) 7/7 as well, its ubuntu leg 736+1 (the documented

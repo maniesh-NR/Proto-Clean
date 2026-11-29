@@ -90,3 +90,118 @@ outcome for any stage is pre-recorded here (hard rule 7).
 
 STAGE 3a — no outcome pre-recorded; the stage's record lands with
 its own commit and its own verification numbers.
+
+## STAGE 3a execution — the parity port + delegation (this session, after the disposition commit)
+
+Per decision #24 (D1:a) and the standing directive, the port's first
+stage landed in its OWN commit:
+
+1. **`scripts/backup_core.py`** (NEW — the module contract
+   implemented): `judge_target(operand, *, config_ctx=None) ->
+   Verdict` — both-directions resolution (push/fetch views per
+   operand shape) + every per-target refusal ported check-for-check
+   in the bash order (pushInsteadOf key, include/includeIf file
+   content, helper-transport `::`, percent-encoded authority,
+   every-relative, raw-IP/empty host, github suffix,
+   production-path literal + canonicalized containment — with the
+   exit-criterion item-2 ANCESTOR-CANONICALIZATION for non-existent
+   operands: the bash `|| true` weakening is NOT inherited);
+   `resolve_prod_checkout()` — canonicalized TWO-UP from the module
+   file, fail-closed, ONE-UP forbidden;
+   `sanitize_env(env)`/`redact(text)` — the pure-function ports
+   (3b parity-pins them to the surviving bash surfaces); the
+   injectable GitRunner/ConfigCtx seams (the config_ctx test seam:
+   paths + an injectable reader, never pre-read content); the
+   `--test-neutralize=<check>` hook (pushinsteadof / include /
+   relative; unknown names refuse LOUD — a vacuous probe is worse
+   than none); CLI subcommands `resolve` + `judge-target` with the
+   key=value line protocol, refusal messages on stderr, verdict
+   line on stdout. Python 3.8-clean, stdlib-only, repo-only.
+2. **`scripts/sandbox_backup.sh`** (the delegation, SAME commit):
+   the `PROD_CHECKOUT` constant is DELETED (decision #19c holds
+   from this commit); `PC_MODULE` is $0-RELATIVE
+   (`$(dirname "$0")/backup_core.py`); the seam helpers
+   (`_pc_seam_anomaly` / `_pc_resolve_prod` / `_pc_judge_target`)
+   implement the fail-closed taxonomy — module crash / python3
+   missing (127) / malformed output → exit 6 with a LOUD
+   seam-anomaly label; PC_TEST_NEUTRALIZE translates to the module
+   flag TEST-mode-only (PROD + hook → exit 6 BEFORE any repo
+   operation); the repo/git-dir checks consume `_PROD_ID` from the
+   module (single-sourced); `_norm_url` + `_judge_target` + the
+   both-directions block are DELETED (delegated — the five lanes'
+   bash anchors are gone by construction); the ~L1132 stale
+   citation fixed (ledgered item (5)). Everything else
+   byte-preserved.
+3. **The ledgered 3a edit list (1)–(6), COMPLETE**: (1)
+   `_prod_checkout()` (tests) and v9 E30 re-pointed at the module
+   (the exactly-once derivation follows the identity); (2) v6 E10 +
+   v7 E15 de-hardcoded to the derived identity; (3) the five
+   anchor-patching lanes re-homed — v8 E20 / v9 E25 / v9 E29 /
+   v10 E31 now drive PC_TEST_NEUTRALIZE through the REAL entrypoint
+   (no source string-patching), v10 E34 keeps its TS pin (3c
+   surface; its pytest twin lands at 3c) with the dead PROD patch
+   dropped and the patched copy + module DEPTH-MIRRORED at
+   `$lane/probe/scripts/`; (4) the four mutated-copy probe sites
+   (v5 E4 ×2, v7 E18 ×2) re-located DEPTH-MIRRORED
+   (`$lane/probe/scripts/{copy,backup_core.py}` — the
+   location-derived identity `$lane/probe` stays disjoint from the
+   siblings-of-probe/ operands; FLAT forbidden); (5) the stale
+   citation; (6) the root-scope-protection integrity lane (in
+   tests/test_backup_core.py, independently anchored via the git
+   toplevel — detects the one-up narrowing MECHANICALLY; runs where
+   production exists with zero production contact; E30-style loud
+   skip branch present).
+4. **The battery**: `tests/conftest.py` (the import seam — decided
+   at 3a: repo root + scripts/ on sys.path) +
+   `tests/test_backup_core.py` — 19 tests: the module units
+   (sanitize_env / redact / the normalizer host matrix / synthetic
+   judge_target refusals + loopback-scratch allows /
+   resolve_prod_checkout two-up + probe-dir/flat arithmetic / CLI
+   resolve / unknown-neutralize refusal), the config-wiring lane
+   (planted scopes seen by the DEFAULT reader), the seam-anomaly
+   lane (module missing / crash / garbage / silent-6), the
+   PC_TEST_NEUTRALIZE-outside-TEST refusal lane, the FOUR demo
+   re-homes' pytest twins (E20 relative-lands-on-stand-in, E25
+   pushInsteadOf-rewrite, E29 interior-..-sink, E31
+   includeIf-materializes — each with its control), the item-(6)
+   lane, and the clean-lane parity proof (fresh-create + append +
+   seq 2 + clean tree).
+5. **Stage-boundary verification (the parity oracle)**: full suite
+   `python -m pytest -q -p no:asyncio` → **747 passed + 9 skipped**
+   (728 + 19; 108.00 s); integrity suite 16; ALL SIX matrices
+   re-run in full: **v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9
+   = 121 checks, 0 failed** — the 121 arithmetic is PRESERVED
+   exactly (the re-homes changed no lane count; the item-(6) lane
+   is the ledgered INTEGRITY-lane +1). CI on the 3a line: expected
+   756 × 4 POSIX legs / 614 passed + 142 skipped windows (9 of 19
+   module tests pure/CLI-runnable; 10 POSIX-marked lanes) — the API
+   confirmation is recorded in the state file as it lands.
+6. **Docs refreshed in the SAME commit** (fix-cycle checklist
+   (a)–(d), (e) = the matrix re-runs above; (f) N/A — no
+   guard-constant mutation probes in this cycle: the probe-dir
+   relocations carry module copies, and the identity is
+   module-derived so there is no constant to patch): the process
+   doc baseline parenthetical, 00-project-state (header + Test
+   baseline bullet), 02-lessons baseline line — all at 747+9 local;
+   the backups README (the 3a port note + the exit-6 SEAM ANOMALY
+   clause + the anomaly-entry PROD resolution update); the
+   execution-plan landing note + coverage-table actuals; the
+   roadmap 3a-landed clause; this log.
+
+## Incident disclosure
+
+- A first backgrounded baseline suite launch (before the
+  disposition commit) was reaped by the tooling process group
+  before executing any test — the documented infra pattern from the
+  iter4 session; re-run foreground green (728+9, 97.17 s).
+- No production contact at any point: every probe/lane operates in
+  scratch; the one production-mode probe (the
+  PC_TEST_NEUTRALIZE-outside-TEST lane) refuses BEFORE any repo
+  operation by construction.
+
+## Next
+
+STAGE 3b — inversion + lane conversion (own commit, its own ledgered
+edit list); no outcome pre-recorded. The daily 20:00 UTC session
+chain is re-created at this session's end per the owner's standing
+directive.

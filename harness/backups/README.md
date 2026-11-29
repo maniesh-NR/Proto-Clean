@@ -268,7 +268,10 @@ merged content) ·
 5 scan self-test failed · 6 refused (production not opted in; TEST
 run → github, however spelled incl. subdomains and empty-credential
 forms; TEST run → the production checkout itself, as the repo OR the
-push target, however spelled) · 7 main-push and/or branch-push
+push target, however spelled; **S8 STAGE 3a: SEAM ANOMALY — the
+backup core module missing / crashed / malformed, or
+PC_TEST_NEUTRALIZE set outside TEST mode, also refuse exit 6
+fail-closed**) · 7 main-push and/or branch-push
 alarm · 8 unresolvable divergence (incl. dirty merged content) ·
 1/128 unexpected git or environment failure (stderr names the cause —
 the push-stderr capture was added precisely because a silent failure
@@ -387,6 +390,20 @@ fetch-side divergence (+ clean remote-name control), E33 symlinked
 .git, E34 union-prefers-ours (patched-TS mechanism demo), E35
 scp-syntax redaction.
 
+**S8 STAGE 3a — the guard/identity core is PORTED (2026-11-29,
+decision #24):** the per-target guard and the guarded identity live
+in `scripts/backup_core.py` (the bash script DELEGATES through the
+$0-relative seam; the `PROD_CHECKOUT` constant is deleted — the
+identity is module-derived, canonicalized two-up from the module
+file). The module battery `tests/test_backup_core.py` machine-covers
+the seam fail-closed taxonomy (missing module / module crash /
+malformed output → exit 6 with a SEAM ANOMALY label) and the
+`PC_TEST_NEUTRALIZE` hook (TEST-mode-only; refused in production
+mode) that the E20/E25/E29/E31 mechanism demos now drive instead
+of source patching. The merge/alarm/state.json core stays in bash
+until STAGE 3c; the env scrub and the guarded push helpers stay in
+bash and are parity-pinned to `sanitize_env`/`redact` at STAGE 3b.
+
 ## Restore
 
 - Sandbox scripts: `git show sandbox/backups:harness/sandbox/scripts/<name>`
@@ -412,6 +429,13 @@ scp-syntax redaction.
   the stale-snapshot entries stand as recorded. The hardcoded-path
   coupling is identity-single-sourcing surface — port-stage material
   (decision #18 keeps the script capability-frozen; no patch).
+  UPDATE (S8 STAGE 3a, 2026-11-29): the PROD half of the coupling is
+  RESOLVED — the `PROD_CHECKOUT` constant is deleted and the guarded
+  identity is module-derived (`scripts/backup_core.py`,
+  `resolve_prod_checkout`); the guard now protects the checkout the
+  script+module live in. The REPO **default** (production mode) still
+  names the cleanroom path — that default is the production entry
+  point, not guard surface, and stays frozen per decision #18.
 
 - VERIFICATION FALSE-FAILS, no trail pollution (S8-PG1-iter3,
   2026-11-25): during the fresh pre-gate's concurrent role batteries

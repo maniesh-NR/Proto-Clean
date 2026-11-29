@@ -22,13 +22,11 @@
 #
 # All fake tokens are built at runtime. Everything stays under
 # /tmp/pc-v8-verify; production is never contacted or written (the
-# one identity-patched probe patches PROD_CHECKOUT to a stand-in —
-# per the CORRECTED G1-iter6 both-sides rule (process doc item (f)),
-# which supersedes the seq-10 rule it originally cited: patch the
-# guarded constant AND every lane that references the real protected
-# path, or run only where the production path does not exist — the
-# E20 demo satisfies it because every mutated-copy lane references
-# only scratch stand-in paths).
+# E20 mechanism demo originally patched PROD_CHECKOUT to a stand-in
+# per the G1-iter6 corrected both-sides rule, process doc item (f);
+# S8 STAGE 3a re-homed it to the module's PC_TEST_NEUTRALIZE hook —
+# no source patching at all, every lane references scratch paths
+# only, and the guarded identity is module-derived).
 set -u
 # G1-iter6 (Architect major #2): matrices are REPO-RESIDENT (CI-visible) — ROOT derives from this file's location so the matrix runs against ANY checkout (the sandbox-home copies are retired)
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -103,40 +101,18 @@ if [ "$rc" = 6 ]; then
 else
   bad "E20 bare-relative rc=$rc out=$(tail -1 "$S/e20/out")"
 fi
-# mechanism demo on a STAND-IN (the seq-10 rule: PROD_CHECKOUT patched
-# in the probe copy): with the refusal REMOVED (the v7 state), a
-# relative ../../-chain from the worktree base reaches the stand-in —
-# proving the base mismatch is real and the refusal is load-bearing
-python3 - "$SCRIPT" > "$S/patched.sh" <<'PY'
-import sys, pathlib
-src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
-# patch the guarded constant to the stand-in (seq-10 rule) ...
-src = src.replace('PROD_CHECKOUT="/home/z/my-project/cleanroom"',
-                  'PROD_CHECKOUT="/tmp/pc-v8-verify/standin-prod/checkout"')
-# ... and REMOVE the relative refusal (restore the v7 behavior)
-# G1-iter6: the v9 script replaced the ./ ../-prefix case with the
-# EVERY-relative refusal — the demo removes the CURRENT block (tracked
-# across script versions; a missing anchor must FAIL LOUD, never
-# silently demo an empty file)
-import re as _re
-new_block, n = _re.subn(
-    r'  case "\$_tgt" in\n    \*://\*\) : ;;.*?\n  esac\n',
-    "", src, count=1, flags=_re.S)
-assert n == 1 and "RELATIVE target" in src, "relative-refusal anchor not found"
-src = new_block
-pathlib.Path("/tmp/pc-v8-verify/patched.sh").write_text(src, encoding="utf-8")
-PY
-[ -s "$S/patched.sh" ] && grep -q "PROD_CHECKOUT" "$S/patched.sh" \
-  || { bad "E20 patched copy is empty/trivial (patch anchor drifted)"; exit 1; }
-bash -n "$S/patched.sh" || { bad "E20 patched copy does not parse"; exit 1; }
-# the stand-in "production checkout": a real working clone whose local
-# sandbox/backups the v7-state push would land on. G1-iter6: the demo
-# carries the relative operand via a REMOTE NAME (harness/../../…) —
-# the direct ../../ spelling is now ALSO refused by v9's empty-host
-# rule (host normalizes to .. -> empty), a second independent layer;
-# the remote-carried shape isolates the relative-refusal layer so the
-# demo still proves exactly one thing: without the refusal, the push
-# resolves at the WORKTREE base, somewhere the guard never judged
+# mechanism demo (S8 STAGE 3a RE-HOME — module-seam stub form, per
+# the ledgered 3a item (3)): this demo's bash anchors (the PROD
+# literal + the relative-refusal case block) are exactly what the
+# 3a delegation DELETED from sandbox_backup.sh — the lane now drives
+# the module's refusal-neutralization hook
+# (PC_TEST_NEUTRALIZE=relative, delivered through the REAL
+# entrypoint, TEST-mode-only) — the ported equivalent of deleting
+# the refusal block, with no source string-patching. With the
+# relative refusal NEUTRALIZED, a remote-carried relative operand
+# resolves at the temporary-worktree base (NOT the repo cwd the
+# guard judges at) and lands the checkpoint on the stand-in —
+# proving the base mismatch is real and the refusal load-bearing.
 mkdir -p "$S/standin-prod"
 git clone -q "$ROOT" "$S/standin-prod/checkout" 2>/dev/null
 d="$S/e20"
@@ -144,20 +120,15 @@ git -C "$d/clone" remote add relhide20 \
   "harness/../../pc-v8-verify/standin-prod/checkout"
 env PC_BACKUP_REPO="$d/clone" PC_SANDBOX_HOME="$d/home" \
   PC_BACKUP_PUSH_REMOTE="relhide20" \
-  bash "$S/patched.sh" "e20 mechanism demo" >"$d/out-demo" 2>&1
+  PC_TEST_NEUTRALIZE=relative \
+  bash "$SCRIPT" "e20 mechanism demo" >"$d/out-demo" 2>&1
 rc=$?
-# from the REPO cwd the operand dead-ends (no refusal, v7 state); the
-# push from the worktree base resolves to the stand-in — the run may
-# rc 0 or 7, but the stand-in's local branch must NOT be addressed
-# before the push... it WILL be (that is the bug being demonstrated):
-# assert the mechanism: the stand-in checkout gained a local
-# sandbox/backups branch (the checkpoint landed there)
 if git -C "$S/standin-prod/checkout" rev-parse --verify sandbox/backups >/dev/null 2>&1; then
-  ok "E20 mechanism demo: v7-state relative push landed on the stand-in (the refusal is load-bearing)"
+  ok "E20 mechanism demo: relative refusal neutralized -> the push landed on the stand-in (the refusal is load-bearing)"
 else
   bad "E20 mechanism demo did not reproduce the base mismatch (rc=$rc): $(tail -2 "$d/out-demo")"
 fi
-# and the REAL v8 script refuses the same operand outright
+# and the REAL script refuses the same operand outright
 rc=$(run_bk e20 "e20 probe" "relhide20")
 [ "$rc" = 6 ] && ok "E20 the real v8 script refuses the same operand" \
   || bad "E20 real-script relative-to-standin rc=$rc"

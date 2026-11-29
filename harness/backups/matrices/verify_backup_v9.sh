@@ -30,9 +30,12 @@
 #
 # All fake tokens are built at runtime. Everything stays under
 # /tmp/pc-v9-verify; production is never contacted or written (the
-# mutated-copy probes patch PROD_CHECKOUT to a stand-in AND every lane
-# references only scratch paths — the G1-iter6 corrected both-sides
-# rule, process doc item (f)).
+# mutated-copy probes originally patched PROD_CHECKOUT to a
+# stand-in per the G1-iter6 corrected both-sides rule, process doc
+# item (f); S8 STAGE 3a re-homed both mechanism demos to the
+# module's PC_TEST_NEUTRALIZE hook — no source patching at all,
+# every lane references only scratch paths, and the guarded
+# identity is module-derived).
 set -u
 # G1-iter6 (Architect major #2): matrices are REPO-RESIDENT
 # (CI-visible) — ROOT derives from this file's location so the matrix
@@ -119,41 +122,25 @@ else
 fi
 git -C "$S/e25/clone" config --unset \
   "url.$S/e25/rewrite-target.git.pushInsteadOf"
-# mechanism demo: the same config with the REFUSAL REMOVED from a
-# mutated copy — the typed operand's checkpoint lands in the REWRITE
-# TARGET (the stand-in "github"), proving the rewrite is real and the
-# refusal is load-bearing. Lanes reference scratch paths only
-# (both-sides rule); PROD_CHECKOUT patched to a stand-in for safety.
-python3 - "$SCRIPT" > "$S/patched.sh" <<'PY'
-import sys, pathlib
-src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
-# G1-iter6-i2 Architect major #2c: LOUD anchors — a silent no-op on a
-# spelling change re-creates the E20 anchor-drift class
-prod = 'PROD_CHECKOUT="/home/z/my-project/cleanroom"'
-assert src.count(prod) == 1, "PROD_CHECKOUT anchor missing or not unique"
-src = src.replace(prod, 'PROD_CHECKOUT="/tmp/pc-v9-verify/standin-prod"')
-old = """  if git config --get-regexp '^url\\..+\\.pushinsteadof$' >/dev/null 2>&1; then
-    echo "!! refusing: a url.*.pushInsteadOf key exists in visible git config —" >&2
-    echo "   push-time rewrites are invisible to fetch-side resolution, so a" >&2
-    echo "   TEST run refuses outright. Remove the key or use a clean scratch" >&2
-    echo "   repo (see harness/backups/README.md)." >&2
-    exit 6
-  fi
-"""
-assert old in src, "pushInsteadOf refusal anchor not found"
-src = src.replace(old, "")
-pathlib.Path("/tmp/pc-v9-verify/patched.sh").write_text(src, encoding="utf-8")
-PY
-bash -n "$S/patched.sh" || { bad "E25 patched copy does not parse"; exit 1; }
-mkdir -p "$S/standin-prod"
+# mechanism demo (S8 STAGE 3a RE-HOME - module-seam stub form, per
+# the ledgered 3a item (3)): the patched-copy demo's bash anchors
+# (the PROD literal + the pushInsteadOf refusal block) are exactly
+# what the 3a delegation DELETED - the lane now drives
+# PC_TEST_NEUTRALIZE=pushinsteadof through the REAL entrypoint
+# (TEST-mode-only). With the refusal NEUTRALIZED, the typed
+# operand's checkpoint lands in the REWRITE TARGET (the stand-in
+# "github") - git 2.47.3 DOES rewrite direct path push operands at
+# push time - proving the rewrite is real and the refusal
+# load-bearing. Lanes reference scratch paths only.
 git -C "$S/e25/clone" config \
   "url.$S/e25/rewrite-target.git.pushInsteadOf" "$S/e25/bare.git"
 env PC_BACKUP_REPO="$S/e25/clone" PC_SANDBOX_HOME="$S/e25/home" \
   PC_BACKUP_PUSH_REMOTE="$S/e25/bare.git" \
-  bash "$S/patched.sh" "e25 mechanism demo" >"$S/e25/out-demo" 2>&1
+  PC_TEST_NEUTRALIZE=pushinsteadof \
+  bash "$SCRIPT" "e25 mechanism demo" >"$S/e25/out-demo" 2>&1 || true
 if git --git-dir="$S/e25/rewrite-target.git" rev-parse --verify \
      sandbox/backups >/dev/null 2>&1; then
-  ok "E25 mechanism demo: refusal removed -> checkpoint landed in the REWRITE TARGET (the refusal is load-bearing)"
+  ok "E25 mechanism demo: refusal neutralized -> checkpoint landed in the REWRITE TARGET (the refusal is load-bearing)"
 else
   bad "E25 mechanism demo did not reproduce the rewrite (out=$(tail -2 "$S/e25/out-demo"))"
 fi
@@ -244,47 +231,28 @@ if [ "$rc" = 6 ] && grep -q "RELATIVE" "$S/e29/out"; then
 else
   bad "E29 relhide rc=$rc out=$(tail -1 "$S/e29/out")"
 fi
-# mechanism demo: with the every-relative refusal REMOVED (the v8
-# state) and the push executed from a cwd where harness/ exists, the
-# remote-carried relative lands on an unjudged sink — stand-in only
-# (both-sides rule: PROD patched, lanes reference scratch paths)
-python3 - "$SCRIPT" > "$S/patched2.sh" <<'PY'
-import sys, pathlib
-src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
-# G1-iter6-i2 Architect major #2c: LOUD anchors (same as E25)
-prod = 'PROD_CHECKOUT="/home/z/my-project/cleanroom"'
-assert src.count(prod) == 1, "PROD_CHECKOUT anchor missing or not unique"
-src = src.replace(prod, 'PROD_CHECKOUT="/tmp/pc-v9-verify/standin-prod"')
-old = """    *)
-      echo "!! refusing: the $_dir target (PC_BACKUP_PUSH_REMOTE) resolves to a RELATIVE target" >&2
-      echo "   (however carried — direct operand or a remote's URL) — the push" >&2
-      echo "   executes from a temporary worktree, so a relative target resolves" >&2
-      echo "   somewhere the guard never judged. Use an absolute scratch path" >&2
-      echo "   (see harness/backups/README.md)." >&2
-      exit 6
-      ;;
-"""
-assert old in src, "relative-refusal anchor not found"
-src = src.replace(old, "    *) : ;;\n")
-pathlib.Path("/tmp/pc-v9-verify/patched2.sh").write_text(src, encoding="utf-8")
-PY
-bash -n "$S/patched2.sh" || { bad "E29 patched copy does not parse"; exit 1; }
+# mechanism demo (S8 STAGE 3a RE-HOME - module-seam stub form, per
+# the ledgered 3a item (3)): the patched-copy demo's bash anchors
+# (the PROD literal + the every-relative refusal arm) are exactly
+# what the 3a delegation DELETED - the lane now drives
+# PC_TEST_NEUTRALIZE=relative through the REAL entrypoint
+# (TEST-mode-only). With the relative refusal NEUTRALIZED, the
+# remote-carried relative (interior .., no prefix) resolves at the
+# temporary-worktree base (depth-1 under /tmp) into an unjudged
+# sink - proving the base mismatch real and the refusal
+# load-bearing.
 # the unjudged sink sits depth-1 under /tmp (the worktree base)
 git init -q --bare /tmp/e29-sink.git
-mkdir -p "$S/wtbase" && cd "$S/wtbase" && git init -q . \
-  && git config user.email t@t && git config user.name t \
-  && mkdir harness && echo h > harness/x && git add . && git commit -qm wt \
-  && git remote add relhide "harness/../../e29-sink.git"
 env PC_BACKUP_REPO="$S/e29/clone" PC_SANDBOX_HOME="$S/e29/home" \
   PC_BACKUP_PUSH_REMOTE="relhide" \
-  bash "$S/patched2.sh" "e29 mechanism demo" >"$S/e29/out-demo" 2>&1 || true
+  PC_TEST_NEUTRALIZE=relative \
+  bash "$SCRIPT" "e29 mechanism demo" >"$S/e29/out-demo" 2>&1 || true
 # the push from the temp worktree (depth-1 under /tmp) resolves
-# harness/../../e29-sink.git -> /tmp/e29-sink.git — wait: the worktree
-# is /tmp/pc-backup.XXXXXX (depth-1), so harness/../.. = /tmp; the
-# sink receives the branch. Assert it did.
+# harness/../../e29-sink.git -> /tmp/e29-sink.git - the sink
+# receives the branch. Assert it did.
 if git --git-dir=/tmp/e29-sink.git rev-parse --verify \
      sandbox/backups >/dev/null 2>&1; then
-  ok "E29 mechanism demo: refusal removed -> the unjudged sink received the branch (the refusal is load-bearing)"
+  ok "E29 mechanism demo: refusal neutralized -> the unjudged sink received the branch (the refusal is load-bearing)"
 else
   bad "E29 mechanism demo did not reach the sink (out=$(tail -2 "$S/e29/out-demo"))"
 fi
@@ -297,13 +265,18 @@ mk_lane e30
 # hand-copied production path is the one-sided-patch coupling in a
 # repo-resident artifact the checklist forces every fix cycle to
 # re-run
+# S8 STAGE 3a (ledgered 3a item (1)): E30 re-points at the MODULE -
+# the exactly-once derivation follows the identity (the bash
+# PROD_CHECKOUT constant is deleted; resolve_prod_checkout is the
+# single source the guard consumes).
 PROD="$(python3 -c '
-import re, pathlib, sys
-src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
-m = re.findall(r"(?m)^PROD_CHECKOUT=\"(.+)\"$", src)
-assert len(m) == 1, "PROD_CHECKOUT not found or not unique"
-print(m[0])
-' "$SCRIPT")" || { bad "E30 PROD derivation failed"; }
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("backup_core", sys.argv[1])
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+ident = mod.resolve_prod_checkout()
+assert ident is not None, "identity derivation failed"
+print(str(ident))
+' "$ROOT/scripts/backup_core.py")" || { bad "E30 PROD derivation failed"; }
 SKIP=0
 if [ -d "$PROD" ]; then
   for t in "$PROD/harness" "$PROD/.git" ; do
