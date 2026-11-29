@@ -74,6 +74,11 @@ Revert = restore those three lines from the upload. The script replaces everythi
 ## Recent Progress & Git Activity
 
 ```diff
+### Commit: 3b3558b - S8 STAGE 3b CI remediation round 2 (test-only; own commit, append-only): the remediation line 5955480's CI run came back 6/7 legs green (ubuntu+macos 3.12, BOTH legacy 3.8 legs, wheel, Android - the doc-consistency fix cleared all five previous failures) with windows-latest 3.12 failing on ONE test-side platform assumption in the NEW 3b battery - test_judge_target_file_url_prod_token_preserved constructs 'file://' + prod where prod is the REAL identity: on windows-latest that is 'D:\a\...' so the spelling 'file://D:\a\...' has a non-POSIX path-part (no leading slash) and the module's prod-token check (POSIX-shaped: the file-URL path-part must start with '/') correctly falls through to the URL refusal - the assertion expected prod-path; the lane judges the REAL identity with a POSIX-shaped spelling class the bash entrypoint (POSIX-only) would ever see, so the honest fix is the POSIX mark per the plan's platform section and the 3a remediation precedent (the synthetic-POSIX-style-path rule); NOT a module defect: the inverted guard's file:// handling is correct on both platforms (any file:// spelling refuses; on POSIX a prod path-part keeps the production-checkout token, verified by the lane on every POSIX leg); battery green locally after the fix: 24 passed; expected CI now ~761 x 4 POSIX legs / ~618+142 windows (Z User, 2026-11-29)
+ PROJECT_MEMORY.md         | 10 +++++-----
+ tests/test_backup_core.py |  5 +++++
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
 ### Commit: 5955480 - S8 STAGE 3b CI remediation (docs-only; own commit, append-only): the 3b line 3e8e938's CI run 46308017439 failed FIVE legs on ONE assert - test_harness_doc_references_resolve (the doc-consistency integrity lane): the fix-cycle checklist item (a) doc - the process doc's baseline parenthetical (adversarial-consensus.md) - still carried the 3a numbers (747+9 local / 756 per POSIX leg) while the state Test-baseline bullet and the lessons line already carried the 3b numbers (752+9 / 761) - the exact stale-baseline-across-living-docs class the checklist exists to prevent, and the miss was MINE: the stage commit refreshed items (b)(c) but skipped (a); remediation: the parenthetical refreshed to 752+9/761 with the provenance clause updated (3a battery +19, 3b lanes +5 net); the checker passes locally; no code, no lane, no matrix change - all 3b stage-boundary numbers stand as recorded in the 3b commit (Z User, 2026-11-29)
  PROJECT_MEMORY.md                        | 24 +++++++++++++++++++-----
  harness/process/adversarial-consensus.md |  8 ++++----
@@ -97,11 +102,5 @@ Revert = restore those three lines from the upload. The script replaces everythi
  tests/test_backup_core.py                          | 490 ++++++++++++++++++---
  tests/test_harness_integrity.py                    |  28 +-
  16 files changed, 1328 insertions(+), 343 deletions(-)
-
-### Commit: 3238733 - CI confirmation addendum for the S8 STAGE-3a closing line: cb1754d run 46270108217 ALL 7 LEGS SUCCESS (ubuntu/macos/windows 3.12 + both legacy 3.8 legs + wheel + Android, API-verified) - the path there disclosed: f697ee9 run 46268304373 was 5/7 (three test-side platform assumptions in the new battery), fd196ce run 46269678952 cleared both macOS 3a failures with one windows spelling remaining + the DOCUMENTED bond-desktop runner-variance flake as the sole macOS failure (eb459b1/44536786320 class, recovered on the next push per the documented pattern, no re-run needed), cb1754d green across the board; the disposition commit 046ee99 CI-green in the same window (run 46266334150, 7/7); stage boundary COMPLETE: suite 747+9, integrity 16, matrices 121/0, CI 7/7 (Z User, 2026-11-29)
- PROJECT_MEMORY.md                                  | 50 +++++++++++++---------
- harness/memory/00-project-state.md                 | 29 ++++++++++---
- .../2026-11-29-decision-24-port-start.md           | 11 +++++
- 3 files changed, 63 insertions(+), 27 deletions(-)
 ```
 

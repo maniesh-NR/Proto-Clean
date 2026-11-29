@@ -34,7 +34,21 @@ at the stage boundary: full suite **752 passed + 9 skipped** (728 +
 24; 108.15 s), integrity 16, ALL SIX matrices re-run in full
 20/**23**/25/19/26/9 = **122 checks 0 failed** — the post-3b
 arithmetic EXACTLY per the coverage table (v6 22 → 23). CI on the
-3b line: API confirmation recorded in the state file as it lands.
+3b line: **CONFIRMED GREEN on the closing line `3b3558b` (run
+46309043645, all 7 legs success, API-verified)** — ubuntu 3.12,
+macos 3.12, windows 3.12, BOTH legacy 3.8 legs, wheel, Android.
+The path there (disclosed in the session log): the stage commit
+`3e8e938` (run 46308017439) failed FIVE legs on ONE assert — the
+doc-consistency integrity lane caught the fix-cycle checklist item
+(a) doc (the process-doc baseline parenthetical) left at the 3a
+numbers while the state + lessons carried the 3b numbers (the exact
+stale-baseline class the checklist exists for; remediated in
+`5955480`, 6/7 green) — and the windows leg then failed on ONE
+test-side platform assumption in the NEW battery (the file-token
+lane's file://+prod spelling is POSIX-shaped; on a drive path the
+module correctly falls through to the URL refusal — the honest fix
+was the POSIX mark per the plan's platform section, remediated in
+`3b3558b`). NOT a module defect on either round.
 Earlier 2026-11-29 (**S8 STAGE 3a — THE PARITY PORT + DELEGATION —
 LANDED (decision #24, "d1:a"): `scripts/backup_core.py` (Python
 3.8-clean, stdlib-only, repo-only) implements the GUARD + IDENTITY

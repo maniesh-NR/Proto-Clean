@@ -150,3 +150,50 @@ STAGE 3c — merge/alarm/state.json cutover (own commit; the E34 twin
 lands with it; the heredocs DELETE). No outcome pre-recorded. The
 daily session chain re-creates itself at session end per the owner's
 standing directive.
+
+
+## CI verification + cross-platform remediation (post-push)
+
+The stage commit `3e8e938` (run 46308017439): FIVE legs failed on
+ONE assert — `test_harness_doc_references_resolve` (the
+doc-consistency integrity lane): the fix-cycle checklist item (a)
+doc (the process-doc baseline parenthetical,
+adversarial-consensus.md) still carried the 3a numbers (747+9 / 756)
+while the state Test-baseline bullet and the lessons line carried
+the 3b numbers (752+9 / 761). The exact stale-baseline-across-
+living-docs class the checklist exists to prevent; the miss was the
+stage commit's own (items (b)(c) refreshed, (a) skipped). Remediated
+in `5955480` (docs-only, append-only).
+
+The remediation line `5955480` (run on `3b3558b`'s predecessor...
+the second run): 6/7 legs green — the windows leg failed on ONE
+test-side platform assumption in the NEW battery:
+`test_judge_target_file_url_prod_token_preserved` constructs
+`file://` + prod with the REAL identity — on windows-latest that is
+`D:\a\...`, a spelling whose path-part has no leading slash, so
+the module's POSIX-shaped prod-token check correctly falls through
+to the URL refusal while the assert expected prod-path. NOT a
+module defect (any file:// spelling refuses on both platforms; on
+POSIX the prod path-part keeps the token, verified by the lane on
+every POSIX leg). The honest fix: the POSIX mark per the plan's
+platform section and the 3a remediation precedent (the lane judges
+the REAL identity with a spelling class the POSIX-only bash
+entrypoint would ever see). Landed in `3b3558b` (test-only).
+
+## CI CONFIRMED GREEN — the 3b closing line
+
+`3b3558b` (run 46309043645): **all 7 legs success** — ubuntu 3.12,
+macos 3.12, windows 3.12, BOTH legacy 3.8 legs, wheel, Android
+(API-verified). The STAGE-3b stage boundary is COMPLETE: local
+suite 752+9, integrity 16, matrices 122/0, CI 7/7 on the closing
+line. The cleanroom was re-reconciled after the closing push and
+the guarded backup verified the manifest entry.
+
+## Session disposition
+
+The two CI rounds consumed the session's remaining execution
+window; STAGE 3c (the merge/alarm/state.json cutover — the largest
+remaining stage, with the heredoc deletion and the E34 twin) was
+NOT started: the plan's rule — stop at a clean stage boundary,
+never mid-stage — governs. The chain re-creates itself for the
+next session with 3c as the next item.
