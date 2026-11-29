@@ -53,6 +53,37 @@ planted-alias lane (i2-RT-m1/i2-Arch-M1); the `_alarms`
 magnitude corrected to the 52-line function with the region
 figure relabeled the combined 3c surface (i2-RT-m2/i2-Arch-m1);
 the 3b "need NO edits" sentence scoped 3b-relative (i2-RT-m3).**
+**AMENDED at S8-PG1-iter4 ITERATION 1 (2026-11-29, record
+`memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md` — RT BLOCK +
+Architect BLOCK, both probe-backed on the same derivation class;
+Steward PROCEED-WITH-FINDINGS with two minors; ALL THREE roles
+confirmed every iter3 finding resolved and the coverage table
+derives exactly): the probe-dir relocation LAYOUT pinned
+DEPTH-MIRRORING, $lane/probe/scripts/{sandbox_backup.sh,
+backup_core.py} (RT-i4-C1/A-C1 — the flat spelling was
+unsatisfiable as written: the third recurrence of the
+jointly-unsatisfiable-pinning class on the same four sites);
+`resolve_prod_checkout`'s DERIVATION ARITHMETIC pinned (two-up
+repo-root pattern, fail-closed; one-up FORBIDDEN — the
+scripts/-narrowing is parity-oracle-invisible); NEW ledgered 3a
+item (6): the root-scope-protection integrity lane — a push
+operand inside the real checkout but outside scripts/ refuses
+(A-C1: the mechanical detector for the narrowing class); the E11
+replacement lane gains a RUNTIME-ASSEMBLED fake-token witness
+(RT-i4-M1: a hook-rejecting local bare carries no credential
+material, so the "zero credential material" assert pinned
+nothing); the STAGE-4b planted-alias lane gains its plant/judgment
+ORDERING OBSERVABLE (RT-i4-m3) and its CONTAINMENT DISCIPLINE with
+the explicitly accepted regression face (A-M1: post-3a there is no
+patchable PROD constant, so the stand-in pattern is unavailable);\nthe push-time re-canonicalization's MID-RUN EXIT-6 semantics
+pinned (fires BEFORE the manifest append; feeds `_alarms`/the
+exit-7 streak — A-m3); the combined-3c-surface figure relabeled
+honestly (269 non-contiguous lines = the 52-line `_alarms` + the
+three heredocs 217; the L1052→L1310 region spans 259 and excludes
+heredocs 1–2 — RT-i4-m2); the coverage table's After-3c integrity
+cell corrected to "+1: v10 E34's twin" (A-m2 — it contradicted the
+After-3a cell's staging); the STAGE-2 narrative superseded through
+decision #23 + the iter4-i1 outcome (RT-i4-m1/A-m1/S-S1).**
 
 ```
 PLAN: S8 — harness subsystem hardening + Python port
@@ -76,11 +107,21 @@ STAGE 2: Adversarial consensus PRE-GATE (3 roles judge the
          work has started (documents only throughout); the next
          step was the owner's disposition — DISPOSITIONED
          2026-11-25 (decision #22, "D1:a"): the fresh gate
-         S8-PG1-iter3 is running; its iteration 1 (2026-11-25)
-         concluded NO CONSENSUS (RT BLOCK — remediation cycle per
-         the record), iteration 2 re-judges the amended
-         deliverables (record:
-         `memory/consensus-log/2026-11-25-s8-pre-gate-iter3.md`).
+         S8-PG1-iter3 ran BOTH iterations and its iteration 2 (on
+         `7c3bd4b`) closed AT THE 2-ITERATION CAP — NO CONSENSUS,
+         escalated (record:
+         `memory/consensus-log/2026-11-25-s8-pre-gate-iter3.md`);
+         DISPOSITIONED again 2026-11-27 (decision #23, "d1:b"):
+         the fresh gate S8-PG1-iter4, whose iteration 1
+         (2026-11-29, on `3beb3d1`) concluded NO CONSENSUS (RT
+         BLOCK + Architect BLOCK — remediation cycle per the
+         record), iteration 2 re-judges the remediation line —
+         FINAL within this gate's own cap (record:
+         `memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md`).
+         (SUPERSEDED-STATUS CLAUSE, S8-PG1-iter4-i1 RT-i4-m1/
+         A-m1/S-S1: this stage block's narrative now names every
+         gate event through the iter4 remediation; the operative
+         contract below is the iteration-2 re-judgment target.)
 STAGE 3a: PARITY PORT + DELEGATION (own commit; S8-PG1 Arch-C2/
          M6, RT-M1/M2; edit list RE-SCOPED at cap closure —
          RT-C2/Arch-C1/Steward-C1: the earlier "zero edits"
@@ -138,17 +179,31 @@ STAGE 3a: PARITY PORT + DELEGATION (own commit; S8-PG1 Arch-C2/
                copy-beside-its-operands) are jointly
                unsatisfiable) the four mutated-copy probe sites
                (v5 E4's two sed/cp copies, v7 E18's two) re-locate
-               as PROBE-DIR RELOCATIONS: the mutated script copy
-               AND the module copy land together in a probe
-               SUBDIRECTORY (e.g. $lane/probe/) that is DISJOINT
-               from the lane's operands (the operands stay
-               siblings — $lane/clone, $lane/nope.git, $lane/
-               bare.git — NOT descendants of the probe dir), so
-               the $0-relative lookup resolves the module AND the
-               location-derived identity (the probe dir) never
-               contains the operands → the guard passes them and
-               the run reaches the sabotaged stage (E4's exit 5,
-               E18's exit 4). PROOF-SCOPE, stated honestly (per
+               as PROBE-DIR RELOCATIONS with the probe LAYOUT
+               PINNED at S8-PG1-iter4-i1 (RT-i4-C1/A-C1 — both
+               executed the same falsification on the flat
+               spelling): the mutated script copy AND the module
+               copy land together in a probe subdirectory that
+               DEPTH-MIRRORS the repo layout — $lane/probe/
+               scripts/{sandbox_backup.sh,backup_core.py} — so the
+               location-derived identity (two-up from the module
+               = $lane/probe) stays DISJOINT from the lane's
+               operands (the operands stay siblings of probe/ —
+               $lane/clone, $lane/nope.git, $lane/bare.git — NOT
+               descendants of $lane/probe). A FLAT probe layout
+               (the module directly in $lane/probe/) is FORBIDDEN:
+               two-up from it derives $lane (the operand parent),
+               the guard refuses the lanes' own operands
+               (rc 6 ≠ the expected 5/4) and would allow
+               prod-adjacent operands — the identical
+               falsification both iter3 iterations BLOCKed on,
+               surviving the cure because the depth was unstated.
+               With the mirrored depth the $0-relative lookup
+               resolves the module AND the location-derived
+               identity (the probe dir) never contains the
+               operands → the guard passes them and the run
+               reaches the sabotaged stage (E4's exit 5, E18's
+               exit 4). PROOF-SCOPE, stated honestly (per
                i2-RT-C1(c), the inverted-protection finding):
                these lanes prove the SABOTAGE-DETECTION mechanisms
                — the self-test canary catch (E4) and the index
@@ -162,6 +217,29 @@ STAGE 3a: PARITY PORT + DELEGATION (own commit; S8-PG1 Arch-C2/
                of the script → module found, crashes → exit 6)
                and asserts its label, keeping its observable
                distinct from the green-path exits.
+           (6) (ADDED at S8-PG1-iter4-i1 — A-C1: the narrowing
+               class the parity oracle cannot see — every lane's
+               operand re-derives from the same identity, so a
+               derivation that shrank the guarded area would go
+               green vacuously) ONE integrity lane pins
+               ROOT-SCOPE PROTECTION: a push operand inside the
+               REAL production checkout but OUTSIDE scripts/
+               (e.g. <prod>/harness/x) must REFUSE. The lane
+               anchors the checkout root INDEPENDENTLY of the
+               module (the git toplevel at the lane's own repo
+               position — not the module's derivation), so the
+               narrowing defect class (a wrong derivation
+               shrinking the guarded area to scripts/, with
+               <scripts>/harness and <scripts>/.git vacuously
+               green) is detected MECHANICALLY. Ledgered as an
+               INTEGRITY lane (the pytest battery), NOT a matrix
+               lane — the corrected matrix arithmetic below
+               (121 → 122) is preserved; runs only where
+               production exists (a refusal probe: the guard
+               judges BEFORE any action, zero production contact
+               — the machine refusal-lane pattern), with the
+               E30-style LOUD skip (counted, labeled) when
+               production is absent — never a silent pass.
            (5) (ADDED at S8-PG1-iter3 — RT-m2: the port-time note
                said "fix at 3a" but the exhaustive list omitted
                it) the stale citation comment at
@@ -228,10 +306,13 @@ STAGE 3c: MERGE/ALARM/STATE.JSON CUTOVER (own commit; added at
          module — AND the alarm machinery proper: the `_alarms`
          BASH FUNCTION (the function proper L1059–1110 = 52
          lines, invoked at L1165/1263/1275/1284/1310; the
-         L1052→L1310 REGION the iteration-1 wording called ~260
-         lines is the COMBINED 3c surface — the three heredocs
-         217 lines + the function 52 — magnitude corrected at
-         the iter3 cap closure, i2-RT-m2/i2-Arch-m1) plus the
+         COMBINED 3c surface is 269 lines and NON-CONTIGUOUS —
+         the 52-line function + the three heredocs 42+83+92 =
+         217 lines at L895–936/L947–1029/L1168–1259; the
+         L1052→L1310 REGION spans 259 lines and EXCLUDES
+         heredocs 1–2, so the prior single-region equation was
+         arithmetically and spatially wrong — relabeled honestly
+         at S8-PG1-iter4-i1, RT-i4-m2) plus the
          alarms_check/alarm_raise semantics; the existing
          machine tests that exercise
          merge/alarm/manifest behavior (the union-scrubs lanes,
@@ -331,6 +412,20 @@ floor and import seam below), Python 3.8-compatible, stdlib-only:
     identity, derived from the module's own file location (the
     E30 derivation pattern generalized; derivation source pinned
     at cap closure — Arch-m2; no env override in TEST mode).
+    DERIVATION ARITHMETIC PINNED at S8-PG1-iter4-i1 (RT-i4-C1/
+    A-C1 — the unpinned arithmetic was the third recurrence of
+    the jointly-unsatisfiable-pinning class): identity =
+    canonicalized dirname(dirname(<module file>)) — the TWO-UP
+    repo-root pattern, ancestor-canonicalized, fail-closed
+    (seam-anomaly exit 6) when the derivation cannot resolve a
+    directory. The ONE-UP derivation (identity = the containing
+    scripts/ directory) is FORBIDDEN: it would silently narrow
+    the guarded area from the checkout root to scripts/
+    (<scripts>/harness and <scripts>/.git would replace
+    <prod>/harness and <prod>/.git as the containment targets),
+    and the narrowing is invisible to the parity oracle —
+    detected only by the new item-(6) root-scope-protection
+    lane.
   - `sanitize_env(env) -> dict` — the env scrub (pure function;
     unit-pinned: drops `GIT_TRACE*` / `GIT_CURL_VERBOSE` /
     `GIT_CONFIG_*` / `GIT_DIR` families).
@@ -525,7 +620,7 @@ item (e) always has a stable expected number)
 | Surface | Today | After 3a (expected) | After 3b (expected) | After 3c/4/5 |
 |---|---|---|---|---|
 | Matrix checks (bash) | v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9 = 121 | 121 total preserved; the five re-homed demo lanes (v8 E20, v9 E25/E29, v10 E31/E34) re-point at module seams, still 121 | **122** total: quartet lanes re-shaped in place (E3/E28/r2 → refusal expectations); E11 → the two-lane re-homing, BOTH lanes INSIDE v6 — v6 = 22−1+2 = **23 checks** (lane map: −1 old E11, +1 success lane, +1 hook-rejection failure lane) — CORRECTED at S8-PG1-iter3, RT-M1/Arch-M1/Steward-M1: all three roles derived 122 and the prior "121 preserved / (22, re-shaped)" cell was off by one and underivable; message-token rule keeps L989/L1151/L1187 + the matrix twins green unedited | unchanged **122** through the STAGE-6 gate; retirement BY that gate's finding (or later), with the per-lane table as the count map |
-| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | 16 + module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins — FOUR of the five at 3a; v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit) | + scrub/redaction unit pins + pattern-parity lanes + the `_git`-wrapper sabotage lane (count recorded at the 3b commit) | 3c: unchanged count (heredoc cutover is behavior-preserving); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
+| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | 16 + module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins — FOUR of the five at 3a; v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit) | + scrub/redaction unit pins + pattern-parity lanes + the `_git`-wrapper sabotage lane (count recorded at the 3b commit) | 3c: +1 — v10 E34's pytest twin lands with the 3c commit per the After-3a cell's staging (count recorded at the 3c commit; the heredoc cutover itself is behavior-preserving); ALSO +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
 | The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a |
 
 Every stage commit records its ACTUAL numbers beside these expected
