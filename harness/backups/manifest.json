@@ -392,6 +392,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 37,
+      "timestamp": "2026-11-29T21:05:58Z",
+      "trigger": "event",
+      "message": "S8 STAGE 3b LANDED: the allowlist inversion + lane conversion (quartet converted, v6 23 checks, matrices 122/0, suite 752+9); CI 7/7 on 3b3558b after two remediation rounds; 3c next",
+      "git_head": "c8064a1",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true

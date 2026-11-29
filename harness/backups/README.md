@@ -145,6 +145,60 @@ execution order:
   Off-domain redirector URLs are a documented residual (see the
   frozen residual list below) — no client-side spelling check can
   catch them.
+  **S8 STAGE 3b — THE ALLOWLIST INVERSION LANDED (decision #20 as
+  amended by `allowlist-inversion-evaluation.md`)**: the guard's
+  semantics are now the ALLOWLIST, not the refusal families — every
+  RESOLVED EFFECTIVE target (both directions) of a TEST-mode operand
+  must be a local absolute filesystem path, physically disjoint from
+  the production checkout; a URL-typed or helper-transport-typed
+  spelling refuses by CONSTRUCTION (`url-target`), whatever the
+  host, scheme or spelling — the host rules, the raw-IP refusal WITH
+  THE LOOPBACK EXEMPTION, the percent-encoding refusal, trailing
+  dots, multi-@, scp spellings and host-suffix matching are all
+  subsumed (the retiring families' refusal lanes convert to
+  allowlist lanes; the loopback-observability QUARTET — v5 E3, v6
+  E11, v9 E28, machine-r2 — converted with the stage). The RETAINED
+  refusals (they survive the inversion): the config-level scans
+  (ANY `url.*.pushInsteadOf` key and any `[include]/[includeIf]`
+  section by FILE CONTENT), the
+  RELATIVE-target refusal (the `PC_TEST_NEUTRALIZE=relative` seam —
+  the E20/E29 mechanism demos ride it), and the production-path
+  containment, now with DEVICE/INODE IDENTITY (exit-criterion item
+  4, DECIDED at 3b: implemented, not residual-listed —
+  `realpath` cannot see through an unprivileged
+  `unshare -rm mount --bind` alias, but bind mounts preserve
+  `st_dev`/`st_ino`, so the operand's canonical ancestor chain is
+  compared, from its divergence from the identity's own chain,
+  against the production directory-inode set; a component carrying a
+  production inode refuses — legitimate siblings of production stay
+  legal; the REPO-operand face of the same class rides the STAGE-4b
+  push-time re-canonicalization). A prod-under-`file://` spelling
+  keeps the `production checkout` refusal message (the
+  message-token rule); any other `file://` PUSH or REPO spelling now
+  REFUSES (exit-criterion item 6 — a behavior change: `file://` REPO
+  spellings were accepted via the strip until 3b). The
+  message-token rule keeps every surviving lane assert green
+  UNEDITED: the type-inversion refusal carries the direction word
+  (`push`/`fetch` — the v10-E32 / machine-L1153-fetch and
+  machine-L1189-push tokens), the relative refusal carries
+  `RELATIVE`, the prod refusals carry `production checkout`.
+  **The `_git` transport backstop** (exit-criterion item 7, the
+  3b cap-closure re-scope): EVERY git invocation the script spawns
+  in TEST mode re-routes through the `_git` wrapper, which prefixes
+  `protocol.allow=never` (git's default for every protocol not
+  explicitly configured — http, https, git, ssh, ftp, ftps and
+  every `ext::`/`fd::` helper spelling, present and future) plus
+  the explicit per-protocol lines, with `protocol.file.allow=always`
+  keeping the legitimate local pushes working. Scope, stated
+  honestly: a NETWORK-transport-rewrite backstop only — a
+  pushInsteadOf rewrite to a LOCAL path is NOT subsumed (file must
+  stay allowed) and rests solely on the retained config-level
+  refusals; that residual is recorded beside the SURVIVES rows
+  below (recorded at 3b, S8-PG1-iter3 RT-C3/Arch-C2 re-scope). The
+  wrapper is pinned load-bearing by a sabotage lane (the real
+  entrypoint aborts a rewritten push with
+  `transport 'http' not allowed`; the flag-stripped probe copy
+  attempts the connection instead).
 - **Secret scan, self-tested per run**: one `secret_scan` invocation
   used by every surface (sandbox scripts dir, checkpoint message,
   **the ENTIRE pushed delta — all of `harness/`, because the commit
@@ -305,10 +359,20 @@ or removing from this list requires a gate finding, not prose**
    hosts (G1-iter6-i2 Architect minor #5, added by gate finding):**
    the v9/v10 guard is a GITHUB denylist — a non-github network
    target (gitlab.com, a private forge) passes the spelling rules
-   (raw-IP and helper transports refuse; named hosts do not). The
-   port's allowlist inversion (decision #20: TEST mode addresses ONLY
-   local absolute filesystem paths) closes the family; until then
-   this is the documented shape of the residual.
+   (raw-IP and helper transports refuse; named hosts do not). CLOSED
+   at S8 STAGE 3b: the allowlist inversion (decision #20: TEST mode
+   addresses ONLY local absolute filesystem paths) LANDED — every
+   URL-typed operand refuses up-front, named or otherwise; the
+   clause stands recorded for the gates that judged it (no gate
+   finding was needed — the closure is the 3b ledgered edit list's
+   own semantic surface). **The LOCAL-path-rewrite residual under
+   the `_git` transport backstop is recorded here (3b): the wrapper
+   denies the non-file transports on every TEST-mode git invocation,
+   but `protocol.file.allow` must stay permitted — a pushInsteadOf
+   rewrite to a LOCAL path is NOT subsumed by the backstop and rests
+   solely on the retained config-level refusals (the pushInsteadOf
+   key scan + the include/includeIf content scan; S8-PG1-iter3
+   RT-C3/Arch-C2 re-scope, honestly re-stated at 3b).**
 2. **pushInsteadOf on direct operands — FIXED at v9** (corrected at
    G1-iter6, RT critical #3, executed E2E): the G1-iter5-i2
    "verified non-residual" claim was probed via the `file://`
@@ -403,6 +467,34 @@ mode) that the E20/E25/E29/E31 mechanism demos now drive instead
 of source patching. The merge/alarm/state.json core stays in bash
 until STAGE 3c; the env scrub and the guarded push helpers stay in
 bash and are parity-pinned to `sanitize_env`/`redact` at STAGE 3b.
+
+**S8 STAGE 3b — THE INVERSION + LANE CONVERSION LANDED (2026-11-30,
+decision #24 execution):** the allowlist inversion is LIVE (see the
+Test-isolation bullet above) — `judge_target` refuses every
+non-path-typed effective target (`url-target`), the loopback
+exemption retired with the raw-IP family, the relative refusal and
+the config-level scans retained, and the production containment
+gained DEVICE/INODE IDENTITY (exit-criterion item 4 DECIDED:
+implemented — an unprivileged `unshare -rm mount --bind` alias of
+the guarded identity or its `.git` refuses; the mechanics and the
+synthetic-identity lane are pinned in `tests/test_backup_core.py`;
+skipped loudly where the namespace demonstration is unavailable).
+`_norm_url` and the host rules are DELETED (subsumed). The REPO
+operand's `file://` acceptance is gone (exit-criterion item 6): a
+`file://` REPO spelling refuses, keeping the `production checkout`
+message for prod-under-file:// spellings. The `_git` wrapper wraps
+every TEST-mode git invocation with the non-file transport deny
+(exit-criterion item 7). The pattern-parity lanes extract the LIVE
+bash scrub case-list and the push helpers' sed rules at test time
+and compare against `sanitize_env`/`redact` — a regression in either
+copy fails the suite. The loopback-observability QUARTET converted:
+v5 E3 + v9 E28 + machine-r2 re-target the refusal surface in place;
+v6 E11 re-homed as TWO local lanes (E11a the hostile-trace success
+lane, E11b the hook-rejection failure lane with the runtime
+fake-token witness) — the matrix arithmetic 121 → **122** (v6
+22 → 23). The 3b battery additions: the two pattern-parity lanes,
+the `_git`-wrapper sabotage lane, the device/inode containment
+lane, the E11b pytest twin, and the converted module units.
 
 ## Restore
 

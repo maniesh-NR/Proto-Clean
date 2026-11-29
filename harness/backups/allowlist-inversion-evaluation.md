@@ -310,3 +310,88 @@ FILESYSTEM face of frozen residual item 3 (the README item is
 amended accordingly); the plan's module contract closes it at
 the port via the push helpers' push-time target
 re-canonicalization (STAGE 4b).**
+
+
+## LANDED — S8 STAGE 3b (2026-11-30, decision #24 execution; the
+conversion record)
+
+The inversion LANDED in its own stage commit per the execution plan's
+ledgered 3b edit list (a)-(e), with the semantics this document
+specifies:
+
+- **(a) the QUARTET converted**: v5 E3 + v9 E28 + machine-r2
+  re-target their no-leak assertions on the REFUSAL surface in place
+  (a URL operand now refuses up-front; the v5-E8 resilience mapping
+  is recorded for the STAGE-4 per-lane audit); v6 E11 re-homed as
+  TWO local-filesystem lanes, BOTH inside v6 — E11a the hostile-trace
+  SUCCESS lane (the v7-E17/machine-r3 shape) and E11b the
+  hook-rejection FAILURE lane (the v5-E8 shape with the
+  runtime-assembled fake-token witness, RT-i4-M1) — the matrix
+  arithmetic 121 → 122 (v6 22 → 23) exactly per the coverage table.
+- **(b) the message-token rule holds**: the type-inversion refusal
+  carries the direction word (`push`/`fetch` — the v10-E32 and
+  machine L1153/L1189 tokens) and the retained relative refusal
+  carries `RELATIVE` — every listed assert stayed green UNEDITED;
+  the alternative (editing the asserts) was rejected as ledgered.
+- **(c) the file:// behavior change landed** (exit-criterion item
+  6): a `file://` PUSH or REPO spelling refuses; prod-under-`file://`
+  spellings keep the `production checkout` message (the v7-E15 /
+  machine-L962 push-target lanes and the L1364 REPO lane asserted it
+  UNEDITED — verified by the stage-boundary run).
+- **(d) the scrub/redaction pattern-parity lanes + unit pins
+  landed**: the bash env-scrub case-list and the push helpers' sed
+  rules are extracted from the LIVE sources at test time and
+  compared against `sanitize_env`/`redact` (both helpers' sed
+  programs asserted identical — the both-copies rule); a regression
+  in EITHER copy fails the suite.
+- **(e) the `_git` wrapper landed** (exit-criterion item 7): every
+  TEST-mode git invocation re-routes through it;
+  `protocol.allow=never` (git's default for every protocol not
+  explicitly configured) + the explicit per-protocol lines +
+  `protocol.file.allow=always`; the wrapper-sabotage lane proves
+  the flags LOAD-BEARING (the real entrypoint aborts a
+  pushInsteadOf-rewritten push with `transport 'http' not allowed`;
+  the flag-stripped depth-mirrored probe copy attempts the
+  connection instead); the LOCAL-path-rewrite residual is recorded
+  beside the SURVIVES rows (README, frozen residual item 1).
+
+**Exit-criterion item 4 — the bind-mount REALITY decision, DECIDED
+at this stage as the plan requires: device/inode-identity containment
+is IMPLEMENTED, not residual-listed.** The mechanics, pinned (Arch-m5
+granted the pinning to the 3b lane): `_realpath` cannot see through
+an unprivileged `unshare -rm mount --bind` alias, but bind mounts
+preserve `st_dev`/`st_ino` — the judge compares the operand's
+canonical ancestor chain, FROM the position where it diverges from
+the identity's own canonical chain, against the guarded identity's
+directory-inode set (the identity root and every directory under it;
+the `.git` subtree is not descended — a push target without HEAD/refs
+fails cleanly before any write, and the `.git` root's own identity is
+collected); a component carrying a production inode refuses
+(`prod-path-inode`); the common prefix is skipped, so legitimate
+siblings of production stay legal; non-existent suffix components
+skip (item 2's ancestor-canonicalized semantics). The lane
+(`test_inode_containment_catches_bind_alias`) judges inside the
+private mount namespace against a SYNTHETIC identity — zero
+production contact — and skips LOUDLY where the namespace
+demonstration is unavailable (counted, labeled — the E30 pattern).
+Honest boundary, recorded: the compare covers the alias shapes whose
+inodes appear in the identity's directory set (the identity root, its
+`.git`, and every directory under it — the demonstrated RT-M3 shapes
+and their subtree); an alias mounted at a path whose chain never
+carries an identity inode cannot be distinguished by any realpath-
+based containment and remains the class's theoretical remainder —
+if a gate finds an exploitable face there, it joins the frozen list
+by that finding (the two-directional freeze governs). The REPO-
+operand face of the same class rides the STAGE-4b push-time
+re-canonicalization surface per the plan's staging of the
+exit-criterion items (the item-2 precedent).
+
+**The retirement landed**: `_norm_url` and the host rules are
+DELETED from the module (the disposition table's operand-shape
+families are subsumed by construction); the module units converted
+(`refuses_urls_synthetic`, `refuses_relative_shapes_synthetic`,
+`allows_scratch_refuses_loopback_synthetic`,
+`file_url_prod_token_preserved` replace the 3a family units); the
+normalizer's unit lane retired with it. The stage-boundary
+verification numbers are recorded in the stage commit and the state
+file.

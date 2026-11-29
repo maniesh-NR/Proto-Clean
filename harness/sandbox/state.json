@@ -1,6 +1,6 @@
 {
   "git_branch": "main",
-  "git_head": "3238733",
+  "git_head": "c8064a1",
   "main_push": "ok",
   "sandbox": {
     "download": [
@@ -80,6 +80,7 @@
       "remediate_s8_pg1_iter3.py",
       "rename_proto_clean.py",
       "rename_proton_clean.py",
+      "rewire_git_3b.py",
       "socks_min.py",
       "tnacl_mirror.py"
     ],
@@ -115,5 +116,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-11-29T14:03:11Z"
+  "timestamp": "2026-11-29T21:05:58Z"
 }

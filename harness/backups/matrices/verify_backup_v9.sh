@@ -197,7 +197,10 @@ else
   bad "E27 GIT_DIR scrub rc=$rc out=$(tail -2 "$S/e27/out")"
 fi
 
-# -- E28: raw-IP + trailing dots --------------------------------------
+# -- E28: raw-IP + trailing dots (S8 STAGE 3b: the operand-shape
+#    families are subsumed by the allowlist inversion — the URL
+#    refusals now come from the type check; the four targets still
+#    refuse rc 6, the lane asserts only the code) ----------
 mk_lane e28
 for t in \
   "https://140.82.121.4/maniesh-NR/Proto-Clean.git" \
@@ -212,14 +215,15 @@ do
     bad "E28 rc=$rc target=$t"
   fi
 done
-# loopback is exempt by design (the redaction lane's local http sink):
-# the guard must PASS it to the push layer (any rc but 6 — the dead
-# sink makes the push itself fail)
+# S8 STAGE 3b (the loopback-observability QUARTET conversion): the
+# loopback exemption RETIRED with the raw-IP family it was carved
+# from — the URL operand refuses up-front (rc 6), exactly like every
+# other URL spelling (no host rules, no exemptions).
 rc=$(run_bk e28 "e28 loopback" "https://127.0.0.1:9/x.git")
-if [ "$rc" != 6 ]; then
-  ok "E28 loopback exempt from the raw-IP refusal (rc=$rc at the push layer)"
+if [ "$rc" = 6 ]; then
+  ok "E28 loopback URL refused (the exemption retired at the inversion)"
 else
-  bad "E28 loopback wrongly refused by the raw-IP rule"
+  bad "E28 loopback rc=$rc (expected the up-front URL refusal)"
 fi
 
 # -- E29: remote-carried interior-.. relative -------------------------

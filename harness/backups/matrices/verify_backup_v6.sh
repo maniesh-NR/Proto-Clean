@@ -12,9 +12,13 @@
 #       plain + credentialed + remote-name) + the clean local lane
 #   E10 partial-override refusals (all 1-of-3 and 2-of-3) + the
 #       TEST-run production-checkout refusal (literal + file://)
-#   E11 GIT_CURL_VERBOSE + TRACE2 + env config-injection under a
-#       failing credentialed main push (local 401 server): no raw
-#       credential, no verbose output, redaction labeled
+#   E11a local success push under the hostile trace family: no raw
+#       credential, no trace/verbose lines (S8 STAGE 3b: the old E11
+#       http shape refused up-front by the inversion; TWO local
+#       lanes re-home the observability — E11b below)
+#   E11b hook-rejection FAILURE lane (the v5-E8 shape + the runtime
+#       fake-token witness): the "credentials redacted" label prints
+#       and the sentinel token is ABSENT from the failing stderr
 #   E12 key-poison divergence union: heals (key scrubbed, remote
 #       entry preserved, next run appends cleanly)
 #   E13 the not-a-remote refusal never echoes the raw target
@@ -120,7 +124,30 @@ do
   else bad "E10 prod-repo rc=$rc ($spelling)"; fi
 done
 
-# -- E11: CURL_VERBOSE + config injection + main-push redaction --------
+# -- E11: verbose/trace scrub + redaction observability, BOTH LANES
+#        LOCAL since S8 STAGE 3b (the loopback-observability QUARTET
+#        conversion): the old E11's credentialed 401-server http push
+#        is REFUSED up-front by the allowlist inversion — a URL
+#        operand no longer reaches the push layer. The lane's
+#        observability re-homes to TWO local-filesystem lanes, BOTH
+#        inside v6 (the coverage arithmetic 22-1+2=23):
+#        E11a (SUCCESS): push to a scratch bare with the verbose/
+#        trace family + env config-injection ON — zero credential
+#        material and zero trace/verbose lines in the captured output
+#        (the v7-E17 / machine-r3 shape; curl never executes on a
+#        local transport, so the curl-marker asserts are vacuous by
+#        design and the class's real closure is the scrub/redaction
+#        pattern-parity lanes pinning the live bash copies to
+#        sanitize_env/redact);
+#        E11b (FAILURE): push to an EXISTING-but-REJECTING local
+#        target — the v5-E8 hook-rejection shape whose pre-receive
+#        hook echoes a runtime-assembled fake token matching the push
+#        helpers' sed redaction pattern (never a stored token-shaped
+#        literal — the secret scan would rightly refuse): the failing
+#        stderr EMBEDS redactable material, the "credentials
+#        redacted" label must print, and the fake sentinel must be
+#        ABSENT from the captured failing stderr (a misrouted or
+#        skipped sed fails the lane).
 mk_lane e11
 git -C "$S/e11/clone" push -q "$S/e11/bare.git" main
 env PC_BACKUP_REPO="$S/e11/clone" PC_SANDBOX_HOME="$S/e11/home" \
@@ -128,38 +155,37 @@ env PC_BACKUP_REPO="$S/e11/clone" PC_SANDBOX_HOME="$S/e11/home" \
   GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
   bash "$SCRIPT" "e11 seed" >/dev/null 2>&1
 git -C "$S/e11/clone" commit -q --allow-empty -m ahead
-PORT=$(python3 - <<'PY'
-import socket
-s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()
-PY
-)
-python3 - "$PORT" <<'PY' &
-import sys
-from http.server import BaseHTTPRequestHandler, HTTPServer
-class H(BaseHTTPRequestHandler):
-    def _d(self):
-        self.send_response(401); self.end_headers(); self.wfile.write(b"no")
-    do_GET = _d; do_POST = _d
-    def log_message(self, *a): pass
-HTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
-PY
-SRV=$!
-sleep 1
 rc=$(env PC_BACKUP_REPO="$S/e11/clone" PC_SANDBOX_HOME="$S/e11/home" \
-  PC_BACKUP_PUSH_REMOTE="http://user:$FAKE@127.0.0.1:$PORT/x.git" \
-  GIT_CURL_VERBOSE=1 GIT_TRACE2=1 GIT_TRACE=1 GIT_TERMINAL_PROMPT=0 \
+  PC_BACKUP_PUSH_REMOTE="$S/e11/bare.git" \
+  GIT_CURL_VERBOSE=1 GIT_TRACE2=1 GIT_TRACE=1 GIT_TRACE2_EVENT=1 \
   GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.verbose GIT_CONFIG_VALUE_0=true \
-  NO_PROXY='*' no_proxy='*' \
   GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
-  bash "$SCRIPT" "e11 leak probe" >"$S/e11/out" 2>&1; echo $?)
-kill $SRV 2>/dev/null || true
+  bash "$SCRIPT" "e11 leak probe (local)" >"$S/e11/out" 2>&1; echo $?)
 if [ "$rc" = 0 ] && ! grep -q "$FAKE" "$S/e11/out" \
    && ! grep -q "Issue another request" "$S/e11/out" \
    && ! grep -q "Server auth using Basic" "$S/e11/out" \
-   && grep -q "credentials redacted" "$S/e11/out"; then
-  ok "E11 no credential/verbose leak; redaction labeled (rc=$rc)"
+   && ! grep -q "^trace:" "$S/e11/out"; then
+  ok "E11a local success push under the hostile trace family: no credential, no trace/verbose lines (rc=$rc)"
 else
-  bad "E11 leak lane rc=$rc: $(grep -c "$FAKE" "$S/e11/out") token hits"
+  bad "E11a leak lane rc=$rc: $(grep -c "$FAKE" "$S/e11/out") token hits"
+fi
+mk_lane e11b
+cat > "$S/e11b/bare.git/hooks/pre-receive" <<HOOK
+#!/bin/sh
+echo "push rejected: witness token $FAKE (the rejection embeds redactable material)" >&2
+exit 1
+HOOK
+chmod +x "$S/e11b/bare.git/hooks/pre-receive"
+rc=$(env PC_BACKUP_REPO="$S/e11b/clone" PC_SANDBOX_HOME="$S/e11b/home" \
+  PC_BACKUP_PUSH_REMOTE="$S/e11b/bare.git" \
+  GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null \
+  bash "$SCRIPT" "e11 failure redaction probe" >"$S/e11b/out" 2>&1; echo $?)
+rm -f "$S/e11b/bare.git/hooks/pre-receive"
+if [ "$rc" = 0 ] && grep -q "credentials redacted" "$S/e11b/out" \
+   && ! grep -q "$FAKE" "$S/e11b/out"; then
+  ok "E11b hook-rejection failure: the redaction label prints and the sentinel token is ABSENT from the failing stderr (rc=$rc)"
+else
+  bad "E11b redaction lane rc=$rc: label=$(grep -c 'credentials redacted' "$S/e11b/out") sentinel=$(grep -c "$FAKE" "$S/e11b/out")"
 fi
 
 # -- E12: key-poison divergence union heals ----------------------------
