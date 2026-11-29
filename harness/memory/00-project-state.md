@@ -1,6 +1,27 @@
 # Project State (living snapshot)
 
-Last updated: 2026-11-27 (**Owner disposition of the S8-PG1-iter3
+Last updated: 2026-11-29 (**S8-PG1-iter4 (decision #23) EXECUTED —
+iteration 1 NO CONSENSUS (2026-11-29, on `3beb3d1`; deliverables
+unchanged since `423230e`): Red Team BLOCK + Devil's Architect
+BLOCK on the probe-copy identity-derivation satisfiability
+(probe-backed on both sides — the probe-dir relocation's "identity
+= the probe dir" claim is unachievable as written: a flat probe
+layout under the parity-preserving derivations makes the four
+relocated lanes refuse their own operands rc 6 ≠ 5/4 while
+prod-adjacent operands judge allow, and the only passing derivation
+silently narrows the guarded area to `scripts/` — the third
+recurrence of the jointly-unsatisfiable-pinning class) + the E11
+redaction-vacuous witness (RT-i4-M1) + the planted-alias containment
+gap (A-M1) vs Ship Steward PROCEED-WITH-FINDINGS (2 minors); ALL
+THREE roles confirmed every iter3 finding resolved and the coverage
+table derives exactly (121 today / 122 after 3b). The iteration-1
+record landed in its OWN commit per record-before-fix-cycle
+(`memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md`); the
+remediation (documents only) lands in the next commit; iteration 2 —
+FINAL within this gate's own cap — re-judges it. CI: run
+45940488026 on `3beb3d1` completed success (API-verified
+2026-11-29) — the latest confirmed run.) Prior (2026-11-27): **Owner
+disposition of the S8-PG1-iter3
 cap-closure escalation RECORDED — decision #23 (the owner instructed
 "d1:b", chat, 2026-11-27, alongside "Start the next session at 8PM
 UTC"): D1 = option (b) — a fresh pre-gate **S8-PG1-iter4** with its

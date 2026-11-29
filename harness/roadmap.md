@@ -144,6 +144,29 @@ its results before the NEXT stage proceeds. Status legend:
   `memory/consensus-log/2026-11-25-s8-pre-gate-iter3.md`.**
   Predecessor record:
   `memory/consensus-log/2026-11-19-s8-pre-gate.md`.**
+  **S8-PG1-iter4 iteration 1 (2026-11-29, on `3beb3d1`; deliverables
+  unchanged since `423230e`): NO CONSENSUS — Red Team BLOCK
+  (RT-i4-C1, probe-backed: the probe-dir relocation's "identity =
+  the probe dir" claim is unachievable as written — a flat probe
+  layout under the parity-preserving derivations makes the four
+  relocated lanes refuse their own operands rc 6 ≠ 5/4 while
+  prod-adjacent operands judge allow, and the only derivation that
+  passes them silently narrows the guarded area to `scripts/` — the
+  third recurrence of the jointly-unsatisfiable-pinning class;
+  RT-i4-M1: the re-specified E11 failure lane is redaction-vacuous —
+  a hook-rejecting local bare carries no credential material) +
+  Devil's Architect BLOCK (A-C1: the same derivation class, executed
+  arithmetic probe; A-M1: the planted-alias lane lacks containment
+  discipline — the regression face is a write into the real
+  production .git) vs Ship Steward PROCEED-WITH-FINDINGS (2 minors:
+  the STAGE-2 stale narrative; the CI line one commit stale). All
+  three roles CONFIRMED every iter3 finding resolved and the
+  coverage table derives exactly (121 today / 122 after 3b). Record:
+  `memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md`
+  (iteration-1 record landed per record-before-fix-cycle); the
+  remediation (documents only) lands in the next commit; iteration
+  2 — FINAL within this gate's own cap — re-judges the remediation
+  line.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in
