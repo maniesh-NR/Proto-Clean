@@ -200,7 +200,9 @@ python3 - "$S/e18/probe/scripts/instrumented.sh" "$FAKE" <<'PY'
 import sys, pathlib
 p = pathlib.Path(sys.argv[1]); fake = sys.argv[2]
 src = p.read_text(encoding="utf-8")
-anchor = "  git add -A harness\n"
+# S8 STAGE 3b: the script's git invocations re-route through the
+# _git wrapper — the plant anchor matches the wrapped spelling.
+anchor = "  _git add -A harness\n"
 plant = ("  # INSTRUMENTED (verify_backup_v7 E18): plant AFTER the worktree\n"
          "  # scan, BEFORE the add — the TOCTOU window, made deterministic\n"
          f"  printf 't = \"{fake}\"\\n' > harness/memory/toctou-e18.md\n")

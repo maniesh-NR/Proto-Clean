@@ -1,6 +1,41 @@
 # Project State (living snapshot)
 
-Last updated: 2026-11-29 (**S8 STAGE 3a — THE PARITY PORT + DELEGATION —
+Last updated: 2026-11-30 (**S8 STAGE 3b — THE INVERSION + LANE
+CONVERSION — LANDED (decision #24 execution, own commit): the
+allowlist inversion is LIVE in `scripts/backup_core.py` —
+`judge_target` refuses every non-path-typed effective target
+(`url-target`: no host spellings, no suffix matching, no URL forms;
+the loopback exemption retired with the raw-IP family it was carved
+from), the RETAINED refusals survive (the pushInsteadOf key scan,
+the include/includeIf content scan, the RELATIVE refusal with its
+`PC_TEST_NEUTRALIZE=relative` seam, the production-path
+containment) and the containment gained DEVICE/INODE IDENTITY
+(exit-criterion item 4 DECIDED at 3b: implemented, not
+residual-listed — an unprivileged `unshare -rm mount --bind` alias
+refuses; the mechanics pinned in the module, the synthetic-identity
+namespace lane skips loudly where unavailable; the REPO-operand
+face rides the STAGE-4b push-time re-canonicalization per the
+plan's staging). The message-token rule held: every listed lane
+assert (tests L989/L1153/L1189 + v8 E20 / v9 E29 / v10 E32 +
+v7 E15 + machine-L962) stayed green UNEDITED. The `_git` transport
+backstop landed (exit-criterion item 7): EVERY TEST-mode git
+invocation wrapped with protocol.allow=never + the explicit
+per-protocol lines + protocol.file.allow=always, pinned
+load-bearing by the sabotage lane. The REPO file:// acceptance is
+GONE (exit-criterion item 6). The scrub/redaction PATTERN-PARITY
+lanes pin the LIVE bash case-list and BOTH helpers' sed programs
+to `sanitize_env`/`redact` (extracted at test time; a regression in
+either copy fails the suite). `_norm_url` + the host rules DELETED;
+the module battery 19 → 24. The QUARTET converted: v5 E3 + v9 E28 +
+machine-r2 re-target the refusal surface in place; v6 E11 re-homed
+as TWO local lanes (E11a hostile-trace success, E11b hook-rejection
+failure with the runtime fake-token witness). PARITY-ORACLE GREEN
+at the stage boundary: full suite **752 passed + 9 skipped** (728 +
+24; 108.15 s), integrity 16, ALL SIX matrices re-run in full
+20/**23**/25/19/26/9 = **122 checks 0 failed** — the post-3b
+arithmetic EXACTLY per the coverage table (v6 22 → 23). CI on the
+3b line: API confirmation recorded in the state file as it lands.
+Earlier 2026-11-29 (**S8 STAGE 3a — THE PARITY PORT + DELEGATION —
 LANDED (decision #24, "d1:a"): `scripts/backup_core.py` (Python
 3.8-clean, stdlib-only, repo-only) implements the GUARD + IDENTITY
 core behavior-preserving — `judge_target` (both-directions
@@ -213,11 +248,15 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **747 passed + 9 skipped** (the
-  728 baseline + the 19-test `tests/test_backup_core.py` module
-  battery landed at S8 STAGE 3a; the 16 integrity tests unchanged —
-  `_prod_checkout()` re-pointed at the module per ledgered 3a item
-  (1)). CI **CONFIRMED GREEN on the 3a closing line `cb1754d`** (run
+- **Test baseline**: local sandbox **752 passed + 9 skipped** (the
+  728 baseline + the 24-test `tests/test_backup_core.py` module
+  battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
+  pattern-parity lanes, the `_git`-wrapper sabotage lane, the
+  device/inode containment lane, the E11b pytest twin and the
+  file-token unit, with the 3a family units converted in place;
+  the 16 integrity tests unchanged). Matrices post-3b:
+  20/23/25/19/26/9 = 122. CI **CONFIRMED GREEN on the 3a closing
+  line `cb1754d`** (run
   46270108217, all 7 legs success, API-verified 2026-11-29; the
   two intermediate remediation runs disclosed in the session log).
   Historical confirmations: **`1f3d1cf`** (run

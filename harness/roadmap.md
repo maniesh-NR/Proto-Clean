@@ -232,8 +232,21 @@ its results before the NEXT stage proceeds. Status legend:
   TEST-mode-only) + the COMPLETE ledgered 3a edit list (1)–(6) +
   `tests/conftest.py` + the 19-test module battery. Stage-boundary
   verification GREEN: suite 747+9 (728 + 19), integrity 16, ALL SIX
-  matrices 121/0 — the 121 arithmetic preserved exactly. STAGE 3b
-  (inversion + lane conversion) is next.**
+  matrices 121/0 — the 121 arithmetic preserved exactly.**
+  **STAGE 3b (the inversion + lane conversion) — LANDED 2026-11-30
+  (the decision-#24 execution chain, own commit): the allowlist
+  inversion LIVE (every non-path-typed effective target refuses;
+  the loopback exemption retired), the RETAINED refusals survive,
+  the production containment gained device/inode identity
+  (exit-criterion item 4 DECIDED: implemented), the `_git`
+  transport backstop + the REPO file:// refusal (items 6/7), the
+  scrub/redaction pattern-parity lanes, the QUARTET converted (v6
+  E11 → two local lanes), the message-token rule held (all listed
+  asserts green UNEDITED). Stage-boundary verification GREEN:
+  suite 752+9 (728 + 24), integrity 16, ALL SIX matrices
+  20/23/25/19/26/9 = 122/0 — the post-3b arithmetic exactly per
+  the coverage table. STAGE 3c (merge/alarm/state.json cutover) is
+  next.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

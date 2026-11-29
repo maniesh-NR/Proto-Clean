@@ -9,17 +9,52 @@ scripts/sandbox_backup.sh previously inlined:
   * ``judge_target(operand)`` — the operand guard: both-directions
     resolution (push view per operand shape: typed spelling for
     URL/path, ``remote get-url --push`` for names; fetch view:
-    ``ls-remote --get-url`` semantics), the config-class refusals
-    (ANY url.*.pushInsteadOf key in visible config; any
-    [include]/[includeIf] section in any visible config FILE, by
-    CONTENT), the helper-transport (``::``) refusal, the
-    percent-encoded-authority refusal, the every-relative refusal,
-    the host rules (raw-IP/empty, github suffix), and the
-    production-path refusal (literal + canonicalized containment
-    against the module-derived identity, with
-    ancestor-canonicalization for non-existent operands — exit
-    criterion item 2, RE-SPECIFIED at the S8-PG1 cap closure: the
-    current ``|| true`` weakening is NOT inherited).
+    ``ls-remote --get-url`` semantics) and the per-target refusals.
+
+S8 STAGE 3b — THE INVERSION (decision #20 as amended by
+harness/backups/allowlist-inversion-evaluation.md; the ledgered 3b
+edit list of the execution plan): the guard's semantics change from
+the refusal families to the ALLOWLIST. The RETAINED refusals (they
+SURVIVE the inversion — the disposition table):
+
+  * the config-level scans — ANY ``url.*.pushInsteadOf`` key and any
+    ``[include]/[includeIf]`` section in any visible config FILE, by
+    CONTENT (push-time rewrites are invisible to both judged views;
+    include conditions materialize in a context the guard does not
+    see);
+  * the relative-target refusal (the ``--test-neutralize=relative``
+    seam — the E20/E29-class mechanism demos ride it; its message
+    token ``RELATIVE`` is preserved by fiat);
+  * the production-path containment (literal + canonicalized,
+    ancestor-canonicalized for non-existent operands — exit
+    criterion item 2, the ``|| true`` weakening not inherited).
+
+The RETIRING operand-shape families (transports ``ext::``/``fd::``,
+percent-encoded hosts, raw-IP WITH the loopback exemption,
+trailing-dot hosts, multi-@, scp spellings, host suffix matching)
+are subsumed by THE TYPE CHECK: a resolved effective target that is
+not a local absolute filesystem path refuses — no host spellings, no
+suffix matching, no URL forms. The message-token rule keeps the
+surviving lane asserts green UNEDITED: the type-inversion refusal
+carries the direction word (``push``/``fetch`` — the E32/L1153-fetch
+and L1189-push tokens) and the relative refusal carries ``RELATIVE``
+(L989/v8-E20/v9-E29); a prod-under-``file://`` spelling keeps the
+``production checkout`` message (the v7-E15 and machine-L962
+push-target lanes + the L1364 REPO lane assert it unedited).
+
+Exit-criterion item 4 (bind-mount reality — DECIDED at STAGE 3b:
+device/inode-identity containment is IMPLEMENTED, not
+residual-listed): ``realpath`` cannot see through an unprivileged
+``unshare -rm mount --bind`` alias, but bind mounts preserve
+``st_dev``/``st_ino`` — the operand's canonical ancestor chain is
+compared, from the position where it diverges from the identity's
+own chain, against the identity's directory-inode set; a component
+whose (st_dev, st_ino) belongs to a production directory refuses
+(the common prefix is skipped, so legitimate siblings of production
+stay legal). The REPO-operand face of the same class rides the
+push-time re-canonicalization surface (STAGE 4b per the plan's
+staging of the exit-criterion items — the item-2 precedent).
+
   * ``resolve_prod_checkout()`` — the single-source guarded
     identity: canonicalized dirname(dirname(<module file>)) — the
     TWO-UP repo-root pattern, ancestor-canonicalized, fail-closed
@@ -30,9 +65,10 @@ scripts/sandbox_backup.sh previously inlined:
     parity oracle (pinned at S8-PG1-iter4-i1, RT-i4-C1/A-C1; the
     item-(6) root-scope-protection integrity lane detects it).
   * ``sanitize_env(env)`` / ``redact(text)`` — the env-scrub and
-    redaction pure functions, unit-pinned at 3a; the bash env-scrub
-    loop and the guarded-push sed stay in bash and are
-    PARITY-PINNED to these at STAGE 3b (pattern-parity lanes).
+    redaction pure functions; PARITY-PINNED to the live bash
+    surfaces since STAGE 3b (pattern-parity lanes extract the bash
+    scrub case-list and the push helpers' sed rules from the live
+    sources at test time and compare).
 
 The merge/alarm/state.json core (append_manifest, merge_union,
 alarms_check/alarm_raise) cuts over at STAGE 3c — NOT here.
@@ -261,36 +297,83 @@ def _under_identity(path, identity):
     return path == gitdir or path.startswith(gitdir + os.sep)
 
 
+# ------------------------------------------- device/inode containment
+# (exit criterion item 4 — DECIDED at S8 STAGE 3b: IMPLEMENTED, not
+#  residual-listed. realpath cannot see through an unprivileged
+#  `unshare -rm mount --bind` alias, but bind mounts preserve
+#  st_dev/st_ino: the alias's directories carry the aliased
+#  production directories' identities, so the containment compare
+#  works on device/inode pairs instead of path spellings.)
+
+def _chain_components(cpath):
+    """The canonical ancestor chain of an already-canonicalized
+    absolute path: ['/','/tmp','/tmp/x', ...] — every component from
+    the root down."""
+    parts = [p for p in cpath.split("/") if p != ""]
+    chain = ["/"]
+    cur = ""
+    for p in parts:
+        cur = cur + "/" + p
+        chain.append(cur)
+    return chain
+
+
+def _identity_inode_set(identity):
+    """The guarded identity's directory-inode set: the identity root
+    and every DIRECTORY under it. The .git SUBTREE is not descended
+    (a push target without HEAD/refs fails cleanly before any write —
+    the .git root's own identity IS collected). Symlinked directories
+    are not followed (followlinks=False): realpath already resolves
+    symlink operands."""
+    inodes = set()
+    gitdir = os.path.join(identity, ".git")
+    for root, dirs, _files in os.walk(identity):
+        try:
+            st = os.stat(root)
+        except OSError:
+            dirs[:] = []
+            continue
+        inodes.add((st.st_dev, st.st_ino))
+        if root == gitdir:
+            dirs[:] = []
+    return inodes
+
+
+def _inode_alias(cpt, identity_inodes, identity_chain):
+    """The bind-mount alias compare (exit-criterion item 4, mechanics
+    pinned at STAGE 3b): the operand's canonical ancestor chain is
+    compared against the identity's own chain FROM the position where
+    the two diverge — a component whose (st_dev, st_ino) belongs to
+    the identity's directory set refuses. The common prefix (left of
+    the divergence) is skipped, so legitimate siblings of the
+    production checkout (which share only ANCESTORS) stay legal; the
+    divergence's right side is where an alias mounts production
+    content into an otherwise-disjoint path. Non-existent components
+    (the ancestor-canonicalized suffix) skip — item 2's semantics."""
+    op = _chain_components(cpt)
+    d = None
+    for i in range(min(len(op), len(identity_chain))):
+        if op[i] != identity_chain[i]:
+            d = i
+            break
+    if d is None:
+        d = min(len(op), len(identity_chain))
+    for comp in op[d:]:
+        try:
+            st = os.stat(comp)
+        except OSError:
+            continue
+        if (st.st_dev, st.st_ino) in identity_inodes:
+            return True
+    return False
+
+
 # ---------------------------------------------------------- the guard
 
-def _norm_url(target):
-    """The normalizer, ported line-for-line from the bash _norm_url
-    (tr A-Z a-z + the sed program): scheme strip, leading-slash
-    strip, repeated userinfo strip, :443/:22 strip, the two
-    colon-to-slash forms, // collapse, trailing-dot-host and .git/
-    trailing-slash/./-prefix normalizations."""
-    s = target.lower()
-    s = re.sub(r"^[a-z0-9+.-]+://", "", s, count=1)
-    s = re.sub(r"^/+", "", s, count=1)
-    while True:
-        s2 = re.sub(r"^[^/@]*@", "", s, count=1)
-        if s2 == s:
-            break
-        s = s2
-    s = re.sub(r":443(/|$)", r"\1", s)
-    s = re.sub(r":22(/|$)", r"\1", s)
-    s = re.sub(r"^([^/]+):(/|$)", r"\1\2", s, count=1)
-    s = re.sub(r"^([^/]+):([^/].*)$", r"\1/\2", s, count=1)
-    s = re.sub(r"//+", "/", s)
-    s = re.sub(r"^([^/]+)\./", r"\1/", s, count=1)
-    if s.endswith(".git"):
-        s = s[:-4]
-    if s.endswith("/"):
-        s = s[:-1]
-    if s.startswith("./"):
-        s = s[2:]
-    return s
-
+# The URL normalizer (_norm_url) RETIRED at STAGE 3b with the host
+# rules it served: the allowlist type check refuses every URL-typed
+# operand by construction — no host spellings, no suffix matching, no
+# normalization to judge.
 
 def _strip_one_trailing_slash(path):
     if path.endswith("/"):
@@ -317,41 +400,108 @@ def _refuse_include(path):
     ])
 
 
-def _judge_one(target, direction, identity, config_ctx, neutralize):
-    """One direction's judgment — the _judge_target port, check for
-    check, in the bash's order (the first refusal wins; the message
-    token each surviving lane asserts is preserved verbatim)."""
-    # 1. url.*.pushInsteadOf refusal (idempotent per direction; the
-    #    bash ran it inside _judge_target on each direction too).
+def _refuse_url_target(direction):
+    """THE INVERSION's own refusal (STAGE 3b): a URL/helper-transport
+    spelling is never a TEST push target — the allowlist type check
+    refuses it by construction, whatever the host, scheme or
+    transport. The message carries the direction word (the
+    message-token rule: the v10-E32/L1153 'fetch' and L1189 'push'
+    asserts stay green UNEDITED) and never echoes the operand (it may
+    embed a credential)."""
+    return _Refusal("url-target", [
+        "!! refusing: the %s target (PC_BACKUP_PUSH_REMOTE) is a URL — a TEST run" % direction,
+        "   addresses ONLY local absolute filesystem paths, physically disjoint",
+        "   from the production checkout (the allowlist inversion, decision #20:",
+        "   no host spellings, no suffix matching, no URL forms — the",
+        "   loopback exemption retired with the raw-IP family it was carved",
+        "   from). Point PC_BACKUP_PUSH_REMOTE at a scratch bare repo (see",
+        "   harness/backups/README.md).",
+    ])
+
+
+def _refuse_prod_path(direction):
+    return _Refusal("prod-path", [
+        "!! refusing: env overrides mark this as a TEST run, but the %s" % direction,
+        "   target is the production checkout (or inside it / its .git) —",
+        "   test traffic never touches it. Point PC_BACKUP_PUSH_REMOTE at a",
+        "   scratch bare repo (see harness/backups/README.md).",
+    ])
+
+
+def _refuse_prod_path_canonicalized(direction):
+    return _Refusal("prod-path-canonicalized", [
+        "!! refusing: env overrides mark this as a TEST run, but the %s" % direction,
+        "   target resolves to the production checkout (or inside it / its",
+        "   .git) — test traffic never touches it. Point PC_BACKUP_PUSH_REMOTE",
+        "   at a scratch bare repo (see harness/backups/README.md).",
+    ])
+
+
+def _refuse_prod_path_inode(direction):
+    """The bind-mount alias refusal (exit-criterion item 4 — DECIDED
+    at STAGE 3b: implemented)."""
+    return _Refusal("prod-path-inode", [
+        "!! refusing: the %s target resolves to the production checkout through a" % direction,
+        "   bind-mount alias — realpath cannot see through a mount, but the",
+        "   alias's directories carry the production inodes (st_dev/st_ino),",
+        "   and the containment is device/inode identity (exit criterion item 4,",
+        "   decided at S8 STAGE 3b). Point PC_BACKUP_PUSH_REMOTE at a scratch",
+        "   bare repo (see harness/backups/README.md).",
+    ])
+
+
+def _judge_file_url_prod_token(target, direction, identity):
+    """A prod-under-file:// spelling keeps the production-checkout
+    message (the message-token rule): the path-part is judged exactly
+    like a path operand (literal + canonicalized) BEFORE the URL
+    refusal fires, so the surviving push-target lanes (v7 E15, the
+    machine battery's file:// spelling) stay green UNEDITED."""
+    ptgt = _strip_one_trailing_slash(target[len("file://"):])
+    if not ptgt.startswith("/"):
+        return
+    if _under_identity(ptgt, identity):
+        raise _refuse_prod_path(direction)
+    cpt = _canonicalize(ptgt)
+    if cpt is None or _under_identity(cpt, identity):
+        raise _refuse_prod_path_canonicalized(direction)
+
+
+def _judge_one(target, direction, identity, config_ctx, neutralize,
+               identity_inodes, identity_chain):
+    """One direction's judgment — the STAGE-3b INVERTED guard.
+
+    Order: the RETAINED config-level refusals verbatim (they survive
+    the inversion), then THE ALLOWLIST TYPE CHECK (the retiring
+    operand-shape families are subsumed: URL/helper-transport
+    spellings refuse; relative spellings refuse through the RETAINED
+    relative refusal — the neutralizable seam; absolute paths proceed
+    to containment: literal + canonicalized + the device/inode
+    bind-mount containment)."""
+    # 1. url.*.pushInsteadOf refusal (RETAINED — SURVIVES the
+    #    inversion: git applies pushInsteadOf to direct push operands
+    #    AT PUSH TIME, invisible to both judged views).
     if neutralize != "pushinsteadof" and config_ctx.has_push_instead_of():
         raise _refuse_push_instead_of()
-    # 2. include/includeIf content refusal, per visible config FILE.
+    # 2. include/includeIf content refusal (RETAINED — SURVIVES the
+    #    inversion: the delivery vector for a context-divergent
+    #    rewrite).
     if neutralize != "include":
         for path in config_ctx.include_sections():
             raise _refuse_include(path)
-    # 3. helper-transport (::) refusal.
-    if "::" in target:
-        raise _Refusal("helper-transport", [
-            "!! refusing: the %s target carries a helper-transport (::) spelling" % direction,
-            "   — ext::/fd::/vendor::/… execute an arbitrary command as the push",
-            "   itself. Point PC_BACKUP_PUSH_REMOTE at a scratch bare repo (see",
-            "   harness/backups/README.md).",
-        ])
-    # 4. percent-encoded authority refusal.
-    authority = target
-    if "://" in target:
-        authority = target.split("://", 1)[1]
-    authority = authority.split("/", 1)[0]
-    if "%" in authority:
-        raise _Refusal("percent-encoding", [
-            "!! refusing: the %s target carries percent-encoding — the transport" % direction,
-            "   decodes it before connecting, so the guard cannot judge what it",
-            "   reaches. Point PC_BACKUP_PUSH_REMOTE at a scratch bare repo (see",
-            "   harness/backups/README.md).",
-        ])
-    # 5. EVERY relative target refusal.
-    if neutralize != "relative":
-        if "://" not in target and not target.startswith("/"):
+    # 3. THE ALLOWLIST TYPE CHECK (STAGE 3b — the inversion): a
+    #    URL-typed or helper-transport-typed target refuses (the
+    #    retiring families' operand shapes, subsumed by construction;
+    #    the loopback exemption retires with the raw-IP family).
+    if "://" in target or "::" in target:
+        if target.startswith("file://"):
+            _judge_file_url_prod_token(target, direction, identity)
+        raise _refuse_url_target(direction)
+    # 4. the relative refusal (RETAINED — the --test-neutralize
+    #    seam's check; the message token RELATIVE is preserved by
+    #    fiat). Neutralized, the push executes from the temporary
+    #    worktree base — the unjudged-base mechanism demo.
+    if not target.startswith("/"):
+        if neutralize != "relative":
             raise _Refusal("relative", [
                 "!! refusing: the %s target (PC_BACKUP_PUSH_REMOTE) resolves to a RELATIVE target" % direction,
                 "   (however carried — direct operand or a remote's URL) — the push",
@@ -359,59 +509,19 @@ def _judge_one(target, direction, identity, config_ctx, neutralize):
                 "   somewhere the guard never judged. Use an absolute scratch path",
                 "   (see harness/backups/README.md).",
             ])
-    # 6. host rules on the normalized form.
-    norm = _norm_url(target)
-    host = norm.split("/", 1)[0]
-    if "@" in host:
-        host = host.rsplit("@", 1)[1]
-    host = host.split(":", 1)[0]
-    while host.endswith("."):
-        host = host[:-1]
-    if not host.startswith("127.") and not re.search(r"[^0-9.]", host):
-        raise _Refusal("raw-ip-host", [
-            "!! refusing: the %s target is a raw-IP (or empty) host — test" % direction,
-            "   traffic never targets IP literals; name a scratch path instead",
-            "   (see harness/backups/README.md).",
-        ])
-    if host == "github.com" or host.endswith(".github.com"):
-        raise _Refusal("github-host", [
-            "!! refusing: env overrides mark this as a TEST run, but the %s" % direction,
-            "   target resolves to a github host — test traffic never reaches",
-            "   github (github.com, ssh.github.com or ANY subdomain: gist.,",
-            "   www., api., …), whatever the spelling. Point PC_BACKUP_PUSH_REMOTE at a",
-            "   scratch bare repo (see harness/backups/README.md).",
-        ])
-    # 7. production-PATH refusal (file:// absolute only; network URLs
-    #    carry no path to compare).
-    if target.startswith("file:///"):
-        ptgt = _strip_one_trailing_slash(target[len("file://"):])
-    elif target.startswith("file://"):
-        raise _Refusal("file-relative", [
-            "!! refusing: a file:// %s target that is not an absolute path —" % direction,
-            "   the transport resolves it relative to a base the guard never",
-            "   judged. Use a plain absolute scratch path (see",
-            "   harness/backups/README.md).",
-        ])
-    elif "://" in target:
-        ptgt = None
-    else:
-        ptgt = _strip_one_trailing_slash(target)
-    if ptgt:
-        if _under_identity(ptgt, identity):
-            raise _Refusal("prod-path", [
-                "!! refusing: env overrides mark this as a TEST run, but the %s" % direction,
-                "   target is the production checkout (or inside it / its .git) —",
-                "   test traffic never touches it. Point PC_BACKUP_PUSH_REMOTE at a",
-                "   scratch bare repo (see harness/backups/README.md).",
-            ])
-        cpt = _canonicalize(ptgt)
-        if cpt is None or _under_identity(cpt, identity):
-            raise _Refusal("prod-path-canonicalized", [
-                "!! refusing: env overrides mark this as a TEST run, but the %s" % direction,
-                "   target resolves to the production checkout (or inside it / its",
-                "   .git) — test traffic never touches it. Point PC_BACKUP_PUSH_REMOTE",
-                "   at a scratch bare repo (see harness/backups/README.md).",
-            ])
+        return
+    # 5. containment: literal + canonicalized (ancestor-canonicalized
+    #    for non-existent operands — exit criterion item 2) + the
+    #    device/inode bind-mount containment (exit criterion item 4,
+    #    decided at STAGE 3b: implemented).
+    ptgt = _strip_one_trailing_slash(target)
+    if _under_identity(ptgt, identity):
+        raise _refuse_prod_path(direction)
+    cpt = _canonicalize(ptgt)
+    if cpt is None or _under_identity(cpt, identity):
+        raise _refuse_prod_path_canonicalized(direction)
+    if _inode_alias(cpt, identity_inodes, identity_chain):
+        raise _refuse_prod_path_inode(direction)
 
 
 def _resolve_views(operand, runner):
@@ -443,16 +553,22 @@ def _resolve_views(operand, runner):
 
 def judge_target(operand, *, config_ctx=None, runner=None,
                  neutralize=None):
-    """The operand guard (the module contract's public surface).
-    Judges BOTH directions' EFFECTIVE targets against the
-    module-derived identity; returns a Verdict. Refusal messages are
-    byte-identical to the bash guard's (the parity oracle: the
-    surviving lanes' asserts stay green UNEDITED)."""
+    """The operand guard (the module contract's public surface), the
+    STAGE-3b INVERTED semantics: both directions' EFFECTIVE targets
+    must be local absolute filesystem paths, physically disjoint
+    from the production checkout (the allowlist inversion, decision
+    #20). Returns a Verdict. The RETAINED refusals' messages are
+    byte-identical to the bash guard's; the inversion's own refusal
+    carries the direction word and the RELATIVE/production-checkout
+    tokens per the message-token rule (the surviving lane asserts
+    stay green UNEDITED — the parity oracle)."""
     if config_ctx is None:
         config_ctx = ConfigCtx(runner=runner)
     if runner is None:
         runner = GitRunner()
     identity = resolve_prod_checkout()
+    identity_inodes = _identity_inode_set(identity)
+    identity_chain = _chain_components(_canonicalize(identity))
     try:
         push_view, fetch_view = _resolve_views(operand, runner)
         if not fetch_view or not push_view:
@@ -463,7 +579,8 @@ def judge_target(operand, *, config_ctx=None, runner=None,
                  "   PC_BACKUP_PUSH_REMOTE at a scratch bare repo (see",
                  "   harness/backups/README.md)."])
         for view, direction in ((push_view, "push"), (fetch_view, "fetch")):
-            _judge_one(view, direction, identity, config_ctx, neutralize)
+            _judge_one(view, direction, identity, config_ctx, neutralize,
+                       identity_inodes, identity_chain)
     except _Refusal as r:
         return Verdict(False, r.reason, r.messages)
     return Verdict(True)

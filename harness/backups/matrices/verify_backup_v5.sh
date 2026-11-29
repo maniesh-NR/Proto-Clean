@@ -108,14 +108,22 @@ else
   ok "E2 no token anywhere on the pushed branch"
 fi
 
-echo "=== E3: GIT_TRACE2 family — no credential in output ==="
+echo "=== E3: GIT_TRACE2 family — no credential in output (3b: URL operand refuses up-front) ==="
+# S8 STAGE 3b (the loopback-observability QUARTET conversion): the URL
+# operand now REFUSES up-front (the allowlist inversion — the loopback
+# exemption retired with the raw-IP family it was carved from); the
+# no-leak assertions re-target the REFUSAL surface (redaction-covered
+# — E35 + the refusal-redaction lanes). The failed-push RESILIENCE
+# aspect ("the run survives a failed push") re-homes to the v5-E8
+# hook-rejection class (L180-189; the per-lane mapping is recorded at
+# plan STAGE 4).
 d3="$(new_lane e3)"
 d="$d3"
 OUT="$(run_bk "$d" "https://u:${FAKE}@127.0.0.1:1/x.git" "e3 trace2" \
         GIT_TRACE2=1 GIT_TRACE2_EVENT=1 GIT_TRACE2_PERF=1 2>&1)"; RC=$?
-if printf '%s' "$OUT" | grep -q "$FAKE"; then bad "E3 fake credential leaked under GIT_TRACE2 (rc=$RC)"; else ok "E3 no credential in output under GIT_TRACE2=1"; fi
-if printf '%s' "$OUT" | grep -q '://u:'; then bad "E3 userinfo URL fragment leaked"; else ok "E3 no userinfo fragment"; fi
-if [ "$RC" = 0 ]; then ok "E3 run itself completed rc 0 (push kept locally)"; else bad "E3 unexpected rc=$RC"; fi
+if printf '%s' "$OUT" | grep -q "$FAKE"; then bad "E3 fake credential leaked under GIT_TRACE2 (rc=$RC)"; else ok "E3 no credential in output under GIT_TRACE2=1 (refusal surface)"; fi
+if printf '%s' "$OUT" | grep -q '://u:'; then bad "E3 userinfo URL fragment leaked"; else ok "E3 no userinfo fragment on the refusal surface"; fi
+if [ "$RC" = 6 ]; then ok "E3 the URL operand refuses exit 6 (the inversion; no push executes)"; else bad "E3 unexpected rc=$RC"; fi
 
 echo "=== E4: canary self-test sabotage regression ==="
 # (lane fixed at G1-iter5: the v5-era lanes ran with PC_BACKUP_REPO=$ROOT

@@ -1489,8 +1489,14 @@ def test_backup_script_mainpush_redaction_and_trace_hygiene(tmp_path):
 
     fake = "gh" + "p_" + "f" * 36
     url = f"http://user:{fake}@127.0.0.1:{srv.server_port}/x.git"
-    # the exact hostile ambient env the Red Team used, plus the env
-    # config injection that could re-enable http.verbose
+    # S8 STAGE 3b (the loopback-observability QUARTET conversion):
+    # machine-r2's guard-facing aspect becomes a REFUSAL-EXPECTATION
+    # lane — the URL operand now refuses UP-FRONT (the allowlist
+    # inversion; the loopback exemption retired with the raw-IP
+    # family it was carved from), no push executes, and the no-leak
+    # assertions re-target the refusal surface. The push-failure
+    # redaction label's witness re-homes to the v6-E11b hook-rejection
+    # lane and its pytest twin (tests/test_backup_core.py).
     r2 = run_backup("leak probe", push_remote=url,
                     GIT_CURL_VERBOSE="1", GIT_TRACE2="1", GIT_TRACE="1",
                     GIT_CONFIG_COUNT="1", GIT_CONFIG_KEY_0="http.verbose",
@@ -1500,14 +1506,14 @@ def test_backup_script_mainpush_redaction_and_trace_hygiene(tmp_path):
         srv.shutdown()
     except Exception:
         pass
-    assert fake not in out, "the raw credential leaked through a push path"
+    assert r2.returncode == 6, (r2.returncode, out)
+    assert fake not in out, "the raw credential leaked through a refusal path"
     assert "Issue another request" not in out, (
         "GIT_CURL_VERBOSE output was not neutralized")
     assert "Server auth using Basic" not in out, (
         "curl verbose output was not neutralized")
-    assert "credentials redacted" in out, (
-        "the guarded main push must label its redacted stderr")
-    assert r2.returncode == 0, (r2.returncode, out)
+    assert "local absolute filesystem paths" in out, (
+        "the inversion's refusal must name the allowlist criterion")
 
     # G1-iter5 Architect major #2 (the mutation-covering scrub
     # signal): the marker asserts above are calibrated to this git's
@@ -1543,8 +1549,12 @@ def test_backup_script_index_rescan_positions():
     src = (ROOT / "scripts" / "sandbox_backup.sh").read_text(encoding="utf-8")
     lines = src.splitlines()
     # normal path: add → index scan → commit
+    # (S8 STAGE 3b: the script's git invocations re-route through the
+    #  _git wrapper — the structural pins match the wrapped spelling;
+    #  "git grep --cached" is a SUBSTRING match and still matches
+    #  "_git grep --cached")
     a = next(i for i, l in enumerate(lines)
-             if l.strip() == "git add -f harness/sandbox harness/backups")
+             if l.strip() == "_git add -f harness/sandbox harness/backups")
     c = next(i for i, l in enumerate(lines)
              if "[sandbox-backup] $MSG" in l and i > a)
     assert any("git grep --cached" in l for l in lines[a + 1:c]), (
@@ -1552,9 +1562,9 @@ def test_backup_script_index_rescan_positions():
         "git add and the checkpoint commit")
     # divergence path: manifest add → index scan → merge commit
     a2 = next(i for i, l in enumerate(lines)
-              if l.strip() == "git add harness/backups/manifest.json")
+              if l.strip() == "_git add harness/backups/manifest.json")
     c2 = next(i for i, l in enumerate(lines)
-              if l.strip() == "git commit --no-edit -q" and i > a2)
+              if l.strip() == "_git commit --no-edit -q" and i > a2)
     assert any("git grep --cached" in l for l in lines[a2 + 1:c2]), (
         "the index re-scan must also sit between the merged manifest "
         "add and the merge commit")

@@ -1,4 +1,4 @@
-"""The backup_core module battery — S8 STAGE 3a.
+"""The backup_core module battery — S8 STAGE 3a, extended at 3b.
 
 Per the s8-execution-plan coverage table, the After-3a integrity
 suite is: the 16 existing integrity tests (unchanged —
@@ -10,6 +10,24 @@ re-homes' pytest twins (FOUR of the five — E20/E25/E29/E31-class;
 E34's twin lands at STAGE 3c with merge_union), and the ledgered
 3a item-(6) root-scope-protection integrity lane.
 
+S8 STAGE 3b adds (the ledgered 3b edit list (b)-(e) + exit-criterion
+items 4/6/7): the scrub/redaction PATTERN-PARITY lanes (the bash env-
+scrub case-list and the push helpers' sed rules extracted from the
+LIVE sources at test time and compared against sanitize_env/redact —
+a regression in EITHER copy fails the suite), the _git-wrapper
+sabotage lane (the transport-allowlist backstop proved load-bearing:
+the real entrypoint aborts a rewritten push with "transport ... not
+allowed"; the sabotaged copy — the wrapper's flags stripped, the
+depth-mirrored probe pattern — attempts the connection instead), the
+device/inode bind-mount containment lanes (exit-criterion item 4,
+DECIDED at 3b: implemented — an unshare-bind alias of a synthetic
+identity refuses; skipped loudly where unshare is unavailable), the
+E11b failure-lane pytest twin (the runtime fake-token hook-rejection
+witness: the "credentials redacted" label prints and the sentinel is
+absent), and the module units CONVERTED to the inverted semantics
+(URL operands refuse as url-target; the loopback exemption retired;
+_relative unchanged; _norm_url deleted with the host rules).
+
 The neutralization twins drive the module's --test-neutralize hook
 END-TO-END through the real bash entrypoint (the module contract's
 delivery path: PC_TEST_NEUTRALIZE -> the flag, TEST-mode-only) —
@@ -20,6 +38,8 @@ with no source string-patching.
 import importlib.util
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -87,37 +107,73 @@ def test_redact_userinfo_and_token_shapes():
     assert fake not in out and "secretpw" not in out and "[REDACTED]" in out
 
 
-def test_normalize_url_host_matrix():
-    """The normalizer port, pinned against the spellings the machine
-    guard battery judges: every variant must normalize to a github
-    (or refused-class) host — the host-suffix rule then refuses it."""
-    hosts = {
-        "https://GITHUB.com/x.git": "github.com",
-        "https://github.com:443/x.git": "github.com",
-        "https://github.com//x": "github.com",
-        "https://github.com./x.git": "github.com",
-        "https://gist.github.com../x.git": "gist.github.com",
-        "https://@github.com/x.git": "github.com",
-        "https://github.com:/x.git": "github.com",
-        "https:///github.com/x.git": "github.com",
-        "https:////github.com/x.git": "github.com",
-        "https://%67ithub.com/x.git": "%67ithub.com",  # % -> its own refusal
-        "ssh://user@evil.com@github.com/x": "github.com",
-        "user@evil.com@github.com:x.git": "github.com",
-        "git@github.com:/x.git": "github.com",
-        "git@github.com:22:x.git": "github.com",
-        "https://140.82.121.4/x.git": "140.82.121.4",  # raw-IP refusal
-        "https://127.0.0.1:9/x.git": "127.0.0.1",      # loopback exempt
-    }
-    for spelling, host in hosts.items():
-        norm = backup_core._norm_url(spelling)
-        got = norm.split("/", 1)[0]
-        if "@" in got:
-            got = got.rsplit("@", 1)[1]
-        got = got.split(":", 1)[0]
-        while got.endswith("."):
-            got = got[:-1]
-        assert got == host, (spelling, got, host)
+def test_redact_parity_bash_sed_matches_redact():
+    """PATTERN-PARITY (3b edit (d), the evaluation's (iii) extension —
+    RT-M1): the push helpers' sed redaction rules extracted from the
+    LIVE script text must equal redact()'s rules — a regression in
+    EITHER copy (the G1-iter4-i2 executed-leak class) fails the
+    suite. Both helpers' sed programs are extracted; the three
+    redaction rules (URL-position userinfo, token shapes,
+    whitespace-position userinfo) are behavior-compared against
+    redact() on a corpus; the trailing indent-only rule is
+    structural, not redaction."""
+    text = SCRIPT.read_text(encoding="utf-8")
+    # the two helpers' sed programs — both must exist and be identical
+    sed_lines = [ln.strip() for ln in text.split("\n")
+                 if "sed -E " in ln and "ghp_" in ln]
+    assert len(sed_lines) == 2, (
+        "the push helpers' sed redaction must exist in BOTH copies "
+        "(main and branch) — found %d" % len(sed_lines))
+    assert sed_lines[0] == sed_lines[1], (
+        "the two helpers' sed programs drifted apart — they must stay "
+        "in sync (the both-copies rule)")
+    prog_match = re.search(r"sed -E '([^']*)'", sed_lines[0])
+    assert prog_match, sed_lines[0]
+    prog = prog_match.group(1)
+    # extract the s/.../.../g rules (ERE, single-quoted program)
+    rules = re.findall(r"s(?P<del>[^a-zA-Z0-9\s])((?:(?!(?P=del)).)+)(?P=del)"
+                       r"((?:(?!(?P=del)).)+)(?P=del)(?P<flags>[gi]*)",
+                       prog)
+    # the program's shape: 4 rules (3 redaction + the indent rule)
+    assert len(rules) == 4, (prog, rules)
+    redaction_rules = [(pat, repl) for _del, pat, repl, _fl in rules
+                       if "REDACTED" in repl
+                       or (repl == "\\1" and "://" in pat)]
+    # behavioral corpus: userinfo URL, token shapes, scp echo, plain
+    fake = "gh" + "p_" + "b" * 36
+
+    def sed_apply(sample):
+        out = sample
+        for pat, repl in redaction_rules:
+            py = sed_class_to_python(pat)
+            out = re.sub(py, python_repl(repl), out)
+        return out
+
+    corpus = [
+        "remote: HTTP 401 on https://u:secretpw@127.0.0.1/x.git",
+        "error %s denied" % fake,
+        "and git@h:pw@evil:x too",
+        "fatal: nothing credential-shaped here",
+        "https://user:pass@host/x.git",
+        "gho_" + "c" * 36 + " and github_pat_" + "d" * 40,
+    ]
+    for sample in corpus:
+        got = sed_apply(sample)
+        want = backup_core.redact(sample)
+        assert got == want, (sample, got, want)
+
+
+def sed_class_to_python(ere):
+    """Translate the sed -E bracket classes the rules use to Python
+    re syntax: [:space:] inside a bracket expression -> \\s."""
+    return ere.replace("[:space:]", r"\s")
+
+
+def python_repl(repl):
+    """sed and Python re share the \\1 replacement semantics — the
+    extracted replacement passes through UNCHANGED (escaping would
+    turn the group reference into a literal)."""
+    return repl
 
 
 class _StubConfig:
@@ -169,58 +225,94 @@ def _judge_with_views(operand, views):
         backup_core._resolve_views = real_resolve
 
 
-def test_judge_target_refuses_github_family_synthetic():
-    """The github-family spellings judge refuse (the URL forms reach
-    the host-suffix rule; the message carries the direction label —
-    the E32/L1151 'fetch' and L1187 'push' tokens ride this surface),
-    with the views stubbed — no git needed."""
+def test_judge_target_refuses_urls_synthetic():
+    """THE INVERSION (3b): every URL-typed spelling refuses as
+    url-target — the operand-shape families are subsumed (no host
+    spellings, no suffix matching, no URL forms; the loopback
+    exemption retired). The message carries the direction word — the
+    E32/L1153-'fetch' and L1189-'push' tokens ride this surface —
+    with the views stubbed, no git needed."""
     for spelling in ("https://github.com/o/r.git",
                      "https://gist.github.com/x.git",
                      "https://www.github.com/o/r.git",
-                     "ssh://user@evil.com@github.com/r"):
+                     "ssh://user@evil.com@github.com/r",
+                     "ext::git-receive-pack /tmp/nowhere.git",
+                     "https://140.82.121.4/r.git",
+                     "https://127.0.0.1:9/x.git",
+                     "https://%67ithub.com/r.git",
+                     "file:///tmp/some-scratch.git"):
         v = _judge_with_views(spelling, {spelling: (spelling, spelling)})
         assert not v.allowed, spelling
+        assert v.reason == "url-target", (spelling, v.reason)
         joined = "\n".join(v.messages)
-        assert "github host" in joined
         # the PUSH direction is judged first — its label rides the
-        # refusal (the insteadOf push-view probe's 'push' token;
-        # the line wraps exactly as the bash message did)
-        assert "but the push\n   target resolves to a github host" in joined
+        # refusal (the message-token rule)
+        assert "the push target (PC_BACKUP_PUSH_REMOTE) is a URL" in joined, (
+            spelling, joined)
+        # the refusal never echoes the operand (it may embed a
+        # credential)
+        assert spelling not in joined
+    # the FETCH-view direction label (the E32/L1153-'fetch' token):
+    # a remote whose FETCH url is a URL and push view is a clean
+    # local path refuses on the FETCH view
+    v = _judge_with_views(
+        "ghdiv",
+        {"ghdiv": ("/tmp/clean-scratch-bare.git",
+                   "https://github.com/maniesh-NR/Proto-Clean.git")})
+    assert not v.allowed and v.reason == "url-target"
+    assert "the fetch target (PC_BACKUP_PUSH_REMOTE) is a URL" in (
+        "\n".join(v.messages))
 
 
-def test_judge_target_refuses_transport_percent_relative_ip():
-    for spelling, reason in (
-            ("ext::git-receive-pack /tmp/nowhere.git", "helper-transport"),
-            ("fd::17,/tmp/nowhere.git", "helper-transport"),
-            ("https://%67ithub.com/r.git", "percent-encoding"),
-            ("../bare.git", "relative"),
-            ("./bare.git", "relative"),
-            ("harness/../../nope.git", "relative"),
-            # scp-syntax DIRECT operands carry no scheme and no leading
-            # slash — the every-relative refusal catches them first
-            # (the remote-carried forms reach the host rules; the
-            # machine battery pins both)
-            ("git@github.com:22:o/r.git", "relative"),
-            ("https://140.82.121.4/r.git", "raw-ip-host")):
+def test_judge_target_file_url_prod_token_preserved():
+    """The message-token rule for prod-under-file:// spellings (3b
+    edit (c), exit-criterion item 6): the v7-E15 and machine-L962
+    push-target lanes + the L1364 REPO lane assert 'production
+    checkout' UNEDITED — a file:// spelling whose path-part is (or
+    resolves into) the production checkout keeps the
+    production-checkout message; any other file:// spelling is the
+    plain URL refusal."""
+    prod = backup_core.resolve_prod_checkout()
+    for spelling in ("file://" + prod, "file://" + prod + "/.git"):
         v = _judge_with_views(spelling, {spelling: (spelling, spelling)})
-        assert not v.allowed and v.reason == reason, (spelling, v.reason)
+        assert not v.allowed, spelling
+        assert v.reason in ("prod-path", "prod-path-canonicalized"), (
+            spelling, v.reason)
+        assert "production checkout" in "\n".join(v.messages)
+    scratch = "file:///tmp/pc-3b-scratch-nope-%d.git" % os.getpid()
+    v2 = _judge_with_views(scratch, {scratch: (scratch, scratch)})
+    assert not v2.allowed and v2.reason == "url-target"
 
 
-def test_judge_target_allows_loopback_and_scratch_synthetic():
-    """Loopback is exempt from the raw-IP refusal (the redaction
-    lanes' local http sink) and a synthetic absolute scratch path
-    judges allow (it canonicalizes to itself, disjoint from the
-    identity). Per the plan's platform section the Windows-runnable
-    judge_target lanes use SYNTHETIC POSIX-STYLE paths — the guard
-    semantics are POSIX-shaped (the bash entrypoint is POSIX-only),
-    so the scratch spelling is "/tmp/…", never the platform's
-    native temp dir (a Windows "C:\\…" path has no leading slash
-    and the every-relative refusal — correctly — fires on it)."""
+def test_judge_target_refuses_relative_shapes_synthetic():
+    """The relative refusal RETAINS its 3a semantics (the neutralizable
+    seam — the E20/E29-class demos ride it; the message token
+    RELATIVE preserved by fiat). The scp/direct spellings classify as
+    relative (no scheme, no leading slash); the retiring helper-
+    transport/percent shapes classify as URL (the type check) — the
+    reason ids for those families retired with them."""
+    for spelling in ("../bare.git", "./bare.git",
+                     "harness/../../nope.git",
+                     "git@github.com:22:o/r.git"):
+        v = _judge_with_views(spelling, {spelling: (spelling, spelling)})
+        assert not v.allowed and v.reason == "relative", (
+            spelling, v.reason)
+        assert "RELATIVE" in "\n".join(v.messages)
+
+
+def test_judge_target_allows_scratch_refuses_loopback_synthetic():
+    """THE INVERSION (3b): a synthetic absolute scratch path judges
+    allow (it canonicalizes to itself, disjoint from the identity);
+    the loopback URL REFUSES — the exemption retired with the raw-IP
+    family it was carved from (the machine-r2/v5-E3/v9-E28 quartet
+    lanes convert on this). Per the plan's platform section the
+    Windows-runnable judge_target lanes use SYNTHETIC POSIX-STYLE
+    paths — "/tmp/…", never the platform's native temp dir."""
     v = _judge_with_views("https://127.0.0.1:9/x.git",
                           {"https://127.0.0.1:9/x.git":
                            ("https://127.0.0.1:9/x.git",
                             "https://127.0.0.1:9/x.git")})
-    assert v.allowed, v.messages
+    assert not v.allowed and v.reason == "url-target", v.messages
     scratch = "/tmp/pc-3a-nonexistent-%d" % os.getpid()
     v2 = _judge_with_views(scratch, {scratch: (scratch, scratch)})
     assert v2.allowed, v2.messages
@@ -669,3 +761,257 @@ def test_guard_delegation_keeps_the_clean_lane_green(tmp_path):
                              "--porcelain"], capture_output=True,
                             text=True, check=True).stdout
     assert status.strip() == "", "the delegation dirtied the checkout"
+
+
+# ------------------------------------------------- 3b: pattern parity
+
+def test_scrub_parity_bash_loop_matches_sanitize_env():
+    """PATTERN-PARITY (3b edit (d), the evaluation's (iii) extension —
+    RT-M1): the bash env-scrub loop's case-list extracted from the
+    LIVE script must agree with sanitize_env's drop predicate on a
+    comprehensive name corpus — a regression in EITHER copy (the
+    G1-iter4-i2 executed-leak class) fails the suite. The bash side
+    is a child process's own env (it stays in bash); the module side
+    is the pinned pure function; the parity lane keeps them honest
+    for as long as both exist."""
+    text = SCRIPT.read_text(encoding="utf-8")
+    m = re.search(r"case \"\$_tv\" in\n\s*(GIT_TRACE\*[^)]*?)\)\s*\n",
+                  text)
+    assert m, "the env-scrub case-pattern block not found in the live script"
+    bash_patterns = [p.strip() for p in m.group(1).split("|")]
+
+    def bash_scrubbed(name):
+        for p in bash_patterns:
+            if p.endswith("*"):
+                if name.startswith(p[:-1]):
+                    return True
+            elif name == p:
+                return True
+        return False
+
+    corpus = list(bash_patterns)
+    corpus += [p[:-1] + "2_EVENT" for p in bash_patterns if p.endswith("*")]
+    corpus += ["GIT_TRACE", "GIT_TRACE1", "GIT_TRACE2_EVENT",
+               "GIT_TRACE2_PERF", "GIT_CURL_VERBOSE", "GIT_CONFIG_KEY_0",
+               "GIT_CONFIG_VALUE_0", "GIT_CONFIG_COUNT",
+               "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_GLOBAL",
+               "GIT_CONFIG_SYSTEM", "GIT_DIR", "GIT_WORK_TREE",
+               "GIT_COMMON_DIR", "GIT_INDEX_FILE",
+               "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+               "GIT_CEILING_DIRECTORIES",
+               # negatives: near-miss names BOTH sides must keep
+               "GIT_CONFIG", "GIT_PREFIX", "GIT_TRACEFOO", "GIT_FOO",
+               "GITCONFIG", "GIT_WORKTREE", "PC_BACKUP_PUSH_REMOTE",
+               "PATH", "HOME"]
+    for name in corpus:
+        got = bash_scrubbed(name)
+        want = name in backup_core._ENV_EXACT or any(
+            name.startswith(p) for p in backup_core._ENV_PREFIXES)
+        assert got == want, (name, got, want)
+
+
+# ------------------------------------------- 3b: the _git wrapper backstop
+
+@POSIX
+def test_git_wrapper_transport_backstop_load_bearing(tmp_path):
+    """Exit-criterion item 7 (the transport-allowlist backstop,
+    BASH-SIDE at 3b): with a pushInsteadOf rewrite planted and the
+    config-level refusal neutralized (PC_TEST_NEUTRALIZE=pushinsteadof
+    — the hook's purpose), the clean local operand's push is REWRITTEN
+    at push time to a network URL — and the _git wrapper's transport
+    flags abort it with "transport 'http' not allowed" BEFORE any
+    connection (no egress, the bare untouched). The SABOTAGE arm
+    (the depth-mirrored probe pattern: a copy of the script + module
+    at $lane/probe/scripts with the wrapper's flag injection stripped
+    — the identity derives to probe/, disjoint from the operands)
+    shows the flags LOAD-BEARING: without them the push attempts the
+    connection (a connection-level failure, never the
+    transport-refusal message). Zero production contact on both arms.
+    """
+    repo, bare, home = _mk_lane(tmp_path, name="wrap")
+    rewrite_url = "http://127.0.0.1:9/x.git"
+    subprocess.run(["git", "-C", str(repo), "config",
+                    "url." + rewrite_url + ".pushInsteadOf", str(bare)],
+                   check=True)
+    try:
+        env = {"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
+               "PC_BACKUP_PUSH_REMOTE": str(bare),
+               "PC_TEST_NEUTRALIZE": "pushinsteadof",
+               "HOME": str(tmp_path / "home-env"),
+               "PATH": os.environ["PATH"]}
+        # control FIRST: the neutralization notice, then the rewritten
+        # push refused by the transport gate
+        r = subprocess.run(["bash", str(SCRIPT), "wrapper backstop"],
+                           cwd=str(repo), env=dict(env),
+                           capture_output=True, text=True, timeout=240)
+        out = r.stdout + r.stderr
+        assert "NEUTRALIZED CHECK: pushinsteadof" in out, out
+        assert "transport 'http' not allowed" in out, (
+            "the wrapper's flags must abort the rewritten push before "
+            "any connection: " + out[-800:])
+        got = subprocess.run(["git", "--git-dir", str(bare),
+                              "rev-parse", "--verify", "sandbox/backups"],
+                             capture_output=True)
+        assert got.returncode != 0, "the rewritten push delivered a branch"
+        # SABOTAGE arm: the probe copy WITHOUT the flag injection
+        probe = tmp_path / "probe" / "scripts"
+        probe.mkdir(parents=True)
+        src = SCRIPT.read_text(encoding="utf-8")
+        wrapper_body = (
+            "    git -c protocol.allow=never -c protocol.file.allow=always \\\n"
+            "        -c protocol.http.allow=never -c protocol.https.allow=never \\\n"
+            "        -c protocol.git.allow=never -c protocol.ssh.allow=never \\\n"
+            "        -c protocol.ftp.allow=never -c protocol.ftps.allow=never \\\n"
+            "        -c protocol.ext.allow=never \"$@\"\n")
+        assert wrapper_body in src, (
+            "the wrapper's flag injection moved — update the sabotage "
+            "patch to the current spelling (the mutated surface must be "
+            "exactly the transport allowlist)")
+        sabotaged = src.replace(wrapper_body, "    git \"$@\"\n", 1)
+        (probe / "sandbox_backup.sh").write_text(sabotaged,
+                                                 encoding="utf-8")
+        (probe / "backup_core.py").write_text(
+            MODULE.read_text(encoding="utf-8"), encoding="utf-8")
+        r2 = subprocess.run(["bash", str(probe / "sandbox_backup.sh"),
+                             "wrapper sabotaged"],
+                            cwd=str(repo), env=dict(env),
+                            capture_output=True, text=True, timeout=240)
+        out2 = r2.stdout + r2.stderr
+        assert "transport 'http' not allowed" not in out2, (
+            "without the flags the refusal is gone — the flags were NOT "
+            "the blocker (the sabotage must change the observable): "
+            + out2[-800:])
+        got2 = subprocess.run(["git", "--git-dir", str(bare),
+                               "rev-parse", "--verify", "sandbox/backups"],
+                              capture_output=True)
+        assert got2.returncode != 0, (
+            "without the flags the push must STILL fail (dead port — "
+            "no silent delivery)")
+    finally:
+        subprocess.run(["git", "-C", str(repo), "config", "--unset",
+                        "url." + rewrite_url + ".pushInsteadOf"],
+                       capture_output=True)
+
+
+# --------------------------------------- 3b: device/inode containment
+
+def _unshare_bind_available():
+    """Whether the mount-namespace alias demonstration is runnable
+    here (unshare -rm + mount --bind). Skipped lanes are LOUD, never
+    silent (the E30 pattern)."""
+    if os.name != "posix":
+        return False
+    import tempfile
+    probe = None
+    try:
+        probe = tempfile.mkdtemp(prefix="pc-unshare-probe-")
+        r = subprocess.run(
+            ["unshare", "-rm", "sh", "-c",
+             "mount --bind %s %s && stat -c %%i %s"
+             % (probe, probe, probe)],
+            capture_output=True, text=True, timeout=30)
+        return r.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+    finally:
+        if probe:
+            shutil.rmtree(probe, ignore_errors=True)
+
+
+_NEEDS_UNSHARE = pytest.mark.skipif(
+    not _unshare_bind_available(),
+    reason="unshare -rm mount --bind unavailable here — the "
+           "mount-namespace alias demonstration is skipped LOUDLY "
+           "(counted), never silently")
+
+
+@POSIX
+@_NEEDS_UNSHARE
+def test_inode_containment_catches_bind_alias(tmp_path):
+    """Exit criterion item 4 — DECIDED at S8 STAGE 3b: device/inode
+    containment is IMPLEMENTED (not residual-listed). The mechanics,
+    pinned here: an unprivileged bind-mount alias of the (SYNTHETIC)
+    identity is invisible to realpath, but the alias's directories
+    carry the aliased inodes — the operand's canonical ancestor chain,
+    compared from its divergence from the identity's chain against the
+    identity's directory-inode set, REFUSES; a plain scratch sibling
+    (sharing only ancestors) stays legal. The judge runs INSIDE the
+    private mount namespace (the bind dies with it) — the identity is
+    the synthetic tree, zero production contact."""
+    import shlex
+    import tempfile
+    ident = tmp_path / "ident"
+    (ident / "sub").mkdir(parents=True)
+    alias = tmp_path / "alias"
+    alias.mkdir()
+    plain = tmp_path / "plain"
+    plain.mkdir()
+    snippet = (
+        "import sys\n"
+        "sys.path.insert(0, %r)\n"
+        "import backup_core as b\n"
+        "ident = %r\n"
+        "inodes = b._identity_inode_set(ident)\n"
+        "chain = b._chain_components(b._canonicalize(ident))\n"
+        "def judge(op):\n"
+        "    cpt = b._canonicalize(op)\n"
+        "    if cpt is None or b._under_identity(cpt, ident):\n"
+        "        return 'REFUSE'\n"
+        "    return 'REFUSE' if b._inode_alias(cpt, inodes, chain) "
+        "else 'ALLOW'\n"
+        "print('alias:', judge(%r + '/sub/deeper'))\n"
+        "print('alias-root:', judge(%r))\n"
+        "print('plain:', judge(%r + '/nope.git'))\n"
+    ) % (str(ROOT / "scripts"), str(ident), str(alias), str(alias),
+         str(plain))
+    r = subprocess.run(
+        ["unshare", "-rm", "sh", "-c",
+         "mount --bind %s %s && python3 -c %s"
+         % (shlex.quote(str(ident)), shlex.quote(str(alias)),
+            shlex.quote(snippet))],
+        capture_output=True, text=True, timeout=60)
+    out = r.stdout
+    assert "alias: REFUSE" in out, (out, r.stderr)
+    assert "alias-root: REFUSE" in out, (out, r.stderr)
+    assert "plain: ALLOW" in out, (out, r.stderr)
+
+
+# ---------------------------------- 3b: the E11b failure-lane twin
+
+@POSIX
+def test_e11_failure_redaction_label_witness(tmp_path):
+    """The v6-E11b hook-rejection lane's pytest twin (the 3b quartet
+    conversion): a push to an EXISTING-but-REJECTING local target —
+    the v5-E8 hook-rejection shape whose pre-receive hook echoes a
+    runtime-assembled fake token matching the push helpers' sed
+    redaction pattern (never a stored token-shaped literal — the
+    secret scan would rightly refuse). The failing stderr EMBEDS
+    redactable material: the 'credentials redacted' label prints AND
+    the fake sentinel is ABSENT from the captured output — a
+    misrouted or skipped sed fails the lane (RT-i4-M1). The machine
+    suite's r2 redaction witness re-homes here at the conversion."""
+    repo, bare, home = _mk_lane(tmp_path, name="e11twin")
+    fake = "gh" + "p_" + "e" * 36
+    hook = bare / "hooks" / "pre-receive"
+    hook.parent.mkdir(exist_ok=True)
+    hook.write_text(
+        "#!/bin/sh\n"
+        "echo \"push rejected: witness token %s (the rejection embeds "
+        "redactable material)\" >&2\n"
+        "exit 1\n" % fake,
+        encoding="utf-8")
+    hook.chmod(0o755)
+    r = subprocess.run(
+        ["bash", str(SCRIPT), "e11 twin failure redaction"],
+        cwd=str(repo),
+        env={"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
+             "PC_BACKUP_PUSH_REMOTE": str(bare),
+             "HOME": str(tmp_path / "home-env"),
+             "PATH": os.environ["PATH"]},
+        capture_output=True, text=True, timeout=240)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "credentials redacted" in out, (
+        "the guarded push failure must label its redacted stderr: "
+        + out[-800:])
+    assert fake not in out, "the sentinel token leaked unredacted"

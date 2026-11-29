@@ -74,7 +74,43 @@ lane is the ledgered integrity-lane +1, not a matrix lane). CI on
 the 3a line: expected 756 × 4 POSIX legs / 614 passed + 142
 skipped windows (9 pure/CLI-runnable of the 19; 10 POSIX-marked
 end-to-end lanes) — API confirmation recorded in the state file
-as it lands. NEXT: STAGE 3b.**
+as it lands.
+
+**LANDED — S8 STAGE 3b, THE INVERSION + LANE CONVERSION
+(2026-11-30, decision #24 execution; own commit per the plan):**
+the ledgered 3b edit list (a)-(e) COMPLETE: (a) the loopback-
+observability QUARTET converted — v5 E3 + v9 E28 + machine-r2
+re-target the refusal surface in place (the v5-E8 resilience
+mapping recorded for the STAGE-4 audit), v6 E11 re-homed as TWO
+local lanes BOTH inside v6 (E11a hostile-trace success, E11b
+hook-rejection failure with the runtime fake-token witness);
+(b) the message-token rule holds — every listed assert (tests
+L989/L1153/L1189, v8 E20, v9 E29, v10 E32) stayed green UNEDITED;
+(c) the file:// behavior change (exit-criterion item 6) — the REPO
+strip is gone, a file:// REPO spelling refuses, prod-under-file://
+keeps the `production checkout` message (v7 E15 + machine-L962
+asserted it UNEDITED); (d) the scrub/redaction PATTERN-PARITY lanes
++ unit pins (the live bash case-list and BOTH helpers' sed programs
+extracted at test time and compared against sanitize_env/redact);
+(e) the `_git` wrapper (exit-criterion item 7) — every TEST-mode
+git invocation wrapped with protocol.allow=never + the explicit
+per-protocol lines + protocol.file.allow=always, pinned
+load-bearing by the sabotage lane (the flag-stripped depth-mirrored
+probe copy attempts the connection). EXIT-CRITERION ITEM 4 DECIDED:
+device/inode-identity containment IMPLEMENTED (not residual-listed)
+— the mechanics pinned in the module and the synthetic-identity
+namespace lane (loud skip where unavailable); recorded in the
+evaluation + README. RETIRED with the inversion: `_norm_url` and
+the host rules (the module units converted to the inverted
+semantics; the module battery 19 → 24 tests: the two parity lanes,
+the wrapper-sabotage lane, the device/inode lane, the E11b twin,
+the file-token unit — net +5). ACTUAL numbers at the stage
+boundary: suite **752 passed + 9 skipped** (728 + 24; 108.15 s),
+integrity 16, matrices v5–v10 = 20/**23**/25/19/26/9 = **122
+checks 0 failed** (v6 22 → 23 per the E11 two-lane re-homing; the
+quartet's other three lanes converted in place — no count change).
+CI expected ~761 × 4 POSIX legs — API confirmation recorded in the
+state file as it lands. NEXT: STAGE 3c.**
 
 **AMENDED at S8-PG1-iter4 ITERATION 1 (2026-11-29, record
 `memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md` — RT BLOCK +
@@ -682,7 +718,7 @@ item (e) always has a stable expected number)
 | Surface | Today | After 3a (expected) | After 3b (expected) | After 3c/4/5 |
 |---|---|---|---|---|
 | Matrix checks (bash) | v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9 = 121 | 121 total preserved; the five re-homed demo lanes (v8 E20, v9 E25/E29, v10 E31/E34) re-point at module seams, still 121 | **122** total: quartet lanes re-shaped in place (E3/E28/r2 → refusal expectations); E11 → the two-lane re-homing, BOTH lanes INSIDE v6 — v6 = 22−1+2 = **23 checks** (lane map: −1 old E11, +1 success lane, +1 hook-rejection failure lane) — CORRECTED at S8-PG1-iter3, RT-M1/Arch-M1/Steward-M1: all three roles derived 122 and the prior "121 preserved / (22, re-shaped)" cell was off by one and underivable; message-token rule keeps L989/L1151/L1187 + the matrix twins green unedited | unchanged **122** through the STAGE-6 gate; retirement BY that gate's finding (or later), with the per-lane table as the count map |
-| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + scrub/redaction unit pins + pattern-parity lanes + the `_git`-wrapper sabotage lane (count recorded at the 3b commit) | 3c: +1 — v10 E34's pytest twin lands with the 3c commit per the After-3a cell's staging (count recorded at the 3c commit; the heredoc cutover itself is behavior-preserving); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
+| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | 3c: +1 — v10 E34's pytest twin lands with the 3c commit per the After-3a cell's staging (count recorded at the 3c commit; the heredoc cutover itself is behavior-preserving); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
 | The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a |
 
 Every stage commit records its ACTUAL numbers beside these expected

@@ -127,7 +127,14 @@ done < <(env)
 # linked worktrees).
 
 REPO="${PC_BACKUP_REPO:-/home/z/my-project/cleanroom}"
-REPO="${REPO#file://}"          # accept file:// URLs (G1-iter3 major #1)
+# S8 STAGE 3b — exit-criterion item 6: the file:// strip is GONE (it
+# accepted file:// URLs since G1-iter3 major #1). A file:// REPO
+# spelling now REFUSES in TEST mode (a TEST run addresses ONLY local
+# absolute filesystem paths); a prod-under-file:// spelling keeps the
+# production-checkout message (the message-token rule — the surviving
+# lane asserts it UNEDITED). See the TEST-mode REPO check block below.
+# In PROD mode PC_BACKUP_REPO is never set — the default is the
+# literal checkout path.
 SANDBOX_HOME="${PC_SANDBOX_HOME:-/home/z/my-project}"
 PUSH_URL="${PC_BACKUP_PUSH_REMOTE:-origin}"
 BRANCH="sandbox/backups"
@@ -213,6 +220,39 @@ if [ -n "${PC_TEST_NEUTRALIZE:-}" ]; then
   fi
 fi
 
+# -- the _git wrapper (S8 STAGE 3b — exit-criterion item 7, the
+#    transport-allowlist backstop, BASH-SIDE per the cap-closure
+#    re-scope): EVERY git invocation this script spawns in TEST mode
+#    is re-routed through _git, which prefixes the non-file transports
+#    DENIED. protocol.allow=never is git's DEFAULT for every protocol
+#    not explicitly configured (http, https, git, ssh, ftp, ftps, and
+#    every ext::<helper>/fd::<helper>/vendor::<helper> spelling —
+#    present and future); the explicit per-protocol lines pin the
+#    known set against a future git changing the default's semantics.
+#    protocol.file.allow=always keeps the legitimate TEST pushes
+#    working (the local scratch paths; a plain-path push uses the
+#    local transport, which consults no protocol policy). Scope,
+#    stated honestly (the inversion evaluation's defense-in-depth
+#    paragraph): a NETWORK-transport-rewrite backstop only — a
+#    pushInsteadOf rewrite to a LOCAL path is NOT subsumed (file must
+#    stay allowed) and rests solely on the retained config-level
+#    refusals — the recorded residual (harness/backups/README.md).
+#    PROD mode passes git through untouched (the production remote is
+#    the real remote). The wrapper is pinned by the _git-wrapper
+#    sabotage lane (tests/test_backup_core.py) proving the flags
+#    load-bearing.
+_git() {
+  if [ "$TEST_MODE" = 1 ]; then
+    git -c protocol.allow=never -c protocol.file.allow=always \
+        -c protocol.http.allow=never -c protocol.https.allow=never \
+        -c protocol.git.allow=never -c protocol.ssh.allow=never \
+        -c protocol.ftp.allow=never -c protocol.ftps.allow=never \
+        -c protocol.ext.allow=never "$@"
+  else
+    git "$@"
+  fi
+}
+
 # -- the module seam (S8 STAGE 3a; the s8-execution-plan module
 #    contract): a FIXED-SCHEMA key=value line protocol on stdout
 #    (bash reads lines directly — no jq dependency on the legacy
@@ -286,6 +326,36 @@ if [ "$TEST_MODE" = 1 ]; then
   # bash PROD_CHECKOUT constant is DELETED — decision #19c; the
   # checks below are UNCHANGED, they consume the single source).
   _pc_resolve_prod
+  # S8 STAGE 3b — exit-criterion item 6 (the file://-REPO behavior
+  # change): a file:// REPO spelling REFUSES. A prod-under-file://
+  # spelling keeps the production-checkout message (the
+  # message-token rule: the surviving lane asserts it UNEDITED); any
+  # other file:// spelling refuses as the type violation it is.
+  case "$REPO" in
+    file://*)
+      _frepo="${REPO#file://}"; _frepo="${_frepo%/}"
+      case "$_frepo" in
+        "$_PROD_ID"|"$_PROD_ID"/*)
+          echo "!! refusing: env overrides mark this as a TEST run, but PC_BACKUP_REPO" >&2
+          echo "   is the production checkout (or inside it) — test traffic never" >&2
+          echo "   touches it (clone to scratch first; see harness/backups/README.md)." >&2
+          exit 6 ;;
+      esac
+      _cfrepo="$(cd "$_frepo" 2>/dev/null && pwd -P || true)"
+      while [ "${_cfrepo:0:2}" = "//" ]; do _cfrepo="${_cfrepo#/}"; done
+      case "$_cfrepo" in
+        "$_PROD_ID"|"$_PROD_ID"/*)
+          echo "!! refusing: env overrides mark this as a TEST run, but PC_BACKUP_REPO" >&2
+          echo "   resolves to the production checkout (or inside it) — test traffic" >&2
+          echo "   never touches it (clone to scratch first; see harness/backups/README.md)." >&2
+          exit 6 ;;
+      esac
+      echo "!! refusing: PC_BACKUP_REPO is a file:// spelling — a TEST run addresses" >&2
+      echo "   ONLY local absolute filesystem paths (the allowlist inversion," >&2
+      echo "   decision #20). Pass the checkout's plain path (see" >&2
+      echo "   harness/backups/README.md)." >&2
+      exit 6 ;;
+  esac
   _nrepo="${REPO%/}"
   # PHYSICAL canonicalization (G1-iter5 RT critical #2): bash's
   # plain `pwd` is LOGICAL — it preserves symlinks and a leading //,
@@ -324,11 +394,11 @@ cd "$REPO"
 # -- input validation (G1-iter4 RT minor #6 / Architect minor #5): a
 #    bare or HEAD-less repo used to die deep inside rsync/git with a
 #    raw error (exit 23/128, undocumented) — fail fast with a message
-if [ "$(git rev-parse --is-inside-work-tree 2>/dev/null || echo false)" != "true" ]; then
+if [ "$(_git rev-parse --is-inside-work-tree 2>/dev/null || echo false)" != "true" ]; then
   echo "!! PC_BACKUP_REPO must be a working-tree checkout (bare repos are not supported)" >&2
   exit 2
 fi
-if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+if ! _git rev-parse --verify HEAD >/dev/null 2>&1; then
   echo "!! the backup repo has no HEAD commit (unborn branch?) — clone a real checkout first" >&2
   exit 2
 fi
@@ -359,7 +429,7 @@ if [ "$TEST_MODE" = 1 ]; then
     echo "   harness/backups/README.md)." >&2
     exit 6
   fi
-  _cgd="$(git rev-parse --git-common-dir 2>/dev/null || true)"
+  _cgd="$(_git rev-parse --git-common-dir 2>/dev/null || true)"
   [ -n "$_cgd" ] || _cgd=".git"
   case "$_cgd" in /*) ;; *) _cgd="$REPO/$_cgd" ;; esac
   _ccgd="$(cd "$_cgd" 2>/dev/null && pwd -P || true)"
@@ -394,8 +464,8 @@ fi
 #    remediation): only the MISSING fields fall back — a configured
 #    name is never silently overridden, and a half-configured identity
 #    no longer bricks the run (email-only used to die at exit 128).
-_gb_name="$(git config user.name 2>/dev/null || true)"
-_gb_email="$(git config user.email 2>/dev/null || true)"
+_gb_name="$(_git config user.name 2>/dev/null || true)"
+_gb_email="$(_git config user.email 2>/dev/null || true)"
 if [ -z "$_gb_name" ] || [ -z "$_gb_email" ]; then
   if [ -z "$_gb_name" ]; then
     export GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-Proto Clean Sandbox Backup}"
@@ -417,7 +487,7 @@ case "$PUSH_URL" in
     : # a URL or filesystem path — git addresses it directly
     ;;
   *)
-    if ! git remote get-url "$PUSH_URL" >/dev/null 2>&1; then
+    if ! _git remote get-url "$PUSH_URL" >/dev/null 2>&1; then
       # the target is never echoed raw — it may embed a credential
       # (G1-iter4-i2 Architect minor #2: a credentialed scp-syntax
       # target was printed verbatim by this exact message under v5)
@@ -432,18 +502,18 @@ FETCH_OK=0
 if [ "$PUSH_URL" = "origin" ]; then
   RMAIN="refs/remotes/origin/main"
   RBRANCH="refs/remotes/origin/$BRANCH"
-  fetch_main()   { git fetch -q origin "+refs/heads/main:$RMAIN" 2>/dev/null || true; }
+  fetch_main()   { _git fetch -q origin "+refs/heads/main:$RMAIN" 2>/dev/null || true; }
   # fetch ALL heads: a missing branch ref must not read as "fetch
   # failed" — the branch-push alarm depends on telling "remote has
   # nothing" apart from "remote unreachable" (G1-iter3-i2 RT major)
-  fetch_branch() { if git fetch -q origin "+refs/heads/*:refs/remotes/origin/*" 2>/dev/null; then FETCH_OK=1; else FETCH_OK=0; fi; }
+  fetch_branch() { if _git fetch -q origin "+refs/heads/*:refs/remotes/origin/*" 2>/dev/null; then FETCH_OK=1; else FETCH_OK=0; fi; }
 else
   RMAIN="refs/remotes/pcbk/main"
   RBRANCH="refs/remotes/pcbk/$BRANCH"
-  fetch_main()   { git fetch -q "$PUSH_URL" "+refs/heads/main:$RMAIN" 2>/dev/null || true; }
-  fetch_branch() { if git fetch -q "$PUSH_URL" "+refs/heads/*:refs/remotes/pcbk/*" 2>/dev/null; then FETCH_OK=1; else FETCH_OK=0; fi; }
+  fetch_main()   { _git fetch -q "$PUSH_URL" "+refs/heads/main:$RMAIN" 2>/dev/null || true; }
+  fetch_branch() { if _git fetch -q "$PUSH_URL" "+refs/heads/*:refs/remotes/pcbk/*" 2>/dev/null; then FETCH_OK=1; else FETCH_OK=0; fi; }
 fi
-_GITDIR="$(git -C "$REPO" rev-parse --absolute-git-dir)"
+_GITDIR="$(_git -C "$REPO" rev-parse --absolute-git-dir)"
 
 # -- production-target refusal for TEST runs (G1-iter3-i2 RT major;
 #    NORMALIZED at G1-iter4 after the Red Team bypassed v4's
@@ -575,7 +645,7 @@ trap 'rm -rf "$LOCK" 2>/dev/null || true' EXIT
 _push_main() {
   local _pe
   _pe="$(mktemp /tmp/pc-mainpush.XXXXXX)"
-  if git push "$PUSH_URL" main 2>"$_pe"; then
+  if _git push "$PUSH_URL" main 2>"$_pe"; then
     rm -f "$_pe"
     return 0
   fi
@@ -588,7 +658,7 @@ _push_main() {
 _push_branch() {
   local _pe
   _pe="$(mktemp /tmp/pc-branchpush.XXXXXX)"
-  if git push "$PUSH_URL" "$BRANCH" 2>"$_pe"; then
+  if _git push "$PUSH_URL" "$BRANCH" 2>"$_pe"; then
     rm -f "$_pe"
     return 0
   fi
@@ -605,8 +675,8 @@ _push_branch() {
 # alarm after the backup completes (exit 7; G1-iter3 Architect major #2).
 MAIN_PUSH="ok"
 fetch_main
-if git rev-parse --verify "$RMAIN" >/dev/null 2>&1; then
-  AHEAD=$(git rev-list --count "$RMAIN..main" 2>/dev/null || echo 0)
+if _git rev-parse --verify "$RMAIN" >/dev/null 2>&1; then
+  AHEAD=$(_git rev-list --count "$RMAIN..main" 2>/dev/null || echo 0)
   if [ "$AHEAD" -gt 0 ]; then
     echo "== pushing main ($AHEAD commit(s))"
     if ! _push_main; then
@@ -640,24 +710,24 @@ rm -f "$_msgfile"
 echo "== sandbox backup: $MSG"
 
 # -- 4. temporary worktree on the backup branch -----------------------
-git worktree prune >/dev/null 2>&1 || true   # drop stale registrations
+_git worktree prune >/dev/null 2>&1 || true   # drop stale registrations
 TMPWT="$(mktemp -d /tmp/pc-backup.XXXXXX)"
-trap 'git -C "$REPO" worktree remove --force "$TMPWT" >/dev/null 2>&1 || true; rm -rf "$LOCK" 2>/dev/null || true' EXIT
+trap '_git -C "$REPO" worktree remove --force "$TMPWT" >/dev/null 2>&1 || true; rm -rf "$LOCK" 2>/dev/null || true' EXIT
 
 fetch_branch
 BASE_REF=""
 LOCAL_AHEAD=0
-if git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
+if _git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
   BASE_REF="$RBRANCH"
   # local ahead of origin (previous push failed)? keep those commits
-  if git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
-    LOCAL_AHEAD=$(git rev-list --count "$RBRANCH..$BRANCH" 2>/dev/null || echo 0)
+  if _git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
+    LOCAL_AHEAD=$(_git rev-list --count "$RBRANCH..$BRANCH" 2>/dev/null || echo 0)
     if [ "$LOCAL_AHEAD" -gt 0 ]; then
       echo "== local $BRANCH is $LOCAL_AHEAD commit(s) ahead of origin — keeping them"
       BASE_REF="$BRANCH"
     fi
   fi
-elif git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
+elif _git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
   BASE_REF="$BRANCH"
   LOCAL_AHEAD=1   # no remote ref visible: treat prior pushes as failed
 else
@@ -670,17 +740,17 @@ PREV_BRANCH_PUSH="ok"
 if [ "$LOCAL_AHEAD" -gt 0 ]; then PREV_BRANCH_PUSH="failed"; fi
 
 if [ -n "$BASE_REF" ]; then
-  git worktree add --quiet --detach "$TMPWT" "$BASE_REF"
+  _git worktree add --quiet --detach "$TMPWT" "$BASE_REF"
 else
-  git worktree add --quiet --detach "$TMPWT" main
+  _git worktree add --quiet --detach "$TMPWT" main
 fi
 cd "$TMPWT"
-git checkout --quiet --no-track -B "$BRANCH" "${BASE_REF:-main}"
+_git checkout --quiet --no-track -B "$BRANCH" "${BASE_REF:-main}"
 
 # -- 5. build the backup state INSIDE the worktree only ---------------
 TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-MAIN_HEAD="$(git -C "$REPO" rev-parse --short HEAD)"
-MAIN_BRANCH="$(git -C "$REPO" branch --show-current)"
+MAIN_HEAD="$(_git -C "$REPO" rev-parse --short HEAD)"
+MAIN_BRANCH="$(_git -C "$REPO" branch --show-current)"
 [ -n "$MAIN_BRANCH" ] || MAIN_BRANCH="detached"   # G1-iter3 minor #4
 
 mkdir -p harness/sandbox/scripts harness/backups
@@ -895,10 +965,10 @@ _alarms() {
     case "$_cnt" in ''|*[!0-9]*) _cnt=0 ;; esac
   fi
   if [ "$FETCH_OK" = 1 ]; then
-    if git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
-      _ahead=$(git rev-list --count "$RBRANCH..$BRANCH" 2>/dev/null || echo 0)
+    if _git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
+      _ahead=$(_git rev-list --count "$RBRANCH..$BRANCH" 2>/dev/null || echo 0)
       case "$_ahead" in ''|*[!0-9]*) _ahead=0 ;; esac
-    elif git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
+    elif _git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
       _ahead=1   # remote never received the branch at all
     else
       _ahead=0
@@ -942,11 +1012,11 @@ _alarms() {
 # (both push helpers live above step 1 — the main push needs the
 #  same guarding as the branch pushes; see _push_main / _push_branch)
 BRANCH_PUSH="ok"
-if [ -z "$(git status --porcelain harness)" ]; then
+if [ -z "$(_git status --porcelain harness)" ]; then
   echo "== nothing new to back up on $BRANCH"
 else
-  git add -A harness
-  git add -f harness/sandbox harness/backups
+  _git add -A harness
+  _git add -f harness/sandbox harness/backups
   # 5d-2. INDEX re-scan (G1-iter5 RT minor #3): a file written into
   #       the worktree between the layer-2 scan and the add rode the
   #       commit unscanned (mechanism proven with an instrumented
@@ -964,13 +1034,13 @@ else
   #       citation corrected at S8 STAGE 3a (ledgered 3a item (5),
   #       S8-PG1-iter3 RT-m2: the matrix moved to harness/backups/
   #       matrices/ at G1-iter6 and the comment had gone stale).
-  if git grep --cached -q -E "$SECRET_PATTERNS" -- harness; then
+  if _git grep --cached -q -E "$SECRET_PATTERNS" -- harness; then
     echo "!! SECRET DETECTED in staged content — ABORTED (nothing pushed)" >&2
     exit 4
   fi
-  git commit -q -m "[sandbox-backup] $MSG" \
+  _git commit -q -m "[sandbox-backup] $MSG" \
     -m "Event-driven checkpoint (see harness/backups/README.md). repo HEAD: $MAIN_HEAD ($MAIN_BRANCH). Append-only; no force-push."
-  SHA="$(git rev-parse --short HEAD)"
+  SHA="$(_git rev-parse --short HEAD)"
 
   # 6b. push — and self-heal a DIVERGED remote branch (G1-iter3
   #     Architect major #1; HARDENED at G1-iter4 after the Red Team
@@ -987,14 +1057,14 @@ else
   if ! _push_branch; then
     echo "== checking for divergence"
     fetch_branch
-    if ! git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
+    if ! _git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
       echo "!! branch push failed (remote rejected or unreachable? — see stderr above) — commit kept locally; next run retries" >&2
-    elif git merge-base --is-ancestor "$RBRANCH" HEAD 2>/dev/null; then
+    elif _git merge-base --is-ancestor "$RBRANCH" HEAD 2>/dev/null; then
       echo "!! branch push failed (network?) — commit kept locally; next run retries" >&2
     else
       echo "== remote $BRANCH has commits we lack — merging (append-only preserved; content stays ours)"
-      if ! git merge --no-edit -s ours --no-commit "$RBRANCH" 2>/dev/null; then
-        git merge --abort 2>/dev/null || true
+      if ! _git merge --no-edit -s ours --no-commit "$RBRANCH" 2>/dev/null; then
+        _git merge --abort 2>/dev/null || true
         echo "!! divergence merge could not be prepared — ABORT (exit 8); manual recovery required" >&2
         _alarms || true
         exit 8
@@ -1092,19 +1162,19 @@ os.replace(tmp, path)
 print(f"== manifest divergence-merged: {len(doc['backups'])} entries (union)")
 PY
       then
-        git merge --abort 2>/dev/null || true
+        _git merge --abort 2>/dev/null || true
         echo "!! manifest union could not be computed — ABORT (exit 8); manual recovery required" >&2
         _alarms || true
         exit 8
       fi
-      git add harness/backups/manifest.json
+      _git add harness/backups/manifest.json
       # the merged surface is re-scanned BEFORE anything is committed
       # or pushed (G1-iter4 RT major #4: v4 scanned pre-merge only — a
       # poisoned remote manifest rode the union and then bricked
       # every future run; dirty merged content aborts with the branch
       # left unmerged and unpushed)
       if secret_scan harness; then
-        git merge --abort 2>/dev/null || true
+        _git merge --abort 2>/dev/null || true
         echo "!! SECRET DETECTED in merged content — divergence ABORTED (exit 8); nothing committed, nothing pushed" >&2
         _alarms || true
         exit 8
@@ -1112,13 +1182,13 @@ PY
       # INDEX re-scan of the merged surface (G1-iter5 RT minor #3,
       # same structural closure as the normal path — scan what will
       # actually be committed, after it is staged)
-      if git grep --cached -q -E "$SECRET_PATTERNS" -- harness; then
-        git merge --abort 2>/dev/null || true
+      if _git grep --cached -q -E "$SECRET_PATTERNS" -- harness; then
+        _git merge --abort 2>/dev/null || true
         echo "!! SECRET DETECTED in staged merged content — divergence ABORTED (exit 8); nothing committed, nothing pushed" >&2
         _alarms || true
         exit 8
       fi
-      git commit --no-edit -q
+      _git commit --no-edit -q
       if _push_branch; then
         echo "== divergence healed: remote commits preserved as ancestors, sanitized manifest union pushed"
       else
@@ -1126,7 +1196,7 @@ PY
       fi
     fi
   fi
-  echo "== backup commit $SHA recorded on $BRANCH (branch tip: $(git rev-parse --short HEAD))"
+  echo "== backup commit $SHA recorded on $BRANCH (branch tip: $(_git rev-parse --short HEAD))"
 fi
 
 echo "== backup complete: $TS (repo HEAD $MAIN_HEAD on $MAIN_BRANCH, main push: $MAIN_PUSH, branch push: $BRANCH_PUSH)"
