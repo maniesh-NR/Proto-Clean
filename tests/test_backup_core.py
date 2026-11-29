@@ -210,17 +210,18 @@ def test_judge_target_allows_loopback_and_scratch_synthetic():
     """Loopback is exempt from the raw-IP refusal (the redaction
     lanes' local http sink) and a synthetic absolute scratch path
     judges allow (it canonicalizes to itself, disjoint from the
-    identity). The scratch spelling is PLATFORM-ABSOLUTE (the temp
-    dir), so the every-relative refusal does not misfire on
-    Windows-style paths."""
+    identity). Per the plan's platform section the Windows-runnable
+    judge_target lanes use SYNTHETIC POSIX-STYLE paths — the guard
+    semantics are POSIX-shaped (the bash entrypoint is POSIX-only),
+    so the scratch spelling is "/tmp/…", never the platform's
+    native temp dir (a Windows "C:\\…" path has no leading slash
+    and the every-relative refusal — correctly — fires on it)."""
     v = _judge_with_views("https://127.0.0.1:9/x.git",
                           {"https://127.0.0.1:9/x.git":
                            ("https://127.0.0.1:9/x.git",
                             "https://127.0.0.1:9/x.git")})
     assert v.allowed, v.messages
-    import tempfile
-    scratch = os.path.join(
-        tempfile.gettempdir(), "pc-3a-nonexistent-%d" % os.getpid())
+    scratch = "/tmp/pc-3a-nonexistent-%d" % os.getpid()
     v2 = _judge_with_views(scratch, {scratch: (scratch, scratch)})
     assert v2.allowed, v2.messages
 

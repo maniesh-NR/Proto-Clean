@@ -240,3 +240,22 @@ no force-push), with the full battery re-run GREEN: suite 747+9
 (107.89 s), integrity 16, matrices v5–v10 20/22/25/19/26/9 = 121
 checks 0 failed. The decision-#24 disposition commit `046ee99` was
 CI-green in the same window (run 46266334150, all 7 legs success).
+
+## CI remediation, second round (the same session)
+
+The first remediation `fd196ce` (run 46269678952) still failed two
+legs: Windows on the same synthetic-allow lane — the
+tempfile.gettempdir() spelling is Windows-shaped ("C:\\…" carries
+no leading slash, so the POSIX-shaped every-relative refusal
+correctly fired; the plan's own platform section words it: the
+Windows-runnable judge_target lanes use SYNTHETIC POSIX-STYLE
+paths — "/tmp/…" — fixed) — and macOS on
+`test_bond_desktop.py::TestMacosDiscovery` (a byte-blob assert):
+the DOCUMENTED runner-variance flake class (the same leg and
+pattern as `eb459b1` / run 44536786320 and the 2026-11-27
+disposition addendum's first attempt on `171fd9b`; the earlier
+3a-specific macOS failures — the two-up comparison and the E20
+twin — were fixed and did NOT recur). The POSIX-spelling fix
+lands in its own commit; the flake handling follows the
+documented precedent (failed-job re-run via the API, recovery
+disclosed).
