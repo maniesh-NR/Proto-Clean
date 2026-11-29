@@ -205,3 +205,68 @@ STAGE 3b — inversion + lane conversion (own commit, its own ledgered
 edit list); no outcome pre-recorded. The daily 20:00 UTC session
 chain is re-created at this session's end per the owner's standing
 directive.
+
+## CI verification + cross-platform remediation (post-push)
+
+CI on the 3a line `f697ee9` (run 46268304373): 5 of 7 legs green
+(ubuntu-latest 3.12, BOTH legacy 3.8 legs, wheel, Android) — the
+module and the delegation behave identically on every POSIX leg
+including the 3.8 floor. Two legs (macos-latest 3.12,
+windows-latest 3.12) failed on THREE test-side platform
+assumptions in `tests/test_backup_core.py` (none a module defect):
+
+1. the synthetic scratch operand in
+   `test_judge_target_allows_loopback_and_scratch_synthetic` was
+   spelled POSIX-absolute (`/home/z/...`) — on Windows it carries
+   no leading slash, so the every-relative refusal (correctly)
+   fired. Fixed: the scratch operand is now platform-absolute
+   (tempfile.gettempdir()).
+2. `test_resolve_prod_checkout_is_two_up_canonical` compared the
+   module's CANONICALIZED derivation against the UN-canonicalized
+   lane path — macOS resolves /var → /private/var and Windows
+   short-names RUNNER~1 → runneradmin, so the TEST asserted a
+   spelling, not the identity. Fixed: both sides .resolve().
+3. the E20 twin's stand-in lived in pytest's tmp_path
+   (/var/folders on macOS — NOT under /tmp), so the remote-carried
+   `harness/../../` operand resolved against the worktree's
+   physical cwd (/private/tmp/...) into the WRONG path — the push
+   never reached the stand-in. Fixed: the stand-in now lives
+   directly under /tmp with a unique name (the E29 twin's proven
+   pattern) so the relative resolves to the same physical dir on
+   every platform; cleaned up in a finally block.
+
+The remediation landed in its own commit (append-only; no amend,
+no force-push), with the full battery re-run GREEN: suite 747+9
+(107.89 s), integrity 16, matrices v5–v10 20/22/25/19/26/9 = 121
+checks 0 failed. The decision-#24 disposition commit `046ee99` was
+CI-green in the same window (run 46266334150, all 7 legs success).
+
+## CI remediation, second round (the same session)
+
+The first remediation `fd196ce` (run 46269678952) still failed two
+legs: Windows on the same synthetic-allow lane — the
+tempfile.gettempdir() spelling is Windows-shaped ("C:\\…" carries
+no leading slash, so the POSIX-shaped every-relative refusal
+correctly fired; the plan's own platform section words it: the
+Windows-runnable judge_target lanes use SYNTHETIC POSIX-STYLE
+paths — "/tmp/…" — fixed) — and macOS on
+`test_bond_desktop.py::TestMacosDiscovery` (a byte-blob assert):
+the DOCUMENTED runner-variance flake class (the same leg and
+pattern as `eb459b1` / run 44536786320 and the 2026-11-27
+disposition addendum's first attempt on `171fd9b`; the earlier
+3a-specific macOS failures — the two-up comparison and the E20
+twin — were fixed and did NOT recur). The POSIX-spelling fix
+lands in its own commit; the flake handling follows the
+documented precedent (failed-job re-run via the API, recovery
+disclosed).
+
+## CI CONFIRMED GREEN — the 3a closing line
+
+`cb1754d` (run 46270108217): **all 7 legs success** — ubuntu 3.12,
+macos 3.12, windows 3.12, BOTH legacy 3.8 legs, wheel, Android
+(API-verified). The macOS bond-desktop flake from `fd196ce`'s run
+did not recur (the documented "recovered on the next push" pattern
+— no failed-job re-run was needed). The disposition commit
+`046ee99` was CI-green in the same window (run 46266334150, 7/7).
+The STAGE-3a stage boundary is COMPLETE: local suite 747+9,
+integrity 16, matrices 121/0, CI 7/7 on the closing line.

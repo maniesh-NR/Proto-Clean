@@ -382,6 +382,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 36,
+      "timestamp": "2026-11-29T14:03:11Z",
+      "trigger": "event",
+      "message": "S8 STAGE 3a COMPLETE + CI-confirmed green: closing line 3238733 (run 46270108217 7/7 after two disclosed remediation rounds); suite 747+9, integrity 16, matrices 121/0; STAGE 3b next",
+      "git_head": "3238733",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true
