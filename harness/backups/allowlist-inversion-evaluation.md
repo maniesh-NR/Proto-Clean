@@ -5,7 +5,11 @@ deliverable, decision #20b; AMENDED at S8-PG1 iteration 1,
 later-materialized-alias coverage claim corrected to the honest
 not-covered form + the residual recording + the push-time
 re-canonicalization commitment, RT-C2/Arch-M2; the v9 E26
-half-lane wording, Arch-m5)
+half-lane wording, Arch-m5; AMENDED at S8-PG1-iter4 iteration 1,
+2026-11-29 — record
+`memory/consensus-log/2026-11-29-s8-pre-gate-iter4.md`: §(ii)'s
+FAILURE lane gains the runtime-assembled fake-token witness with
+label + sentinel-absent assertions, RT-i4-M1)
 
 Status: **ADOPT** (recommended), with the loopback-observability
 QUARTET (v6 E11, v5 E3, v9 E28, machine-suite r2) converted at the

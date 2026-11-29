@@ -75,7 +75,8 @@ material, so the "zero credential material" assert pinned
 nothing); the STAGE-4b planted-alias lane gains its plant/judgment
 ORDERING OBSERVABLE (RT-i4-m3) and its CONTAINMENT DISCIPLINE with
 the explicitly accepted regression face (A-M1: post-3a there is no
-patchable PROD constant, so the stand-in pattern is unavailable);\nthe push-time re-canonicalization's MID-RUN EXIT-6 semantics
+patchable PROD constant, so the stand-in pattern is unavailable);
+the push-time re-canonicalization's MID-RUN EXIT-6 semantics
 pinned (fires BEFORE the manifest append; feeds `_alarms`/the
 exit-7 streak — A-m3); the combined-3c-surface figure relabeled
 honestly (269 non-contiguous lines = the 52-line `_alarms` + the
@@ -341,10 +342,42 @@ STAGE 4b: GUARDED-PUSHER HARDENING + CI-forcing decision (own
          RE-CANONICALIZATION (see the module contract +
          exit-criterion item 2 — closes the later-materialized-
          alias filesystem face of residual item 3), LEDGERED as a
-         lane: the planted-alias scenario (plant a suffix symlink
-         at a non-existent scratch operand AFTER judgment;
-         assert the push refuses exit 6 — the lane rides the 4b
-         edit list and the coverage table's integrity row);
+         lane: the planted-alias scenario — plant a suffix
+         symlink at a non-existent scratch operand AFTER
+         judgment; assert the push refuses exit 6 — the lane
+         rides the 4b edit list and the coverage table's
+         integrity row. PINNED (specified at S8-PG1-iter4-i1,
+         RT-i4i2-M1/A-C2 caught the header-only landing; LANDED
+         IN THIS OPERATIVE BLOCK at the iter4-i2 closure):
+         (a) ORDERING OBSERVABLE (RT-i4-m3 — "AFTER judgment" is
+         a named mechanism, not prose): the lane consumes the
+         guard's judgment verdict (the judged-target verdict
+         line/exit status of the pre-push judgment) as the
+         ordering marker, THEN plants the suffix symlink and
+         verifies the plant LOUDLY (lstat + readlink asserted; a
+         missing anchor = an inconclusive probe, never a silent
+         skip) BEFORE invoking the push helper;
+         (b) CONTAINMENT DISCIPLINE (A-M1 — post-3a the identity
+         is module-derived with no TEST-mode env override, so the
+         iter3 both-sides stand-in pattern is unavailable as
+         specified): the plant targets SCRATCH operands only;
+         where a production checkout exists the lane runs the
+         E30-style LOUD skip (counted, labeled) instead of the
+         plant; the RESIDUAL REGRESSION FACE is stated and
+         ACCEPTED here, explicitly, with its bound: on a
+         re-canonicalization regression, a machine WITH
+         production could land the checkpoint in the real
+         production .git — the lane's scratch-only plant +
+         skip-where-absent bounds that face to the regression
+         case itself, and production machines are guarded in the
+         ordinary path by the same re-canonicalization the lane
+         exists to prove;
+         (c) MID-RUN EXIT-6 SEMANTICS (A-m3): a push-time
+         re-canonicalization refusal fires BEFORE the manifest
+         append (nothing is recorded for the refused push) and
+         feeds `_alarms`/the exit-7 streak like any guarded-push
+         refusal — pinned here so the 4b implementation cannot
+         reorder the failure path;
          (2) the CI-forcing decision: ported-pytest-only vs
          ported-pytest + bash-matrix CI job until retirement —
          today ci.yml runs pytest only, so the E4-class
@@ -538,7 +571,13 @@ physically disjoint from the production checkout — enforced by:
    exit 6 if it resolves into/under production or is a symlinked
    .git — the re-check rides with the push, closing the
    multi-second window for this class (config-rewrite faces
-   remain item 3's documented residual).
+   remain item 3's documented residual). THE SEQUENCING IS
+   PINNED (S8-PG1-iter4-i2 closure — RT-i4i2-M1/A-C2): the
+   re-canonicalization refusal is exit 6, fires BEFORE the
+   manifest append, and feeds `_alarms`/the exit-7 streak; the
+   lane-level mechanism (ordering observable, containment
+   discipline, accepted regression face) is pinned in
+   STAGE 4b (1)(a)–(c).
 3. **Containment**: equality-or-descendant-with-separator against
    the canonicalized identity; for the git-dir, the symlinked-.git
    refusal + git-dir containment check (retained per the
@@ -620,7 +659,7 @@ item (e) always has a stable expected number)
 | Surface | Today | After 3a (expected) | After 3b (expected) | After 3c/4/5 |
 |---|---|---|---|---|
 | Matrix checks (bash) | v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9 = 121 | 121 total preserved; the five re-homed demo lanes (v8 E20, v9 E25/E29, v10 E31/E34) re-point at module seams, still 121 | **122** total: quartet lanes re-shaped in place (E3/E28/r2 → refusal expectations); E11 → the two-lane re-homing, BOTH lanes INSIDE v6 — v6 = 22−1+2 = **23 checks** (lane map: −1 old E11, +1 success lane, +1 hook-rejection failure lane) — CORRECTED at S8-PG1-iter3, RT-M1/Arch-M1/Steward-M1: all three roles derived 122 and the prior "121 preserved / (22, re-shaped)" cell was off by one and underivable; message-token rule keeps L989/L1151/L1187 + the matrix twins green unedited | unchanged **122** through the STAGE-6 gate; retirement BY that gate's finding (or later), with the per-lane table as the count map |
-| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | 16 + module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins — FOUR of the five at 3a; v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit) | + scrub/redaction unit pins + pattern-parity lanes + the `_git`-wrapper sabotage lane (count recorded at the 3b commit) | 3c: +1 — v10 E34's pytest twin lands with the 3c commit per the After-3a cell's staging (count recorded at the 3c commit; the heredoc cutover itself is behavior-preserving); ALSO +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
+| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | 16 + module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins — FOUR of the five at 3a; v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + scrub/redaction unit pins + pattern-parity lanes + the `_git`-wrapper sabotage lane (count recorded at the 3b commit) | 3c: +1 — v10 E34's pytest twin lands with the 3c commit per the After-3a cell's staging (count recorded at the 3c commit; the heredoc cutover itself is behavior-preserving); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
 | The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a |
 
 Every stage commit records its ACTUAL numbers beside these expected
@@ -666,6 +705,16 @@ Steward-M1 — derivation: E11 1→2 inside v6 ⇒ v6 23 ⇒ total 122).
   STAGE 5: the amended checklist (e) + README in the same commit.
 - STAGE 6: pre-gate verification per the process doc (CI on the
   closing line, check-runs + job logs).
+- HERMETICITY CAVEAT (added at the S8-PG1-iter4-i2 closure —
+  RT-i4i2-m3, incident-backed this session): the backup lock
+  (/tmp/pc-sandbox-backup.lock, script L135) is a single global
+  path, so PARALLEL three-role gate execution on one host can
+  produce rc-3 "another backup is running" false-fails in suite
+  tests that touch the lock (observed in the iter4-i2
+  verification runs, disclosed in the gate record); re-run
+  affected tests serially and disclose per the false-fail
+  discipline — lock namespacing is port-stage material under
+  the decision-#18 capability freeze.
 
 ## Port-time notes (ledgered from S8-PG1 minors)
 
