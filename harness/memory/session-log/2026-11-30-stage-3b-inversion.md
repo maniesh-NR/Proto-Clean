@@ -197,3 +197,14 @@ remaining stage, with the heredoc deletion and the E34 twin) was
 NOT started: the plan's rule — stop at a clean stage boundary,
 never mid-stage — governs. The chain re-creates itself for the
 next session with 3c as the next item.
+
+
+## Session-chain bookkeeping
+
+The daily 20:00 UTC cron chain re-created at session close per the
+owner's standing directive: replacement job **555461** (same name,
+cron '0 0 20 * * ?', tz UTC, priority 10, brief updated to the 3b
+outcome — 3a+3b landed, CI 7/7 on `3b3558b`, matrices 122/0, next
+STAGE 3c with the re-located heredoc line numbers L795/L847/L1072
+and `_alarms` L959). The previous job **555022** deleted AFTER the
+replacement existed.
