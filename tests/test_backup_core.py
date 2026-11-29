@@ -208,14 +208,19 @@ def test_judge_target_refuses_transport_percent_relative_ip():
 
 def test_judge_target_allows_loopback_and_scratch_synthetic():
     """Loopback is exempt from the raw-IP refusal (the redaction
-    lanes' local http sink) and a synthetic scratch path judges
-    allow (it canonicalizes to itself, disjoint from the identity)."""
+    lanes' local http sink) and a synthetic absolute scratch path
+    judges allow (it canonicalizes to itself, disjoint from the
+    identity). The scratch spelling is PLATFORM-ABSOLUTE (the temp
+    dir), so the every-relative refusal does not misfire on
+    Windows-style paths."""
     v = _judge_with_views("https://127.0.0.1:9/x.git",
                           {"https://127.0.0.1:9/x.git":
                            ("https://127.0.0.1:9/x.git",
                             "https://127.0.0.1:9/x.git")})
     assert v.allowed, v.messages
-    scratch = str(ROOT.parent.parent.parent / "pc-3a-nonexistent")
+    import tempfile
+    scratch = os.path.join(
+        tempfile.gettempdir(), "pc-3a-nonexistent-%d" % os.getpid())
     v2 = _judge_with_views(scratch, {scratch: (scratch, scratch)})
     assert v2.allowed, v2.messages
 
@@ -241,7 +246,12 @@ def test_resolve_prod_checkout_is_two_up_canonical():
             "backup_core_probe", str(copied))
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        assert Path(mod.resolve_prod_checkout()) == Path(lane) / "probe"
+        # both sides CANONICALIZED: the module derives via realpath
+        # (macOS /var -> /private/var; Windows short-name RUNNER~1 ->
+        # runneradmin) — the expected value must canonicalize the
+        # same way, else the TEST asserts a spelling, not the identity
+        assert Path(mod.resolve_prod_checkout()) == \
+            (Path(lane) / "probe").resolve()
         # the FLAT layout is the FORBIDDEN falsification: a module
         # directly in <lane>/flatmod/ (no scripts/ mirroring depth)
         # derives <lane> — the operand PARENT — which is exactly the
@@ -255,7 +265,7 @@ def test_resolve_prod_checkout_is_two_up_canonical():
             "backup_core_flat", str(flatmod))
         mod2 = importlib.util.module_from_spec(spec2)
         spec2.loader.exec_module(mod2)
-        assert Path(mod2.resolve_prod_checkout()) == Path(lane)
+        assert Path(mod2.resolve_prod_checkout()) == Path(lane).resolve()
 
 
 def test_cli_resolve_prints_identity():
@@ -420,36 +430,46 @@ def test_neutralized_relative_lands_on_worktree_base(tmp_path):
     lands the checkpoint on an unjudged stand-in — proving the
     refusal load-bearing. The hook's use is printed LOUDLY."""
     repo, bare, home = _mk_lane(tmp_path)
-    standin = tmp_path / "standin-prod" / "checkout"
-    subprocess.run(["git", "clone", "-q", str(ROOT), str(standin)],
-                   check=True, timeout=120)
-    # the remote-carried relative: resolves at the temporary worktree
-    # base (mktemp -d /tmp/pc-backup.XXXXXX — depth-1 under /tmp), so
-    # the operand is the stand-in's path RELATIVE TO /tmp
-    standin_rel = os.path.relpath(str(standin), "/tmp")
-    subprocess.run(["git", "-C", str(repo), "remote", "add", "relhide20",
-                    "harness/../../" + standin_rel], check=True)
-    e = {"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
-         "PC_BACKUP_PUSH_REMOTE": "relhide20",
-         "PC_TEST_NEUTRALIZE": "relative",
-         "HOME": str(tmp_path / "home-env"), "PATH": os.environ["PATH"]}
-    r = subprocess.run(["bash", str(SCRIPT), "e20 twin"],
-                       cwd=str(repo), env=e,
-                       capture_output=True, text=True, timeout=240)
-    out = r.stdout + r.stderr
-    assert "NEUTRALIZED CHECK: relative" in out, out
-    got = subprocess.run(
-        ["git", "-C", str(standin), "rev-parse", "--verify",
-         "sandbox/backups"], capture_output=True, text=True)
-    assert got.returncode == 0, (
-        "the neutralized relative did not land on the stand-in "
-        "(the refusal is not load-bearing?): " + out)
-    # and the REAL script (hook unset) refuses the same operand
-    e2 = dict(e); e2.pop("PC_TEST_NEUTRALIZE")
-    r2 = subprocess.run(["bash", str(SCRIPT), "e20 twin control"],
-                        cwd=str(repo), env=e2,
-                        capture_output=True, text=True, timeout=120)
-    assert r2.returncode == 6 and "RELATIVE" in (r2.stdout + r2.stderr)
+    # the stand-in lives DIRECTLY UNDER /tmp with a unique name (the
+    # worktree base is always mktemp -d /tmp/pc-backup.XXXXXX —
+    # depth-1 under /tmp, physically /private/tmp on macOS); the
+    # remote-carried relative "harness/../../<name>" then resolves at
+    # the worktree base to the SAME physical dir regardless of the
+    # platform's temp-dir symlink layout (pytest tmp_path is
+    # /var/folders on macOS — NOT under /tmp — so the stand-in cannot
+    # live there for this mechanism)
+    standin_root = Path("/tmp") / ("pc-3a-e20-standin-%d" % os.getpid())
+    standin = standin_root / "checkout"
+    try:
+        subprocess.run(["git", "clone", "-q", str(ROOT), str(standin)],
+                       check=True, timeout=120)
+        subprocess.run(["git", "-C", str(repo), "remote", "add",
+                        "relhide20", "harness/../../" + standin_root.name
+                        + "/checkout"], check=True)
+        e = {"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
+             "PC_BACKUP_PUSH_REMOTE": "relhide20",
+             "PC_TEST_NEUTRALIZE": "relative",
+             "HOME": str(tmp_path / "home-env"),
+             "PATH": os.environ["PATH"]}
+        r = subprocess.run(["bash", str(SCRIPT), "e20 twin"],
+                           cwd=str(repo), env=e,
+                           capture_output=True, text=True, timeout=240)
+        out = r.stdout + r.stderr
+        assert "NEUTRALIZED CHECK: relative" in out, out
+        got = subprocess.run(
+            ["git", "-C", str(standin), "rev-parse", "--verify",
+             "sandbox/backups"], capture_output=True, text=True)
+        assert got.returncode == 0, (
+            "the neutralized relative did not land on the stand-in "
+            "(the refusal is not load-bearing?): " + out)
+        # and the REAL script (hook unset) refuses the same operand
+        e2 = dict(e); e2.pop("PC_TEST_NEUTRALIZE")
+        r2 = subprocess.run(["bash", str(SCRIPT), "e20 twin control"],
+                            cwd=str(repo), env=e2,
+                            capture_output=True, text=True, timeout=120)
+        assert r2.returncode == 6 and "RELATIVE" in (r2.stdout + r2.stderr)
+    finally:
+        subprocess.run(["rm", "-rf", str(standin_root)], check=False)
 
 
 @POSIX

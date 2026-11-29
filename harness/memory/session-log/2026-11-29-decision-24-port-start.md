@@ -205,3 +205,38 @@ STAGE 3b — inversion + lane conversion (own commit, its own ledgered
 edit list); no outcome pre-recorded. The daily 20:00 UTC session
 chain is re-created at this session's end per the owner's standing
 directive.
+
+## CI verification + cross-platform remediation (post-push)
+
+CI on the 3a line `f697ee9` (run 46268304373): 5 of 7 legs green
+(ubuntu-latest 3.12, BOTH legacy 3.8 legs, wheel, Android) — the
+module and the delegation behave identically on every POSIX leg
+including the 3.8 floor. Two legs (macos-latest 3.12,
+windows-latest 3.12) failed on THREE test-side platform
+assumptions in `tests/test_backup_core.py` (none a module defect):
+
+1. the synthetic scratch operand in
+   `test_judge_target_allows_loopback_and_scratch_synthetic` was
+   spelled POSIX-absolute (`/home/z/...`) — on Windows it carries
+   no leading slash, so the every-relative refusal (correctly)
+   fired. Fixed: the scratch operand is now platform-absolute
+   (tempfile.gettempdir()).
+2. `test_resolve_prod_checkout_is_two_up_canonical` compared the
+   module's CANONICALIZED derivation against the UN-canonicalized
+   lane path — macOS resolves /var → /private/var and Windows
+   short-names RUNNER~1 → runneradmin, so the TEST asserted a
+   spelling, not the identity. Fixed: both sides .resolve().
+3. the E20 twin's stand-in lived in pytest's tmp_path
+   (/var/folders on macOS — NOT under /tmp), so the remote-carried
+   `harness/../../` operand resolved against the worktree's
+   physical cwd (/private/tmp/...) into the WRONG path — the push
+   never reached the stand-in. Fixed: the stand-in now lives
+   directly under /tmp with a unique name (the E29 twin's proven
+   pattern) so the relative resolves to the same physical dir on
+   every platform; cleaned up in a finally block.
+
+The remediation landed in its own commit (append-only; no amend,
+no force-push), with the full battery re-run GREEN: suite 747+9
+(107.89 s), integrity 16, matrices v5–v10 20/22/25/19/26/9 = 121
+checks 0 failed. The decision-#24 disposition commit `046ee99` was
+CI-green in the same window (run 46266334150, all 7 legs success).
