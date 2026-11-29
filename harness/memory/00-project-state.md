@@ -34,9 +34,24 @@ skipped** (728 + 19; 108.00 s), integrity 16, ALL SIX matrices
 re-run in full **20/22/25/19/26/9 = 121 checks 0 failed** — the
 121 arithmetic is PRESERVED exactly (the matrix counts unchanged;
 the item-(6) lane is an integrity-lane +1 as ledgered). CI on the
-3a line: expected 756 × 4 POSIX / 614+142 windows — the API
-confirmation lands as an addendum per the checklist. Stage
-boundary complete; STAGE 3b (inversion + lane conversion) is NEXT.)
+3a line: **CONFIRMED GREEN on the closing line `cb1754d` (run
+46270108217, all 7 legs success, API-verified)** — ubuntu 3.12,
+macos 3.12, windows 3.12, BOTH legacy 3.8 legs, wheel, Android.
+The path there (disclosed in the session log): the first 3a push
+`f697ee9` (run 46268304373) was 5/7 — three TEST-side platform
+assumptions in the new battery (a POSIX-spelled synthetic scratch
+operand; the two-up comparison asserting a spelling, not the
+identity, under macOS /var→/private and Windows short-name
+resolution; the E20 twin's stand-in outside /tmp) — fixed in
+`fd196ce` (run 46269678952: the two macOS 3a failures GONE, one
+windows spelling remained) and `cb1754d` (the POSIX-style synthetic
+path per the plan's own platform-section wording; the macOS sole
+failure in `fd196ce`'s run was the DOCUMENTED bond-desktop
+runner-variance flake — the eb459b1/44536786320 class — which
+did not recur, the documented recovery pattern; no failed-job
+re-run was needed). The disposition commit `046ee99` was CI-green
+in the same window (run 46266334150, 7/7). Stage boundary
+complete; STAGE 3b (inversion + lane conversion) is NEXT.)
 Earlier 2026-11-29 (**Owner disposition of the S8-PG1-iter4
 cap-closure escalation RECORDED — decision #24 (the owner
 instructed "d1:a" + "Fold the dependency bumps into s6", chat,
@@ -202,10 +217,10 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   728 baseline + the 19-test `tests/test_backup_core.py` module
   battery landed at S8 STAGE 3a; the 16 integrity tests unchanged —
   `_prod_checkout()` re-pointed at the module per ledgered 3a item
-  (1)). CI **expected 756 × 4 POSIX legs / 614 + 142 windows** (9
-  of the 19 module tests pure/CLI-runnable, 10 POSIX-marked
-  end-to-end lanes; confirmation on the 3a line recorded below as
-  the API check lands). Historical confirmations: **`1f3d1cf`** (run
+  (1)). CI **CONFIRMED GREEN on the 3a closing line `cb1754d`** (run
+  46270108217, all 7 legs success, API-verified 2026-11-29; the
+  two intermediate remediation runs disclosed in the session log).
+  Historical confirmations: **`1f3d1cf`** (run
   44358063985, job-log-verified): **737 × 4 POSIX legs, 605 passed
   + 132 skipped on windows**, wheel + Android green; `517ad3f`
   (docs-only) 7/7 as well, its ubuntu leg 736+1 (the documented

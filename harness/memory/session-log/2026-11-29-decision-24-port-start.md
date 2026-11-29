@@ -259,3 +259,14 @@ twin — were fixed and did NOT recur). The POSIX-spelling fix
 lands in its own commit; the flake handling follows the
 documented precedent (failed-job re-run via the API, recovery
 disclosed).
+
+## CI CONFIRMED GREEN — the 3a closing line
+
+`cb1754d` (run 46270108217): **all 7 legs success** — ubuntu 3.12,
+macos 3.12, windows 3.12, BOTH legacy 3.8 legs, wheel, Android
+(API-verified). The macOS bond-desktop flake from `fd196ce`'s run
+did not recur (the documented "recovered on the next push" pattern
+— no failed-job re-run was needed). The disposition commit
+`046ee99` was CI-green in the same window (run 46266334150, 7/7).
+The STAGE-3a stage boundary is COMPLETE: local suite 747+9,
+integrity 16, matrices 121/0, CI 7/7 on the closing line.
