@@ -527,6 +527,27 @@ fake-token witness) — the matrix arithmetic 121 → **122** (v6
 the `_git`-wrapper sabotage lane, the device/inode containment
 lane, the E11b pytest twin, and the converted module units.
 
+**S8 STAGE 4a — MATRIX CONVERSION + PER-LANE MECHANISM AUDIT LANDED
+(2026-11-30, deferred #12):** every matrix lane (E1–E35, 122 checks
+across v5–v10) now maps to a ported pytest home — the per-lane
+mechanism map lives in `harness/process/s8-execution-plan.md`. The
+six lanes that had no prior pytest home are ported as
+`tests/test_backup_matrices_ported.py`, driving the REAL entrypoint
+the same way the bash lanes do: E1 (a poisoned remote manifest
+VALUE through a full divergence reconcile — scrubbed, audited via
+the `merge_scrubbed_entries` marker, and the next run appends
+without a brick), E2 (a remote-only file OUTSIDE `harness/` never
+enters the merged tree), E4 (both canary-sabotage shapes exit 5
+from a depth-mirrored probe), E5 (bare / unborn-HEAD input
+validation refuses exit 2), E6 (`rsync -c` — a same-size edit lands
+in the SAME checkpoint), E8 (hook-rejection alarm: rc 0 then exit 7
++ the banner). The lanes whose runs go through the script's rsync
+step are rsync-gated (they skip, never fail, on an rsync-less
+machine; the CI POSIX legs ship rsync); E4/E5 fire pre-rsync and
+run anywhere bash runs. The bash matrices remain RE-RUNNABLE and
+green through the STAGE-6 closing gate (Arch-M5: retirement BY the
+gate's finding, not before).
+
 ## Restore
 
 - Sandbox scripts: `git show sandbox/backups:harness/sandbox/scripts/<name>`

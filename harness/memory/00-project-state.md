@@ -297,24 +297,41 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **753 passed + 9 skipped** (the
-  728 baseline + the 25-test `tests/test_backup_core.py` module
+- **Test baseline**: local sandbox **743 passed + 13 skipped** on the
+  rsync-less execution sandbox (728 + the 25-test
+  `tests/test_backup_core.py` module
   battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
   pattern-parity lanes, the `_git`-wrapper sabotage lane, the
   device/inode containment lane, the E11b pytest twin and the
   file-token unit, with the 3a family units converted in place, and
   at 3c by v10 E34's pytest twin (merge_union union-prefers-OURS,
-  driven through the real CLI delivery path with the clock seam);
-  the 16 integrity tests unchanged). Matrices post-3c:
-  20/23/25/19/26/9 = 122 (unchanged — the E34 lane keeps its check
-  count; its TS pin retired into the module's clock seam). CI on
+  driven through the real CLI delivery path with the clock seam),
+  and at 4a by the six matrix ports in
+  `tests/test_backup_matrices_ported.py` (E1/E2/E6/E8 skip for the
+  rsync step, E4/E5 run pre-rsync; the 12 rsync-dependent
+  entrypoint lanes fail rc 127 on this sandbox — the disclosed 3c
+  set; an rsync-bearing machine shows the pair 759+9); the 16
+  integrity tests unchanged). Matrices post-4a:
+  20/23/25/19/26/9 = 122 (untouched — re-runnable through the
+  STAGE-6 gate). CI on
   the 3c closing line: **CONFIRMED — run 46430463337 at `3f1035a`,
   7/7 legs success, API-verified 2026-11-30: 761 passed + 1 skipped
   on ALL FOUR POSIX legs (ubuntu/macos 3.12 AND both python:3.8-slim
   legacy 3.8 legs — the legacy legs run the same 761, not the
   historically smaller count, because they now run the full
   entrypoint-lane battery), 616 passed + 146 skipped on windows,
-  wheel + Android green.** The path there (3 remediation rounds on
+  wheel + Android green.** STAGE 4a (2026-11-30): the six home-less
+  matrix lanes ported as `tests/test_backup_matrices_ported.py`
+  (E1 value-poison E2E + the `merge_scrubbed_entries` marker, E2
+  out-of-harness exclusion, E4 canary sabotage ×2, E5 input
+  validation, E6 rsync -c, E8 hook-rejection alarm) — suite local
+  **743 passed + 13 skipped** (E1/E2/E6/E8 rsync-gated skips on the
+  rsync-less sandbox — skip, never fail; the 12 rsync-lane failures
+  disclosed at 3c unchanged), CI expected **767+1 ×4 POSIX legs /
+  616+152 windows** (to be confirmed on the 4a line); the per-lane
+  mechanism map records all 35 lanes' homes (execution plan);
+  matrices 20/23/25/19/26/9 = 122 (untouched, re-runnable through
+  the STAGE-6 gate). The path there (3 remediation rounds on
   the PR branch, each own-commit, delivered as the repo's FIRST
   PR-based stage): run 46425118036 (5/7) — the first pull_request-
   event CI run — exposed (a) the hermetic lanes' clones of a

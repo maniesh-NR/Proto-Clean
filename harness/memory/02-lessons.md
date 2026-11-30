@@ -52,13 +52,17 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the S8 STAGE-3c merge/alarm/state.json cutover
-  session): local 753
-  passed + 9 skipped (728 + the 25-test backup_core module battery —
-  19 at 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin); CI
-  761 passed + 1 skipped × 4 POSIX legs, 616 passed + 146 skipped
-  windows (API-verified run 46430463337; recorded in the state
-  file). A
+- Baseline (after the S8 STAGE-4a matrix ports): local **743
+  passed + 13 skipped** on the rsync-less execution sandbox (728 +
+  the 25-test backup_core module battery — 19 at 3a, +5 net at 3b,
+  +1 at 3c with v10 E34's pytest twin — + the six 4a matrix ports;
+  E1/E2/E6/E8 skip for the rsync step, E4/E5 run pre-rsync; the 12
+  rsync-dependent entrypoint lanes fail rc 127 — the disclosed 3c
+  set; rsync-bearing machines show the pair 759+9); CI on the 3c
+  line CONFIRMED 761+1 × 4 POSIX legs, 616+146 windows
+  (API-verified run 46430463337; recorded in the state file), 4a
+  expected 767+1 ×4 POSIX, 616+152 windows (to be confirmed on the
+  4a line). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.
   (One documented environmental variance: `517ad3f`'s ubuntu leg
