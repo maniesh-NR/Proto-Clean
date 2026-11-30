@@ -295,8 +295,12 @@ its results before the NEXT stage proceeds. Status legend:
   `tests/test_backup_core.py`; the CI-forcing decision:
   PORTED-PYTEST-ONLY (decision #25). Suite local 745+13 (the 12
   rsync-lane failures disclosed at 3c unchanged); CI expected
-  769+1 ×4 POSIX / 617+152 windows (to be confirmed on this line's
-  run); matrices 122 untouched. NEXT: STAGE 5.**
+  CI **CONFIRMED — run 46459636835, 7/7 legs: 769+1 ×4 POSIX /
+  617+153 windows, wheel + Android green — the POSIX prediction
+  confirmed exactly (the windows skip prediction was off by one —
+  the planted-alias lane's POSIX skip counts on windows too —
+  corrected in the addendum)**; matrices 122 untouched.
+  NEXT: STAGE 5.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

@@ -165,3 +165,21 @@ the environment cannot merge.
   only the lane's documented expectation moved.
 - All other lanes green on all five test legs. CI expected on the
   next run: 769+1 ×4 POSIX / 617+152 windows.
+
+## CI-CONFIRMATION (run 46459636835 at the remediation commit, 7/7 legs success, API-verified 2026-11-30)
+
+- ALL FOUR POSIX legs (ubuntu/macos 3.12 AND both python:3.8-slim
+  legacy legs): **769 passed + 1 skipped** — the POSIX prediction
+  (769+1) CONFIRMED EXACTLY.
+- windows: **617 passed + 153 skipped** — the prediction said
+  617+152: off by ONE on the skip count. Derivation of the miss: at
+  4a the windows pair 616+152 already counted every POSIX-gated
+  skip; the 4b collection adds TWO lanes — the structural pin
+  (Windows-runnable → +1 passed) and the planted-alias driver
+  (@POSIX → +1 SKIPPED on windows too). 616+1=617 passed,
+  152+1=153 skipped; collection 770 = 617 + 153, exact. Corrected
+  in the same addendum everywhere the 617+152 hedge stood.
+- wheel + Android green. The E31 twin's updated expectation is
+  green on all four POSIX legs — the recan's push-time refusal of
+  the materialized pushInsteadOf is CI-verified behavior now.
+- The 4b stage-boundary numbers stand as CI-verified; NEXT: STAGE 5.

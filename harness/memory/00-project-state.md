@@ -389,8 +389,15 @@ on the next push; S2 release-watch note, roadmap S2 row). Any change must keep t
   two recan lanes (+2) + the CI-forcing decision PORTED-PYTEST-ONLY
   (decision #25; deferred #12 fully RESOLVED) — suite local
   **745 passed + 13 skipped** (the 12 rsync-lane failures
-  disclosed at 3c unchanged), CI **expected 769+1 ×4 POSIX /
-  617+152 windows — to be confirmed on this line's run**;
+  disclosed at 3c unchanged), CI **CONFIRMED — run 46459636835 on
+  the 4b line, 7/7 legs success, API-verified 2026-11-30: 769
+  passed + 1 skipped on ALL FOUR POSIX legs (ubuntu/macos 3.12 AND
+  both python:3.8-slim legacy legs — the POSIX prediction
+  confirmed exactly), 617 passed + 153 skipped on windows — the
+  windows prediction (617+152) was off by ONE skip: the
+  planted-alias lane's POSIX skip counts on windows too
+  (collection 770 = 617 + 153, exact), corrected here with the
+  derivation; wheel + Android green.**;
   matrices 122 untouched. CI remediation round 1 (run 46456871451,
   5/7 — windows/wheel/Android green): the FOUR POSIX legs failed
   ONE lane — the E31 twin, whose PRE-4b expectation (the unjudged

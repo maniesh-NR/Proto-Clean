@@ -66,8 +66,10 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   (API-verified run 46430463337; recorded in the state file), 4a
   CONFIRMED 767+1 ×4 POSIX, 616+152 windows (API-verified run
   46442363933, 7/7 legs — recorded in the state file), 4b
-  EXPECTED 769+1 ×4 POSIX, 617+152 windows (to be confirmed on
-  this line's run). A
+  CONFIRMED 769+1 ×4 POSIX, 617+153 windows (API-verified run
+  46459636835, 7/7 legs — the windows skip prediction was off by
+  one: the planted-alias lane's POSIX skip counts on windows too;
+  recorded in the state file). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.
   (One documented environmental variance: `517ad3f`'s ubuntu leg
