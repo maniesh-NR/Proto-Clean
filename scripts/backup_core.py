@@ -772,6 +772,11 @@ def _manifest_from_history(path):
     """Walk the branch's git history (newest first, last 15 commits of
     the manifest path) for the last parseable manifest — never a
     silent reset (G1-iter3 minor #3). Returns (doc, recovered_from)."""
+    # git's rev:path / pathspec grammar is '/'-separated on EVERY
+    # platform — an os.sep-joined spelling (the Windows default) does
+    # not match the tree, which bricked both union sides on the
+    # windows-latest leg (CI 46425118036)
+    path = path.replace(os.sep, "/")
     try:
         shas = subprocess.run(
             ["git", "log", "--format=%H", "-n", "15", "--", path],
@@ -871,6 +876,7 @@ def _scrub(x, secret):
 
 
 def _manifest_at(ref, path):
+    path = path.replace(os.sep, "/")   # the rev:path grammar is '/'-separated
     try:
         out = subprocess.run(
             ["git", "show", "%s:%s" % (ref, path)],
@@ -1085,7 +1091,7 @@ def _cli_manifest_append(clock):
     try:
         ts = utc_now() if clock is None else clock
         info = append_manifest(
-            os.path.join("harness", "backups", "manifest.json"),
+            "harness/backups/manifest.json",
             ts, os.environ["MSG"], os.environ["MAIN_HEAD"],
             os.environ["MAIN_BRANCH"], os.environ["MAIN_PUSH"],
             prev_branch_push=os.environ.get("PREV_BRANCH_PUSH", "ok"))
@@ -1106,7 +1112,7 @@ def _cli_manifest_append(clock):
 def _cli_manifest_union():
     try:
         doc, info = merge_union(
-            os.path.join("harness", "backups", "manifest.json"),
+            "harness/backups/manifest.json",
             os.environ["MERGE_HEAD_REF"], os.environ["SECRET_PATTERNS"])
     except (KeyError, OSError, ValueError, re.error) as e:
         sys.stderr.write("!! manifest union could not be computed: %s\n" % e)

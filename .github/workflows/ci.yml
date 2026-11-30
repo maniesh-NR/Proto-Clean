@@ -26,6 +26,16 @@ jobs:
         with:
           fetch-depth: 0
 
+      # PR checkouts are DETACHED (the merge ref; no local main), so
+      # the hermetic lanes' `git clone` of THIS checkout produces a
+      # branchless clone and the backup script's "branch from main"
+      # dies with "invalid reference: main" (caught on CI
+      # 46425118036, the first PR-event run; push runs carry a local
+      # main). Materialize the branch at the checked-out HEAD.
+      - name: Materialize the local main branch (PR checkouts detach HEAD)
+        shell: bash
+        run: git branch main 2>/dev/null || true
+
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
@@ -74,6 +84,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # hermetic backup test needs clonable history
+
+      # Same PR-detached-HEAD fix as the matrix job above: the
+      # hermetic lanes clone THIS checkout and branch from main.
+      - name: Materialize the local main branch (PR checkouts detach HEAD)
+        shell: bash
+        run: git branch main 2>/dev/null || true
 
       - name: Install package (py3.8 pins, no resolver fights)
         run: |
