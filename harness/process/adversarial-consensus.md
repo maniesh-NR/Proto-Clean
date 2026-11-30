@@ -61,9 +61,8 @@ MINOR:     [list or none]   — fix-or-file
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
 - Verdicts are judged against the **current test baseline** (763 per
-  POSIX CI leg — derived from the lane gating (both 3c defect-fix
-  lanes are POSIX + rsync-gated; CI has rsync), CI confirmation
-  pending — / 755+9 local on an
+  POSIX CI leg — CI-verified on the 3c defect-fix line, run
+  46473525000, 7/7 legs, API-verified 2026-11-30 — / 755+9 local on an
   rsync-bearing machine at the time of writing — the S8 STAGE-3a
   module battery added 19, the S8 STAGE-3b lanes +5 net, the S8
   STAGE-3c E34 twin +1, the 3c defect-fix lanes +2; see

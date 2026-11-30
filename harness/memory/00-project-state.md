@@ -317,9 +317,11 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   historically smaller count, because they now run the full
   entrypoint-lane battery), 616 passed + 146 skipped on windows,
   wheel + Android green.** The 3c defect-fix line (two lanes added
-  on the PR branch pre-merge, both POSIX + rsync-gated): 763 passed
-  + 1 skipped × 4 POSIX legs, 616 passed + 148 skipped windows —
-  DERIVED from the lane gating, CI confirmation pending. The path there (3 remediation rounds on
+  on the PR branch pre-merge, both POSIX + rsync-gated): CI
+  CONFIRMED — run 46473525000 at the defect-fix #2 commit, 7/7 legs
+  success, API-verified 2026-11-30: 763 passed + 1 skipped × 4
+  POSIX legs, 616 passed + 148 skipped windows, wheel + Android
+  green (the derived numbers confirmed exactly). The path there (3 remediation rounds on
   the PR branch, each own-commit, delivered as the repo's FIRST
   PR-based stage): run 46425118036 (5/7) — the first pull_request-
   event CI run — exposed (a) the hermetic lanes' clones of a

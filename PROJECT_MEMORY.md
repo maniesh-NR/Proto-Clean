@@ -57,7 +57,7 @@
 
 ## 3. Verification Contracts
 
-- **Full suite**: `python -m pytest -q -p no:asyncio` from repo root → **755 passed, 9 skipped, 0 failed** on an rsync-bearing machine (728 + the 25-test backup_core module battery — 19 at S8 STAGE 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +2 at the 3c defect-fix line: the relative-invocation PC_MODULE lane + the alarm-seam exit-7 lane; ~108 s). The 2026-11-30 3c execution sandbox has NO rsync (installation blocked by sandbox policy): its local run is 741+9 with 12 disclosed env-limited entrypoint-lane failures (identical set pre-/post-change) — CI is the authoritative full-suite confirmation. Matrices post-3c: 20/23/25/19/26/9 = 122 (unchanged; the E34 TS pin retired into the module's clock seam). CI CONFIRMED (run 46430463337 at `3f1035a`, 7/7 legs success, API-verified 2026-11-30): **761 passed + 1 skipped × 4 POSIX legs, 616 passed + 146 skipped Windows, wheel + Android green**; the 3c defect-fix line adds two POSIX + rsync-gated lanes → 763 × 4 POSIX legs, 616+148 Windows (derived from the lane gating, CI confirmation pending) — full path (3 remediation rounds: the PR-detached-checkout clone fix, the e34 twin's Windows rev:path catch, the alarms-check seam parse, the container safe.directory) recorded in `harness/memory/00-project-state.md`.
+- **Full suite**: `python -m pytest -q -p no:asyncio` from repo root → **755 passed, 9 skipped, 0 failed** on an rsync-bearing machine (728 + the 25-test backup_core module battery — 19 at S8 STAGE 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +2 at the 3c defect-fix line: the relative-invocation PC_MODULE lane + the alarm-seam exit-7 lane; ~108 s). The 2026-11-30 3c execution sandbox has NO rsync (installation blocked by sandbox policy): its local run is 741+9 with 12 disclosed env-limited entrypoint-lane failures (identical set pre-/post-change) — CI is the authoritative full-suite confirmation. Matrices post-3c: 20/23/25/19/26/9 = 122 (unchanged; the E34 TS pin retired into the module's clock seam). CI CONFIRMED (run 46430463337 at `3f1035a`, 7/7 legs success, API-verified 2026-11-30): **761 passed + 1 skipped × 4 POSIX legs, 616 passed + 146 skipped Windows, wheel + Android green**; the 3c defect-fix line adds two POSIX + rsync-gated lanes → 763 × 4 POSIX legs, 616+148 Windows (CI CONFIRMED, run 46473525000, 7/7 legs, API-verified 2026-11-30) — full path (3 remediation rounds: the PR-detached-checkout clone fix, the e34 twin's Windows rev:path catch, the alarms-check seam parse, the container safe.directory) recorded in `harness/memory/00-project-state.md`.
 - **CI green on `main`**: latest confirmed runs 46252277067 on `c958c09` and 46253045239 on `0c372fb` (both completed success, API-verified 2026-11-29); prior: 45940488026 on `3beb3d1` (completed success, API-verified 2026-11-29), 45938867875 on `171fd9b` (the decision-#23 disposition commit; 7/7 legs success on attempt 2, API-verified 2026-11-27 — the macOS-latest 3.12 leg's first attempt hit the documented runner-variance flake, sole failing leg, recovered by a failed-job API re-run, disclosed in the disposition session log), `253e01c` (run 45567864237, 7/7, API-verified 2026-11-26), `7c3bd4b` (run 45560767073) and the S1-closing line `5bf91ad` (run 45551538029) also 7/7. Any change must keep the suite green; new features add tests to the baseline.
 - **Backup**: `git push` exit 0; `git status -sb` → `## main...origin/main` with no ahead marker.
 - **Memory**: `python3 update_memory.py` from repo root exits 0 and refreshes the auto activity section; post-commit hook installed (`.git/hooks/post-commit`, local-only).
@@ -75,14 +75,21 @@ Revert = restore those three lines from the upload. The script replaces everythi
 ## Recent Progress & Git Activity
 
 ```diff
-### Commit: 243d8c0 - S8 STAGE 3c DEFECT FIX #2 (own commit, on the PR branch pre-merge): _alarms()'s seam-anomaly path called _pc_seam_anomaly (exit 6) while its comment promised a failure that is LOUD and FLAGGED — an exit inside a function exits the shell, so at the step-7 call (`_alarms || exit 7`) a module failure surfaced as 6 instead of 7, and at the four exit-8 abort sites (`_alarms || true; exit 8`) the abort never reached 8 — the alarm direction was NOT the fail-safe side the comment claimed. (Vibe Nuage Agent, 2026-11-30)
- PROJECT_MEMORY.md                        |  2 +-
+### Commit: c0672f7 - S8 STAGE 3c DEFECT-FIX CI CONFIRMATION addendum (docs-only + stat): run 46473525000 at the defect-fix #2 commit is 7/7 legs success, API-verified 2026-11-30 - 763 passed + 1 skipped on ALL FOUR POSIX legs, 616 passed + 148 skipped windows, wheel + Android green - the derived baseline numbers confirmed EXACTLY; the 'CI confirmation pending' hedges are replaced by the actuals everywhere they were hedged (adversarial-consensus parenthetical, 00-project-state, 02-lessons, PROJECT_MEMORY). No code, no lane, no matrix change. (Vibe Nuage Agent, 2026-11-30)
+ PROJECT_MEMORY.md                        | 2 +-
+ harness/memory/00-project-state.md       | 8 +++++---
+ harness/memory/02-lessons.md             | 6 +++---
+ harness/process/adversarial-consensus.md | 5 ++---
+ 4 files changed, 11 insertions(+), 10 deletions(-)
+
+### Commit: cc8de16 - S8 STAGE 3c DEFECT FIX #2 (own commit, on the PR branch pre-merge): _alarms()'s seam-anomaly path called _pc_seam_anomaly (exit 6) while its comment promised a failure that is LOUD and FLAGGED — an exit inside a function exits the shell, so at the step-7 call (`_alarms || exit 7`) a module failure surfaced as 6 instead of 7, and at the four exit-8 abort sites (`_alarms || true; exit 8`) the abort never reached 8 — the alarm direction was NOT the fail-safe side the comment claimed. (Vibe Nuage Agent, 2026-11-30)
+ PROJECT_MEMORY.md                        | 41 +++++++++++++--------
  harness/memory/00-project-state.md       | 14 ++++----
  harness/memory/02-lessons.md             |  8 ++---
  harness/process/adversarial-consensus.md | 10 +++---
  scripts/sandbox_backup.sh                | 17 +++++----
  tests/test_harness_integrity.py          | 61 ++++++++++++++++++++++++++++++++
- 6 files changed, 89 insertions(+), 23 deletions(-)
+ 6 files changed, 115 insertions(+), 36 deletions(-)
 
 ### Commit: db6b308 - S8 STAGE 3c DEFECT FIX #1 (own commit, on the PR branch pre-merge): PC_MODULE was never resolved to an absolute path — the documented production invocation `scripts/sandbox_backup.sh "msg"` left PC_MODULE as the RELATIVE `scripts/backup_core.py`, and the script `cd`s into the temp worktree of sandbox/backups (which carries no scripts/) BEFORE the stage-3c module calls run, so every production run resolved the module inside the worktree (python rc 2 -> _pc_seam_anomaly exit 6) — latent before 3c because production mode never called the module. (Vibe Nuage Agent, 2026-11-30)
  PROJECT_MEMORY.md                        |  2 +-
@@ -92,14 +99,5 @@ Revert = restore those three lines from the upload. The script replaces everythi
  scripts/sandbox_backup.sh                | 13 +++++++--
  tests/test_harness_integrity.py          | 50 ++++++++++++++++++++++++++++++++
  6 files changed, 83 insertions(+), 15 deletions(-)
-
-### Commit: f42373d - S8 STAGE 3c CI CONFIRMATION addendum (fix-cycle checklist item (b)): run 46430463337 at 3f1035a is 7/7 legs success, API-verified 2026-11-30 - 761 passed + 1 skipped on ALL FOUR POSIX legs (ubuntu/macos 3.12 AND both python:3.8-slim legacy legs - the legacy legs run the FULL 761, not the historically smaller ~619, because they now execute the complete entrypoint-lane battery), 616 passed + 146 skipped windows, wheel + Android green; the predicted ~762x4 / ~619+142 windows numbers are replaced by the actuals everywhere they were hedged. Docs refreshed in the SAME commit: (b) 00-project-state Test baseline bullet (the to-be-confirmed hedge -> the confirmed block WITH the 3-round remediation path: the PR-detached-checkout clone fix, the e34 twin's REAL Windows rev:path catch, the alarms-check seam parse, the container safe.directory); the process-doc baseline parenthetical (762 -> 761 CI-verified); the lessons baseline line (expected -> actual); the plan landing note + coverage table After-3c cell (expected -> CONFIRMED actuals); PROJECT_MEMORY (CI expected -> CI CONFIRMED + the stat refresh from update_memory.py); the session log gained the CI-CONFIRMATION section with the per-run evidence chain and the new lesson (the PR-event checkout is a DIFFERENT environment from the push-event checkout). Docs-only + stat; no code, no lane, no matrix change - all 3c stage-boundary numbers stand as now CI-verified. (Vibe Nuage Agent, 2026-11-30)
- PROJECT_MEMORY.md                                  | 30 ++++++-------
- harness/memory/00-project-state.md                 | 27 +++++++++++-
- harness/memory/02-lessons.md                       |  6 +--
- .../2026-11-30-stage-3c-merge-alarm-statejson.md   | 51 ++++++++++++++++++++++
- harness/process/adversarial-consensus.md           |  5 ++-
- harness/process/s8-execution-plan.md               |  6 +--
- 6 files changed, 99 insertions(+), 26 deletions(-)
 ```
 

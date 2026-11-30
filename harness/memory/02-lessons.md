@@ -58,9 +58,9 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   19 at 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +2
   defect-fix lanes); CI
   763 passed + 1 skipped × 4 POSIX legs, 616 passed + 148 skipped
-  windows (3c: API-verified run 46430463337; the defect-fix numbers
-  derived from the lane gating, CI confirmation pending; recorded
-  in the state file). A
+  windows (3c: API-verified run 46430463337; the defect-fix line:
+  CI-verified run 46473525000, 7/7 legs, API-verified 2026-11-30;
+  recorded in the state file). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.
   (One documented environmental variance: `517ad3f`'s ubuntu leg
