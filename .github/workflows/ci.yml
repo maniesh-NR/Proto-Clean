@@ -37,7 +37,9 @@ jobs:
       # still cloned branchless with HEAD detached).
       - name: Attach the checkout to a local main branch (PR checkouts detach HEAD)
         shell: bash
-        run: git checkout -q -B main
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git checkout -q -B main
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
@@ -92,7 +94,9 @@ jobs:
       # hermetic lanes clone THIS checkout and branch from main.
       - name: Attach the checkout to a local main branch (PR checkouts detach HEAD)
         shell: bash
-        run: git checkout -q -B main
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git checkout -q -B main
 
       - name: Install package (py3.8 pins, no resolver fights)
         run: |
