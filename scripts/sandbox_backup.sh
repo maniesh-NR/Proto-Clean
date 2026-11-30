@@ -920,8 +920,8 @@ PC_ALARM_FAILCOUNT="$_GITDIR/pc-backup-failcount" \
 python3 "$PC_MODULE" alarms-check)" || _rc=$?
   if [ "$_rc" -eq 0 ]; then
     case "$_out" in
-      flagged=0) return 0 ;;
-      flagged=1) return 1 ;;
+      *flagged=0) return 0 ;;
+      *flagged=1) return 1 ;;
     esac
   fi
   _pc_seam_anomaly "the backup core module could not run the alarm check (rc=$_rc)"
