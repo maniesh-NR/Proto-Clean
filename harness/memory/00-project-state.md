@@ -391,7 +391,15 @@ on the next push; S2 release-watch note, roadmap S2 row). Any change must keep t
   **745 passed + 13 skipped** (the 12 rsync-lane failures
   disclosed at 3c unchanged), CI **expected 769+1 ×4 POSIX /
   617+152 windows — to be confirmed on this line's run**;
-  matrices 122 untouched.
+  matrices 122 untouched. CI remediation round 1 (run 46456871451,
+  5/7 — windows/wheel/Android green): the FOUR POSIX legs failed
+  ONE lane — the E31 twin, whose PRE-4b expectation (the unjudged
+  includeIf-materialized landing) the recan now correctly REFUSES
+  (the retained pushinsteadof scan fires on the config materialized
+  inside the backup worktree); the twin's expectation UPDATED to
+  the post-4b reality (nothing lands unjudged — the hazard is
+  CLOSED), seam-level + script-level verification in the session
+  log; no script/module/matrix change.
 
 ## Feature inventory
 

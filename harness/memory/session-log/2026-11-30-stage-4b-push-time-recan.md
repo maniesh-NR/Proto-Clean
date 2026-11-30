@@ -122,3 +122,46 @@ stage-per-PR delivery contract).
 STAGE 5 (shim-or-retire, open decision 4), then the STAGE-6 closing gate.
 PR #4 (STAGE 3c) and PR #5 (STAGE 4a) still need the owner's manual merge —
 the environment cannot merge.
+
+## CI REMEDIATION ROUND 1 (run 46456871451: 5/7 — windows/wheel/Android green; the FOUR POSIX legs failed ONE lane)
+
+- `test_neutralized_includeif_materializes_rewrite` (the E31 twin)
+  failed on all four POSIX legs. ROOT CAUSE (evidence-backed, not
+  guessed): the lane's hazard shape is a branch-conditional
+  `includeIf onbranch:sandbox/backups` include carrying a
+  `url.*.pushInsteadOf` rewrite. At GUARD time (pre-worktree, HEAD on
+  main) the include is INACTIVE — the guard (with the hook consuming
+  the include check) correctly ALLOWS. The recan, however, runs
+  INSIDE the backup worktree where the include IS ACTIVE: the
+  materialized `url.*.pushInsteadOf` key becomes visible and the
+  RETAINED fail-closed pushinsteadof scan (the hook neutralizes ONE
+  check, not the family) refuses — the pinned refusal path fires
+  (rc 6, nothing appended, nothing pushed). The recan was doing
+  exactly its job: the E31 hazard (a push-time materialization
+  landing the checkpoint in an unjudged target) is CLOSED by 4b —
+  the lane's PRE-4b expectation (the unjudged landing) documented the
+  hazard shape the recan now prevents.
+- SEAM-LEVEL VERIFICATION (this rsync-less sandbox cannot run the
+  lane's full flow): the judge seam on the SAME operand in the
+  guard-time state (repo root, HEAD main) returns `verdict=allow`
+  rc 0, and in the push-time state (worktree on `sandbox/backups`)
+  returns `verdict=refuse` / `reason=pushinsteadof` rc 6 — the
+  recan's full re-judgment catches strictly more than the guard by
+  construction, which is the fail-closed direction.
+- SCRIPT-LEVEL VERIFICATION: a self-contained reproduction (a source
+  repo with `main`, the evil.inc includeIf shape, an rsync shim for
+  the rsync-less sandbox) runs the REAL entrypoint end-to-end: the
+  hooked run exits 6 with exactly ONE 4b banner at the pre-append
+  gate, the retained pushinsteadof refusal, NOTHING appended, and
+  the rewrite target stays empty; the control (hook unset) still
+  refuses at the guard with the `[include` refusal.
+- FIX: the E31 twin's expectation UPDATED to the post-4b reality —
+  it now proves BOTH halves (the guard's blind spot — the run got
+  PAST the guard, evidenced by reaching the post-guard recan call
+  sites — AND the recan catching the push-time materialization with
+  the unjudged-landing assert INVERTED, labeled a 4b regression if
+  it ever lands). The control is unchanged. No script change, no
+  module change, no matrix change — the recan behavior is CORRECT;
+  only the lane's documented expectation moved.
+- All other lanes green on all five test legs. CI expected on the
+  next run: 769+1 ×4 POSIX / 617+152 windows.

@@ -410,7 +410,13 @@ or removing from this list requires a gate finding, not prose**
    recan is TEST-mode-gated: in PROD the recan is inert — the
    guard's allow of the legitimate `origin` stands. The neutralize
    hook passes through unchanged (same seam, same flags, only the
-   timing differs). Machine-covered by the planted-alias
+   timing differs) — and because the recan re-runs ALL retained
+   checks, a push-time CONFIG materialization (an includeIf-carried
+   pushInsteadOf active only in the backup worktree, invisible to
+   the guard) refuses at the recan too: the E31 twin's pre-4b
+   unjudged-landing expectation was updated to this post-4b
+   reality (CI remediation round 1, run 46456871451) — the hazard
+   is CLOSED. Machine-covered by the planted-alias
    judge-seam driver lane + the structural call-site pin
    (`tests/test_backup_core.py`).**
 4. **Scan→add TOCTOU below ~100 ms** — closed STRUCTURALLY by the

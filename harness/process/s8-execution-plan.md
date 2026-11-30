@@ -477,7 +477,19 @@ STAGE 3c: MERGE/ALARM/STATE.JSON CUTOVER (own commit; added at
          (b) honored, zero push, zero mutation) + the structural
          call-site pin (`test_4b_recan_call_site_positions` —
          Windows-runnable, the index-rescan lane's honest
-         position-pin label). (2) The CI-forcing DECISION:
+         position-pin label). THE PUSH-TIME MATERIALIZATION
+         CONSEQUENCE (CI remediation round 1, run 46456871451,
+         5/7): the recan re-runs ALL retained checks — not only
+         the canonicalization — so the E31-class push-time CONFIG
+         materialization (an includeIf-carried pushInsteadOf
+         active ONLY in the backup worktree, invisible to the
+         guard) is REFUSED at the recan; the E31 twin's pre-4b
+         expectation (the unjudged landing) was UPDATED in the
+         remediation to the post-4b reality (nothing lands
+         unjudged — the recan catching strictly more than the
+         guard is the fail-closed direction; seam-level +
+         script-level verification in the session log).
+         (2) The CI-forcing DECISION:
          PORTED-PYTEST-ONLY — recorded as decision #25 in
          `memory/01-decisions.md`; the bash matrices stay the
          outside-in oracle (Arch-M5), retiring BY the STAGE-6

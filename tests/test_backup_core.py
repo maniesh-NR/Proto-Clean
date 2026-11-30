@@ -649,12 +649,26 @@ def test_neutralized_relative_reaches_unjudged_sink(tmp_path):
 
 @POSIX
 def test_neutralized_includeif_materializes_rewrite(tmp_path):
-    """The E31 twin: with the include refusal NEUTRALIZED, the
+    """The E31 twin (expectation UPDATED at S8 STAGE 4b — the CI
+    remediation round 1): with the include refusal NEUTRALIZED, the
     branch-conditional (includeIf onbranch:sandbox/backups)
     pushInsteadOf is INVISIBLE at guard time (the repo sits on
     main) and ACTIVE at push time (the temporary worktree sits on
-    sandbox/backups) — the checkpoint lands in the unjudged rewrite
-    target; the refusal is load-bearing."""
+    sandbox/backups). PRE-4b this landed the checkpoint in the
+    unjudged rewrite target — the executed proof that the guard's
+    include refusal is load-bearing. POST-4b the push-time recan
+    (`_pc_recan_push_target`) re-runs the SAME judge seam INSIDE
+    the backup worktree, where the include is ACTIVE: the
+    materialized url.*.pushInsteadOf key is VISIBLE and the
+    RETAINED fail-closed scan (not the neutralized check — the
+    hook neutralizes ONE check) refuses AT PUSH TIME, before the
+    branch push, feeding the pinned refusal path. The lane now
+    proves BOTH halves: the guard's blind spot (the hook was
+    consumed and the guard allowed — the run got past it, the 4b
+    banner only prints at the post-guard recan call sites) AND the
+    recan catching the push-time materialization — the unjudged-
+    landing hazard is CLOSED (nothing lands in the rewrite target).
+    The control (hook unset) still refuses at the GUARD."""
     repo, bare, home = _mk_lane(tmp_path)
     rewrite = tmp_path / "rewrite-target.git"
     subprocess.run(["git", "init", "-q", "--bare", str(rewrite)],
@@ -674,12 +688,20 @@ def test_neutralized_includeif_materializes_rewrite(tmp_path):
                        capture_output=True, text=True, timeout=240)
     out = r.stdout + r.stderr
     assert "NEUTRALIZED CHECK: include" in out, out
+    assert r.returncode == 6, (
+        "the push-time recan should refuse the includeIf-materialized "
+        "pushInsteadOf (STAGE 4b): " + out)
+    assert "STAGE 4B PUSH-TIME RECAN" in out, out
+    assert "pushInsteadOf key exists in visible git config" in out, (
+        "the RETAINED pushinsteadof scan must fire on the materialized "
+        "config (the hook neutralizes the include check only)", out)
     got = subprocess.run(
         ["git", "--git-dir", str(rewrite), "rev-parse", "--verify",
          "sandbox/backups"], capture_output=True, text=True)
-    assert got.returncode == 0, (
-        "the neutralized includeIf did not materialize at push time: "
-        + out)
+    assert got.returncode != 0, (
+        "the push-time recan did NOT catch the includeIf-materialized "
+        "pushInsteadOf — the checkpoint landed in the unjudged rewrite "
+        "target (a 4b regression): " + out)
     # control: the refusal fires with the hook unset
     e2 = dict(e); e2.pop("PC_TEST_NEUTRALIZE")
     r2 = subprocess.run(["bash", str(SCRIPT), "e31 twin control"],
