@@ -220,6 +220,23 @@ if [ -n "${PC_TEST_NEUTRALIZE:-}" ]; then
   fi
 fi
 
+# -- PC_TEST_CLOCK (S8 STAGE 3c module contract — the clock seam's
+#    delivery path): the shim translates the TEST-mode-only environment
+#    variable into the module's --test-clock flag (honored only by the
+#    module's manifest-append, validated UTC ISO-8601, printed LOUDLY
+#    by the module), never PROD; refused otherwise. The v10 E34 lane's
+#    bash TS patch retired into this seam at 3c.
+_PC_CLOCK=""
+if [ -n "${PC_TEST_CLOCK:-}" ]; then
+  if [ "$TEST_MODE" = 1 ]; then
+    _PC_CLOCK="$PC_TEST_CLOCK"
+  else
+    echo "!! refusing: PC_TEST_CLOCK is a TEST-mode-only test hook —" >&2
+    echo "   never honored in production mode (see harness/backups/README.md)." >&2
+    exit 6
+  fi
+fi
+
 # -- the _git wrapper (S8 STAGE 3b — exit-criterion item 7, the
 #    transport-allowlist backstop, BASH-SIDE per the cap-closure
 #    re-scope): EVERY git invocation this script spawns in TEST mode
@@ -541,6 +558,15 @@ _GITDIR="$(_git -C "$REPO" rev-parse --absolute-git-dir)"
 #    may embed a token); nor is the normalized form. Off-domain
 #    redirectors remain outside any client-side spelling check
 #    (documented residual, G1-iter4 RT).
+#    S8 STAGE 3c: the state.json inventory, the manifest append and
+#    the divergence union, and the alarm machinery proper
+#    (alarms_check/alarm_raise) cut over to the SAME module through
+#    the SAME $0-relative seam protocol (state-inventory /
+#    manifest-append / manifest-union / alarms-check) — the three
+#    Python heredocs and the 52-line _alarms body are DELETED (no
+#    dual implementations); the clock seam (--test-clock, via the
+#    TEST-mode-only PC_TEST_CLOCK) retires the E34 lane's bash TS
+#    patch.
 if [ "$TEST_MODE" = 1 ]; then
   _pc_judge_target "$PUSH_URL"
 fi
@@ -791,49 +817,17 @@ done < <(find harness -type f \
 #     deliberately NOT listed — user uploads may have sensitive FILE
 #     NAMES; credential-looking names are filtered by WORD and by SHAPE
 #     — G1-iter3 Red Team major #2)
-SANDBOX_HOME="$SANDBOX_HOME" TS="$TS" MAIN_HEAD="$MAIN_HEAD" \
-MAIN_BRANCH="$MAIN_BRANCH" MAIN_PUSH="$MAIN_PUSH" HARNESS_SHAPED="$_h_shaped" python3 - <<'PY'
-import json, os, re
-ts = os.environ["TS"]; head = os.environ["MAIN_HEAD"]
-branch = os.environ["MAIN_BRANCH"]; home = os.environ["SANDBOX_HOME"]
-BAD_WORDS = ("token", "secret", "credential", "passwd", "password", "key")
-BAD_SHAPE = re.compile(r'(?i)(github_pat_|ghp_|gho_|ghs_|ghv_|akia)[a-z0-9_]{8,}')
-def inv(path):
-    try:
-        names = sorted(os.listdir(os.path.join(home, path)))
-    except OSError:
-        return []
-    out = []
-    for n in names:
-        if any(b in n.lower() for b in BAD_WORDS):
-            continue
-        if BAD_SHAPE.search(n):
-            continue
-        out.append(n)
-    return out
-def shaped_count(path):
-    try:
-        return sum(1 for n in os.listdir(os.path.join(home, path))
-                   if BAD_SHAPE.search(n))
-    except OSError:
-        return 0
-state = {
-    "timestamp": ts,
-    "git_head": head,
-    "git_branch": branch,
-    "main_push": os.environ["MAIN_PUSH"],
-    "sandbox": {
-        "download": inv("download"),
-        "scripts": inv("scripts"),
-        "skills": inv("skills"),
-        "scripts_skipped_shaped_count": shaped_count("scripts"),
-        "harness_skipped_shaped_count": int(os.environ.get("HARNESS_SHAPED", "0")),
-    },
-}
-with open("harness/sandbox/state.json", "w") as f:
-    json.dump(state, f, indent=2, sort_keys=True)
-    f.write("\n")
-PY
+#    S8 STAGE 3c CUTOVER: the inventory heredoc is DELETED — the
+#    module's state_inventory() owns it (credential-WORD/SHAPE
+#    filtering identical; the COUNT is the audit trail). The seam is
+#    fail-closed: any module failure maps to the exit-6 anomaly.
+_rc=0
+_out="$(SANDBOX_HOME="$SANDBOX_HOME" TS="$TS" MAIN_HEAD="$MAIN_HEAD" \
+MAIN_BRANCH="$MAIN_BRANCH" MAIN_PUSH="$MAIN_PUSH" HARNESS_SHAPED="$_h_shaped" \
+python3 "$PC_MODULE" state-inventory)" || _rc=$?
+if [ "$_rc" -ne 0 ]; then
+  _pc_seam_anomaly "the backup core module could not write the sandbox state (rc=$_rc)"
+fi
 
 # 5c. append to the manifest (branch-owned; main keeps the empty seed).
 #     The write is ATOMIC (tmpfile + os.replace); a corrupt working copy
@@ -843,96 +837,31 @@ PY
 #     exit-7 alarm (G1-iter3 Architect major #2: the alarm fires on a
 #     STREAK of 2+, not the first failure — one transient is recorded,
 #     two in a row means main is not surviving this machine).
-TS="$TS" MSG="$MSG" MAIN_HEAD="$MAIN_HEAD" MAIN_BRANCH="$MAIN_BRANCH" \
-MAIN_PUSH="$MAIN_PUSH" PREV_BRANCH_PUSH="$PREV_BRANCH_PUSH" python3 - <<'PY' >"$TMPWT/.manifest-out"
-import json, os, subprocess, sys, tempfile
-ts, msg = os.environ["TS"], os.environ["MSG"]
-path = "harness/backups/manifest.json"
-recovered_from = None
-doc = None
-parse_failed = False
-try:
-    with open(path) as f:
-        doc = json.load(f)
-except (OSError, ValueError):
-    doc = None
-    parse_failed = True
-usable = isinstance(doc, dict) and isinstance(doc.get("backups"), list)
-if not usable:
-    # working copy unparseable / wrong shape — recover the last usable
-    # copy from the branch's own history (walk ancestors, newest first)
-    try:
-        shas = subprocess.run(
-            ["git", "log", "--format=%H", "-n", "15", "--", path],
-            capture_output=True, text=True, check=True).stdout.split()
-    except Exception:
-        shas = []
-    for sha in shas:
-        try:
-            blob = subprocess.run(
-                ["git", "show", f"{sha}:harness/backups/manifest.json"],
-                capture_output=True, text=True, check=True).stdout
-            cand = json.loads(blob)
-            if isinstance(cand, dict) and isinstance(cand.get("backups"), list):
-                doc, recovered_from = cand, sha[:12]
-                break
-        except Exception:
-            continue
-    if doc is not None:
-        print(f"!! working manifest.json unparseable — RECOVERED {len(doc['backups'])} "
-              f"prior entries from git history ({recovered_from})", file=sys.stderr)
-    else:
-        print("!! manifest.json unparseable AND no usable copy in the last 15 "
-              "commits — starting a fresh audit trail (reset marker recorded)",
-              file=sys.stderr)
-        doc = {"backups": []}
-if not isinstance(doc, dict) or doc.get("schema") != 2:
-    # migrate (e.g. the schema-1 seed from main) KEEPING prior entries
-    prev = doc.get("backups", []) if isinstance(doc, dict) else []
-    doc = {"schema": 2, "note": "Append-only audit trail.", "backups": prev}
-# normalize the note on EVERY append (G1-iter4-i2 Steward minor #2):
-# the live branch's manifest was created pre-v5 and still said
-# "keyed by seq" — the v5 fix reached the template but not the
-# production artifact. Idempotent.
-doc["note"] = ("Append-only audit trail (branch-owned; SHAs live in git log "
-               "of this branch; entries keyed by the (seq, timestamp, message) "
-               "triple — seq may repeat after a divergence union).")
-seq = (doc["backups"][-1]["seq"] + 1) if doc["backups"] else 1
-entry = {
-    "seq": seq, "timestamp": ts, "trigger": "event", "message": msg,
-    "git_head": os.environ["MAIN_HEAD"],
-    "git_branch": os.environ["MAIN_BRANCH"],
-    "main_push": os.environ["MAIN_PUSH"],
-    "prev_branch_push": os.environ.get("PREV_BRANCH_PUSH", "ok"),
-}
-if recovered_from:
-    entry["manifest_recovered_from"] = recovered_from
-elif parse_failed and not doc["backups"]:
-    entry["manifest_reset"] = True
-doc["backups"].append(entry)
-d = os.path.dirname(path)
-fd, tmp = tempfile.mkstemp(dir=d, prefix=".manifest.", suffix=".tmp")
-with os.fdopen(fd, "w") as f:
-    json.dump(doc, f, indent=2)
-    f.write("\n")
-os.replace(tmp, path)
-print(f"== manifest entry #{seq}: {msg}")
-# main-push-failure streak (including this entry) for the exit-7 alarm
-streak = 0
-for e in reversed(doc["backups"]):
-    if e.get("main_push") == "failed":
-        streak += 1
-    else:
-        break
-if streak >= 2:
-    print(f"MAIN-PUSH-ALARM: {streak} consecutive backups could not push main")
-PY
-cat "$TMPWT/.manifest-out"
-case "$(cat "$TMPWT/.manifest-out")" in
+#    S8 STAGE 3c CUTOVER: the append heredoc is DELETED -- the module's
+#    append_manifest() owns it (recovery / migration / note / seq /
+#    streak identical; the entry TIMESTAMP comes from the module's
+#    CLOCK SEAM -- --test-clock translated from the TEST-mode-only
+#    PC_TEST_CLOCK, else the module's UTC now). The seam is
+#    fail-closed; the MAIN-PUSH-ALARM message token is preserved (the
+#    bash detects the alarm on the module's stdout line).
+_rc=0
+if [ -n "$_PC_CLOCK" ]; then
+  _out="$(MSG="$MSG" MAIN_HEAD="$MAIN_HEAD" MAIN_BRANCH="$MAIN_BRANCH" \
+MAIN_PUSH="$MAIN_PUSH" PREV_BRANCH_PUSH="$PREV_BRANCH_PUSH" \
+python3 "$PC_MODULE" manifest-append --test-clock="$_PC_CLOCK")" || _rc=$?
+else
+  _out="$(MSG="$MSG" MAIN_HEAD="$MAIN_HEAD" MAIN_BRANCH="$MAIN_BRANCH" \
+MAIN_PUSH="$MAIN_PUSH" PREV_BRANCH_PUSH="$PREV_BRANCH_PUSH" \
+python3 "$PC_MODULE" manifest-append)" || _rc=$?
+fi
+if [ "$_rc" -ne 0 ]; then
+  _pc_seam_anomaly "the backup core module could not append the manifest (rc=$_rc)"
+fi
+printf '%s\n' "$_out"
+case "$_out" in
   *MAIN-PUSH-ALARM*) MAINPUSH_ALARM=1 ;;
   *)                  MAINPUSH_ALARM=0 ;;
 esac
-rm -f "$TMPWT/.manifest-out"
 
 # 5d. secret scan layer 2: the ENTIRE pushed delta. The backup commit
 #     only ever adds paths under harness/, so scanning all of harness/
@@ -957,13 +886,21 @@ fi
 # banner entirely). The snapshot being safe LOCALLY is not the bar —
 # memory must SURVIVE the machine.
 _alarms() {
-  local flagged=0 _ahead _cnt
+  # S8 STAGE 3c CUTOVER: the streak semantics + banners are the
+  # MODULE's (alarms_check/alarm_raise); bash gathers the FACTS
+  # through the _git wrapper (fetch ok / ahead / this run's push
+  # verdict) and delegates. A seam anomaly here fails LOUD and FLAGGED
+  # -- the alarm direction is the fail-safe side (a false alarm is
+  # acceptable; a silent swallow is not), and the exit-8 abort call
+  # sites' outcomes are unchanged while the module is healthy.
+  local _out _rc _prev _ahead _flagged
   fetch_branch
-  _cnt=0
+  _prev=0
   if [ -f "$_GITDIR/pc-backup-failcount" ]; then
-    _cnt="$(cat "$_GITDIR/pc-backup-failcount" 2>/dev/null || echo 0)"
-    case "$_cnt" in ''|*[!0-9]*) _cnt=0 ;; esac
+    _prev="$(cat "$_GITDIR/pc-backup-failcount" 2>/dev/null || echo 0)"
+    case "$_prev" in ''|*[!0-9]*) _prev=0 ;; esac
   fi
+  _ahead=0
   if [ "$FETCH_OK" = 1 ]; then
     if _git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
       _ahead=$(_git rev-list --count "$RBRANCH..$BRANCH" 2>/dev/null || echo 0)
@@ -973,40 +910,21 @@ _alarms() {
     else
       _ahead=0
     fi
-    if [ "$_ahead" -gt 0 ]; then _cnt=$((_cnt + 1)); else _cnt=0; fi
-  else
-    # G1-iter4 RT major #3: v4 froze the counter whenever the fetch
-    # failed, so a revoked credential or a persistent partition meant
-    # rc-0 runs forever with the audit trail machine-bound (3 runs
-    # executed, no banner, counter frozen). If THIS run's branch push
-    # failed, the checkpoint did not verifiably survive the machine —
-    # count it even unreachable. (A fetch failure on a run that pushed
-    # fine, or backed nothing up, leaves the streak untouched — a
-    # blip is still never punished.)
-    if [ "$BRANCH_PUSH" = "failed" ]; then _cnt=$((_cnt + 1)); fi
   fi
-  printf '%s\n' "$_cnt" > "$_GITDIR/.pc-backup-failcount.tmp" \
-    && mv "$_GITDIR/.pc-backup-failcount.tmp" "$_GITDIR/pc-backup-failcount"
-  if [ "$_cnt" -ge 2 ]; then
-    flagged=1
-    echo "" >&2
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!" >&2
-    echo "!! BRANCH-PUSH-ALARM: the backup branch could NOT be pushed to" >&2
-    echo "!! the remote again this checkpoint ($_cnt consecutive). The" >&2
-    echo "!! audit trail currently exists ONLY on this machine — owner" >&2
-    echo "!! attention required (push stderr above names the cause)." >&2
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!" >&2
+  _rc=0
+  _out="$(PC_ALARM_PREV_COUNT="$_prev" PC_ALARM_FETCH_OK="$FETCH_OK" \
+PC_ALARM_AHEAD="$_ahead" \
+PC_ALARM_BRANCH_PUSH_FAILED="$([ "$BRANCH_PUSH" = failed ] && echo 1 || echo 0)" \
+PC_ALARM_MAINPUSH_ALARM="$MAINPUSH_ALARM" \
+PC_ALARM_FAILCOUNT="$_GITDIR/pc-backup-failcount" \
+python3 "$PC_MODULE" alarms-check)" || _rc=$?
+  if [ "$_rc" -eq 0 ]; then
+    case "$_out" in
+      flagged=0) return 0 ;;
+      flagged=1) return 1 ;;
+    esac
   fi
-  if [ "$MAINPUSH_ALARM" = 1 ]; then
-    flagged=1
-    echo "" >&2
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!" >&2
-    echo "!! MAIN-PUSH-ALARM: product code could NOT be pushed to the remote" >&2
-    echo "!! again this checkpoint. The sandbox snapshot is safe, but main" >&2
-    echo "!! is not surviving this machine — owner attention required." >&2
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!" >&2
-  fi
-  return "$flagged"
+  _pc_seam_anomaly "the backup core module could not run the alarm check (rc=$_rc)"
 }
 
 # (both push helpers live above step 1 — the main push needs the
@@ -1069,99 +987,14 @@ else
         _alarms || true
         exit 8
       fi
-      if ! MERGE_HEAD_REF="$RBRANCH" SECRET_PATTERNS="$SECRET_PATTERNS" python3 - <<'PY'
-import json, os, re, subprocess, sys, tempfile
-theirs_ref = os.environ["MERGE_HEAD_REF"]
-SECRET = re.compile(os.environ["SECRET_PATTERNS"])
-def scrub(x):
-    if isinstance(x, str):
-        return SECRET.sub("[REDACTED]", x)
-    if isinstance(x, list):
-        return [scrub(v) for v in x]
-    if isinstance(x, dict):
-        # KEYS are scrubbed too (G1-iter4-i2 RT minor #1: v5 scrubbed
-        # values only, so a token in a dict key rode the union, was
-        # caught by the pre-commit re-scan (correct exit-8 abort) —
-        # but the divergence could then NEVER self-heal: every future
-        # run died exit 8 until a human repaired the remote manifest)
-        return {scrub(k): scrub(v) for k, v in x.items()}
-    return x
-def show(ref):
-    try:
-        out = subprocess.run(["git", "show", f"{ref}:harness/backups/manifest.json"],
-                             capture_output=True, text=True, check=True).stdout
-        d = json.loads(out)
-        if isinstance(d, dict) and d.get("schema") == 2 and isinstance(d.get("backups"), list):
-            return d
-    except Exception:
-        pass
-    return None
-ours, theirs = show("HEAD"), show(theirs_ref)
-scrubbed = 0
-if ours is None and theirs is None:
-    print("!! neither side has a parseable manifest — starting a fresh "
-          "audit trail with a reset marker", file=sys.stderr)
-    doc = {"schema": 2, "note": "Append-only audit trail.", "backups": [],
-           "merged_divergence": True, "merge_reset": True}
-elif ours is None:
-    doc = dict(theirs); doc["merged_divergence"] = True
-    doc["merge_ours_unparseable"] = True
-    print("!! our manifest unparseable — kept the remote side's entries "
-          "(marker recorded)", file=sys.stderr)
-elif theirs is None:
-    doc = dict(ours); doc["merged_divergence"] = True
-    doc["merge_theirs_unparseable"] = True
-    print("!! remote manifest unparseable — kept our entries (marker recorded)",
-          file=sys.stderr)
-else:
-    # G1-iter6-i2 RT minor #1: OURS (this machine's own entries) is
-    # the ground truth for what ran locally — iterate the REMOTE side
-    # first so a same-triple collision keeps the LOCAL entry (the
-    # remote variant overwrote it under v9), and count the collisions
-    # the union resolved (audited in the merged doc).
-    merged = {}
-    triple_conflicts = 0
-    for side in (theirs, ours):
-        for e in side.get("backups", []):
-            e = scrub(e)
-            _k = (e.get("seq"), e.get("timestamp"), e.get("message", ""))
-            if _k in merged and json.dumps(merged[_k], sort_keys=True) != json.dumps(e, sort_keys=True):
-                triple_conflicts += 1
-            merged[_k] = e
-    # count entries the scrub actually changed (audit marker)
-    def _flat(s):
-        return json.dumps(s.get("backups", []), sort_keys=True)
-    doc = {"schema": 2,
-           "note": ours.get("note", "Append-only audit trail."),
-           "backups": sorted(merged.values(), key=lambda e: (e.get("seq", 0), e.get("timestamp", ""))),
-           "merged_divergence": True}
-    # normalize the note (same G1-iter4-i2 Steward minor #2 fix as the
-    # append path — the union output must not resurrect a stale note)
-    doc["note"] = ("Append-only audit trail (branch-owned; SHAs live in git log "
-                   "of this branch; entries keyed by the (seq, timestamp, message) "
-                   "triple — seq may repeat after a divergence union).")
-    raw_ours = _flat(ours); raw_theirs = _flat(theirs)
-    for e in doc["backups"]:
-        if json.dumps(e, sort_keys=True) not in raw_ours and json.dumps(e, sort_keys=True) not in raw_theirs:
-            scrubbed += 1
-    if triple_conflicts:
-        doc["merge_triple_conflicts"] = triple_conflicts
-        print(f"== manifest union: {triple_conflicts} same-triple collision(s) "
-              f"resolved — the LOCAL entry kept (the remote variant differed)",
-              file=sys.stderr)
-    if scrubbed:
-        doc["merge_scrubbed_entries"] = scrubbed
-        print(f"== manifest union scrubbed {scrubbed} entry(ies) carrying "
-              f"secret-shaped strings (G1-iter4 RT major #4)", file=sys.stderr)
-path = "harness/backups/manifest.json"
-fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".manifest.", suffix=".tmp")
-with os.fdopen(fd, "w") as f:
-    json.dump(doc, f, indent=2)
-    f.write("\n")
-os.replace(tmp, path)
-print(f"== manifest divergence-merged: {len(doc['backups'])} entries (union)")
-PY
-      then
+      # S8 STAGE 3c CUTOVER: the union heredoc is DELETED -- the
+      # module's merge_union() owns it (the four parseability
+      # branches, the KEYS-and-VALUES scrub, the union that prefers
+      # OURS on a same-triple collision, the audited conflict/scrub
+      # markers -- identical). A module failure keeps the ORIGINAL
+      # abort semantics: merge --abort, the loud label, _alarms, exit 8.
+      if ! MERGE_HEAD_REF="$RBRANCH" SECRET_PATTERNS="$SECRET_PATTERNS" \
+           python3 "$PC_MODULE" manifest-union; then
         _git merge --abort 2>/dev/null || true
         echo "!! manifest union could not be computed — ABORT (exit 8); manual recovery required" >&2
         _alarms || true

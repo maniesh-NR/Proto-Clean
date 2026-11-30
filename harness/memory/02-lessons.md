@@ -52,9 +52,11 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the S8 STAGE-3b inversion session): local 752
-  passed + 9 skipped (728 + the 24-test backup_core module battery —
-  19 at 3a, +5 net at 3b); CI expected ~761 per POSIX leg (windows
+- Baseline (after the S8 STAGE-3c merge/alarm/state.json cutover
+  session): local 753
+  passed + 9 skipped (728 + the 25-test backup_core module battery —
+  19 at 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin); CI
+  expected ~762 per POSIX leg (windows
   ~619 + 142 — the battery's pure/CLI lanes stay Windows-runnable;
   CI confirmation recorded in the state file). A
   changed skip count on a leg means a test silently changed

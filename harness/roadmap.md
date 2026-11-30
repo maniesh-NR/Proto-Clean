@@ -245,8 +245,25 @@ its results before the NEXT stage proceeds. Status legend:
   asserts green UNEDITED). Stage-boundary verification GREEN:
   suite 752+9 (728 + 24), integrity 16, ALL SIX matrices
   20/23/25/19/26/9 = 122/0 — the post-3b arithmetic exactly per
-  the coverage table. STAGE 3c (merge/alarm/state.json cutover) is
-  next.**
+  the coverage table.**
+  **STAGE 3c (merge/alarm/state.json cutover) — LANDED 2026-11-30
+  (the decision-#24 execution chain, own commit): the three Python
+  heredocs + the 52-line `_alarms` body DELETED from the bash
+  entrypoint (no dual implementations); the module owns the
+  combined 3c surface (`state_inventory` / `append_manifest` /
+  `merge_union` / `alarms_check`+`alarm_raise`) through the same
+  $0-relative seam protocol; the CLOCK SEAM landed (`--test-clock`
+  via the TEST-mode-only `PC_TEST_CLOCK` — the v10 E34 lane's bash
+  TS patch retired into the seam); the MAIN-PUSH-ALARM message
+  token preserved; v10 E34's pytest twin landed (+1 → suite 753+9,
+  battery 25). Matrices 122/0 (unchanged — the E34 lane keeps its
+  check count). Local verification DISCLOSED: the execution sandbox
+  has no rsync and its installation is blocked by the sandbox
+  policy — the 12 rsync-dependent entrypoint lanes could not
+  execute locally (identical failure set pre- and post-change:
+  740→741 passed + 9 skipped; CI is the authoritative full-suite
+  confirmation) and the six matrices are not re-runnable in that
+  environment. NEXT: STAGE 4a.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in
