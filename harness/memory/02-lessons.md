@@ -53,11 +53,11 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
 - Baseline (after the S8 STAGE-3c merge/alarm/state.json cutover
-  session + the 3c defect-fix line): local 754
+  session + the 3c defect-fix line): local 755
   passed + 9 skipped (728 + the 25-test backup_core module battery —
-  19 at 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +1
-  defect-fix lane); CI
-  762 passed + 1 skipped × 4 POSIX legs, 616 passed + 147 skipped
+  19 at 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +2
+  defect-fix lanes); CI
+  763 passed + 1 skipped × 4 POSIX legs, 616 passed + 148 skipped
   windows (3c: API-verified run 46430463337; the defect-fix numbers
   derived from the lane gating, CI confirmation pending; recorded
   in the state file). A

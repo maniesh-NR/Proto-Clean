@@ -297,7 +297,7 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **754 passed + 9 skipped** (the
+- **Test baseline**: local sandbox **755 passed + 9 skipped** (the
   728 baseline + the 25-test `tests/test_backup_core.py` module
   battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
   pattern-parity lanes, the `_git`-wrapper sabotage lane, the
@@ -305,9 +305,9 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   file-token unit, with the 3a family units converted in place, and
   at 3c by v10 E34's pytest twin (merge_union union-prefers-OURS,
   driven through the real CLI delivery path with the clock seam);
-  the 16 integrity tests unchanged; +1 at the 3c defect-fix line —
-  the relative-invocation PC_MODULE lane, POSIX + rsync-gated).
-  Matrices post-3c:
+  the 16 integrity tests unchanged; +2 at the 3c defect-fix line —
+  the relative-invocation PC_MODULE lane and the alarm-seam
+  exit-7 lane, both POSIX + rsync-gated). Matrices post-3c:
   20/23/25/19/26/9 = 122 (unchanged — the E34 lane keeps its check
   count; its TS pin retired into the module's clock seam). CI on
   the 3c closing line: **CONFIRMED — run 46430463337 at `3f1035a`,
@@ -316,9 +316,9 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   legacy 3.8 legs — the legacy legs run the same 761, not the
   historically smaller count, because they now run the full
   entrypoint-lane battery), 616 passed + 146 skipped on windows,
-  wheel + Android green.** The 3c defect-fix line (one lane added on
-  the PR branch pre-merge, POSIX + rsync-gated): 762 passed + 1
-  skipped × 4 POSIX legs, 616 passed + 147 skipped windows —
+  wheel + Android green.** The 3c defect-fix line (two lanes added
+  on the PR branch pre-merge, both POSIX + rsync-gated): 763 passed
+  + 1 skipped × 4 POSIX legs, 616 passed + 148 skipped windows —
   DERIVED from the lane gating, CI confirmation pending. The path there (3 remediation rounds on
   the PR branch, each own-commit, delivered as the repo's FIRST
   PR-based stage): run 46425118036 (5/7) — the first pull_request-

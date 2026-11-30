@@ -898,11 +898,15 @@ _alarms() {
   # S8 STAGE 3c CUTOVER: the streak semantics + banners are the
   # MODULE's (alarms_check/alarm_raise); bash gathers the FACTS
   # through the _git wrapper (fetch ok / ahead / this run's push
-  # verdict) and delegates. A seam anomaly here fails LOUD and FLAGGED
-  # -- the alarm direction is the fail-safe side (a false alarm is
-  # acceptable; a silent swallow is not), and the exit-8 abort call
-  # sites' outcomes are unchanged while the module is healthy.
-  local _out _rc _prev _ahead _flagged
+  # verdict) and delegates. A module failure or malformed output here
+  # fails LOUD — the SEAM-ANOMALY label goes to stderr and _alarms
+  # RETURNS 1 (never exits from inside _alarms; the alarm direction
+  # is the fail-safe side — a false alarm is acceptable; a silent
+  # swallow is not). At the step-7 call site (`_alarms || exit 7`)
+  # the run exits 7; at the exit-8 abort sites (`_alarms || true`)
+  # the abort still reaches exit 8. Those outcomes are unchanged
+  # while the module is healthy.
+  local _out _rc _prev _ahead
   fetch_branch
   _prev=0
   if [ -f "$_GITDIR/pc-backup-failcount" ]; then
@@ -933,7 +937,8 @@ python3 "$PC_MODULE" alarms-check)" || _rc=$?
       *flagged=1) return 1 ;;
     esac
   fi
-  _pc_seam_anomaly "the backup core module could not run the alarm check (rc=$_rc)"
+  echo "!! SEAM ANOMALY: the backup core module could not run the alarm check (rc=$_rc) — raising the alarm as FLAGGED (the fail-safe side: a false alarm is acceptable; a silent swallow is not)." >&2
+  return 1
 }
 
 # (both push helpers live above step 1 — the main push needs the
