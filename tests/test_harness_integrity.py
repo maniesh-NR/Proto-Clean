@@ -12,6 +12,7 @@ automated test).
 import json
 import os
 import re
+import shutil
 import subprocess
 import threading
 from pathlib import Path
@@ -1314,6 +1315,55 @@ def test_backup_script_alarm_survives_unreachable_remote(tmp_path):
     out = r2.stdout + r2.stderr
     assert r2.returncode == 7, (r2.returncode, out)
     assert "BRANCH-PUSH-ALARM" in out, out
+
+
+@pytest.mark.skipif(os.name != "posix", reason="backup script is POSIX")
+def test_backup_script_relative_invocation_resolves_module(tmp_path):
+    """S8 STAGE 3c defect #1 regression: PC_MODULE was the raw
+    cwd-relative `$(dirname "$0")/backup_core.py`, so the documented
+    production invocation `scripts/sandbox_backup.sh "msg"` produced
+    a RELATIVE module path — and the script `cd`s into its temp
+    worktree of the backup branch (which carries no scripts/) before
+    the stage-3c module calls run, so every production run resolved
+    the module inside the worktree (python rc 2 -> fail-closed exit
+    6). The lookup must be resolved to an absolute physical path
+    BEFORE any cd, still $0-relative in spirit (the v5 E5 `cd / &&
+    run` lane stays green). The lane invokes the script by a RELATIVE
+    path and the scratch clone's own scripts/backup_core.py is
+    removed, so the module is present ONLY beside the real script — a
+    worktree- or clone-relative lookup cannot satisfy the seam."""
+    if shutil.which("rsync") is None:
+        pytest.skip("rsync not installed — the entrypoint lanes need it "
+                    "(the script's harness/ refresh step)")
+    repo = tmp_path / "clone"
+    bare = tmp_path / "bare.git"
+    home = tmp_path / "home"
+    subprocess.run(["git", "clone", "-q", str(ROOT), str(repo)],
+                   check=True, timeout=120)
+    if subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify",
+                       "-q", "main"],
+                      capture_output=True).returncode != 0:
+        subprocess.run(["git", "-C", str(repo), "branch", "main"],
+                       check=True)
+    (repo / "scripts" / "backup_core.py").unlink()
+    subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+    subprocess.run(["git", "-C", str(repo), "remote", "set-url",
+                    "origin", str(bare)], check=True)
+    (home / "scripts").mkdir(parents=True)
+    (home / "scripts" / "ok.py").write_text("print('hi')\n")
+
+    e = dict(os.environ)
+    empty_home = tmp_path / "home-env"
+    empty_home.mkdir(exist_ok=True)
+    e.update({"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
+              "PC_BACKUP_PUSH_REMOTE": str(bare), "HOME": str(empty_home)})
+    r = subprocess.run(["bash", "scripts/sandbox_backup.sh",
+                        "relative module invocation"],
+                       cwd=str(ROOT), env=e, capture_output=True,
+                       text=True, timeout=240)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "SEAM ANOMALY" not in out, out
 
 
 @pytest.mark.skipif(os.name != "posix", reason="backup script is POSIX")
