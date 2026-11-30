@@ -110,3 +110,26 @@ identical content — the 4a work tree sits exactly on the PR head
 STAGE 4b (own commit): the push-time target re-canonicalization +
 the LEDGERED planted-alias lane (ordering observable, containment
 discipline, mid-run exit-6 semantics) + the CI-forcing decision.
+
+## CI CONFIRMATION (docs-only addendum, same pattern as the 3c addendum)
+
+Run **46442363933** on the 4a line (`9d104a9`, pull_request event,
+PR #5): **7/7 legs success, API-verified 2026-11-30** —
+
+- ubuntu 3.12: **767 passed + 1 skipped**
+- macos 3.12: **767 passed + 1 skipped**
+- legacy python:3.8-slim (PySide2-Qt5): **767 passed + 1 skipped**
+- legacy python:3.8-slim (PySide6-6.2): **767 passed + 1 skipped**
+- windows 3.12: **616 passed + 152 skipped**
+- Build wheel: pass. Android compile check: pass.
+
+The 4a prediction (767+1 ×4 POSIX / 616+152 windows) is CONFIRMED
+EXACTLY — every leg's actual matches the derivation (761 CI + 6
+ports on the POSIX legs; 146+6 windows skips). The rsync-gated
+lanes (E1/E2/E6/E8) executed on all five test legs — the four
+no-longer-skipped entrypoint-lane twins ran the REAL entrypoint
+end-to-end on CI, closing the loop the local sandbox could not.
+The hedges are converted to the actuals everywhere they were
+written (checklist (a) adversarial-consensus, (b) 00-project-state,
+(c) 02-lessons, (f) plan landing note + coverage cell, roadmap,
+PROJECT_MEMORY).

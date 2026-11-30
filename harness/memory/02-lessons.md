@@ -61,8 +61,8 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   set; rsync-bearing machines show the pair 759+9); CI on the 3c
   line CONFIRMED 761+1 × 4 POSIX legs, 616+146 windows
   (API-verified run 46430463337; recorded in the state file), 4a
-  expected 767+1 ×4 POSIX, 616+152 windows (to be confirmed on the
-  4a line). A
+  CONFIRMED 767+1 ×4 POSIX, 616+152 windows (API-verified run
+  46442363933, 7/7 legs — recorded in the state file). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.
   (One documented environmental variance: `517ad3f`'s ubuntu leg

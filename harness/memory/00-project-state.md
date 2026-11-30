@@ -327,8 +327,12 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   validation, E6 rsync -c, E8 hook-rejection alarm) — suite local
   **743 passed + 13 skipped** (E1/E2/E6/E8 rsync-gated skips on the
   rsync-less sandbox — skip, never fail; the 12 rsync-lane failures
-  disclosed at 3c unchanged), CI expected **767+1 ×4 POSIX legs /
-  616+152 windows** (to be confirmed on the 4a line); the per-lane
+  disclosed at 3c unchanged), CI **CONFIRMED — run 46442363933 on
+  the 4a line, 7/7 legs success, API-verified 2026-11-30: 767
+  passed + 1 skipped on ALL FOUR POSIX legs (ubuntu/macos 3.12 AND
+  both python:3.8-slim legacy legs — all four run the full
+  entrypoint-lane battery + the six 4a ports), 616 passed + 152
+  skipped on windows, wheel + Android green.**; the per-lane
   mechanism map records all 35 lanes' homes (execution plan);
   matrices 20/23/25/19/26/9 = 122 (untouched, re-runnable through
   the STAGE-6 gate). The path there (3 remediation rounds on

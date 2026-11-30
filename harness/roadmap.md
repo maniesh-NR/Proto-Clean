@@ -276,9 +276,10 @@ its results before the NEXT stage proceeds. Status legend:
   post-conversion homes in `harness/process/s8-execution-plan.md`;
   the bash matrices UNTOUCHED, re-runnable and green through the
   STAGE-6 closing gate (Arch-M5 holds). Local suite 743+13 (the 12
-  rsync-lane failures disclosed at 3c unchanged); CI expected
-  767+1 ×4 POSIX / 616+152 windows (to be confirmed). NEXT: STAGE
-  4b.**
+  rsync-lane failures disclosed at 3c unchanged); CI **CONFIRMED —
+  run 46442363933, 7/7 legs: 767+1 ×4 POSIX / 616+152 windows,
+  wheel + Android green — the prediction confirmed exactly**.
+  NEXT: STAGE 4b.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in
