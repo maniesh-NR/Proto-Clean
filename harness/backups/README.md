@@ -395,11 +395,24 @@ or removing from this list requires a gate finding, not prose**
    planted at a non-existent push-target suffix AFTER judgment
    lands the checkpoint in the aliased production .git with every
    guard green; the guard-time symlinked-.git/containment checks
-   inspect the REPO side, not the push target at push time). The
-   S8 port closes this face: the module-contract push helpers
-   re-canonicalize the target immediately before each push
-   (STAGE 4b). Until the port, this is the documented shape of
-   the residual.**
+   inspect the REPO side, not the push target at push time). CLOSED
+   at S8 STAGE 4b (own commit): the guarded push helpers
+   re-canonicalize the target AT PUSH TIME through
+   `_pc_recan_push_target` — the SAME judge seam re-run on the same
+   operand (judge_target's canonicalization is the
+   ancestor-canonicalized realpath, the deepest EXISTING chain, so
+   the re-run IS the re-canonicalization: a suffix symlink planted
+   after the guard's judgment resolves at push time and refuses,
+   exit 6). The PRE-APPEND gate (between 5b and 5c) fires first —
+   nothing is recorded for a refused push (plan 4b (c)/A-m3's
+   pinned placement) — and both push helpers re-check as the
+   fail-closed backstop (covering the healed-merge retry). The
+   recan is TEST-mode-gated: in PROD the recan is inert — the
+   guard's allow of the legitimate `origin` stands. The neutralize
+   hook passes through unchanged (same seam, same flags, only the
+   timing differs). Machine-covered by the planted-alias
+   judge-seam driver lane + the structural call-site pin
+   (`tests/test_backup_core.py`).**
 4. **Scan→add TOCTOU below ~100 ms** — closed STRUCTURALLY by the
    index re-scan (anything committed was staged and scanned); the
    residual window is between the index scan and the commit itself,
@@ -547,6 +560,40 @@ machine; the CI POSIX legs ship rsync); E4/E5 fire pre-rsync and
 run anywhere bash runs. The bash matrices remain RE-RUNNABLE and
 green through the STAGE-6 closing gate (Arch-M5: retirement BY the
 gate's finding, not before).
+
+**S8 STAGE 4b — GUARDED-PUSHER HARDENING + THE CI-FORCING DECISION
+LANDED (2026-11-30, deferred #12 closes):** the guarded push
+helpers now re-canonicalize the push target AT PUSH TIME
+(`_pc_recan_push_target`) — the SAME judge seam re-run on the same
+operand, which IS the re-canonicalization (judge_target's
+canonicalization is the ancestor-canonicalized realpath, the
+deepest EXISTING chain): a suffix symlink into the production
+checkout planted AFTER the guard's judgment resolves at push time
+and refuses, exit 6. THREE pinned call sites: inside `_push_main`
+(first statement — naturally pre-append), the PRE-APPEND gate
+between 5b and 5c (nothing is recorded for a refused push —
+plan 4b (c)/A-m3), and inside `_push_branch` (first statement —
+the fail-closed backstop, covering the healed-merge retry). The
+refusal path's pinned ordering: the module's refusal surface (it
+never echoes the operand) + the loud 4b banner → `BRANCH_PUSH=
+"failed"` → `_alarms` → exit 6 (`_alarms` moved up before the
+push helpers — its first use is now step 1; `MAINPUSH_ALARM=0`
+initialized beside `MAIN_PUSH="ok"` for the `set -u` early
+path). The recan is TEST-mode-gated — in PROD it is inert and
+the guard's allow of the legitimate `origin` stands; the
+neutralize hook passes through unchanged. Machine-covered by
+two lanes in `tests/test_backup_core.py`: the planted-alias
+driver (the ordering observable: the guard's verdict consumed
+first, the alias planted after judgment with the lstat+readlink
+loud verification, the LIVE-extracted recan driven with `_alarms`
+stubbed to record the feed; the E30-style LOUD skip where the
+production .git anchor is absent; zero push, zero mutation) and
+the structural call-site pin (Windows-runnable). The CI-forcing
+decision: PORTED-PYTEST-ONLY (decision #25 in
+`harness/memory/01-decisions.md` — the ported suite runs the
+full mechanism set on every CI leg; the bash matrices stay the
+outside-in oracle, retiring BY the STAGE-6 gate's finding).
+Deferred finding #12 is fully RESOLVED.
 
 ## Restore
 

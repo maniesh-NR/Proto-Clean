@@ -297,7 +297,7 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **743 passed + 13 skipped** on the
+- **Test baseline**: local sandbox **745 passed + 13 skipped** on the
   rsync-less execution sandbox (728 + the 25-test
   `tests/test_backup_core.py` module
   battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
@@ -310,7 +310,12 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   `tests/test_backup_matrices_ported.py` (E1/E2/E6/E8 skip for the
   rsync step, E4/E5 run pre-rsync; the 12 rsync-dependent
   entrypoint lanes fail rc 127 on this sandbox — the disclosed 3c
-  set; an rsync-bearing machine shows the pair 759+9); the 16
+  set; an rsync-bearing machine shows the pair 759+9 at 4a,
+  761+9 at 4b), and at 4b by the two push-time-recan lanes in
+  `tests/test_backup_core.py` (the planted-alias judge-seam
+  driver — POSIX, an E30-style LOUD skip where the production
+  .git anchor is absent — and the structural call-site pin,
+  Windows-runnable); the 16
   integrity tests unchanged). Matrices post-4a:
   20/23/25/19/26/9 = 122 (untouched — re-runnable through the
   STAGE-6 gate). CI on
@@ -372,9 +377,21 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   green — exact, expectation met. **CONFIRMED on the S1-closing line `5bf91ad` (run
 45551538029, all 7 jobs success via the API, S1-closing-gate
 Steward)**; the documents-only commits between are green except
-`eb459b1` (run 44536786320 — macOS-latest 3.12 leg only, recovered
+`eb459b1` (  run 44536786320 — macOS-latest 3.12 leg only, recovered
 on the next push; S2 release-watch note, roadmap S2 row). Any change must keep the suite
   green; new features add tests to the baseline.
+  STAGE 4b (2026-11-30): the push-time re-canonicalization LANDED
+  in the guarded push helpers (`_pc_recan_push_target` — the same
+  judge seam re-run on the same operand at push time; the
+  pre-append gate between 5b and 5c fires first, nothing is
+  recorded for a refused push; `_push_main`/`_push_branch`
+  re-check as the fail-closed backstop; TEST-mode-gated) + the
+  two recan lanes (+2) + the CI-forcing decision PORTED-PYTEST-ONLY
+  (decision #25; deferred #12 fully RESOLVED) — suite local
+  **745 passed + 13 skipped** (the 12 rsync-lane failures
+  disclosed at 3c unchanged), CI **expected 769+1 ×4 POSIX /
+  617+152 windows — to be confirmed on this line's run**;
+  matrices 122 untouched.
 
 ## Feature inventory
 

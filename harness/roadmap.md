@@ -279,7 +279,24 @@ its results before the NEXT stage proceeds. Status legend:
   rsync-lane failures disclosed at 3c unchanged); CI **CONFIRMED —
   run 46442363933, 7/7 legs: 767+1 ×4 POSIX / 616+152 windows,
   wheel + Android green — the prediction confirmed exactly**.
-  NEXT: STAGE 4b.**
+  **STAGE 4b (guarded-pusher hardening + the CI-forcing decision,
+  deferred #12 closes) — LANDED 2026-11-30 (own commit):**
+  the push-time target re-canonicalization LIVE in the guarded push
+  helpers (`_pc_recan_push_target` — the same judge seam re-run on
+  the same operand at push time; TEST-mode-gated; the neutralize
+  hook passes through) at THREE pinned call sites (inside
+  `_push_main`, the PRE-APPEND gate between 5b and 5c — nothing is
+  recorded for a refused push (A-m3) — and inside `_push_branch` as
+  the fail-closed backstop covering the healed-merge retry);
+  `_alarms` moved up before the push helpers (first use is now step
+  1); the LEDGERED planted-alias lane (ordering observable + the
+  lstat/readlink loud plant + the stubbed-`_alarms` trace proving
+  the pinned refusal ordering) + the structural call-site pin in
+  `tests/test_backup_core.py`; the CI-forcing decision:
+  PORTED-PYTEST-ONLY (decision #25). Suite local 745+13 (the 12
+  rsync-lane failures disclosed at 3c unchanged); CI expected
+  769+1 ×4 POSIX / 617+152 windows (to be confirmed on this line's
+  run); matrices 122 untouched. NEXT: STAGE 5.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

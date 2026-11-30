@@ -440,6 +440,51 @@ STAGE 3c: MERGE/ALARM/STATE.JSON CUTOVER (own commit; added at
          API-verified 2026-11-30: 767+1 ×4 POSIX legs / 616+152
          windows, wheel + Android green — the predicted numbers
          CONFIRMED exactly**. NEXT: STAGE 4b.**
+         **STAGE 4b (guarded-pusher hardening + the CI-forcing
+         decision) — LANDED 2026-11-30 (own commit): the guarded
+         push helpers gain `_pc_recan_push_target` — the SAME
+         judge seam re-run on the same operand AT PUSH TIME
+         (judge_target's ancestor-canonicalized realpath IS the
+         re-canonicalization: an alias planted after the guard's
+         judgment resolves at push time and refuses, exit 6);
+         TEST-mode-gated (a PROD recan would refuse the
+         legitimate `origin` the guard exists to allow); the
+         neutralize hook passes through unchanged (same seam,
+         same flags, only the timing differs); `_alarms` MOVED UP
+         before the push helpers (the recan's refusal path feeds
+         it — first use is now step 1); `MAINPUSH_ALARM=0`
+         initialized beside `MAIN_PUSH="ok"` (the `set -u` early
+         path). THREE call sites, pinned per (c)/A-m3: inside
+         `_push_main` (first statement — naturally pre-append),
+         the PRE-APPEND gate between 5b and 5c (nothing is
+         recorded for a refused push), and inside `_push_branch`
+         (first statement — the fail-closed backstop, covering
+         the healed-merge retry). The refusal path's pinned
+         ordering: the module's refusal surface (never echoes
+         the operand) + the loud 4b banner → `BRANCH_PUSH=
+         "failed"` → `_alarms` → exit 6. LANDED AS A LANE per
+         (a)/(b): the planted-alias driver
+         (`test_4b_planted_alias_push_time_recan_refuses` —
+         consumes the guard's verdict as the ordering marker,
+         plants the suffix symlink into the production .git AFTER
+         judgment with the lstat+readlink loud verification,
+         drives the LIVE-extracted recan with `_alarms` stubbed
+         to record the feed; asserts exit 6 + `verdict=refuse` +
+         the `production checkout` criterion + the banner +
+         `alarms-fed branch_push=failed`; the E30-style LOUD
+         skip where the production anchor is absent; the plant
+         targets SCRATCH operands only — containment discipline
+         (b) honored, zero push, zero mutation) + the structural
+         call-site pin (`test_4b_recan_call_site_positions` —
+         Windows-runnable, the index-rescan lane's honest
+         position-pin label). (2) The CI-forcing DECISION:
+         PORTED-PYTEST-ONLY — recorded as decision #25 in
+         `memory/01-decisions.md`; the bash matrices stay the
+         outside-in oracle (Arch-M5), retiring BY the STAGE-6
+         gate. Deferred #12 fully RESOLVED. Suite local 745+13
+         (the 12 rsync-lane failures disclosed at 3c unchanged),
+         CI expected 769+1 ×4 POSIX / 617+152 windows (to be
+         confirmed on this line's run). NEXT: STAGE 5.**
 STAGE 4a: Matrix conversion + per-lane MECHANISM audit (deferred
          #12): every matrix lane maps to a ported test that still
          proves the MECHANISM, not just the outcome; the per-lane
@@ -777,7 +822,7 @@ item (e) always has a stable expected number)
 | Surface | Today | After 3a (expected) | After 3b (expected) | After 3c/4/5 |
 |---|---|---|---|---|
 | Matrix checks (bash) | v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9 = 121 | 121 total preserved; the five re-homed demo lanes (v8 E20, v9 E25/E29, v10 E31/E34) re-point at module seams, still 121 | **122** total: quartet lanes re-shaped in place (E3/E28/r2 → refusal expectations); E11 → the two-lane re-homing, BOTH lanes INSIDE v6 — v6 = 22−1+2 = **23 checks** (lane map: −1 old E11, +1 success lane, +1 hook-rejection failure lane) — CORRECTED at S8-PG1-iter3, RT-M1/Arch-M1/Steward-M1: all three roles derived 122 and the prior "121 preserved / (22, re-shaped)" cell was off by one and underivable; message-token rule keeps L989/L1151/L1187 + the matrix twins green unedited | unchanged **122** through the STAGE-6 gate; retirement BY that gate's finding (or later), with the per-lane table as the count map |
-| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | + LANDED at 3c: +1 — v10 E34's pytest twin (merge_union union-prefers-OURS through the real CLI delivery path + the keys-and-values scrub + the clock seam; Windows-runnable) = local **753+9** / CI CONFIRMED 761+1×4 POSIX / 616+146 windows (run 46430463337, 7/7 legs); the heredoc cutover itself behavior-preserving (actuals + the rsync-limited local-verification disclosure recorded at the 3c commit); + LANDED at 4a: +6 — the six home-less matrix lanes ported (`tests/test_backup_matrices_ported.py`: E1/E2/E6/E8 rsync-gated skips on the rsync-less sandbox, E4/E5 pre-rsync) = local **743+13** (the 12 rsync-lane failures disclosed at 3c unchanged), CI CONFIRMED **767+1×4 POSIX / 616+152 windows** (run 46442363933, 7/7 legs, API-verified 2026-11-30 — the prediction confirmed exactly); the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
+| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | + LANDED at 3c: +1 — v10 E34's pytest twin (merge_union union-prefers-OURS through the real CLI delivery path + the keys-and-values scrub + the clock seam; Windows-runnable) = local **753+9** / CI CONFIRMED 761+1×4 POSIX / 616+146 windows (run 46430463337, 7/7 legs); the heredoc cutover itself behavior-preserving (actuals + the rsync-limited local-verification disclosure recorded at the 3c commit); + LANDED at 4a: +6 — the six home-less matrix lanes ported (`tests/test_backup_matrices_ported.py`: E1/E2/E6/E8 rsync-gated skips on the rsync-less sandbox, E4/E5 pre-rsync) = local **743+13** (the 12 rsync-lane failures disclosed at 3c unchanged), CI CONFIRMED **767+1×4 POSIX / 616+152 windows** (run 46442363933, 7/7 legs, API-verified 2026-11-30 — the prediction confirmed exactly); the STAGE-4b planted-alias lane (count recorded at the 4b commit) | + LANDED at 4b: +2 — the planted-alias push-time-recan driver lane (the ordering observable per 4b (a): the guard's verdict consumed first, the suffix symlink planted after judgment with the lstat+readlink loud verification, the LIVE-extracted `_pc_recan_push_target` driven with `_alarms` stubbed — exit 6 + `verdict=refuse` + the `production checkout` criterion + `alarms-fed branch_push=failed`; E30-style LOUD skip where the production anchor is absent; scratch-only plant per (b), zero push, zero mutation) + the structural call-site pin (Windows-runnable; the three call sites + the refusal-path ordering) = local **745+13** (the 12 rsync-lane failures disclosed at 3c unchanged), CI expected **769+1 ×4 POSIX / 617+152 windows** (to be confirmed on this line's run) |
 | The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a (LANDED: the quartet's homes are in the map below; the six home-less lanes ported +6) |
 
 Every stage commit records its ACTUAL numbers beside these expected
