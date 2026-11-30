@@ -184,3 +184,54 @@ deferred #12), then 4b (the guarded-pusher hardening + the
 planted-alias lane + the CI-forcing decision), 5 (shim-or-retire),
 and the STAGE-6 closing gate. The daily 20:00 UTC session chain
 re-creation remains tied to the project's original sandbox.
+
+## CI CONFIRMATION (follow-up commits on the PR branch, same session)
+
+The 3c stage line needed THREE remediation rounds on the PR branch
+(`1739b4f` stage -> `942ce52` -> `3958b8e` -> `3f1035a`), all
+own-commit, all disclosed:
+
+- **Run 46425118036 (5/7)** — the repo's FIRST pull_request-event CI
+  run (the PR-based delivery contract's debut): (a) the hermetic
+  lanes' `git clone` of the DETACHED PR checkout produced branchless
+  clones — "fatal: invalid reference: main" at the script's
+  first-run branch creation, exactly the 12-lane set that was
+  rsync-blocked locally (failure point BEFORE any 3c seam call — not
+  a delegation defect); (b) windows failed ONLY the NEW e34 twin — a
+  REAL 3c Windows port defect the twin existed to catch:
+  `os.path.join` backslashes vs git's '/'-separated `rev:path`
+  grammar (`git show HEAD:harness\backups\manifest.json` matches no
+  tree entry) bricked BOTH union sides -> the reset path. Fixes:
+  ci.yml checkout step materializing main; forward-slash literals +
+  `os.sep -> "/"` normalization in the module's git-consuming
+  helpers (`_manifest_at`, `_manifest_from_history`).
+- **Run 46427466195 (5/7; windows + wheel + Android GREEN)** — the
+  POSIX lanes got past branch creation on the VM legs and hit a
+  SECOND real 3c defect: the alarms-check seam parse used BARE
+  `case` patterns (`flagged=0)`), which match the WHOLE captured
+  string, while the module's stdout is four `key=value` lines —
+  every healthy check was misrouted to the fail-closed seam anomaly
+  (exit 6). The legacy container legs stayed at "invalid reference:
+  main" — the round-1 step's `git branch main` was swallowed by the
+  container's git ownership guard. Fixes: wildcard-anchored parse
+  (`*flagged=0` / `*flagged=1`, the 3a precedent); the step now
+  ATTACHES HEAD (`git checkout -q -B main`) so clones see the
+  push-run ref shape regardless of git version.
+- **Run 46429511958 (5/7; ubuntu/macos/windows/wheel/Android
+  GREEN)** — the container legs failed in the checkout step itself:
+  "detected dubious ownership" (the workspace mount's UID vs the
+  container process). Fix: `git config --global --add safe.directory
+  "$GITHUB_WORKSPACE"` before the attach; the step no longer swallows
+  failures.
+- **Run 46430463337 — 7/7 legs success, API-verified: 761 passed +
+  1 skipped × 4 POSIX legs (both legacy 3.8 legs run the FULL 761),
+  616 passed + 146 skipped windows, wheel + Android green.** All
+  expectations met; the doc hedges replaced with these actuals
+  (state file, lessons, process-doc parenthetical, plan landing note
+  + coverage table, PROJECT_MEMORY).
+
+LESSON (new, for the next stage): the PR-event checkout is a
+DIFFERENT environment from the push-event checkout (detached HEAD,
+container UID mapping) — the hermetic lanes' assumptions were
+push-run-shaped; any future lane that clones the checkout inherits
+the ci.yml attach step, which now runs in both test jobs.

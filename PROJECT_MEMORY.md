@@ -57,7 +57,7 @@
 
 ## 3. Verification Contracts
 
-- **Full suite**: `python -m pytest -q -p no:asyncio` from repo root → **753 passed, 9 skipped, 0 failed** on an rsync-bearing machine (728 + the 25-test backup_core module battery — 19 at S8 STAGE 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin; ~108 s). The 2026-11-30 3c execution sandbox has NO rsync (installation blocked by sandbox policy): its local run is 741+9 with 12 disclosed env-limited entrypoint-lane failures (identical set pre-/post-change) — CI is the authoritative full-suite confirmation. Matrices post-3c: 20/23/25/19/26/9 = 122 (unchanged; the E34 TS pin retired into the module's clock seam). CI expected: ~762 × 4 POSIX legs, ~619 + 142 Windows (the battery's pure/CLI lanes Windows-runnable), wheel + Android green — API confirmation on the 3c line in `harness/memory/00-project-state.md`.
+- **Full suite**: `python -m pytest -q -p no:asyncio` from repo root → **753 passed, 9 skipped, 0 failed** on an rsync-bearing machine (728 + the 25-test backup_core module battery — 19 at S8 STAGE 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin; ~108 s). The 2026-11-30 3c execution sandbox has NO rsync (installation blocked by sandbox policy): its local run is 741+9 with 12 disclosed env-limited entrypoint-lane failures (identical set pre-/post-change) — CI is the authoritative full-suite confirmation. Matrices post-3c: 20/23/25/19/26/9 = 122 (unchanged; the E34 TS pin retired into the module's clock seam). CI CONFIRMED (run 46430463337 at `3f1035a`, 7/7 legs success, API-verified 2026-11-30): **761 passed + 1 skipped × 4 POSIX legs, 616 passed + 146 skipped Windows, wheel + Android green** — full path (3 remediation rounds: the PR-detached-checkout clone fix, the e34 twin's Windows rev:path catch, the alarms-check seam parse, the container safe.directory) recorded in `harness/memory/00-project-state.md`.
 - **CI green on `main`**: latest confirmed runs 46252277067 on `c958c09` and 46253045239 on `0c372fb` (both completed success, API-verified 2026-11-29); prior: 45940488026 on `3beb3d1` (completed success, API-verified 2026-11-29), 45938867875 on `171fd9b` (the decision-#23 disposition commit; 7/7 legs success on attempt 2, API-verified 2026-11-27 — the macOS-latest 3.12 leg's first attempt hit the documented runner-variance flake, sole failing leg, recovered by a failed-job API re-run, disclosed in the disposition session log), `253e01c` (run 45567864237, 7/7, API-verified 2026-11-26), `7c3bd4b` (run 45560767073) and the S1-closing line `5bf91ad` (run 45551538029) also 7/7. Any change must keep the suite green; new features add tests to the baseline.
 - **Backup**: `git push` exit 0; `git status -sb` → `## main...origin/main` with no ahead marker.
 - **Memory**: `python3 update_memory.py` from repo root exits 0 and refreshes the auto activity section; post-commit hook installed (`.git/hooks/post-commit`, local-only).
@@ -75,20 +75,18 @@ Revert = restore those three lines from the upload. The script replaces everythi
 ## Recent Progress & Git Activity
 
 ```diff
-### Commit: 78e9d9c - Session close: the daily 20:00 UTC cron chain re-created (replacement job 555461, same name/schedule/priority, brief updated to the STAGE-3b outcome - 3a+3b landed, CI 7/7 on 3b3558b, matrices 122/0, suite 752+9, next STAGE 3c with the re-located heredoc line numbers); the previous job 555022 deleted AFTER the replacement existed; session log noted (Z User, 2026-11-29)
- PROJECT_MEMORY.md                                  | 25 ++++++----------------
- .../session-log/2026-11-30-stage-3b-inversion.md   | 13 ++++++++++-
- 2 files changed, 18 insertions(+), 20 deletions(-)
+### Commit: 3f1035a - S8 STAGE 3c CI remediation round 3 (run 46429511958: 5/7 GREEN - ubuntu/macos/windows 3.12 + wheel + Android; the two legacy 3.8-slim container legs failed in the NEW checkout step itself, before any test; docs-free, own commit, append-only): (Vibe Nuage Agent, 2026-11-30)
+ .github/workflows/ci.yml | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-### Commit: c8064a1 - CI confirmation addendum for the S8 STAGE-3b closing line: 3b3558b run 46309043645 ALL 7 LEGS SUCCESS (ubuntu/macos/windows 3.12 + both legacy 3.8 legs + wheel + Android, API-verified) - the path there disclosed: 3e8e938 run 46308017439 was 1/7 on one assert (the doc-consistency integrity lane caught the fix-cycle checklist item (a) doc - the process-doc baseline parenthetical - left at the 3a numbers; the stale-baseline class the checklist exists for; remediated 5955480, 6/7), windows then failed on ONE test-side platform assumption in the NEW battery (the file-token lane's file://+prod spelling is POSIX-shaped; a drive path falls through to the URL refusal correctly - the POSIX mark per the plan platform section, the 3a precedent; NOT a module defect; remediated 3b3558b); stage boundary COMPLETE: suite 752+9, integrity 16, matrices 122/0, CI 7/7 on the closing line; STAGE 3c NOT started this session (the clean-boundary rule governs - the two CI rounds consumed the window) (Z User, 2026-11-29)
- PROJECT_MEMORY.md                                  | 11 +++--
- harness/memory/00-project-state.md                 | 16 +++++++-
- .../session-log/2026-11-30-stage-3b-inversion.md   | 47 ++++++++++++++++++++++
- 3 files changed, 67 insertions(+), 7 deletions(-)
+### Commit: 3958b8e - S8 STAGE 3c CI remediation round 2 (run 46427466195: windows + wheel + Android GREEN - root cause B confirmed fixed; the POSIX legs exposed TWO deeper layers, both now evidence-backed; own commit, append-only): (Vibe Nuage Agent, 2026-11-30)
+ .github/workflows/ci.yml  | 13 ++++++++-----
+ scripts/sandbox_backup.sh |  4 ++--
+ 2 files changed, 10 insertions(+), 7 deletions(-)
 
-### Commit: 3b3558b - S8 STAGE 3b CI remediation round 2 (test-only; own commit, append-only): the remediation line 5955480's CI run came back 6/7 legs green (ubuntu+macos 3.12, BOTH legacy 3.8 legs, wheel, Android - the doc-consistency fix cleared all five previous failures) with windows-latest 3.12 failing on ONE test-side platform assumption in the NEW 3b battery - test_judge_target_file_url_prod_token_preserved constructs 'file://' + prod where prod is the REAL identity: on windows-latest that is 'D:\a\...' so the spelling 'file://D:\a\...' has a non-POSIX path-part (no leading slash) and the module's prod-token check (POSIX-shaped: the file-URL path-part must start with '/') correctly falls through to the URL refusal - the assertion expected prod-path; the lane judges the REAL identity with a POSIX-shaped spelling class the bash entrypoint (POSIX-only) would ever see, so the honest fix is the POSIX mark per the plan's platform section and the 3a remediation precedent (the synthetic-POSIX-style-path rule); NOT a module defect: the inverted guard's file:// handling is correct on both platforms (any file:// spelling refuses; on POSIX a prod path-part keeps the production-checkout token, verified by the lane on every POSIX leg); battery green locally after the fix: 24 passed; expected CI now ~761 x 4 POSIX legs / ~618+142 windows (Z User, 2026-11-29)
- PROJECT_MEMORY.md         | 10 +++++-----
- tests/test_backup_core.py |  5 +++++
- 2 files changed, 10 insertions(+), 5 deletions(-)
+### Commit: 942ce52 - S8 STAGE 3c CI remediation round 1 (two evidence-backed root causes from run 46425118036, 5/7 legs failed; own commit, append-only): (Vibe Nuage Agent, 2026-11-30)
+ .github/workflows/ci.yml | 16 ++++++++++++++++
+ scripts/backup_core.py   | 10 ++++++++--
+ 2 files changed, 24 insertions(+), 2 deletions(-)
 ```
 

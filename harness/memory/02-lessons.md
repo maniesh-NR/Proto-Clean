@@ -56,9 +56,9 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   session): local 753
   passed + 9 skipped (728 + the 25-test backup_core module battery —
   19 at 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin); CI
-  expected ~762 per POSIX leg (windows
-  ~619 + 142 — the battery's pure/CLI lanes stay Windows-runnable;
-  CI confirmation recorded in the state file). A
+  761 passed + 1 skipped × 4 POSIX legs, 616 passed + 146 skipped
+  windows (API-verified run 46430463337; recorded in the state
+  file). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.
   (One documented environmental variance: `517ad3f`'s ubuntu leg

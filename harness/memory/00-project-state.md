@@ -308,9 +308,32 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   the 16 integrity tests unchanged). Matrices post-3c:
   20/23/25/19/26/9 = 122 (unchanged — the E34 lane keeps its check
   count; its TS pin retired into the module's clock seam). CI on
-  the 3c closing line: TO BE CONFIRMED (the 3b closing line
+  the 3c closing line: **CONFIRMED — run 46430463337 at `3f1035a`,
+  7/7 legs success, API-verified 2026-11-30: 761 passed + 1 skipped
+  on ALL FOUR POSIX legs (ubuntu/macos 3.12 AND both python:3.8-slim
+  legacy 3.8 legs — the legacy legs run the same 761, not the
+  historically smaller count, because they now run the full
+  entrypoint-lane battery), 616 passed + 146 skipped on windows,
+  wheel + Android green.** The path there (3 remediation rounds on
+  the PR branch, each own-commit, delivered as the repo's FIRST
+  PR-based stage): run 46425118036 (5/7) — the first pull_request-
+  event CI run — exposed (a) the hermetic lanes' clones of a
+  DETACHED PR checkout coming up branchless ("invalid reference:
+  main"; fixed in ci.yml by attaching HEAD to a local main at the
+  checked-out commit — `git checkout -q -B main`, round 2, after a
+  bare `git branch main` proved insufficient on the container legs,
+  plus the container's safe.directory the ownership guard demands,
+  round 3) and (b) a REAL 3c Windows port defect the new e34 twin
+  caught: os.path.join backslashes vs git's '/'-separated rev:path
+  grammar bricked both union sides (fixed: forward-slash literals +
+  os.sep normalization in the module's git-consuming helpers); run
+  46427466195 (5/7) exposed the alarms-check seam parse using bare
+  whole-string case patterns where the 3a precedent is
+  wildcard-anchored (every healthy check misrouted to the fail-closed
+  seam anomaly; fixed `*flagged=<n>`); run 46429511958 (5/7)
+  isolated the container ownership guard. (The 3b closing line
   `3b3558b` run 46309043645 was 7/7 legs success, API-verified
-  2026-11-29).
+  2026-11-29.)
   Historical confirmations: **`1f3d1cf`** (run
   44358063985, job-log-verified): **737 × 4 POSIX legs, 605 passed
   + 132 skipped on windows**, wheel + Android green; `517ad3f`
