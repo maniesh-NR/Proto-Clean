@@ -1,4 +1,4 @@
-"""The backup_core module battery — S8 STAGE 3a, extended at 3b.
+"""The backup_core module battery — S8 STAGE 3a, extended at 3b/3c/4b/5.
 
 Per the s8-execution-plan coverage table, the After-3a integrity
 suite is: the 16 existing integrity tests (unchanged —
@@ -1317,3 +1317,262 @@ def test_4b_recan_call_site_positions():
     assert order == sorted(order), (
         "the pinned refusal ordering (print -> banner -> failed -> "
         "_alarms -> exit 6) is load-bearing", body)
+
+
+# ------------------------------------------- S8 STAGE 5 — the shim
+# contract (open decision 4 DECIDED: SHIM — decision #27). The bash
+# entrypoint STAYS as the thin compatibility layer over the module:
+# the pinned stays-in-bash surfaces (orchestration, lock, CLI/env
+# parsing, secret scan + self-test, env scrub, guarded push helpers,
+# the _git wrapper) and NOTHING that duplicates the ported core.
+# These lanes pin that architecture MECHANICALLY (the structural
+# pins are Windows-runnable text analysis, the 4b position-pin
+# pattern; the behavioral lanes drive the REAL entrypoint).
+
+# the module's CLI dispatch — the shim must invoke EXACTLY this set
+_STAGE5_SUBCOMMANDS = frozenset([
+    "resolve", "judge-target", "state-inventory", "manifest-append",
+    "manifest-union", "alarms-check",
+])
+
+
+def _stage5_code_lines():
+    """The shim's CODE (full-line comments stripped — the design
+    commentary names retired surfaces like PROD_CHECKOUT historically;
+    the pin is about what EXECUTES)."""
+    src = (ROOT / "scripts" / "sandbox_backup.sh").read_text(
+        encoding="utf-8")
+    return "\n".join(l for l in src.splitlines()
+                     if not l.lstrip().startswith("#"))
+
+
+def test_stage5_shim_thin_no_duplicated_core():
+    """STAGE 5 (decision #27, the SHIM option): no duplicated business
+    logic remains in the bash entrypoint. Pins, all mechanical:
+    (1) zero Python heredocs / inline python (the 3c cutover deleted
+    the three heredocs; a regression re-introducing inline python is
+    the dual-implementation class the plan forbids); (2) EVERY
+    python3 invocation targets "$PC_MODULE" — no alternate execution
+    path; (3) the invoked subcommand set EQUALS the module's CLI
+    dispatch set (single source: no orphan seam on either side);
+    (4) the retired bash surfaces stay deleted (PROD_CHECKOUT,
+    _norm_url, the bash _judge_target function); (5) the module owns
+    every state write — no bash-side manifest.json / state.json /
+    failcount writes, no jq/json.tool side channel; (6) _alarms
+    gathers FACTS and delegates the semantics (alarms-check), with
+    no streak arithmetic and no exit inside the function (the
+    cc8de16 return-1 contract)."""
+    code = _stage5_code_lines()
+    # (1) no inline python of any shape
+    assert re.search(r"<<-?\s*['\"]?PY", code) is None, (
+        "a Python heredoc is back in the shim — the 3c cutover "
+        "forbids dual implementations")
+    assert "python3 -c" not in code and "python -c" not in code
+    assert re.search(r"python3?\s+-(\s|$)", code) is None
+    assert re.search(r"python3?\s*<<", code) is None
+    # (2) every python3 invocation goes through the module seam
+    calls = re.findall(r"python3\s+([^\n]+)", code)
+    assert calls, "the shim must delegate to the module"
+    for c in calls:
+        assert c.startswith('"$PC_MODULE"'), (
+            "a python3 invocation bypasses the $PC_MODULE seam: %r" % c)
+    # (3) the invoked set == the module's dispatch set
+    invoked = set(re.findall(r'python3 "\$PC_MODULE" ([a-z][a-z-]*)',
+                             code))
+    assert invoked == set(_STAGE5_SUBCOMMANDS), invoked
+    mod = (ROOT / "scripts" / "backup_core.py").read_text(
+        encoding="utf-8")
+    dispatched = set(re.findall(r'if sub == "([a-z][a-z-]*)"', mod))
+    assert dispatched == set(_STAGE5_SUBCOMMANDS), dispatched
+    # (4) retired surfaces stay deleted
+    assert "PROD_CHECKOUT" not in code, (
+        "the bash PROD_CHECKOUT constant is back — decision #19c "
+        "single-sources the identity in the module")
+    assert "_norm_url" not in code
+    assert re.search(r"^_judge_target\(\)", code, re.M) is None
+    # (5) the module owns the state writes
+    assert re.search(
+        r">+\s*[\"']?[^\n]*(manifest\.json|state\.json"
+        r"|pc-backup-failcount)", code) is None, (
+        "a bash-side state write is back — the module owns the "
+        "manifest/inventory/failcount writes (3c cutover)")
+    assert "jq " not in code and "json.tool" not in code
+    # (6) _alarms delegates; no semantics, no exit inside
+    lines = code.splitlines()
+    a0 = next(i for i, l in enumerate(lines)
+              if l.startswith("_alarms() {"))
+    a1 = next(i for i, l in enumerate(lines) if i > a0 and l == "}")
+    body = "\n".join(lines[a0:a1 + 1])
+    assert "alarms-check" in body, (
+        "_alarms must delegate the streak semantics to the module")
+    assert "$((" not in body, (
+        "streak arithmetic in bash duplicates the module's "
+        "alarms_check semantics")
+    assert re.search(r"\bexit\b", body) is None, (
+        "_alarms must RETURN 1 on a seam anomaly, never exit "
+        "(cc8de16: an exit inside the function exits the shell)")
+    assert "return 1" in body
+
+
+def test_stage5_seam_resolution_hooks_and_exit_contract():
+    """STAGE 5 structural pin (Windows-runnable): the compatibility
+    contract the shim option preserves. (1) the $0-relative module
+    lookup resolves to an ABSOLUTE PHYSICAL path BEFORE any cd (the
+    db6b308 defect class); (2) the seam-anomaly taxonomy exits 6;
+    (3) PC_TEST_NEUTRALIZE / PC_TEST_CLOCK translate to module flags
+    ONLY in TEST mode, each with a PROD refusal (exit 6), and the
+    forwarding tokens ride the delegation calls; (4) the shim's
+    explicit exit-code inventory is EXACTLY the documented set
+    2/3/4/5/6/7/8 (0 is the implicit success; 1/128 pass through
+    set -e) and the backups README's Exit codes paragraph names
+    every one of them."""
+    code = _stage5_code_lines()
+    # (1) module resolution — $0-relative, absolute-physical, pre-cd
+    assert 'PC_MODULE="$_pc_dir/backup_core.py"' in code
+    dirline = next(l for l in code.splitlines()
+                   if l.startswith("_pc_dir="))
+    assert 'dirname "$0"' in dirline and "pwd -P" in dirline, dirline
+    assert code.index("PC_MODULE=") < code.index('\ncd "$REPO"'), (
+        "PC_MODULE must resolve BEFORE any cd — the temp worktree "
+        "carries no scripts/ (the db6b308 production-run defect)")
+    # (2) the fail-closed seam taxonomy
+    lines = code.splitlines()
+    s0 = next(i for i, l in enumerate(lines)
+              if l.startswith("_pc_seam_anomaly() {"))
+    s1 = next(i for i, l in enumerate(lines) if i > s0 and l == "}")
+    assert "exit 6" in "\n".join(lines[s0:s1 + 1])
+    # (3) TEST-mode-only hook translation + forwarding
+    for var, flag, held in (
+            ("PC_TEST_NEUTRALIZE", "--test-neutralize=$_PC_NEUT",
+             '_PC_NEUT="$PC_TEST_NEUTRALIZE"'),
+            ("PC_TEST_CLOCK", '--test-clock="$_PC_CLOCK"',
+             '_PC_CLOCK="$PC_TEST_CLOCK"')):
+        b0 = next(i for i, l in enumerate(lines)
+                  if ('if [ -n "${%s:-}" ]; then' % var) in l)
+        b1 = next(i for i, l in enumerate(lines)
+                  if i > b0 and l == "fi")
+        block = "\n".join(lines[b0:b1 + 1])
+        assert '[ "$TEST_MODE" = 1 ]' in block, (
+            "%s must be TEST-mode-gated" % var)
+        assert held in block and "exit 6" in block, (
+            "%s needs the TEST-mode hold and the PROD refusal" % var)
+        assert flag in code, (
+            "the %s forwarding token is missing from the "
+            "delegation calls" % var)
+    assert code.count("--test-neutralize=$_PC_NEUT") >= 2, (
+        "the neutralize hook must pass through BOTH the guard and "
+        "the push-time recan (same seam, same flags)")
+    # (4) the exit-code contract — code <-> README agreement
+    exits = set(int(n) for n in re.findall(r"\bexit (\d+)\b", code))
+    assert exits == {2, 3, 4, 5, 6, 7, 8}, exits
+    readme = (ROOT / "harness" / "backups" / "README.md").read_text(
+        encoding="utf-8")
+    i = readme.index("Exit codes:")
+    para = readme[i:i + 1600]
+    for n, word in ((0, "ok"), (2, "usage"), (3, "lock"),
+                    (4, "secret"), (5, "scan"), (6, "refused"),
+                    (7, "main-push"), (8, "unresolvable")):
+        assert re.search(r"\b%d %s" % (n, word), para), (
+            "the README Exit codes paragraph must name %d %s" % (n, word))
+
+
+@POSIX
+def test_stage5_clock_hook_refused_in_prod(tmp_path):
+    """STAGE 5: PC_TEST_CLOCK is TEST-mode-only — in production mode
+    (with the opt-in flag) it refuses exit 6 BEFORE any repo
+    operation, and the module's clock seam is never reached (no
+    PINNED CLOCK banner). The neutralize hook's PROD refusal is
+    pinned above; this is the clock twin (the 3c seam's delivery
+    path through the shim)."""
+    r = _run_script({"PC_BACKUP_ALLOW_PRODUCTION": "1",
+                     "PC_TEST_CLOCK": "2077-01-02T03:04:05Z",
+                     "PATH": os.environ["PATH"],
+                     "HOME": str(tmp_path)},
+                    cwd=ROOT, message="clock-in-prod")
+    out = r.stdout + r.stderr
+    assert r.returncode == 6, out
+    assert "TEST-mode-only test hook" in out
+    assert "PINNED CLOCK" not in out, (
+        "the refusal must fire BEFORE the module seam is reached")
+
+
+@POSIX
+def test_stage5_unknown_neutralize_fails_closed_e2e(tmp_path):
+    """STAGE 5: the shim never bypasses Python-side validation. An
+    UNKNOWN neutralization check passes the shim's TEST-mode gate
+    (the shim does not enumerate checks — the module owns the
+    allowlist) and the module REFUSES it; the shim's seam parse sees
+    exit 6 without a refusal verdict and maps it to the fail-closed
+    SEAM ANOMALY exit 6. Nothing is pushed. Fires at the guard,
+    pre-rsync — runs anywhere bash runs."""
+    repo, bare, home = _mk_lane(tmp_path, "s5unk")
+    e = {"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
+         "PC_BACKUP_PUSH_REMOTE": str(bare),
+         "PC_TEST_NEUTRALIZE": "bogus-check",
+         "HOME": str(tmp_path / "home-env"),
+         "PATH": os.environ["PATH"]}
+    r = subprocess.run(["bash", str(SCRIPT), "unknown neutralize"],
+                       cwd=str(repo), env=e,
+                       capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 6, out
+    assert "unknown neutralization check" in out, (
+        "the module's validation refusal must surface through the "
+        "shim (no silent bypass): " + out)
+    assert "SEAM ANOMALY" in out, (
+        "exit 6 without a well-formed verdict is a seam anomaly — "
+        "fail-closed: " + out)
+    assert subprocess.run(
+        ["git", "--git-dir", str(bare), "rev-parse", "--verify",
+         "sandbox/backups"], capture_output=True).returncode != 0, (
+        "nothing may be pushed for a refused run")
+
+
+@POSIX
+def test_stage5_clock_and_message_forwarding_e2e(tmp_path):
+    """STAGE 5: the full forwarding chain through the REAL entrypoint
+    — the message ARGUMENT reaches the module's manifest entry, the
+    PC_TEST_CLOCK ENV reaches the module's --test-clock seam and
+    lands as the entry timestamp, and the output contract survives
+    the delegation (the module's loud PINNED CLOCK banner, its
+    clock=/entry=/streak= protocol lines, the shim's manifest-entry
+    echo and completion line). rsync-gated (the entrypoint's
+    harness/ refresh step); CI POSIX legs ship rsync."""
+    if shutil.which("rsync") is None:
+        pytest.skip("rsync not installed — the entrypoint lanes need "
+                    "it (the script's harness/ refresh step)")
+    repo, bare, home = _mk_lane(tmp_path, "s5fwd")
+    if subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify",
+                       "-q", "main"],
+                      capture_output=True).returncode != 0:
+        subprocess.run(["git", "-C", str(repo), "branch", "main"],
+                       check=True)
+    pinned = "2077-01-02T03:04:05Z"
+    msg = "stage5 forwarding witness"
+    e = {"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
+         "PC_BACKUP_PUSH_REMOTE": str(bare), "PC_TEST_CLOCK": pinned,
+         "HOME": str(tmp_path / "home-env"),
+         "PATH": os.environ["PATH"]}
+    r = subprocess.run(["bash", str(SCRIPT), msg], cwd=str(repo),
+                       env=e, capture_output=True, text=True,
+                       timeout=240)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    # the module's seam output survives the shim (loud + protocol)
+    assert "!! PINNED CLOCK: " + pinned in out, out
+    assert "clock=" + pinned in out, out
+    assert "== manifest entry #1: " + msg in out, out
+    assert "entry=1" in out and "streak=0" in out, out
+    assert "== backup complete:" in out, out
+    assert "SEAM ANOMALY" not in out and "MAIN-PUSH-ALARM" not in out
+    # the argument + env landed in the PUSHED manifest entry
+    show = subprocess.run(
+        ["git", "--git-dir", str(bare), "show",
+         "sandbox/backups:harness/backups/manifest.json"],
+        capture_output=True, text=True, timeout=60)
+    assert show.returncode == 0, show.stderr
+    doc = json.loads(show.stdout)
+    entry = doc["backups"][-1]
+    assert entry["message"] == msg, entry
+    assert entry["timestamp"] == pinned, entry
+    assert entry["seq"] == 1, entry
