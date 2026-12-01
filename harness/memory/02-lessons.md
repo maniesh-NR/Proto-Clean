@@ -52,17 +52,22 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after S8 STAGE 5 — the SHIM decision, decision #27):
-  local **768 passed + 9 skipped** on an rsync-bearing machine
-  (the 763+9 merged-main baseline + the five Stage-5 shim-contract
-  lanes — the backup_core module battery 27 → 32: two
+- Baseline (after S8 STAGE 5 — the SHIM decision #27 + the uptake):
+  local **769 passed + 9 skipped** on an rsync-bearing machine
+  (the 768+9 landed Stage-5 baseline + the uptake's remote-plumbing
+  redaction-parity lane — the landed five Stage-5 shim-contract
+  lanes took the backup_core module battery 27 → 32: two
   Windows-runnable structural pins + two pre-rsync POSIX
   hook/fail-closed lanes + one rsync-gated POSIX forwarding E2E
-  lane; historically 728 + the 25-test battery at 3c — 19 at 3a,
+  lane, the uptake lane 32 → 33; historically 728 + the 25-test battery at 3c — 19 at 3a,
   +5 net at 3b, +1 at 3c with v10 E34's pytest twin — + the six
   4a matrix ports in tests/test_backup_matrices_ported.py + the
   two 4b recan lanes + 2 3c defect-fix lanes in the integrity
-  suite via the uptake); CI on the Stage-5 line CONFIRMED
+  suite via the uptake); CI on the uptake line CONFIRMED
+  777+1 × 4 POSIX legs, 620+158 windows (run 46735848910 at the
+  uptake merge bfbd427, 7/7 legs, API + job-log verified
+  2026-12-02 — the derivation confirmed exactly, the parity lane ran
+  on windows; CI on the landed Stage-5 line stood
   776+1 × 4 POSIX legs, 619+158 windows (run 46701633223, 7/7 legs,
   API + job-log verified 2026-12-02 — the derivation confirmed
   exactly; the 4b-uptake line stood CONFIRMED 771+1 × 4 POSIX legs, 617+155

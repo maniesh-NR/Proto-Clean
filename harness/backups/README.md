@@ -638,7 +638,16 @@ validation: an unknown check refuses in the module and the shim
 maps the malformed verdict to the SEAM ANOMALY exit 6), and the
 clock+message forwarding E2E lane (the argument and the pinned
 clock land in the pushed manifest entry; the module's loud +
-protocol output survives the shim). NO script change, NO matrix
+protocol output survives the shim). The STAGE-5 UPTAKE (2026-12-02,
+the earlier Stage-5 line PR #7 taken post-PR-#8) adds a sixth lane —
+the remote-plumbing operand-redaction sed (the THIRD redaction copy,
+`scripts/sandbox_backup.sh`'s pre-check `printf '%s\n' "$PUSH_URL"`
+line) parity-pinned by
+`test_redact_parity_remote_plumbing_sed_covers_redact`
+(agreement with the module's `redact()` on the shared families; its
+line-anchored userinfo rule is the honest operand-shape SUPERSET) —
+battery 32 → 33; with it NO redaction copy in the shim remains
+un-parity-pinned. NO script change, NO matrix
 change, NO invocation-site change — this README, the process-doc
 checklist item (e), the execution-plan-template FINAL STAGE, the
 closure choreography step 6, the release runbook's event-backup

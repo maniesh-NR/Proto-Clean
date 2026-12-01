@@ -325,7 +325,20 @@ its results before the NEXT stage proceeds. Status legend:
   20/23/25/19/26/9 = 122/0 (full-suite local baseline 768+9 derived).
   CI CONFIRMED — run 46701633223, 7/7 legs, 776+1 ×4 POSIX / 619+158
   windows, wheel + Android green (API + job-log verified 2026-12-02). The stale high-level "121 checks" reference corrected to
-  122 in this commit. NEXT: the STAGE-6 closing gate (S8's own gate,
+  122 in this commit. STAGE-5 UPTAKE (2026-12-02, the earlier
+  Stage-5 line PR #7 taken post-PR-#8): origin/main uptake-merged
+  into the PR #7 branch (doc conflicts resolved in main's favor) —
+  the uptake keeps PR #7's unique audit closure: the
+  remote-plumbing operand-redaction sed (the THIRD redaction copy)
+  parity-pinned by `test_redact_parity_remote_plumbing_sed_covers_redact`
+  (battery 32 → 33; local 769+9), the shim's comments-only THIN-SHIM architecture
+  header, and the kept `session-log/2026-12-01-stage-5-shim-decision.md`
+  whose STAGE-6-gate disclosures (the PC_SANDBOX_HOME operand face)
+  ride to the closing gate. Uptake-line CI CONFIRMED — run
+  46735848910 at the uptake merge bfbd427, 7/7 legs, 777+1 ×4 POSIX /
+  620+158 windows (API + job-log verified 2026-12-02; the parity lane
+  ran on windows). Local battery at the uptake head: suite 769+9,
+  integrity 18, matrices 122/0. NEXT: the STAGE-6 closing gate (S8's own gate,
   before S2's stage gate) — NOT yet run.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
