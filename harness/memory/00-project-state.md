@@ -1,6 +1,30 @@
 # Project State (living snapshot)
 
-Last updated: 2026-11-30 (**S8 STAGE 3c — MERGE/ALARM/STATE.JSON
+Last updated: 2026-12-01 (**THE S8 PR CHAIN MERGED — 3c/4a/4b ALL
+LANDED ON MAIN (decision #26, the owner's "review and merge PRs
+#4, #5 and #6" directive executed by the LEAD): PR #4 (STAGE 3c)
+merged at `e4e7653`, PR #5 (STAGE 4a, uptake-merged) at
+`83ec1d1`, PR #6 (STAGE 4b, uptake-merged + matrix remediation) at
+`fbb290e` — each a MERGE COMMIT preserving the SHA↔CI-run evidence
+chains; every line independently re-verified on an rsync-bearing
+machine (the entrypoint lanes + all six matrices executed locally
+at every verified head) and CI-verified 7/7 (the branch runs
+46474355137 / 46588494107+46589332729 / 46593142995+46596814669;
+the main merge runs 46585257172 / 46590625153 / 46610104339). The
+review forced two uptake merges (the 4a/4b branches predated the
+3c defect fixes; the 4b uptake re-applies the cc8de16 return-1
+anomaly path to the MOVED `_alarms`) and one REAL matrix finding:
+the v10 E31 mechanism-demo lane expected the PRE-4b unjudged
+landing and failed 8/1 on rsync-bearing machines — remediated
+pre-merge (`21d8dcc`, the lane now pins the post-4b refusal,
+check count preserved at 122). Merged main at `fbb290e`: suite
+**763 passed + 9 skipped**, integrity **18**, matrices
+**20/23/25/19/26/9 = 122/0**. The port chain stands 3a→3b→3c→4a→4b;
+NEXT: STAGE 5 (shim-or-retire, open decision 4), then the STAGE-6
+closing gate. Session log
+`session-log/2026-12-01-lead-pr-merge-chain.md`.**)
+
+2026-11-30 (**S8 STAGE 3c — MERGE/ALARM/STATE.JSON
 CUTOVER — LANDED (decision #24 execution, own commit): the three
 Python heredocs (the state.json inventory, the manifest append, the
 divergence union) and the 52-line `_alarms` body are DELETED from
