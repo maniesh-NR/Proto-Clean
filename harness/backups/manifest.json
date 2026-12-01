@@ -462,6 +462,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 44,
+      "timestamp": "2026-12-01T20:41:14Z",
+      "trigger": "event",
+      "message": "S8 Stage-5 uptake session records - CORRECTED backup: cleanroom reconciled to main de527d9 first (entry 43 snapshotted the stale cleanroom at 02c51cc, operational ordering miss); Stage 6 NOT run",
+      "git_head": "de527d9",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true
