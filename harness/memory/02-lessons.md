@@ -61,12 +61,14 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   (the planted-alias driver + the structural call-site pin) +
   2 3c defect-fix lanes in the integrity suite via the uptake;
   rsync-less machines show 745+13 with the 12 disclosed rc-127
-  entrypoint-lane failures); CI on the 4b-uptake line expected
-  771+1 × 4 POSIX legs, 617+155 windows (the pre-uptake 4b line
-  CONFIRMED 769+1 ×4 POSIX, 617+153 windows — API-verified run
-  46459636835, 7/7 legs — the windows skip prediction was off by
-  one, corrected with the derivation; the 4a-uptake line CONFIRMED
-  769+1, 616+154 — run 46588494107;
+  entrypoint-lane failures); CI on the 4b-uptake line CONFIRMED
+  771+1 × 4 POSIX legs, 617+155 windows (run 46593142995, 7/7 legs,
+  API-verified 2026-12-01 — exact; the macOS leg's first attempt hit
+  the documented bond-desktop byte-blob runner-variance flake
+  (eb459b1/44536786320 class), recovered by the failed-job API
+  re-run per the documented pattern, disclosed; the pre-uptake 4b
+  line stood at 769+1 ×4 POSIX, 617+153 — run 46459636835; the
+  4a-uptake line at 769+1, 616+154 — run 46588494107;
   recorded in the state file). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.

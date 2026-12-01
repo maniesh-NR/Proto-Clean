@@ -433,9 +433,16 @@ on the next push; S2 release-watch note, roadmap S2 row). Any change must keep t
   follow-up commit — the LEAD's local matrix re-run during the
   PR #6 review found the lane still expecting the PRE-4b
   unjudged landing: 8 passed / 1 failed at the pre-uptake 4b
-  head); CI on the uptake line expected **771+1 × 4 POSIX legs /
-  617+155 windows** (the two defect-fix lanes riding in; to be
-  confirmed on this line's run).
+  head); CI on the uptake line **CONFIRMED — run 46593142995, 7/7 legs
+  success, API-verified 2026-12-01: 771 passed + 1 skipped × 4
+  POSIX legs (ubuntu/macos 3.12 AND both python:3.8-slim legacy
+  legs; the macOS leg's first attempt hit the documented
+  bond-desktop byte-blob runner-variance flake — the
+  eb459b1/44536786320 class — recovered by the failed-job API
+  re-run per the documented pattern, disclosed), 617 passed +
+  155 skipped on windows, wheel + Android green** (the two
+  defect-fix lanes riding in; the derived numbers confirmed
+  exactly).
 
 ## Feature inventory
 
