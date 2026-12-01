@@ -422,6 +422,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 40,
+      "timestamp": "2026-12-01T09:12:30Z",
+      "trigger": "event",
+      "message": "Session close: cron chain 555022->555461->557615 recorded (replacement created before deletion, brief = post-merge state, NEXT STAGE 5); PR-chain merge session complete",
+      "git_head": "0623142",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true
