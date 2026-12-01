@@ -395,11 +395,30 @@ or removing from this list requires a gate finding, not prose**
    planted at a non-existent push-target suffix AFTER judgment
    lands the checkpoint in the aliased production .git with every
    guard green; the guard-time symlinked-.git/containment checks
-   inspect the REPO side, not the push target at push time). The
-   S8 port closes this face: the module-contract push helpers
-   re-canonicalize the target immediately before each push
-   (STAGE 4b). Until the port, this is the documented shape of
-   the residual.**
+   inspect the REPO side, not the push target at push time). CLOSED
+   at S8 STAGE 4b (own commit): the guarded push helpers
+   re-canonicalize the target AT PUSH TIME through
+   `_pc_recan_push_target` — the SAME judge seam re-run on the same
+   operand (judge_target's canonicalization is the
+   ancestor-canonicalized realpath, the deepest EXISTING chain, so
+   the re-run IS the re-canonicalization: a suffix symlink planted
+   after the guard's judgment resolves at push time and refuses,
+   exit 6). The PRE-APPEND gate (between 5b and 5c) fires first —
+   nothing is recorded for a refused push (plan 4b (c)/A-m3's
+   pinned placement) — and both push helpers re-check as the
+   fail-closed backstop (covering the healed-merge retry). The
+   recan is TEST-mode-gated: in PROD the recan is inert — the
+   guard's allow of the legitimate `origin` stands. The neutralize
+   hook passes through unchanged (same seam, same flags, only the
+   timing differs) — and because the recan re-runs ALL retained
+   checks, a push-time CONFIG materialization (an includeIf-carried
+   pushInsteadOf active only in the backup worktree, invisible to
+   the guard) refuses at the recan too: the E31 twin's pre-4b
+   unjudged-landing expectation was updated to this post-4b
+   reality (CI remediation round 1, run 46456871451) — the hazard
+   is CLOSED. Machine-covered by the planted-alias
+   judge-seam driver lane + the structural call-site pin
+   (`tests/test_backup_core.py`).**
 4. **Scan→add TOCTOU below ~100 ms** — closed STRUCTURALLY by the
    index re-scan (anything committed was staged and scanned); the
    residual window is between the index scan and the commit itself,
@@ -464,9 +483,40 @@ the seam fail-closed taxonomy (missing module / module crash /
 malformed output → exit 6 with a SEAM ANOMALY label) and the
 `PC_TEST_NEUTRALIZE` hook (TEST-mode-only; refused in production
 mode) that the E20/E25/E29/E31 mechanism demos now drive instead
-of source patching. The merge/alarm/state.json core stays in bash
+of source patching. The merge/alarm/state.json core stayed in bash
 until STAGE 3c; the env scrub and the guarded push helpers stay in
 bash and are parity-pinned to `sanitize_env`/`redact` at STAGE 3b.
+
+**S8 STAGE 3c — MERGE/ALARM/STATE.JSON CUTOVER LANDED (2026-11-30,
+decision #24 execution):** the three Python heredocs and the
+52-line `_alarms` body are DELETED from the bash entrypoint (no
+dual implementations); `scripts/backup_core.py` owns the combined
+3c surface through the same $0-relative seam protocol:
+`state_inventory` (the state.json inventory — credential-WORD and
+credential-SHAPE filename filtering, the COUNT as the audit
+trail), `append_manifest` (the git-history recovery of an
+unparseable working copy, the schema migration KEEPING prior
+entries, the idempotent note normalization, the seq derivation,
+the main-push-failure streak), `merge_union` (the divergence
+union — the four parseability branches, the KEYS-and-VALUES scrub,
+the union that prefers OURS on a same-triple collision with the
+audited `merge_triple_conflicts`/`merge_scrubbed_entries`
+markers), and `alarms_check`/`alarm_raise` (the
+pc-backup-failcount streak semantics + the exact banners; bash
+still gathers the FACTS through the `_git` wrapper and delegates
+the semantics — a seam anomaly in the alarm path fails LOUD and
+FLAGGED, the fail-safe direction). The CLOCK SEAM landed (the
+module contract's third injectable): `utc_now()` is the default
+and `--test-clock=<iso>` — translated from the TEST-mode-only
+`PC_TEST_CLOCK` environment variable, refused in production mode,
+validated against the UTC ISO-8601 spelling, printed loudly —
+pins the manifest entry timestamp; the v10 E34 lane's bash TS
+patch RETIRED into this seam (the lane runs the REAL entrypoint
+with the env pin — no source patching). The MAIN-PUSH-ALARM
+message token is preserved. The union's abort semantics are
+unchanged (a module failure → merge --abort, the loud label,
+`_alarms`, exit 8). v10 E34's pytest twin landed in
+`tests/test_backup_core.py` (the battery 24 → 25).
 
 **S8 STAGE 3b — THE INVERSION + LANE CONVERSION LANDED (2026-11-30,
 decision #24 execution):** the allowlist inversion is LIVE (see the
@@ -495,6 +545,61 @@ fake-token witness) — the matrix arithmetic 121 → **122** (v6
 22 → 23). The 3b battery additions: the two pattern-parity lanes,
 the `_git`-wrapper sabotage lane, the device/inode containment
 lane, the E11b pytest twin, and the converted module units.
+
+**S8 STAGE 4a — MATRIX CONVERSION + PER-LANE MECHANISM AUDIT LANDED
+(2026-11-30, deferred #12):** every matrix lane (E1–E35, 122 checks
+across v5–v10) now maps to a ported pytest home — the per-lane
+mechanism map lives in `harness/process/s8-execution-plan.md`. The
+six lanes that had no prior pytest home are ported as
+`tests/test_backup_matrices_ported.py`, driving the REAL entrypoint
+the same way the bash lanes do: E1 (a poisoned remote manifest
+VALUE through a full divergence reconcile — scrubbed, audited via
+the `merge_scrubbed_entries` marker, and the next run appends
+without a brick), E2 (a remote-only file OUTSIDE `harness/` never
+enters the merged tree), E4 (both canary-sabotage shapes exit 5
+from a depth-mirrored probe), E5 (bare / unborn-HEAD input
+validation refuses exit 2), E6 (`rsync -c` — a same-size edit lands
+in the SAME checkpoint), E8 (hook-rejection alarm: rc 0 then exit 7
++ the banner). The lanes whose runs go through the script's rsync
+step are rsync-gated (they skip, never fail, on an rsync-less
+machine; the CI POSIX legs ship rsync); E4/E5 fire pre-rsync and
+run anywhere bash runs. The bash matrices remain RE-RUNNABLE and
+green through the STAGE-6 closing gate (Arch-M5: retirement BY the
+gate's finding, not before).
+
+**S8 STAGE 4b — GUARDED-PUSHER HARDENING + THE CI-FORCING DECISION
+LANDED (2026-11-30, deferred #12 closes):** the guarded push
+helpers now re-canonicalize the push target AT PUSH TIME
+(`_pc_recan_push_target`) — the SAME judge seam re-run on the same
+operand, which IS the re-canonicalization (judge_target's
+canonicalization is the ancestor-canonicalized realpath, the
+deepest EXISTING chain): a suffix symlink into the production
+checkout planted AFTER the guard's judgment resolves at push time
+and refuses, exit 6. THREE pinned call sites: inside `_push_main`
+(first statement — naturally pre-append), the PRE-APPEND gate
+between 5b and 5c (nothing is recorded for a refused push —
+plan 4b (c)/A-m3), and inside `_push_branch` (first statement —
+the fail-closed backstop, covering the healed-merge retry). The
+refusal path's pinned ordering: the module's refusal surface (it
+never echoes the operand) + the loud 4b banner → `BRANCH_PUSH=
+"failed"` → `_alarms` → exit 6 (`_alarms` moved up before the
+push helpers — its first use is now step 1; `MAINPUSH_ALARM=0`
+initialized beside `MAIN_PUSH="ok"` for the `set -u` early
+path). The recan is TEST-mode-gated — in PROD it is inert and
+the guard's allow of the legitimate `origin` stands; the
+neutralize hook passes through unchanged. Machine-covered by
+two lanes in `tests/test_backup_core.py`: the planted-alias
+driver (the ordering observable: the guard's verdict consumed
+first, the alias planted after judgment with the lstat+readlink
+loud verification, the LIVE-extracted recan driven with `_alarms`
+stubbed to record the feed; the E30-style LOUD skip where the
+production .git anchor is absent; zero push, zero mutation) and
+the structural call-site pin (Windows-runnable). The CI-forcing
+decision: PORTED-PYTEST-ONLY (decision #25 in
+`harness/memory/01-decisions.md` — the ported suite runs the
+full mechanism set on every CI leg; the bash matrices stay the
+outside-in oracle, retiring BY the STAGE-6 gate's finding).
+Deferred finding #12 is fully RESOLVED.
 
 ## Restore
 

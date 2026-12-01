@@ -245,8 +245,62 @@ its results before the NEXT stage proceeds. Status legend:
   asserts green UNEDITED). Stage-boundary verification GREEN:
   suite 752+9 (728 + 24), integrity 16, ALL SIX matrices
   20/23/25/19/26/9 = 122/0 — the post-3b arithmetic exactly per
-  the coverage table. STAGE 3c (merge/alarm/state.json cutover) is
-  next.**
+  the coverage table.**
+  **STAGE 3c (merge/alarm/state.json cutover) — LANDED 2026-11-30
+  (the decision-#24 execution chain, own commit): the three Python
+  heredocs + the 52-line `_alarms` body DELETED from the bash
+  entrypoint (no dual implementations); the module owns the
+  combined 3c surface (`state_inventory` / `append_manifest` /
+  `merge_union` / `alarms_check`+`alarm_raise`) through the same
+  $0-relative seam protocol; the CLOCK SEAM landed (`--test-clock`
+  via the TEST-mode-only `PC_TEST_CLOCK` — the v10 E34 lane's bash
+  TS patch retired into the seam); the MAIN-PUSH-ALARM message
+  token preserved; v10 E34's pytest twin landed (+1 → suite 753+9,
+  battery 25). Matrices 122/0 (unchanged — the E34 lane keeps its
+  check count). Local verification DISCLOSED: the execution sandbox
+  has no rsync and its installation is blocked by the sandbox
+  policy — the 12 rsync-dependent entrypoint lanes could not
+  execute locally (identical failure set pre- and post-change:
+  740→741 passed + 9 skipped; CI is the authoritative full-suite
+  confirmation) and the six matrices are not re-runnable in that
+  environment. NEXT: STAGE 4a.**
+  **STAGE 4a (matrix conversion + per-lane mechanism audit,
+  deferred #12) — LANDED 2026-11-30 (own commit): the six home-less
+  matrix lanes ported as `tests/test_backup_matrices_ported.py`
+  (E1 value-poison E2E + the `merge_scrubbed_entries` marker, E2
+  out-of-harness exclusion, E4 canary sabotage ×2, E5 input
+  validation, E6 rsync -c, E8 hook-rejection alarm — all driving
+  the REAL entrypoint); E1/E2/E6/E8 rsync-gated (skip, never fail,
+  on the rsync-less sandbox), E4/E5 pre-rsync (run anywhere bash
+  runs); the per-lane mechanism map records all 35 lanes'
+  post-conversion homes in `harness/process/s8-execution-plan.md`;
+  the bash matrices UNTOUCHED, re-runnable and green through the
+  STAGE-6 closing gate (Arch-M5 holds). Local suite 743+13 (the 12
+  rsync-lane failures disclosed at 3c unchanged); CI **CONFIRMED —
+  run 46442363933, 7/7 legs: 767+1 ×4 POSIX / 616+152 windows,
+  wheel + Android green — the prediction confirmed exactly**.
+  **STAGE 4b (guarded-pusher hardening + the CI-forcing decision,
+  deferred #12 closes) — LANDED 2026-11-30 (own commit):**
+  the push-time target re-canonicalization LIVE in the guarded push
+  helpers (`_pc_recan_push_target` — the same judge seam re-run on
+  the same operand at push time; TEST-mode-gated; the neutralize
+  hook passes through) at THREE pinned call sites (inside
+  `_push_main`, the PRE-APPEND gate between 5b and 5c — nothing is
+  recorded for a refused push (A-m3) — and inside `_push_branch` as
+  the fail-closed backstop covering the healed-merge retry);
+  `_alarms` moved up before the push helpers (first use is now step
+  1); the LEDGERED planted-alias lane (ordering observable + the
+  lstat/readlink loud plant + the stubbed-`_alarms` trace proving
+  the pinned refusal ordering) + the structural call-site pin in
+  `tests/test_backup_core.py`; the CI-forcing decision:
+  PORTED-PYTEST-ONLY (decision #25). Suite local 745+13 (the 12
+  rsync-lane failures disclosed at 3c unchanged); CI expected
+  CI **CONFIRMED — run 46459636835, 7/7 legs: 769+1 ×4 POSIX /
+  617+153 windows, wheel + Android green — the POSIX prediction
+  confirmed exactly (the windows skip prediction was off by one —
+  the planted-alias lane's POSIX skip counts on windows too —
+  corrected in the addendum)**; matrices 122 untouched.
+  NEXT: STAGE 5.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

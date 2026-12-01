@@ -1,6 +1,6 @@
 {
   "git_branch": "main",
-  "git_head": "78e9d9c",
+  "git_head": "0623142",
   "main_push": "ok",
   "sandbox": {
     "download": [
@@ -49,10 +49,14 @@
     "harness_skipped_shaped_count": 0,
     "scripts": [
       "__pycache__",
+      "battery.sh",
       "bench_crypto.py",
       "bench_e2e.py",
       "bench_xor.py",
       "check_ublock_urls.py",
+      "ci_counts.py",
+      "ci_fail.py",
+      "ci_rerun.py",
       "copilot_review.py",
       "debug_bond.py",
       "debug_chain.py",
@@ -80,9 +84,16 @@
       "remediate_s8_pg1_iter3.py",
       "rename_proto_clean.py",
       "rename_proton_clean.py",
+      "resolve_4b_uptake.py",
+      "resolve_pm_conflict.py",
+      "resolve_uptake_conflicts.py",
       "rewire_git_3b.py",
       "socks_min.py",
-      "tnacl_mirror.py"
+      "tnacl_mirror.py",
+      "update_pm_suite_line.py",
+      "update_pm_suite_line2.py",
+      "uptake_addendum_4a.py",
+      "uptake_addendum_4b.py"
     ],
     "scripts_skipped_shaped_count": 0,
     "skills": [
@@ -116,5 +127,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-11-29T21:07:50Z"
+  "timestamp": "2026-12-01T09:05:32Z"
 }

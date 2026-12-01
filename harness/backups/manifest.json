@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "note": "Append-only audit trail (branch-owned; SHAs live in git log of this branch; entries keyed by the (seq, timestamp, message) triple \u2014 seq may repeat after a divergence union).",
+  "note": "Append-only audit trail (branch-owned; SHAs live in git log of this branch; entries keyed by the (seq, timestamp, message) triple \u2014 seq may repeat after a divergence union.",
   "backups": [
     {
       "seq": 1,
@@ -409,6 +409,16 @@
       "trigger": "event",
       "message": "Session close: S8 STAGE 3b complete (CI 7/7 on 3b3558b, matrices 122/0, suite 752+9); cron chain re-created job 555461 (555022 deleted); 3c next",
       "git_head": "78e9d9c",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
+    },
+    {
+      "seq": 39,
+      "timestamp": "2026-12-01T09:05:32Z",
+      "trigger": "event",
+      "message": "S8 PR-chain merge session (decision #26): PRs #4/#5/#6 LEAD-reviewed with full rsync-bearing re-verification and merged (e4e7653/83ec1d1/fbb290e); two uptake merges + the v10 E31 matrix remediation; merged main 763+9/18/122-0; NEXT STAGE 5",
+      "git_head": "0623142",
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"

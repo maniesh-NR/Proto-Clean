@@ -13,6 +13,14 @@
 # canary-sabotage regression, input validation, rsync -c, untracked
 # content-secret regression, hook-rejection alarm regression.
 #
+# S8 STAGE 4a: every lane below (and in v6-v10) has a ported pytest
+# home — the per-lane mechanism map is in
+# harness/process/s8-execution-plan.md; the six home-less lanes
+# (E1/E2/E4/E5/E6/E8) are ported verbatim as
+# tests/test_backup_matrices_ported.py (the rsync-step lanes gated
+# skip-if-no-rsync). This matrix STAYS the outside-in oracle —
+# re-runnable and green through the STAGE-6 closing gate (Arch-M5).
+#
 # All fake tokens are built at runtime (no literals). Everything stays
 # under /tmp/pc-v5-verify; production is never contacted.
 set -u

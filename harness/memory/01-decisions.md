@@ -364,3 +364,51 @@ Format: **decision** — context — date. Newest last.
     bumps sooner absent a further owner order. No outcome for any
     stage is pre-recorded (hard rule 7). (2026-11-29, owner
     disposition on the S8-PG1-iter4 cap-closure escalation)
+
+25. **The STAGE-4b CI-forcing decision: PORTED-PYTEST-ONLY** — the
+   E4-class stale-lane drift the deferred entry describes closes
+   through the port, not through a second CI job: since STAGE 4a the
+   ported suite runs the FULL matrix mechanism set (the guard
+   spellings, the pattern parity, the extraction drivers, the
+   planted-alias recan) on every CI leg of every run, so the
+   between-gate window in which a matrix lane could silently rot no
+   longer exists for any mechanism the battery carries. The bash
+   matrices stay the outside-in oracle exactly as Arch-M5 pinned —
+   re-runnable by hand on rsync-bearing machines, retiring BY the
+   STAGE-6 closing gate's finding, never before it — and a dedicated
+   bash-matrix CI job would spend a leg per run re-executing an
+   oracle whose every mechanism the ported battery now carries and
+   whose entrypoint lanes already drive the real script in CI.
+   (2026-11-30, STAGE 4b — closes deferred #12)
+
+26. **Owner chat directive executed: "review and merge PRs #4, #5
+   and #6" (the S8 STAGE-3c/4a/4b delivery contract's first full
+   cycle, 2026-12-01)** — the LEAD reviewed all three PRs with FULL
+   independent verification on an rsync-bearing machine (the loop
+   the rsync-less authoring sandboxes could not close: the 12
+   entrypoint lanes and all six matrices executed locally at every
+   verified head), then merged #4 → #5 → #6 in order, each as a
+   MERGE COMMIT (not squash/rebase) to preserve the branch
+   SHA↔CI-run evidence chains under the append-only discipline.
+   Integration work the review forced, all on the PR branches
+   pre-merge (the 4a/4b branches were cut from `f42373d`, BEFORE
+   the two 3c defect fixes `db6b308`/`cc8de16` landed on #4's
+   branch): the 4a UPTAKE (`6ad232a`) and the 4b UPTAKE (`8af2573`)
+   merges of main — the 4b uptake's critical semantic merge re-applies
+   the cc8de16 return-1 anomaly path to the MOVED `_alarms` — plus
+   the MATRIX REMEDIATION (`21d8dcc`): a REAL review finding, the
+   v10 E31 mechanism-demo lane still expected the PRE-4b unjudged
+   landing and FAILED 8/1 on rsync-bearing machines under the
+   push-time recan (the 4b landing's "matrices untouched" claim was
+   wrong for that lane); the lane now pins the post-4b refusal,
+   mirroring its pytest twin's `26f965d` update, check count
+   preserved at 122. Every merged line CI-verified 7/7 (runs
+   46474355137, 46588494107/46589332729, 46593142995/46596814669,
+   and the main merge commits 46585257172/46590625153/46610104339);
+   the macOS leg's single flake (the documented bond-desktop
+   byte-blob class) recovered by the failed-job API re-run, as the
+   documented pattern prescribes. Merged main verified at
+   `fbb290e`: suite 763+9, integrity 18, matrices 122/0. The S8
+   port chain now stands 3a→3b→3c→4a→4b LANDED; NEXT: STAGE 5
+   (shim-or-retire, open decision 4), then the STAGE-6 closing
+   gate. (2026-12-01, LEAD execution of the owner's chat directive)
