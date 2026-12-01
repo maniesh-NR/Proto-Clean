@@ -1,6 +1,64 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-01 (**THE S8 PR CHAIN MERGED — 3c/4a/4b ALL
+Last updated: 2026-12-02 (**S8 STAGE 5 — SHIM-OR-RETIRE —
+LANDED ON MAIN (PR #8 MERGED at `cffa1a8`, a merge commit preserving
+the SHA↔CI-run evidence chains — decision #28, the owner's "implement
+recommendations" directive: clean local battery 122/0 + integrity 18
++ battery 38, the CI-confirmation addendum `2417635`, LEAD review +
+merge). **STAGE-5 UPTAKE LANDED (PR #7 merged as the LEAD
+2026-12-02): the earlier Stage-5 line taken post-PR-#8 via the
+uptake merge — doc conflicts resolved in main's favor (main's
+decisions #27/#28 + its session log are the authority); the uptake
+keeps the earlier line's unique audit closure: the remote-plumbing
+operand-redaction sed (the THIRD redaction copy) parity-pinned by
+`test_redact_parity_remote_plumbing_sed_covers_redact` (battery
+32 → 33, NO redaction copy in the shim left un-parity-pinned), the
+shim's comments-only THIN-SHIM architecture header, and the kept
+`session-log/2026-12-01-stage-5-shim-decision.md` whose
+PC_SANDBOX_HOME disclosure rides to the STAGE-6 gate. Local battery
+at the uptake head: suite **769 passed + 9 skipped**, integrity
+**18**, matrices **20/23/25/19/26/9 = 122/0**; CI CONFIRMED — run
+46735848910 at the uptake merge `bfbd427`, 7/7 legs, API + job-log
+verified: **777 passed + 1 skipped on ALL FOUR POSIX legs**
+(ubuntu/macos 3.12 AND both python:3.8 legacy legs), **620 passed +
+158 skipped on windows** (the parity lane ran, not skipped) — both
+derivations exact, no flake, no
+re-run.** open decision 4 DECIDED — SHIM (decision #27). The bash entrypoint
+`scripts/sandbox_backup.sh` STAYS as the thin compatibility layer
+over `scripts/backup_core.py`; the 3a–3c cutovers already
+single-sourced every ported mechanism, and the Stage-5 audit found
+NO duplicated business logic to remove (the remaining bash is the
+module contract's pinned stays-in-bash surface). Retirement rejected
+on the merits — all six matrices (122 checks) + every
+entrypoint-driving pytest lane invoke the entrypoint, and Arch-M5
+pins the matrices as the outside-in oracle THROUGH the STAGE-6
+closing gate. +5 shim-contract lanes (battery 27 → 32): the
+thin-shim/no-duplicated-core structural pin + the
+seam-resolution/hook-guard/exit-code contract pin (both
+Windows-runnable) + the clock-hook PROD-refusal + unknown-neutralize
+fail-closed E2E lanes (pre-rsync POSIX) + the clock+message
+forwarding E2E lane (rsync-gated POSIX). NO script/matrix/
+invocation-site change — the SHIM option avoids the Arch-m6
+retirement radius; checklist (e) + the README keep pointing at the
+matrices. The bash capability freeze (decision #18) ends with the
+port's landing here. Stage-boundary verification: the full battery
+executed at 6c401eb on an rsync-bearing machine (rsync 3.1.3 + git
+2.30.2): integrity **18 passed**, module battery + ported **38
+passed**, all six matrices **20/23/25/19/26/9 = 122/0**; the derived
+full-suite local baseline is **768 passed + 9 skipped** (763+9 + the
+5 Stage-5 lanes). CI CONFIRMED — run 46701633223 at 6c401eb, 7/7 legs
+success, API + job-log verified 2026-12-02: **776+1 ×4 POSIX /
+619+158 windows**, wheel + Android green (the derivation confirmed
+exactly).
+The stale high-level roadmap "121 checks" reference corrected to
+122. The port chain stands 3a→3b→3c→4a→4b→5 LANDED ON MAIN; CI on the
+branch runs 46701633223 / 46710835606 verified 7/7 (776+1 ×4 POSIX /
+619+158 windows). NEXT: the STAGE-6 closing gate (S8's own gate,
+before S2's stage gate) — NOT yet run, S8 stays ◐. Session log
+`session-log/2026-12-02-stage-5-shim.md`; decision #28 records the
+merge directive.**)
+
+2026-12-01 (**THE S8 PR CHAIN MERGED — 3c/4a/4b ALL
 LANDED ON MAIN (decision #26, the owner's "review and merge PRs
 #4, #5 and #6" directive executed by the LEAD): PR #4 (STAGE 3c)
 merged at `e4e7653`, PR #5 (STAGE 4a, uptake-merged) at
@@ -321,10 +379,17 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **763 passed + 9 skipped** on an
-  rsync-bearing machine (the 728 baseline + the 25-test
-  `tests/test_backup_core.py` module
-  battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
+- **Test baseline**: local sandbox **769 passed + 9 skipped** on an
+  rsync-bearing machine (the 768+9 landed Stage-5 baseline + the
+  Stage-5 uptake's remote-plumbing redaction-parity lane — the
+  landed five S8 STAGE-5 shim-contract lanes took the
+  `tests/test_backup_core.py`
+  module battery 27 → 32, the uptake lane 32 → 33: the thin-shim/no-duplicated-core structural
+  pin + the seam/hook/exit-code contract pin (Windows-runnable), the
+  clock-hook PROD-refusal + unknown-neutralize fail-closed E2E lanes
+  (pre-rsync POSIX), the clock+message forwarding E2E lane
+  (rsync-gated); historically the 728 baseline + the 25-test
+  module battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
   pattern-parity lanes, the `_git`-wrapper sabotage lane, the
   device/inode containment lane, the E11b pytest twin and the
   file-token unit, with the 3a family units converted in place, and

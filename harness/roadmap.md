@@ -50,7 +50,9 @@ its results before the NEXT stage proceeds. Status legend:
   structurally impossible; ledger #10 (glyph-check date-semantics
   residuals) DEFERRED OUT of S8 at the cap closure — next
   record-format change; keep the repo-resident
-  matrices v5–v10 green (121 checks). **Its own gate before S2's
+  matrices v5–v10 green (122 checks — corrected from the stale 121
+  at STAGE 5; the post-3b arithmetic is 122, CI-verified through the
+  4b-uptake merge). **Its own gate before S2's
   stage gate** (the decision-#18 port schedule, now a stage).
   **Pre-gate S8-PG1 (2026-11-19): CLOSED AT THE 2-ITERATION CAP —
   NO CONSENSUS, escalated to the project owner.** Iteration 1 (on
@@ -301,6 +303,43 @@ its results before the NEXT stage proceeds. Status legend:
   the planted-alias lane's POSIX skip counts on windows too —
   corrected in the addendum)**; matrices 122 untouched.
   NEXT: STAGE 5.**
+  **STAGE 5 (shim-or-retire, open decision 4) — LANDED 2026-12-02
+  (own commit on the PR branch): DECIDED — SHIM (decision #27). The
+  bash entrypoint stays as the thin compatibility layer over
+  `scripts/backup_core.py`; the 3a–3c cutovers already single-sourced
+  every ported mechanism, and the Stage-5 audit found no duplicated
+  business logic to remove (the remaining bash is the module
+  contract's pinned stays-in-bash surface). Retirement rejected on
+  the merits: all six matrices (122 checks) + every entrypoint-driving
+  pytest lane invoke the entrypoint, and Arch-M5 pins the matrices as
+  the outside-in oracle THROUGH the STAGE-6 gate. +5 shim-contract
+  lanes (battery 27 → 32): the thin-shim/no-duplicated-core pin + the
+  seam/hook/exit-code contract pin (Windows-runnable) + the clock-hook
+  PROD-refusal + unknown-neutralize fail-closed E2E lanes (pre-rsync
+  POSIX) + the clock+message forwarding E2E lane (rsync-gated POSIX).
+  No script/matrix/invocation-site change — the SHIM option avoids the
+  Arch-m6 retirement radius; checklist (e) + the README keep pointing
+  at the matrices. The bash capability freeze (decision #18) ends with
+  the port's landing here. Local battery at 6c401eb on an rsync-bearing
+  machine: integrity 18, module battery + ported 38, matrices
+  20/23/25/19/26/9 = 122/0 (full-suite local baseline 768+9 derived).
+  CI CONFIRMED — run 46701633223, 7/7 legs, 776+1 ×4 POSIX / 619+158
+  windows, wheel + Android green (API + job-log verified 2026-12-02). The stale high-level "121 checks" reference corrected to
+  122 in this commit. STAGE-5 UPTAKE (2026-12-02, the earlier
+  Stage-5 line PR #7 taken post-PR-#8): origin/main uptake-merged
+  into the PR #7 branch (doc conflicts resolved in main's favor) —
+  the uptake keeps PR #7's unique audit closure: the
+  remote-plumbing operand-redaction sed (the THIRD redaction copy)
+  parity-pinned by `test_redact_parity_remote_plumbing_sed_covers_redact`
+  (battery 32 → 33; local 769+9), the shim's comments-only THIN-SHIM architecture
+  header, and the kept `session-log/2026-12-01-stage-5-shim-decision.md`
+  whose STAGE-6-gate disclosures (the PC_SANDBOX_HOME operand face)
+  ride to the closing gate. Uptake-line CI CONFIRMED — run
+  46735848910 at the uptake merge bfbd427, 7/7 legs, 777+1 ×4 POSIX /
+  620+158 windows (API + job-log verified 2026-12-02; the parity lane
+  ran on windows). Local battery at the uptake head: suite 769+9,
+  integrity 18, matrices 122/0. NEXT: the STAGE-6 closing gate (S8's own gate,
+  before S2's stage gate) — NOT yet run.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

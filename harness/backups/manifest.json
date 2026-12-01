@@ -442,6 +442,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 42,
+      "timestamp": "2026-12-01T20:34:04Z",
+      "trigger": "event",
+      "message": "S8 Stage-5 uptake merged: PR #7 at 02c51cc (LEAD; suite 769+9, integrity 18, matrices 122/0; CI 7/7 runs 46735848910/46737403188/46738209765; Stage 6 NOT run)",
+      "git_head": "02c51cc",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true
