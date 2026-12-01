@@ -412,3 +412,49 @@ Format: **decision** — context — date. Newest last.
    port chain now stands 3a→3b→3c→4a→4b LANDED; NEXT: STAGE 5
    (shim-or-retire, open decision 4), then the STAGE-6 closing
    gate. (2026-12-01, LEAD execution of the owner's chat directive)
+
+27. **The STAGE-5 shim-or-retire decision: SHIM — the bash entrypoint
+   stays as the thin compatibility layer over `backup_core.py`
+   (2026-12-02, S8 STAGE 5 — closes the execution plan's open
+   decision 4).** The plan's default lean was the shim, and the
+   repository's actual architecture confirms it: after 3a–3c the
+   ported core (guard/identity, state inventory, manifest append,
+   divergence union, alarms) is ALREADY single-sourced in the module
+   through the $0-relative fail-closed seam, and the module contract
+   PINS the remaining bash surfaces (worktree/rsync/commit
+   orchestration, the lock, CLI/env parsing, the secret scan +
+   self-test, the env-scrub loop, the guarded push helpers with their
+   parity-pinned sed redaction, the `_git` transport wrapper, the 4b
+   push-time recan call sites) as the stays-in-bash compatibility
+   layer — they are not duplicated business logic. RETIRE is
+   rejected on the merits, not on file count: (a) all six bash
+   matrices (122 checks) and every entrypoint-driving pytest lane
+   invoke `scripts/sandbox_backup.sh`, and Arch-M5 pins the matrices
+   as the outside-in oracle, re-runnable and green THROUGH the
+   STAGE-6 closing gate — retiring their entrypoint before that gate
+   destroys the gate's independence; (b) retirement's same-commit
+   blast radius (the Arch-m6 set: the process-doc checklist item (e),
+   the backups README, execution-plan-template FINAL STAGE, the
+   closure choreography step 6, the release runbook's event-backup
+   step, harness/README, plus every invoking test/matrix) buys
+   nothing the shim does not already provide — the dual-implementation
+   class is closed by the 3c cutover, verified mechanically by the
+   Stage-5 thin-shim lane. The shim preserves the documented
+   argument/env/exit-code/output contracts (0/2/3/4/5/6/7/8 + 1/128
+   pass-through), the TEST/PROD separation, the TEST-mode-only hook
+   delivery (PC_TEST_NEUTRALIZE / PC_TEST_CLOCK), and the fail-closed
+   seam taxonomy. The decision is pinned mechanically: the Stage-5
+   lanes in tests/test_backup_core.py prove no inline python / no
+   heredocs / every python3 call through "$PC_MODULE" / the invoked
+   subcommand set equals the module's dispatch set / the retired
+   bash surfaces stay deleted / the module owns every state write /
+   _alarms delegates with no bash streak arithmetic, plus the
+   seam-resolution, hook-guard and exit-code contract pins and the
+   forwarding/fail-closed behavioral lanes. The bash capability
+   freeze (decision #18) ENDS with the port's landing at this stage —
+   post-port changes ride the ordinary consensus gates; the matrices
+   still retire BY the STAGE-6 gate's finding (or later), never
+   before it, and checklist item (e) + the backups README keep
+   pointing at them (the same-commit amendment obligation attaches
+   only to a future retirement commit, should the gate order one).
+   (2026-12-02, S8 STAGE 5)
