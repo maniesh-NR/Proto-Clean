@@ -134,3 +134,15 @@ STAGE 5 (shim-or-retire — open decision 4), then the STAGE-6
 closing gate (adversarial-consensus 3-role; the parity-oracle
 question is decided there). The daily 20:00 UTC cron chain's brief
 is refreshed to this state by this session.
+
+## Cron chain
+
+The daily 20:00 UTC chain (owner standing directive, decision #24):
+555022 (deleted by the prior session) → 555461 (deleted by this
+session AFTER its replacement existed) → **557615** (created
+2026-12-01, same name/schedule `0 0 20 * * ?`/tz UTC/priority 10,
+brief updated to the post-merge state: baselines 763+9 / 18 /
+122-0, the post-recycle dep-reinstall list, the
+local-main-materialization and doc-window lessons, NEXT = STAGE 5
+shim-or-retire with the PR-based delivery contract, then the
+STAGE-6 closing gate as its own session).

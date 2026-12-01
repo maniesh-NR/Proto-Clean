@@ -432,6 +432,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 41,
+      "timestamp": "2026-12-01T09:12:50Z",
+      "trigger": "event",
+      "message": "Session close (corrected head): cron chain 557615 active, brief = post-merge state, NEXT STAGE 5; the 0623142-lagging entry #40 superseded by this one at the true final head",
+      "git_head": "38d1e3c",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true
