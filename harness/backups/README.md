@@ -601,48 +601,53 @@ full mechanism set on every CI leg; the bash matrices stay the
 outside-in oracle, retiring BY the STAGE-6 gate's finding).
 Deferred finding #12 is fully RESOLVED.
 
-**S8 STAGE 5 — THE SHIM-OR-RETIRE DECISION LANDED (2026-12-01,
-decision #27): the SHIM is RETAINED** — `scripts/sandbox_backup.sh`
-stays as the thin entrypoint shim over `scripts/backup_core.py`,
-and the decision-#18 bash capability freeze ENDS at this stage.
-The retirement path was evaluated and rejected on four binding
-constraints: the module contract's cap-closure stays-in-bash list
-(the orchestration, the lock, CLI/env parsing, the secret scan +
-canary self-test, the env-scrub loop, the guarded push helpers +
-the 4b recan, the `_git` wrapper — the entrypoint IS bash), the
-Arch-M5 matrix-retirement rule (the six matrices' 122 checks all
-drive this entrypoint and retire only BY the STAGE-6 closing
-gate's finding), the E4/E18 sabotage classes (they prove their
-mechanisms by patching bash source text), and the Arch-M6
-same-commit re-pointing radius. The Stage-5 shim audit's one
-finding: the remote-plumbing pre-check's operand-redaction sed —
-a THIRD redaction copy the parity lanes' two-copy extraction never
-saw — closed in the same commit with a parity lane
-(`test_redact_parity_remote_plumbing_sed_covers_redact`): it
-agrees with `redact()` on the shared families and is the honest
-operand-shape SUPERSET (its line-anchored userinfo rule redacts a
-lone `user:pass@host:x` operand whole, where `redact()`'s
-whitespace-anchored rule — built for multi-word stderr context —
-would not match at the line start; the sed only ever sees the
-`printf '%s\n' "$PUSH_URL"` lone-operand line). With that pin NO
-duplicated logic in the shim remains un-parity-pinned: the env
-scrub ↔ `sanitize_env`, the two push helpers' sed ↔ `redact`, the
-remote-plumbing sed ↔ `redact`. The shim's header self-description
-is synced to the actual architecture (the pre-3b host-family
-enumeration marked as historical provenance, superseded by the
-module's allowlist type check — comments only, zero behavior
-change). DISCLOSED FOR THE STAGE-6 GATE (not residual-listed —
-list additions require a gate finding): exit-criterion item 5's
-`PC_SANDBOX_HOME` operand face is not mechanically enforced — the
-operand is a read-only source (scan + rsync + inventory listing)
-whose copied content is secret-scanned before anything is pushed,
-and the all-three-or-none override rule blocks the env-loss
-accident shape, but the "same rule governs all three operands"
-claim holds today only for `PC_BACKUP_REPO` (the bash checks) and
-`PC_BACKUP_PUSH_REMOTE` (the module judge); the gate judges
-whether the refusal-class fix is ordered. The stage commit's
-battery: suite 764+9 (the +1 the parity lane), integrity 18, all
-six matrices 122/0.
+**S8 STAGE 5 — SHIM-OR-RETIRE DECIDED: SHIM (2026-12-02, decision
+#27 in `harness/memory/01-decisions.md` — the execution plan's open
+decision 4 CLOSED):** `scripts/sandbox_backup.sh` STAYS as the thin
+compatibility layer over `scripts/backup_core.py`. The 3a–3c
+cutovers already single-sourced every ported mechanism (guard +
+identity, state inventory, manifest append, divergence union,
+alarms) in the module; the Stage-5 audit found NO duplicated
+business logic left to remove — what remains in bash is exactly the
+module contract's pinned stays-in-bash surface (worktree/rsync/
+commit orchestration, the lock, CLI/env parsing, the secret scan +
+self-test, the env-scrub loop, the guarded push helpers with their
+parity-pinned sed redaction, the `_git` transport wrapper, the 4b
+recan call sites). Retirement was rejected on the merits: every
+matrix lane (122 checks) and every entrypoint-driving pytest lane
+invokes this entrypoint, and the matrices stay the outside-in
+oracle, re-runnable and green THROUGH the STAGE-6 closing gate
+(Arch-M5) — retiring their entrypoint before that gate destroys the
+gate's independence. The documented contracts are unchanged and now
+PINNED mechanically by five Stage-5 lanes in
+`tests/test_backup_core.py` (battery 27 → 32): the
+thin-shim/no-duplicated-core structural pin (no python heredocs /
+inline python; every python3 call through "$PC_MODULE"; the invoked
+subcommand set equals the module's CLI dispatch set; the retired
+bash surfaces stay deleted; the module owns every state write;
+`_alarms` delegates with no bash streak arithmetic and never exits
+inside the function) + the seam-resolution/hook-guard/exit-code
+contract pin (the $0-relative absolute-physical module lookup
+before any cd; TEST-mode-only PC_TEST_NEUTRALIZE / PC_TEST_CLOCK
+translation with PROD refusals; the exit inventory exactly
+2/3/4/5/6/7/8 with 0 implicit and 1/128 pass-through, cross-checked
+against the Exit codes paragraph above) — both Windows-runnable —
+plus the clock-hook PROD-refusal lane, the unknown-neutralize
+fail-closed E2E lane (the shim never bypasses Python-side
+validation: an unknown check refuses in the module and the shim
+maps the malformed verdict to the SEAM ANOMALY exit 6), and the
+clock+message forwarding E2E lane (the argument and the pinned
+clock land in the pushed manifest entry; the module's loud +
+protocol output survives the shim). NO script change, NO matrix
+change, NO invocation-site change — this README, the process-doc
+checklist item (e), the execution-plan-template FINAL STAGE, the
+closure choreography step 6, the release runbook's event-backup
+step and harness/README all KEEP pointing at
+`scripts/sandbox_backup.sh` (the Arch-m6 same-commit amendment set
+attaches only to a future retirement commit, should the STAGE-6
+gate order one). The bash capability freeze (decision #18) ends
+with the port's landing at Stage 5 — post-port changes ride the
+ordinary consensus gates.
 
 ## Restore
 
@@ -675,10 +680,7 @@ six matrices 122/0.
   `resolve_prod_checkout`); the guard now protects the checkout the
   script+module live in. The REPO **default** (production mode) still
   names the cleanroom path — that default is the production entry
-  point, not guard surface. (The decision-#18 freeze wording here is
-  superseded at S8 STAGE 5: the freeze ENDED with the port —
-  decision #27; the REPO default remains unchanged by continuity,
-  not by freeze.)
+  point, not guard surface, and stays frozen per decision #18.
 
 - VERIFICATION FALSE-FAILS, no trail pollution (S8-PG1-iter3,
   2026-11-25): during the fresh pre-gate's concurrent role batteries
