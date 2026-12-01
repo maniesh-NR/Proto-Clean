@@ -60,12 +60,14 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (763 per
-  POSIX CI leg — CI-verified on the 3c defect-fix line, run
-  46473525000, 7/7 legs, API-verified 2026-11-30 — / 755+9 local on an
-  rsync-bearing machine at the time of writing — the S8 STAGE-3a
+- Verdicts are judged against the **current test baseline** (769 per
+  POSIX CI leg — CI-verified on the 4a-uptake line, run 46588494107,
+  7/7 legs, API-verified 2026-12-01 — / 761+9 local on an rsync-bearing machine at the
+  time of writing; the uptake rides in the two 3c defect-fix lanes
+  the 4a branch was cut before — the S8 STAGE-3a
   module battery added 19, the S8 STAGE-3b lanes +5 net, the S8
-  STAGE-3c E34 twin +1, the 3c defect-fix lanes +2; see
+  STAGE-3c E34 twin +1, the 3c defect-fix lanes +2, the S8 STAGE-4a
+  matrix ports +6; see
   `memory/00-project-state.md` for the live number).
 - **Fix-cycle doc checklist (G1-iter5, after the same stale-baseline
   class recurred in THREE consecutive gates — G1-iter4 A-m6,

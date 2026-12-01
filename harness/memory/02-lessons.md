@@ -52,14 +52,19 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the S8 STAGE-3c merge/alarm/state.json cutover
-  session + the 3c defect-fix line): local 755
-  passed + 9 skipped (728 + the 25-test backup_core module battery —
-  19 at 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +2
-  defect-fix lanes); CI
-  763 passed + 1 skipped × 4 POSIX legs, 616 passed + 148 skipped
-  windows (3c: API-verified run 46430463337; the defect-fix line:
-  CI-verified run 46473525000, 7/7 legs, API-verified 2026-11-30;
+- Baseline (after the S8 STAGE-4a matrix ports + the 4a-uptake of
+  the 3c defect-fix line): local **761
+  passed + 9 skipped** on an rsync-bearing machine (728 +
+  the 25-test backup_core module battery — 19 at 3a, +5 net at 3b,
+  +1 at 3c with v10 E34's pytest twin — + the six 4a matrix ports
+  in tests/test_backup_matrices_ported.py +
+  2 3c defect-fix lanes in the integrity suite via the uptake;
+  rsync-less machines show 743+13 with the 12 disclosed rc-127
+  entrypoint-lane failures); CI on the 4a-uptake line CONFIRMED
+  769+1 × 4 POSIX legs, 616+154 windows (run 46588494107, 7/7
+  legs, API-verified 2026-12-01 — exact; the pre-uptake 4a line
+  stood CONFIRMED at 767+1 ×4 POSIX, 616+152 windows — run
+  46442363933; the 3c defect-fix line at 763+1, run 46473525000;
   recorded in the state file). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.

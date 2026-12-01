@@ -264,6 +264,22 @@ its results before the NEXT stage proceeds. Status legend:
   740→741 passed + 9 skipped; CI is the authoritative full-suite
   confirmation) and the six matrices are not re-runnable in that
   environment. NEXT: STAGE 4a.**
+  **STAGE 4a (matrix conversion + per-lane mechanism audit,
+  deferred #12) — LANDED 2026-11-30 (own commit): the six home-less
+  matrix lanes ported as `tests/test_backup_matrices_ported.py`
+  (E1 value-poison E2E + the `merge_scrubbed_entries` marker, E2
+  out-of-harness exclusion, E4 canary sabotage ×2, E5 input
+  validation, E6 rsync -c, E8 hook-rejection alarm — all driving
+  the REAL entrypoint); E1/E2/E6/E8 rsync-gated (skip, never fail,
+  on the rsync-less sandbox), E4/E5 pre-rsync (run anywhere bash
+  runs); the per-lane mechanism map records all 35 lanes'
+  post-conversion homes in `harness/process/s8-execution-plan.md`;
+  the bash matrices UNTOUCHED, re-runnable and green through the
+  STAGE-6 closing gate (Arch-M5 holds). Local suite 743+13 (the 12
+  rsync-lane failures disclosed at 3c unchanged); CI **CONFIRMED —
+  run 46442363933, 7/7 legs: 767+1 ×4 POSIX / 616+152 windows,
+  wheel + Android green — the prediction confirmed exactly**.
+  NEXT: STAGE 4b.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

@@ -422,6 +422,24 @@ STAGE 3c: MERGE/ALARM/STATE.JSON CUTOVER (own commit; added at
          entrypoint through its rsync step) — they stay re-runnable
          and green on any rsync-bearing machine, with the E34 lane
          now seam-pinned. NEXT: STAGE 4a.**
+         **STAGE 4a (matrix conversion + per-lane MECHANISM audit) —
+         LANDED 2026-11-30 (own commit): the six home-less lanes
+         ported as `tests/test_backup_matrices_ported.py` (E1 the
+         value-poison E2E + the `merge_scrubbed_entries` marker, E2
+         out-of-harness exclusion, E4 canary sabotage ×2, E5 input
+         validation, E6 rsync -c, E8 hook-rejection alarm — driving
+         the REAL entrypoint the same way the bash lanes do); E1/E2/
+         E6/E8 are rsync-gated (skip, never fail, on the rsync-less
+         sandbox — the disclosed environmental boundary), E4/E5 fire
+         pre-rsync and run anywhere bash runs; all 35 lanes'
+         post-conversion homes recorded in the per-lane mechanism
+         map below; the bash matrices UNTOUCHED and stay re-runnable
+         and green through the STAGE-6 closing gate; suite local
+         743+13 (the 12 rsync-lane failures disclosed at 3c
+         unchanged), CI **CONFIRMED — run 46442363933, 7/7 legs,
+         API-verified 2026-11-30: 767+1 ×4 POSIX legs / 616+152
+         windows, wheel + Android green — the predicted numbers
+         CONFIRMED exactly**. NEXT: STAGE 4b.**
 STAGE 4a: Matrix conversion + per-lane MECHANISM audit (deferred
          #12): every matrix lane maps to a ported test that still
          proves the MECHANISM, not just the outcome; the per-lane
@@ -759,8 +777,8 @@ item (e) always has a stable expected number)
 | Surface | Today | After 3a (expected) | After 3b (expected) | After 3c/4/5 |
 |---|---|---|---|---|
 | Matrix checks (bash) | v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9 = 121 | 121 total preserved; the five re-homed demo lanes (v8 E20, v9 E25/E29, v10 E31/E34) re-point at module seams, still 121 | **122** total: quartet lanes re-shaped in place (E3/E28/r2 → refusal expectations); E11 → the two-lane re-homing, BOTH lanes INSIDE v6 — v6 = 22−1+2 = **23 checks** (lane map: −1 old E11, +1 success lane, +1 hook-rejection failure lane) — CORRECTED at S8-PG1-iter3, RT-M1/Arch-M1/Steward-M1: all three roles derived 122 and the prior "121 preserved / (22, re-shaped)" cell was off by one and underivable; message-token rule keeps L989/L1151/L1187 + the matrix twins green unedited | unchanged **122** through the STAGE-6 gate; retirement BY that gate's finding (or later), with the per-lane table as the count map |
-| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | + LANDED at 3c: +1 — v10 E34's pytest twin (merge_union union-prefers-OURS through the real CLI delivery path + the keys-and-values scrub + the clock seam; Windows-runnable) = local **753+9** / CI CONFIRMED 761+1×4 POSIX / 616+146 windows (run 46430463337, 7/7 legs); the heredoc cutover itself behavior-preserving (actuals + the rsync-limited local-verification disclosure recorded at the 3c commit); the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
-| The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a |
+| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | + LANDED at 3c: +1 — v10 E34's pytest twin (merge_union union-prefers-OURS through the real CLI delivery path + the keys-and-values scrub + the clock seam; Windows-runnable) = local **753+9** / CI CONFIRMED 761+1×4 POSIX / 616+146 windows (run 46430463337, 7/7 legs); the heredoc cutover itself behavior-preserving (actuals + the rsync-limited local-verification disclosure recorded at the 3c commit); + LANDED at 4a: +6 — the six home-less matrix lanes ported (`tests/test_backup_matrices_ported.py`: E1/E2/E6/E8 rsync-gated skips on the rsync-less sandbox, E4/E5 pre-rsync) = local **743+13** (the 12 rsync-lane failures disclosed at 3c unchanged), CI CONFIRMED **767+1×4 POSIX / 616+152 windows** (run 46442363933, 7/7 legs, API-verified 2026-11-30 — the prediction confirmed exactly); the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
+| The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a (LANDED: the quartet's homes are in the map below; the six home-less lanes ported +6) |
 
 Every stage commit records its ACTUAL numbers beside these expected
 numbers; a number that drifts without a lane map is the E4 class
@@ -768,6 +786,56 @@ numbers; a number that drifts without a lane map is the E4 class
 lists — corrected at cap closure, Steward-M1, and again at
 S8-PG1-iter3: the post-3b cell was off by one, RT-M1/Arch-M1/
 Steward-M1 — derivation: E11 1→2 inside v6 ⇒ v6 23 ⇒ total 122).
+
+## Per-lane mechanism map (STAGE 4a — LANDED 2026-11-30)
+
+Every matrix lane's post-conversion home. Check counts are the
+EXECUTED `ok` assertions per lane (loop bodies × their target
+count); the per-matrix totals stay pinned by the matrices
+themselves (20/23/25/19/26/9 = 122), which remain re-runnable and
+green through the STAGE-6 closing gate. **PORTED** marks the six
+lanes with no prior pytest home — they live in
+`tests/test_backup_matrices_ported.py` and drive the REAL
+entrypoint.
+
+| Lane (checks) | Post-conversion home |
+|---|---|
+| v5 E1 (5) | **PORTED** `test_e1_twin_poisoned_manifest_value_scrubbed_and_heals` (value-poison E2E + the marker) + the KEY-shaped variant already at `test_backup_script_union_scrubs_dict_keys` |
+| v5 E2 (3) | **PORTED** `test_e2_twin_remote_file_outside_harness_excluded` |
+| v5 E3 (3) | the 3b refusal conversion: `test_backup_script_mainpush_redaction_and_trace_hygiene` r2 (URL operand refuses rc 6, no credential, no userinfo fragment on the refusal surface) |
+| v5 E4 (2) | **PORTED** `test_e4_twin_canary_sabotage_exits_five` (both mutation shapes, depth-mirrored probe) |
+| v5 E5 (2) | **PORTED** `test_e5_twin_input_validation_refuses` |
+| v5 E6 (1) | **PORTED** `test_e6_twin_rsync_checksum_catches_same_size_edit` |
+| v5 E7 (2) | `test_backup_script_hermetic_cycle` step 3 (planted secret → exit 4, remote tip unmoved, main checkout clean) |
+| v5 E8 (2) | **PORTED** `test_e8_twin_hook_rejection_alarm`; the fetch-FAILED streak variant at `test_backup_script_alarm_survives_unreachable_remote` |
+| v6 E9 (8) | `test_backup_script_guard_refuses_github_spellings` (subdomain family incl. credentialed + the gist remote name + the clean local lane; the matrix's case-variant subdomain spelling exercises the same case-insensitive mechanism the apex case-variant pin proves) |
+| v6 E10 (8) | `test_backup_script_overrides_all_or_none` (all 1-of-3/2-of-3 partials) + the TEST-on-production refusals at `test_backup_script_production_is_opt_in` and the guard's prod-spelling block |
+| v6 E11a (1) | `test_backup_script_mainpush_redaction_and_trace_hygiene` r3 (clean lane under the hostile trace family) + the guard's clean lane |
+| v6 E11b (1) | the E11b pytest twin `test_e11_failure_redaction_label_witness` |
+| v6 E12 (4) | `test_backup_script_union_scrubs_dict_keys` (key-poison heal + append-only + note normalization + no brick) |
+| v6 E13 (1) | `test_backup_script_refusal_never_echoes_target` |
+| v7 E14 (9) | the guard's empty-credential spellings (empty userinfo/port/both, scp empty path, credentialed empty subdomain) + the `prodscpempty` remote name + the clean lane |
+| v7 E15 (11) | the guard's production push-target spellings (literal, file://, trailing slash, .git, symlink, //) + the repo-operand physical compares (repolink, repolink/, parentlink, //) at `test_backup_script_production_is_opt_in` + the guard's clean lanes |
+| v7 E16 (2) | the guard's insteadOf rewrite-refusal + the env-inertness block in `test_backup_script_guard_refuses_github_spellings` |
+| v7 E17 (1) | the hygiene lane's zero-trace assertion (`trace:` absent from a hostile GIT_TRACE=1 clean run) |
+| v7 E18 (2) | `test_backup_script_index_rescan_positions` (position pin + the pre-scan negative control) |
+| v8 E19 (10) | the guard's empty-authority family + multi-@ ssh userinfo spellings + the `doublescp` remote name + the clean lane |
+| v8 E20 (6) | the guard's RELATIVE refusals (../bare, ./bare, ../../prod) + the neutralized twin `test_neutralized_relative_lands_on_worktree_base` |
+| v8 E21 (2) | the guard's pushurl-divergence mutation block (fetch-url innocent, pushurl github → refused) |
+| v8 E22 (1) | `test_backup_script_refusal_never_echoes_target` (unresolvable credentialed scp target → rc 6, no echo, [REDACTED]) |
+| v9 E23 (4) | the guard's percent-encoded host spellings (%67, %2e, subdomain) + the clean lane |
+| v9 E24 (5) | the guard's ext::/fd:: spellings + the `extrans` remote name (vendor::/[::1] ride the same transport-denylist mechanism) |
+| v9 E25 (3) | the guard's pushInsteadOf refusal (rewrite target untouched) + the neutralized twin `test_neutralized_pushinsteadof_lands_in_rewrite_target` |
+| v9 E26 (2) | the guard's scp :22: spelling + the `scp22` remote name (the plain-remote control is the clean lane) |
+| v9 E27 (3) | the guard's git-dir identity refusals (subdirectory + linked worktree) + the GIT_DIR-scrub inertness block |
+| v9 E28 (5) | the guard's raw-IP + multi-dot + trailing-dot spellings + the loopback refusal (the inversion, `..._redaction_and_trace_hygiene` r2) |
+| v9 E29 (2) | the guard's `relhide` remote (remote-carried interior-..) + the neutralized twin `test_neutralized_relative_reaches_unjudged_sink` |
+| v9 E30 (2, conditional) | the mechanism is machine-proven synthetically at `test_inode_containment_catches_bind_alias` (device/inode identity); the production-present branch of the bash lane stays the outside-in oracle through STAGE 6 |
+| v10 E31 (3) | the guard's includeIf refusal (by FILE content, rewrite target untouched) + the neutralized twin `test_neutralized_includeif_materializes_rewrite` |
+| v10 E32 (2) | the guard's fetch-side divergence block (url=<github-spelled> + pushurl=<local> refused) |
+| v10 E33 (2) | the guard's symlinked-.git identity refusal |
+| v10 E34 (1) | the E34 pytest twin `test_e34_twin_merge_union_prefers_ours` (union-prefers-OURS + keys-and-values scrub + the clock seam) |
+| v10 E35 (1) | the redact scp-echo unit (`test_redact_userinfo_and_token_shapes`) + the credentialed-refusal no-echo asserts in the guard/refusal lanes |
 
 ## Invariants held throughout
 
