@@ -52,23 +52,21 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the S8 STAGE-4b push-time recan): local **745
-  passed + 13 skipped** on the rsync-less execution sandbox (728 +
+- Baseline (after the S8 STAGE-4b push-time recan + the 4b-uptake of
+  the 4a/3c line): local **763
+  passed + 9 skipped** on an rsync-bearing machine (728 +
   the 25-test backup_core module battery — 19 at 3a, +5 net at 3b,
   +1 at 3c with v10 E34's pytest twin — + the six 4a matrix ports
-  + the two 4b recan lanes (the planted-alias driver + the
-  structural call-site pin);
-  E1/E2/E6/E8 skip for the rsync step, E4/E5 run pre-rsync; the 12
-  rsync-dependent entrypoint lanes fail rc 127 — the disclosed 3c
-  set; rsync-bearing machines show the pair 759+9 at 4a, 761+9 at
-  4b); CI on the 3c
-  line CONFIRMED 761+1 × 4 POSIX legs, 616+146 windows
-  (API-verified run 46430463337; recorded in the state file), 4a
-  CONFIRMED 767+1 ×4 POSIX, 616+152 windows (API-verified run
-  46442363933, 7/7 legs — recorded in the state file), 4b
-  CONFIRMED 769+1 ×4 POSIX, 617+153 windows (API-verified run
+  in tests/test_backup_matrices_ported.py + the two 4b recan lanes
+  (the planted-alias driver + the structural call-site pin) +
+  2 3c defect-fix lanes in the integrity suite via the uptake;
+  rsync-less machines show 745+13 with the 12 disclosed rc-127
+  entrypoint-lane failures); CI on the 4b-uptake line expected
+  771+1 × 4 POSIX legs, 617+155 windows (the pre-uptake 4b line
+  CONFIRMED 769+1 ×4 POSIX, 617+153 windows — API-verified run
   46459636835, 7/7 legs — the windows skip prediction was off by
-  one: the planted-alias lane's POSIX skip counts on windows too;
+  one, corrected with the derivation; the 4a-uptake line CONFIRMED
+  769+1, 616+154 — run 46588494107;
   recorded in the state file). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.
