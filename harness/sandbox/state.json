@@ -1,6 +1,6 @@
 {
   "git_branch": "main",
-  "git_head": "de527d9",
+  "git_head": "31bfa7e",
   "main_push": "ok",
   "sandbox": {
     "download": [
@@ -127,5 +127,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-12-01T20:41:14Z"
+  "timestamp": "2026-12-01T20:42:40Z"
 }
