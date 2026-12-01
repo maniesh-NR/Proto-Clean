@@ -14,8 +14,11 @@
 #       on main while the push context sits on sandbox/backups, so a
 #       branch-conditional key is INVISIBLE at guard time and ACTIVE
 #       at push time (v9 sailed past, executed E2E) + the MECHANISM
-#       demo (refusal removed -> the checkpoint lands in the unjudged
-#       rewrite target, proving the refusal load-bearing)
+#       demo (POST-4b expectation, set 2026-12-01: refusal removed
+#       -> the guard passes but the PUSH-TIME RECAN refuses the
+#       materialized pushInsteadOf exit 6 - nothing lands unjudged;
+#       pre-4b the demo landed the checkpoint in the unjudged rewrite
+#       target, proving the guard refusal load-bearing)
 #   E32 fetch-side divergence — a remote name whose url is
 #       github-spelled and whose pushurl is a clean bare (v9 judged
 #       only the pushurl; the FETCH view refuses now) + a clean
@@ -82,23 +85,36 @@ else
   ok "E31 rewrite target untouched"
 fi
 # mechanism demo (S8 STAGE 3a RE-HOME - module-seam stub form, per
-# the ledgered 3a item (3)): the patched-copy demo's bash anchors
-# (the PROD literal + the include-refusal loop) are exactly what the
-# 3a delegation DELETED - the lane now drives PC_TEST_NEUTRALIZE=include
-# through the REAL entrypoint (TEST-mode-only). With the include
-# refusal NEUTRALIZED, the guard (on main) never sees the
-# branch-conditional key, the push (from the temporary worktree on
-# sandbox/backups) is rewritten, and the checkpoint lands in the
-# unjudged rewrite target.
+# the ledgered 3a item (3); expectation UPDATED at S8 STAGE 4b,
+# 2026-12-01 - the LEAD's matrix re-run on an rsync-bearing machine
+# during the PR #6 review caught that the 4b push-time recan CLOSES
+# this lane's demonstrated hazard; the lane now pins the POST-4b
+# reality, mirroring the pytest twin's update at 26f965d): with the
+# include refusal NEUTRALIZED, the guard (on main) never sees the
+# branch-conditional key - the run gets PAST the guard (the
+# NEUTRALIZED CHECK marker consumed) - but the PUSH-TIME RECAN
+# (_pc_recan_push_target) re-runs the retained checks INSIDE the
+# backup worktree (on sandbox/backups, where the include is
+# ACTIVE): the materialized url.*.pushInsteadOf key is VISIBLE and
+# the RETAINED fail-closed pushinsteadof scan (the hook neutralizes
+# ONE check, not the family) refuses AT PUSH TIME - exit 6, the
+# STAGE-4B banner, NOTHING recorded, NOTHING landed in the unjudged
+# rewrite target (the E31-class push-time CONFIG materialization
+# hazard is CLOSED by 4b; a landing is a 4b regression).
+demo_rc=0
 env PC_BACKUP_REPO="$S/e31/clone" PC_SANDBOX_HOME="$S/e31/home" \
   PC_BACKUP_PUSH_REMOTE="$S/e31/bare.git" \
   PC_TEST_NEUTRALIZE=include \
-  bash "$SCRIPT" "e31 mechanism demo" >"$S/e31/out-demo" 2>&1 || true
-if git --git-dir="$S/e31/rewrite-target.git" rev-parse --verify \
-     sandbox/backups >/dev/null 2>&1; then
-  ok "E31 mechanism demo: refusal neutralized -> the rewrite target received the checkpoint (the refusal is load-bearing)"
+  bash "$SCRIPT" "e31 mechanism demo" >"$S/e31/out-demo" 2>&1 || demo_rc=$?
+if [ "$demo_rc" = 6 ] \
+   && grep -q "STAGE 4B PUSH-TIME RECAN" "$S/e31/out-demo" \
+   && grep -q "pushInsteadOf key exists in visible git config" "$S/e31/out-demo" \
+   && grep -q "NEUTRALIZED CHECK: include" "$S/e31/out-demo" \
+   && ! git --git-dir="$S/e31/rewrite-target.git" rev-parse --verify \
+        sandbox/backups >/dev/null 2>&1; then
+  ok "E31 mechanism demo: guard blind spot passed + the push-time recan refused the materialized pushInsteadOf (exit 6; the hazard is closed)"
 else
-  bad "E31 mechanism demo did not reach the rewrite target (out=$(tail -2 "$S/e31/out-demo"))"
+  bad "E31 mechanism demo rc=$demo_rc (out=$(tail -2 "$S/e31/out-demo"))"
 fi
 
 # -- E32: fetch-side divergence ----------------------------------------

@@ -434,7 +434,15 @@ STAGE 3c: MERGE/ALARM/STATE.JSON CUTOVER (own commit; added at
          pre-rsync and run anywhere bash runs; all 35 lanes'
          post-conversion homes recorded in the per-lane mechanism
          map below; the bash matrices UNTOUCHED and stay re-runnable
-         and green through the STAGE-6 closing gate; suite local
+         and green through the STAGE-6 closing gate (CORRECTED
+         2026-12-01 at the 4b uptake: the 4b landing's
+         "matrices untouched" claim was wrong for ONE lane — the
+         v10 E31 mechanism demo still expected the PRE-4b unjudged
+         landing and FAILED on rsync-bearing machines under the
+         push-time recan; the lane takes its post-4b expectation
+         in the 4b-uptake line, mirroring the pytest twin's
+         26f965d update — check count unchanged, 122 preserved);
+         suite local
          743+13 (the 12 rsync-lane failures disclosed at 3c
          unchanged), CI **CONFIRMED — run 46442363933, 7/7 legs,
          API-verified 2026-11-30: 767+1 ×4 POSIX legs / 616+152
