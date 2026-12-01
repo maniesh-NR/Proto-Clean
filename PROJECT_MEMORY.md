@@ -61,7 +61,7 @@
 
 ## 3. Verification Contracts
 
-- **Full suite**: `python -m pytest -q -p no:asyncio` from repo root → **764 passed, 9 skipped, 0 failed** on an rsync-bearing machine (728 + the 28-test backup_core module battery — 19 at S8 STAGE 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +2 at 4b with the push-time-recan lanes, +1 at 5 with the remote-plumbing redaction parity lane — + the six S8 STAGE-4a matrix ports in `tests/test_backup_matrices_ported.py` + the two 3c defect-fix lanes in the integrity suite via the 4b uptake; ~120 s). Rsync-less machines show the 12 disclosed env-limited entrypoint-lane failures — CI is the authoritative full-suite confirmation. Matrices post-5: 20/23/25/19/26/9 = 122 (re-runnable through the STAGE-6 gate). CI CONFIRMED on the 3c closing line (run 46430463337), the 3c defect-fix line (run 46473525000: 763+1 × 4 POSIX), the pre-uptake 4a line (run 46442363933: 767+1, 616+152), the 4a-uptake line (run 46588494107: 769+1 × 4 POSIX, 616+154 Windows) and the pre-uptake 4b line (run 46459636835: 769+1 × 4 POSIX, 617+153 Windows — all 7/7 legs, API-verified); the 4b-uptake line CONFIRMED **771+1 × 4 POSIX legs / 617+155 Windows** (run 46593142995, 7/7 legs, API-verified 2026-12-01; the macOS leg recovered by the failed-job API re-run after the documented bond-desktop byte-blob flake, disclosed); the Stage-5 line expected **772+1 × 4 POSIX legs / 618+155 Windows** (the +1 the parity lane — confirmation rides the branch's addendum).
+- **Full suite**: `python -m pytest -q -p no:asyncio` from repo root → **764 passed, 9 skipped, 0 failed** on an rsync-bearing machine (728 + the 28-test backup_core module battery — 19 at S8 STAGE 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +2 at 4b with the push-time-recan lanes, +1 at 5 with the remote-plumbing redaction parity lane — + the six S8 STAGE-4a matrix ports in `tests/test_backup_matrices_ported.py` + the two 3c defect-fix lanes in the integrity suite via the 4b uptake; ~120 s). Rsync-less machines show the 12 disclosed env-limited entrypoint-lane failures — CI is the authoritative full-suite confirmation. Matrices post-5: 20/23/25/19/26/9 = 122 (re-runnable through the STAGE-6 gate). CI CONFIRMED on the 3c closing line (run 46430463337), the 3c defect-fix line (run 46473525000: 763+1 × 4 POSIX), the pre-uptake 4a line (run 46442363933: 767+1, 616+152), the 4a-uptake line (run 46588494107: 769+1 × 4 POSIX, 616+154 Windows) and the pre-uptake 4b line (run 46459636835: 769+1 × 4 POSIX, 617+153 Windows — all 7/7 legs, API-verified); the 4b-uptake line CONFIRMED **771+1 × 4 POSIX legs / 617+155 Windows** (run 46593142995, 7/7 legs, API-verified 2026-12-01; the macOS leg recovered by the failed-job API re-run after the documented bond-desktop byte-blob flake, disclosed); the Stage-5 line CONFIRMED **772+1 × 4 POSIX legs / 618+155 Windows** (run 46622409869, 7/7 legs, API-verified 2026-12-01 — both predictions exact; the +1 the parity lane, RUN on windows, not skipped).
 - **CI green on `main`**: latest confirmed runs 46252277067 on `c958c09` and 46253045239 on `0c372fb` (both completed success, API-verified 2026-11-29); prior: 45940488026 on `3beb3d1` (completed success, API-verified 2026-11-29), 45938867875 on `171fd9b` (the decision-#23 disposition commit; 7/7 legs success on attempt 2, API-verified 2026-11-27 — the macOS-latest 3.12 leg's first attempt hit the documented runner-variance flake, sole failing leg, recovered by a failed-job API re-run, disclosed in the disposition session log), `253e01c` (run 45567864237, 7/7, API-verified 2026-11-26), `7c3bd4b` (run 45560767073) and the S1-closing line `5bf91ad` (run 45551538029) also 7/7. Any change must keep the suite green; new features add tests to the baseline.
 - **Backup**: `git push` exit 0; `git status -sb` → `## main...origin/main` with no ahead marker.
 - **Memory**: `python3 update_memory.py` from repo root exits 0 and refreshes the auto activity section; post-commit hook installed (`.git/hooks/post-commit`, local-only).
@@ -79,6 +79,20 @@ Revert = restore those three lines from the upload. The script replaces everythi
 ## Recent Progress & Git Activity
 
 ```diff
+### Commit: 9781d09 - S8 STAGE 5: SHIM-OR-RETIRE - DECISION #27, THE SHIM IS RETAINED (the thin-shim audit closed; the third redaction copy parity-pinned; the freeze ENDS) (Z User, 2026-12-01)
+ PROJECT_MEMORY.md                                  |  49 ++----
+ harness/backups/README.md                          |  48 +++++-
+ harness/memory/00-project-state.md                 |  59 +++++--
+ harness/memory/01-decisions.md                     |  65 ++++++++
+ harness/memory/02-lessons.md                       |  17 +-
+ .../2026-12-01-stage-5-shim-decision.md            | 176 +++++++++++++++++++++
+ harness/process/adversarial-consensus.md           |  15 +-
+ harness/process/s8-execution-plan.md               |  78 ++++++++-
+ harness/roadmap.md                                 |  23 ++-
+ scripts/sandbox_backup.sh                          |  45 +++++-
+ tests/test_backup_core.py                          |  88 +++++++++++
+ 11 files changed, 596 insertions(+), 67 deletions(-)
+
 ### Commit: 38d1e3c - Session-log addendum: the cron chain recorded (555022 -> 555461 -> 557615; the replacement job created BEFORE the old one deleted, per the chain discipline; the brief updated to the post-merge state with NEXT = STAGE 5) (Z User, 2026-12-01)
  harness/memory/session-log/2026-12-01-lead-pr-merge-chain.md | 12 ++++++++++++
  1 file changed, 12 insertions(+)
@@ -89,7 +103,5 @@ Revert = restore those three lines from the upload. The script replaces everythi
  harness/memory/01-decisions.md                     |  32 +++++
  .../session-log/2026-12-01-lead-pr-merge-chain.md  | 136 +++++++++++++++++++++
  4 files changed, 224 insertions(+), 8 deletions(-)
-
-### Commit: fbb290e - Merge PR #6: S8 STAGE 4b - guarded-pusher hardening + CI-forcing decision (uptake-merged + E31 matrix remediation; LEAD-verified: suite 763+9, integrity 18, matrices 122/0, CI 7/7 runs 46593142995/46596814669) (Maniesh Rama, 2026-12-01)
 ```
 

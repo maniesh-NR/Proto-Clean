@@ -318,8 +318,9 @@ its results before the NEXT stage proceeds. Status legend:
   the actual architecture (comments only). ZERO invocation sites
   changed; the exit-criterion item-5 `PC_SANDBOX_HOME` face
   disclosed for the STAGE-6 gate's judgment. Battery at the
-  stage commit: suite 764+9, integrity 18, matrices 122/0;
-  the CI confirmation rides the branch's addendum.
+  stage commit: suite 764+9, integrity 18, matrices 122/0; CI
+  CONFIRMED (run 46622409869, 7/7 legs: 772+1 ×4 POSIX, 618+155
+  windows — both predictions exact).
   NEXT: the STAGE-6 closing gate (S8's own gate, adversarial
   consensus, before S2's stage gate).**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes

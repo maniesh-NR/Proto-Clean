@@ -30,8 +30,12 @@ stage commit: suite **764 passed + 9 skipped** (the +1 the parity
 lane; the module battery 27 → 28 — the 3c-era "25" count predates
 the two 4b lanes, corrected here), integrity **18**, matrices
 **20/23/25/19/26/9 = 122/0** (all six re-run on this rsync-bearing
-machine); CI expected 772+1 ×4 POSIX / 618+155 windows — the
-confirmation rides the branch's addendum. NEXT: the STAGE-6
+machine); CI **CONFIRMED — run 46622409869, 7/7 legs,
+API-verified 2026-12-01: 772 passed + 1 skipped on ALL FOUR POSIX
+legs (ubuntu/macos 3.12 AND both python:3.8 legacy legs), 618
+passed + 155 skipped on windows (the parity lane ran, not
+skipped), wheel + Android green — both predictions exact.** NEXT:
+the STAGE-6
 closing gate (S8's own gate, adversarial-consensus 3-role, before
 S2's stage gate; the matrices retire BY its finding). Session log
 `session-log/2026-12-01-stage-5-shim-decision.md`.**
@@ -379,8 +383,14 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   rsync-gated; the integrity suite is 18 through the uptake).
   Matrices post-5:
   20/23/25/19/26/9 = 122 (untouched — re-runnable through the
-  STAGE-6 gate). CI on
-  the 3c closing line: **CONFIRMED — run 46430463337 at `3f1035a`,
+  STAGE-6 gate). CI on the S8 STAGE-5 line (the parity-lane
+  commit `9781d09`, PR #7's head): **CONFIRMED — run 46622409869,
+  7/7 legs success, API-verified 2026-12-01: 772 passed + 1
+  skipped × 4 POSIX legs (ubuntu/macos 3.12 AND both python:3.8
+  legacy legs), 618 passed + 155 skipped on windows (the parity
+  lane ran, not skipped — the +1 exactly as derived), wheel +
+  Android green — both predictions exact.** Prior lines: the 3c
+  closing line: **CONFIRMED — run 46430463337 at `3f1035a`,
   7/7 legs success, API-verified 2026-11-30: 761 passed + 1 skipped
   on ALL FOUR POSIX legs (ubuntu/macos 3.12 AND both python:3.8-slim
   legacy 3.8 legs — the legacy legs run the same 761, not the

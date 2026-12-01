@@ -62,9 +62,10 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   (the planted-alias driver + the structural call-site pin) +
   2 3c defect-fix lanes in the integrity suite via the uptake;
   rsync-less machines show the 12 disclosed rc-127
-  entrypoint-lane failures); CI on the Stage-5 line expected
-  772+1 × 4 POSIX legs, 618+155 windows (confirmation rides the
-  branch's addendum; the 4b-uptake line stood at
+  entrypoint-lane failures); CI on the Stage-5 line CONFIRMED
+  772+1 × 4 POSIX legs, 618+155 windows (run 46622409869, 7/7
+  legs, API-verified 2026-12-01 — both predictions exact; the
+  4b-uptake line stood at
   771+1 ×4 POSIX, 617+155 — run 46593142995, 7/7 legs,
   API-verified 2026-12-01 — exact; the macOS leg's first attempt hit
   the documented bond-desktop byte-blob runner-variance flake

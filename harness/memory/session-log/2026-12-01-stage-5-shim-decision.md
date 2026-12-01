@@ -155,16 +155,23 @@ capability addition or a residual-list addition.
   main branch" step does on PR events), and re-run. The failures
   were environmental, identical in class to the disclosed
   precedents, and no code change was caused by them.
-- Python-3.8 cleanliness: asserted by the CI legacy legs' compile
-  + run steps (the lane is stdlib-regex only, written to the
+- Python-3.8 cleanliness: CONFIRMED BY EXECUTION — both
+  python:3.8 legacy legs ran the full suite at 772 passed + 1
+  skipped (the lane is stdlib-regex only, written to the
   documented 3.8 discipline — no 3.9+ syntax).
+- Windows compatibility: CONFIRMED — the windows leg ran the new
+  parity lane (not skipped; 618+155, the +1 exactly as derived).
 
-## CI
+## CI — CONFIRMED
 
-Expected on the stage head: **772 passed + 1 skipped ×4 POSIX legs,
-618 passed + 155 skipped windows, wheel + Android green** (the +1
-per leg the parity lane). Confirmation recorded in the branch
-addendum commit after the API-verified run.
+Run 46622409869 at the stage head `9781d09` (PR #7), 7/7 legs
+success, API-verified 2026-12-01, per-leg job-log-verified:
+**772 passed + 1 skipped on ALL FOUR POSIX legs** (ubuntu/macos
+3.12 AND both python:3.8 legacy legs — the 3.8 floor proven by
+execution) · **618 passed + 155 skipped on windows** (the parity
+lane RAN on windows, not skipped — the +1 exactly as derived) ·
+wheel + Android green. Both predictions confirmed exactly; no
+flake, no re-run needed on this line.
 
 ## NEXT
 
