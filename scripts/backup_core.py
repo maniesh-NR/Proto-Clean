@@ -70,8 +70,43 @@ staging of the exit-criterion items — the item-2 precedent).
     scrub case-list and the push helpers' sed rules from the live
     sources at test time and compare).
 
-The merge/alarm/state.json core (append_manifest, merge_union,
-alarms_check/alarm_raise) cuts over at STAGE 3c — NOT here.
+S8 STAGE 3c — MERGE/ALARM/STATE.JSON CUTOVER (the execution plan's
+combined 3c surface; the three Python heredocs are DELETED from the
+bash entrypoint — no dual implementations):
+
+  * ``state_inventory(...)`` — the sandbox inventory (heredoc 1):
+    the state.json document with credential-WORD and credential-SHAPE
+    filtering; names are never printed, only the COUNTS are recorded.
+  * ``append_manifest(...)`` — the manifest append (heredoc 2): the
+    git-history recovery of an unparseable working copy (never a
+    silent reset), the schema migration KEEPING prior entries, the
+    idempotent note normalization, the seq derivation, the
+    main-push-failure streak for the exit-7 alarm. The timestamp
+    comes from the CLOCK SEAM: ``utc_now()`` by default, pinned by
+    ``--test-clock=<iso>`` (translated from the TEST-mode-only
+    ``PC_TEST_CLOCK`` by the bash shim, refused in PROD; printed
+    LOUDLY — the v10 E34 lane's bash TS patch retired into this
+    seam at 3c).
+  * ``merge_union(...)`` — the divergence union (heredoc 3): the
+    four parseability branches, the scrub of EVERY string value AND
+    KEY against the secret patterns, the union that prefers OURS on
+    a same-triple collision (iterated REMOTE-first so the LOCAL
+    entry survives — the v10 E34 mechanism), the audited
+    ``merge_triple_conflicts`` / ``merge_scrubbed_entries`` markers.
+  * ``alarms_check(...)`` / ``alarm_raise(...)`` — the alarm
+    machinery proper (the 52-line bash ``_alarms``): the
+    pc-backup-failcount streak semantics (fetch ok + ahead → +1;
+    fetch ok + not ahead → reset; fetch failed + this run's push
+    failed → +1; fetch failed + push ok → unchanged) with the
+    atomic count write, and the banner emission (branch + main)
+    returning the flagged verdict. Bash gathers the FACTS through
+    the ``_git`` wrapper and delegates the semantics.
+
+The existing machine tests that exercise merge/alarm/manifest
+behavior (the union-scrubs lanes, the alarm lane, the manifest
+lanes) pin these module functions from this commit — stated
+per-function: guard + identity pinned from 3a; merge/alarm/
+state.json pinned from 3c.
 
 Delivery path (the seam protocol, pinned at the S8-PG1 cap closure —
 Arch-M1; spelling corrected at the iter3 cap closure — i2-RT-M1):
@@ -102,15 +137,19 @@ Platform constraints (S8-PG1 Steward-M4/Arch-M5): Python 3.8 floor
 trap), stdlib-only, repo-only (scripts/ is not in the wheel).
 """
 
+import datetime
+import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 
 __all__ = [
-    "Verdict", "CoreError", "ConfigCtx", "GitRunner",
+    "Verdict", "CoreError", "ConfigCtx", "GitRunner", "AlarmsResult",
     "resolve_prod_checkout", "judge_target", "sanitize_env", "redact",
-    "NEUTRALIZABLE_CHECKS",
+    "utc_now", "state_inventory", "append_manifest", "merge_union",
+    "alarms_check", "alarm_raise", "NEUTRALIZABLE_CHECKS",
 ]
 
 # The refusal checks the --test-neutralize hook may disable (one at a
@@ -644,6 +683,382 @@ def redact(text):
     return text
 
 
+# ------------------------------------ 3c: state / manifest / alarms
+
+# The clock seam (module contract: the clock is injectable). The
+# DEFAULT is UTC ISO-8601, second resolution — the same spelling the
+# bash entrypoint's `date -u +%Y-%m-%dT%H:%M:%SZ` produced.
+_CLOCK_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+# The state.json inventory filters (heredoc 1, verbatim): names are
+# filtered by credential WORD and credential SHAPE; names are never
+# printed and never recorded — the COUNT is the audit trail.
+_STATE_BAD_WORDS = ("token", "secret", "credential", "passwd",
+                    "password", "key")
+_STATE_BAD_SHAPE = re.compile(
+    r"(?i)(github_pat_|ghp_|gho_|ghs_|ghv_|akia)[a-z0-9_]{8,}")
+
+# Normalized on EVERY append and union (G1-iter4-i2 Steward minor #2:
+# idempotent — the union output must not resurrect a stale note).
+_MANIFEST_NOTE = ("Append-only audit trail (branch-owned; SHAs live in git log "
+                  "of this branch; entries keyed by the (seq, timestamp, message) "
+                  "triple \u2014 seq may repeat after a divergence union.")
+
+
+def utc_now():
+    """The clock seam's default: UTC ISO-8601, second resolution."""
+    return datetime.datetime.now(datetime.timezone.utc).strftime(
+        "%Y-%m-%dT%H:%M:%SZ")
+
+
+def _atomic_write_json(path, doc, sort_keys=False):
+    """tmpfile + os.replace — the heredocs' atomic write, verbatim."""
+    d = os.path.dirname(path) or "."
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".manifest.", suffix=".tmp")
+    with os.fdopen(fd, "w") as f:
+        json.dump(doc, f, indent=2, sort_keys=sort_keys)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def _inv_names(home, path):
+    try:
+        names = sorted(os.listdir(os.path.join(home, path)))
+    except OSError:
+        return []
+    out = []
+    for n in names:
+        if any(b in n.lower() for b in _STATE_BAD_WORDS):
+            continue
+        if _STATE_BAD_SHAPE.search(n):
+            continue
+        out.append(n)
+    return out
+
+
+def _shaped_count(home, path):
+    try:
+        return sum(1 for n in os.listdir(os.path.join(home, path))
+                   if _STATE_BAD_SHAPE.search(n))
+    except OSError:
+        return 0
+
+
+def state_inventory(sandbox_home, ts, git_head, git_branch, main_push,
+                    harness_shaped=0,
+                    path=os.path.join("harness", "sandbox", "state.json")):
+    """The sandbox inventory (heredoc 1). Credential-shaped FILENAMES
+    never enter the pushed tree from ANY surface; the COUNT is the
+    audit trail. Written atomically, sorted keys."""
+    state = {
+        "timestamp": ts,
+        "git_head": git_head,
+        "git_branch": git_branch,
+        "main_push": main_push,
+        "sandbox": {
+            "download": _inv_names(sandbox_home, "download"),
+            "scripts": _inv_names(sandbox_home, "scripts"),
+            "skills": _inv_names(sandbox_home, "skills"),
+            "scripts_skipped_shaped_count": _shaped_count(sandbox_home,
+                                                          "scripts"),
+            "harness_skipped_shaped_count": int(harness_shaped),
+        },
+    }
+    _atomic_write_json(path, state, sort_keys=True)
+    return state
+
+
+def _manifest_from_history(path):
+    """Walk the branch's git history (newest first, last 15 commits of
+    the manifest path) for the last parseable manifest — never a
+    silent reset (G1-iter3 minor #3). Returns (doc, recovered_from)."""
+    # git's rev:path / pathspec grammar is '/'-separated on EVERY
+    # platform — an os.sep-joined spelling (the Windows default) does
+    # not match the tree, which bricked both union sides on the
+    # windows-latest leg (CI 46425118036)
+    path = path.replace(os.sep, "/")
+    try:
+        shas = subprocess.run(
+            ["git", "log", "--format=%H", "-n", "15", "--", path],
+            capture_output=True, text=True, check=True).stdout.split()
+    except Exception:
+        shas = []
+    for sha in shas:
+        try:
+            blob = subprocess.run(
+                ["git", "show", "%s:%s" % (sha, path)],
+                capture_output=True, text=True, check=True).stdout
+            cand = json.loads(blob)
+            if isinstance(cand, dict) and isinstance(cand.get("backups"),
+                                                     list):
+                return cand, sha[:12]
+        except Exception:
+            continue
+    return None, None
+
+
+def append_manifest(path, ts, message, git_head, git_branch, main_push,
+                    prev_branch_push="ok"):
+    """The manifest append (heredoc 2). Recovers an unparseable working
+    copy from the branch's git history, migrates the schema KEEPING
+    prior entries, normalizes the note, appends the entry atomically,
+    and computes the consecutive-main-push-failure streak for the
+    exit-7 alarm (fires on a STREAK of 2+). Returns a dict with the
+    derived ``seq``, ``streak``, the ``alarm`` verdict, and the
+    recovery/reset provenance."""
+    recovered_from = None
+    doc = None
+    parse_failed = False
+    try:
+        with open(path) as f:
+            doc = json.load(f)
+    except (OSError, ValueError):
+        doc = None
+        parse_failed = True
+    usable = isinstance(doc, dict) and isinstance(doc.get("backups"), list)
+    if not usable:
+        doc, recovered_from = _manifest_from_history(path)
+        if doc is not None:
+            sys.stderr.write(
+                "!! working manifest.json unparseable — RECOVERED %d "
+                "prior entries from git history (%s)\n"
+                % (len(doc["backups"]), recovered_from))
+        else:
+            sys.stderr.write(
+                "!! manifest.json unparseable AND no usable copy in the last 15 "
+                "commits — starting a fresh audit trail (reset marker recorded)\n")
+            doc = {"backups": []}
+    if not isinstance(doc, dict) or doc.get("schema") != 2:
+        # migrate (e.g. the schema-1 seed from main) KEEPING prior entries
+        prev = doc.get("backups", []) if isinstance(doc, dict) else []
+        doc = {"schema": 2, "note": "Append-only audit trail.",
+               "backups": prev}
+    doc["note"] = _MANIFEST_NOTE
+    seq = (doc["backups"][-1]["seq"] + 1) if doc["backups"] else 1
+    entry = {
+        "seq": seq, "timestamp": ts, "trigger": "event", "message": message,
+        "git_head": git_head,
+        "git_branch": git_branch,
+        "main_push": main_push,
+        "prev_branch_push": prev_branch_push,
+    }
+    if recovered_from:
+        entry["manifest_recovered_from"] = recovered_from
+    elif parse_failed and not doc["backups"]:
+        entry["manifest_reset"] = True
+    doc["backups"].append(entry)
+    _atomic_write_json(path, doc)
+    # main-push-failure streak (including this entry) for the exit-7 alarm
+    streak = 0
+    for e in reversed(doc["backups"]):
+        if e.get("main_push") == "failed":
+            streak += 1
+        else:
+            break
+    alarm = streak >= 2
+    return {"seq": seq, "streak": streak, "alarm": alarm,
+            "recovered_from": recovered_from,
+            "reset": bool(parse_failed and not doc["backups"])}
+
+
+def _scrub(x, secret):
+    if isinstance(x, str):
+        return secret.sub("[REDACTED]", x)
+    if isinstance(x, list):
+        return [_scrub(v, secret) for v in x]
+    if isinstance(x, dict):
+        # KEYS are scrubbed too (G1-iter4-i2 RT minor #1: values-only
+        # scrubbing let a token in a dict key brick every future run
+        # with an exit-4 loop)
+        return {_scrub(k, secret): _scrub(v, secret)
+                for k, v in x.items()}
+    return x
+
+
+def _manifest_at(ref, path):
+    path = path.replace(os.sep, "/")   # the rev:path grammar is '/'-separated
+    try:
+        out = subprocess.run(
+            ["git", "show", "%s:%s" % (ref, path)],
+            capture_output=True, text=True, check=True).stdout
+        d = json.loads(out)
+        if isinstance(d, dict) and d.get("schema") == 2 \
+                and isinstance(d.get("backups"), list):
+            return d
+    except Exception:
+        pass
+    return None
+
+
+def merge_union(path, theirs_ref, secret_pattern, ours_ref="HEAD"):
+    """The divergence union (heredoc 3): merge the two sides' manifests
+    with EVERY string value AND KEY scrubbed against the secret
+    patterns, append-only preserved. OURS (this machine's own
+    entries) is the ground truth for what ran locally — the REMOTE
+    side is iterated FIRST so a same-triple collision keeps the LOCAL
+    entry (v10 E34's mechanism), and the collisions the union
+    resolved are counted (``merge_triple_conflicts``) as are the
+    entries the scrub actually changed (``merge_scrubbed_entries``).
+    The result is written atomically; returns (doc, info)."""
+    secret = re.compile(secret_pattern)
+    ours, theirs = _manifest_at(ours_ref, path), \
+        _manifest_at(theirs_ref, path)
+    scrubbed = 0
+    info = {"triple_conflicts": 0, "scrubbed": 0, "reset": False,
+            "ours_unparseable": False, "theirs_unparseable": False}
+    if ours is None and theirs is None:
+        sys.stderr.write(
+            "!! neither side has a parseable manifest — starting a fresh "
+            "audit trail with a reset marker\n")
+        doc = {"schema": 2, "note": "Append-only audit trail.",
+               "backups": [],
+               "merged_divergence": True, "merge_reset": True}
+        info["reset"] = True
+    elif ours is None:
+        doc = dict(theirs)
+        doc["merged_divergence"] = True
+        doc["merge_ours_unparseable"] = True
+        info["ours_unparseable"] = True
+        sys.stderr.write(
+            "!! our manifest unparseable — kept the remote side's entries "
+            "(marker recorded)\n")
+    elif theirs is None:
+        doc = dict(ours)
+        doc["merged_divergence"] = True
+        doc["merge_theirs_unparseable"] = True
+        info["theirs_unparseable"] = True
+        sys.stderr.write(
+            "!! remote manifest unparseable — kept our entries (marker recorded)\n")
+    else:
+        merged = {}
+        triple_conflicts = 0
+        for side in (theirs, ours):
+            for e in side.get("backups", []):
+                e = _scrub(e, secret)
+                _k = (e.get("seq"), e.get("timestamp"), e.get("message", ""))
+                if _k in merged and json.dumps(merged[_k], sort_keys=True) \
+                        != json.dumps(e, sort_keys=True):
+                    triple_conflicts += 1
+                merged[_k] = e
+
+        def _flat(s):
+            return json.dumps(s.get("backups", []), sort_keys=True)
+
+        doc = {"schema": 2,
+               "note": ours.get("note", "Append-only audit trail."),
+               "backups": sorted(merged.values(),
+                                 key=lambda e: (e.get("seq", 0),
+                                                e.get("timestamp", ""))),
+               "merged_divergence": True}
+        doc["note"] = _MANIFEST_NOTE
+        raw_ours = _flat(ours)
+        raw_theirs = _flat(theirs)
+        for e in doc["backups"]:
+            if json.dumps(e, sort_keys=True) not in raw_ours \
+                    and json.dumps(e, sort_keys=True) not in raw_theirs:
+                scrubbed += 1
+        if triple_conflicts:
+            doc["merge_triple_conflicts"] = triple_conflicts
+            info["triple_conflicts"] = triple_conflicts
+            sys.stderr.write(
+                "== manifest union: %d same-triple collision(s) "
+                "resolved — the LOCAL entry kept (the remote variant differed)\n"
+                % triple_conflicts)
+        if scrubbed:
+            doc["merge_scrubbed_entries"] = scrubbed
+            info["scrubbed"] = scrubbed
+            sys.stderr.write(
+                "== manifest union scrubbed %d entry(ies) carrying "
+                "secret-shaped strings (G1-iter4 RT major #4)\n" % scrubbed)
+    _atomic_write_json(path, doc)
+    info["entries"] = len(doc["backups"])
+    return doc, info
+
+
+class AlarmsResult(object):
+    """alarms_check's result: the updated streak ``count`` and the two
+    alarm verdicts (the branch-push streak reaching 2+, and the
+    main-push alarm the manifest append flagged)."""
+
+    def __init__(self, count, branch_alarm, main_alarm):
+        self.count = count
+        self.branch_alarm = branch_alarm
+        self.main_alarm = main_alarm
+
+    @property
+    def flagged(self):
+        return 1 if (self.branch_alarm or self.main_alarm) else 0
+
+
+def alarms_check(prev_count, fetch_ok, ahead, branch_push_failed,
+                 mainpush_alarm, failcount_path):
+    """The exit-7 streak semantics (the ``_alarms`` counter half):
+      * fetch ok + remote NOT ahead of us        -> reset to 0
+      * fetch ok + unpushed commits (ahead > 0)  -> +1
+      * fetch ok + remote never received it (1)  -> +1
+      * fetch failed + THIS run's push failed    -> +1 (the checkpoint
+        did not verifiably survive the machine — G1-iter4 RT major #3:
+        v4 froze the counter, so rc-0 runs masked a machine-bound
+        audit trail forever)
+      * fetch failed + push ok                   -> unchanged (a blip
+        is still never punished)
+    The count is written atomically to ``failcount_path``. The
+    banners are ``alarm_raise``'s."""
+    try:
+        cnt = int(prev_count)
+    except (TypeError, ValueError):
+        cnt = 0
+    if cnt < 0:
+        cnt = 0
+    try:
+        ahead = int(ahead)
+    except (TypeError, ValueError):
+        ahead = 0
+    if ahead < 0:
+        ahead = 0
+    if fetch_ok:
+        if ahead > 0:
+            cnt += 1
+        else:
+            cnt = 0
+    elif branch_push_failed:
+        cnt += 1
+    d = os.path.dirname(failcount_path) or "."
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".pc-backup-failcount.",
+                               suffix=".tmp")
+    with os.fdopen(fd, "w") as f:
+        f.write("%d\n" % cnt)
+    os.replace(tmp, failcount_path)
+    return AlarmsResult(cnt, cnt >= 2, bool(mainpush_alarm))
+
+
+def alarm_raise(result, write=None):
+    """The ``_alarms`` banner half: emits the BRANCH-PUSH-ALARM and
+    MAIN-PUSH-ALARM banners to stderr exactly as the bash function
+    did, returns 1 when any alarm is flagged, 0 otherwise."""
+    w = write if write is not None else sys.stderr
+    flagged = 0
+    if result.branch_alarm:
+        flagged = 1
+        w.write("\n")
+        w.write("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n")
+        w.write("!! BRANCH-PUSH-ALARM: the backup branch could NOT be pushed to\n")
+        w.write("!! the remote again this checkpoint (%d consecutive). The\n"
+                % result.count)
+        w.write("!! audit trail currently exists ONLY on this machine — owner\n")
+        w.write("!! attention required (push stderr above names the cause).\n")
+        w.write("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n")
+    if result.main_alarm:
+        flagged = 1
+        w.write("\n")
+        w.write("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n")
+        w.write("!! MAIN-PUSH-ALARM: product code could NOT be pushed to the remote\n")
+        w.write("!! again this checkpoint. The sandbox snapshot is safe, but main\n")
+        w.write("!! is not surviving this machine — owner attention required.\n")
+        w.write("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n")
+    return flagged
+
+
 # ---------------------------------------------------------------- CLI
 
 def _cli_judge_target(operand, neutralize):
@@ -658,13 +1073,89 @@ def _cli_judge_target(operand, neutralize):
     return 6
 
 
+def _cli_state_inventory():
+    try:
+        state_inventory(
+            os.environ["SANDBOX_HOME"], os.environ["TS"],
+            os.environ["MAIN_HEAD"], os.environ["MAIN_BRANCH"],
+            os.environ["MAIN_PUSH"],
+            harness_shaped=int(os.environ.get("HARNESS_SHAPED", "0")))
+    except (KeyError, ValueError, OSError) as e:
+        sys.stderr.write("!! state-inventory failed: %s\n" % e)
+        return 6
+    sys.stdout.write("state=written\n")
+    return 0
+
+
+def _cli_manifest_append(clock):
+    try:
+        ts = utc_now() if clock is None else clock
+        info = append_manifest(
+            "harness/backups/manifest.json",
+            ts, os.environ["MSG"], os.environ["MAIN_HEAD"],
+            os.environ["MAIN_BRANCH"], os.environ["MAIN_PUSH"],
+            prev_branch_push=os.environ.get("PREV_BRANCH_PUSH", "ok"))
+    except (KeyError, OSError, ValueError) as e:
+        sys.stderr.write("!! manifest append failed: %s\n" % e)
+        return 6
+    sys.stdout.write("== manifest entry #%d: %s\n"
+                     % (info["seq"], os.environ["MSG"]))
+    if info["alarm"]:
+        sys.stdout.write("MAIN-PUSH-ALARM: %d consecutive backups could not "
+                         "push main\n" % info["streak"])
+    sys.stdout.write("entry=%d\n" % info["seq"])
+    sys.stdout.write("streak=%d\n" % info["streak"])
+    sys.stdout.write("main_alarm=%d\n" % (1 if info["alarm"] else 0))
+    return 0
+
+
+def _cli_manifest_union():
+    try:
+        doc, info = merge_union(
+            "harness/backups/manifest.json",
+            os.environ["MERGE_HEAD_REF"], os.environ["SECRET_PATTERNS"])
+    except (KeyError, OSError, ValueError, re.error) as e:
+        sys.stderr.write("!! manifest union could not be computed: %s\n" % e)
+        return 6
+    sys.stdout.write("== manifest divergence-merged: %d entries (union)\n"
+                     % info["entries"])
+    sys.stdout.write("union_entries=%d\n" % info["entries"])
+    sys.stdout.write("union_conflicts=%d\n" % info["triple_conflicts"])
+    sys.stdout.write("union_scrubbed=%d\n" % info["scrubbed"])
+    return 0
+
+
+def _cli_alarms_check():
+    try:
+        result = alarms_check(
+            os.environ.get("PC_ALARM_PREV_COUNT", "0"),
+            os.environ.get("PC_ALARM_FETCH_OK", "0") == "1",
+            os.environ.get("PC_ALARM_AHEAD", "0"),
+            os.environ.get("PC_ALARM_BRANCH_PUSH_FAILED", "0") == "1",
+            os.environ.get("PC_ALARM_MAINPUSH_ALARM", "0") == "1",
+            os.environ["PC_ALARM_FAILCOUNT"])
+    except (KeyError, OSError, ValueError) as e:
+        sys.stderr.write("!! alarm check failed: %s\n" % e)
+        return 6
+    flagged = alarm_raise(result)
+    sys.stdout.write("count=%d\n" % result.count)
+    sys.stdout.write("branch_alarm=%d\n" % (1 if result.branch_alarm else 0))
+    sys.stdout.write("main_alarm=%d\n" % (1 if result.main_alarm else 0))
+    sys.stdout.write("flagged=%d\n" % flagged)
+    return 0
+
+
 def main(argv):
     args = list(argv[1:])
     if not args:
         sys.stderr.write(
             "usage: backup_core.py resolve\n"
             "       backup_core.py judge-target "
-            "[--test-neutralize=<check>] -- <operand>\n")
+            "[--test-neutralize=<check>] -- <operand>\n"
+            "       backup_core.py state-inventory\n"
+            "       backup_core.py manifest-append [--test-clock=<iso>]\n"
+            "       backup_core.py manifest-union\n"
+            "       backup_core.py alarms-check\n")
         return 6
     sub = args.pop(0)
     if sub == "--":
@@ -673,8 +1164,9 @@ def main(argv):
             return 6
         sub = args.pop(0)
     neutralize = None
+    clock = None
     # parse the subcommand's leading options (the bash shim passes
-    # the subcommand first, then the flag, then `--` and the operand)
+    # the subcommand first, then the flags, then `--` and the operand)
     while args:
         opt = args[0]
         if opt == "--":
@@ -684,10 +1176,31 @@ def main(argv):
             neutralize = opt.split("=", 1)[1]
             args.pop(0)
             continue
+        if opt.startswith("--test-clock="):
+            clock = opt.split("=", 1)[1]
+            args.pop(0)
+            continue
         if opt.startswith("--"):
             sys.stderr.write("backup_core: unknown option %r\n" % opt)
             return 6
         break
+    if clock is not None and not _CLOCK_RE.match(clock):
+        sys.stderr.write(
+            "!! refusing: --test-clock must be UTC ISO-8601 "
+            "(YYYY-MM-DDTHH:MM:SSZ), got %r — a vacuous probe is worse "
+            "than none\n" % clock)
+        return 6
+    if clock is not None and sub != "manifest-append":
+        sys.stderr.write(
+            "!! refusing: --test-clock applies to manifest-append only\n")
+        return 6
+    if clock is not None:
+        sys.stderr.write(
+            "!! PINNED CLOCK: %s — the manifest timestamp is pinned for "
+            "this run (--test-clock; a TEST-mode-only seam translated from "
+            "PC_TEST_CLOCK, never honored in production — S8 STAGE 3c).\n"
+            % clock)
+        sys.stdout.write("clock=%s\n" % clock)
     if neutralize is not None and neutralize not in NEUTRALIZABLE_CHECKS:
         sys.stderr.write(
             "!! refusing: unknown neutralization check %r (known: %s) — "
@@ -716,6 +1229,14 @@ def main(argv):
                 "backup_core: judge-target takes exactly one operand\n")
             return 6
         return _cli_judge_target(args[0], neutralize)
+    if sub == "state-inventory":
+        return _cli_state_inventory()
+    if sub == "manifest-append":
+        return _cli_manifest_append(clock)
+    if sub == "manifest-union":
+        return _cli_manifest_union()
+    if sub == "alarms-check":
+        return _cli_alarms_check()
     sys.stderr.write("backup_core: unknown subcommand %r\n" % sub)
     return 6
 

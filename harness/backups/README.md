@@ -464,9 +464,40 @@ the seam fail-closed taxonomy (missing module / module crash /
 malformed output → exit 6 with a SEAM ANOMALY label) and the
 `PC_TEST_NEUTRALIZE` hook (TEST-mode-only; refused in production
 mode) that the E20/E25/E29/E31 mechanism demos now drive instead
-of source patching. The merge/alarm/state.json core stays in bash
+of source patching. The merge/alarm/state.json core stayed in bash
 until STAGE 3c; the env scrub and the guarded push helpers stay in
 bash and are parity-pinned to `sanitize_env`/`redact` at STAGE 3b.
+
+**S8 STAGE 3c — MERGE/ALARM/STATE.JSON CUTOVER LANDED (2026-11-30,
+decision #24 execution):** the three Python heredocs and the
+52-line `_alarms` body are DELETED from the bash entrypoint (no
+dual implementations); `scripts/backup_core.py` owns the combined
+3c surface through the same $0-relative seam protocol:
+`state_inventory` (the state.json inventory — credential-WORD and
+credential-SHAPE filename filtering, the COUNT as the audit
+trail), `append_manifest` (the git-history recovery of an
+unparseable working copy, the schema migration KEEPING prior
+entries, the idempotent note normalization, the seq derivation,
+the main-push-failure streak), `merge_union` (the divergence
+union — the four parseability branches, the KEYS-and-VALUES scrub,
+the union that prefers OURS on a same-triple collision with the
+audited `merge_triple_conflicts`/`merge_scrubbed_entries`
+markers), and `alarms_check`/`alarm_raise` (the
+pc-backup-failcount streak semantics + the exact banners; bash
+still gathers the FACTS through the `_git` wrapper and delegates
+the semantics — a seam anomaly in the alarm path fails LOUD and
+FLAGGED, the fail-safe direction). The CLOCK SEAM landed (the
+module contract's third injectable): `utc_now()` is the default
+and `--test-clock=<iso>` — translated from the TEST-mode-only
+`PC_TEST_CLOCK` environment variable, refused in production mode,
+validated against the UTC ISO-8601 spelling, printed loudly —
+pins the manifest entry timestamp; the v10 E34 lane's bash TS
+patch RETIRED into this seam (the lane runs the REAL entrypoint
+with the env pin — no source patching). The MAIN-PUSH-ALARM
+message token is preserved. The union's abort semantics are
+unchanged (a module failure → merge --abort, the loud label,
+`_alarms`, exit 8). v10 E34's pytest twin landed in
+`tests/test_backup_core.py` (the battery 24 → 25).
 
 **S8 STAGE 3b — THE INVERSION + LANE CONVERSION LANDED (2026-11-30,
 decision #24 execution):** the allowlist inversion is LIVE (see the

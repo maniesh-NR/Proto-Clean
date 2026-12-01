@@ -138,33 +138,27 @@ else
 fi
 
 # -- E34: union prefers OURS (same-triple divergence) ------------------
-# Mechanism demo with a patched copy: TS pinned to a fixed value (LOUD
-# anchor) so two runs on different remotes produce the SAME
-# (seq, timestamp, message) triple with DIFFERENT git_head content;
-# the third run (back onto the second remote) diverges, the union
-# fires, and OURS — the LOCAL entry — must win, with the collision
-# audited. PROD patched to a stand-in (both-sides rule).
+# Mechanism demo: the clock pinned to a fixed value (LOUD seam) so two
+# runs on different remotes produce the SAME (seq, timestamp, message)
+# triple with DIFFERENT git_head content; the third run (back onto the
+# second remote) diverges, the union fires, and OURS — the LOCAL entry
+# — must win, with the collision audited. PROD patched to a stand-in
+# (both-sides rule).
 # S8 STAGE 3a RE-HOME: the PROD-literal patch anchor is DELETED from
-# the script (the constant is gone - the identity is module-derived);
-# the TS pin stays in bash until STAGE 3c (merge_union is 3c surface;
-# this lane's pytest twin lands at 3c per the coverage table). The
-# patched copy + the module land in the DEPTH-MIRRORED probe dir
+# the script (the constant is gone - the identity is module-derived).
+# S8 STAGE 3c: the TS pin RETIRED into the module's clock seam —
+# PC_TEST_CLOCK (TEST-mode-only; the shim translates it to the
+# module's --test-clock, printed loudly) pins the manifest entry
+# timestamp through the REAL entrypoint with NO source patching; the
+# script copy + the module land in the DEPTH-MIRRORED probe dir
 # ($lane/probe/scripts/) so the $0-relative module lookup resolves
 # and the derived identity ($lane/probe) stays disjoint from the
 # lane's operands (c1/c2/r1/r2 - siblings of probe/).
 mkdir -p "$S/e34/probe/scripts"
 cp "$ROOT/scripts/backup_core.py" "$S/e34/probe/scripts/backup_core.py"
-cp "$SCRIPT" "$S/e34/probe/scripts/patched-e34.sh"
-python3 - "$S/e34/probe/scripts/patched-e34.sh" <<'PY'
-import pathlib, sys
-src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
-ts = 'TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"'
-assert src.count(ts) == 1, "TS anchor missing or not unique"
-src = src.replace(ts, 'TS="2077-01-01T00:00:00Z"')
-pathlib.Path(sys.argv[1]).write_text(src, encoding="utf-8")
-PY
-if [ -s "$S/e34/probe/scripts/patched-e34.sh" ] \
-   && bash -n "$S/e34/probe/scripts/patched-e34.sh"; then
+cp "$SCRIPT" "$S/e34/probe/scripts/sandbox_backup.sh"
+if [ -s "$S/e34/probe/scripts/sandbox_backup.sh" ] \
+   && bash -n "$S/e34/probe/scripts/sandbox_backup.sh"; then
   mkdir -p "$S/standin-prod"
   git clone -q "$ROOT" "$S/e34/c1" 2>/dev/null
   git clone -q "$ROOT" "$S/e34/c2" 2>/dev/null
@@ -173,21 +167,24 @@ if [ -s "$S/e34/probe/scripts/patched-e34.sh" ] \
   mkdir -p "$S/e34/home/scripts"
   echo "print('ok')" > "$S/e34/home/scripts/ok.py"
   # run 1 (C1 -> R1): the local branch's first entry, head = C1's HEAD
-  env PC_BACKUP_REPO="$S/e34/c1" PC_SANDBOX_HOME="$S/e34/home" \
+  env PC_TEST_CLOCK="2077-01-01T00:00:00Z" \
+    PC_BACKUP_REPO="$S/e34/c1" PC_SANDBOX_HOME="$S/e34/home" \
     PC_BACKUP_PUSH_REMOTE="$S/e34/r1.git" \
-    bash "$S/e34/probe/scripts/patched-e34.sh" "union demo" >"$S/e34/out1" 2>&1 || true
+    bash "$S/e34/probe/scripts/sandbox_backup.sh" "union demo" >"$S/e34/out1" 2>&1 || true
   # run 2 (C2 -> R2): a SEPARATE lineage — C2's head deliberately
   # differs, so the same triple carries different git_head content
   git -C "$S/e34/c2" -c user.email=t@t -c user.name=t commit \
     --allow-empty -qm "e34 head bump"
-  env PC_BACKUP_REPO="$S/e34/c2" PC_SANDBOX_HOME="$S/e34/home" \
+  env PC_TEST_CLOCK="2077-01-01T00:00:00Z" \
+    PC_BACKUP_REPO="$S/e34/c2" PC_SANDBOX_HOME="$S/e34/home" \
     PC_BACKUP_PUSH_REMOTE="$S/e34/r2.git" \
-    bash "$S/e34/probe/scripts/patched-e34.sh" "union demo" >"$S/e34/out2" 2>&1 || true
+    bash "$S/e34/probe/scripts/sandbox_backup.sh" "union demo" >"$S/e34/out2" 2>&1 || true
   # run 3 (C1 -> R2): C1's branch vs R2's branch diverge -> the
   # self-heal union fires on the same triple
-  env PC_BACKUP_REPO="$S/e34/c1" PC_SANDBOX_HOME="$S/e34/home" \
+  env PC_TEST_CLOCK="2077-01-01T00:00:00Z" \
+    PC_BACKUP_REPO="$S/e34/c1" PC_SANDBOX_HOME="$S/e34/home" \
     PC_BACKUP_PUSH_REMOTE="$S/e34/r2.git" \
-    bash "$S/e34/probe/scripts/patched-e34.sh" "union demo" >"$S/e34/out3" 2>&1 || true
+    bash "$S/e34/probe/scripts/sandbox_backup.sh" "union demo" >"$S/e34/out3" 2>&1 || true
   _c1head="$(git -C "$S/e34/c1" rev-parse --short HEAD)"
   _c2head="$(git -C "$S/e34/c2" rev-parse --short HEAD)"
   _verdict="$(python3 - "$S/e34/r2.git" "$_c1head" "$_c2head" <<'PY'

@@ -1,6 +1,41 @@
 # Project State (living snapshot)
 
-Last updated: 2026-11-30 (**S8 STAGE 3b — THE INVERSION + LANE
+Last updated: 2026-11-30 (**S8 STAGE 3c — MERGE/ALARM/STATE.JSON
+CUTOVER — LANDED (decision #24 execution, own commit): the three
+Python heredocs (the state.json inventory, the manifest append, the
+divergence union) and the 52-line `_alarms` body are DELETED from
+`scripts/sandbox_backup.sh` — no dual implementations; the module
+owns the combined 3c surface through the SAME $0-relative seam
+protocol (`state-inventory` / `manifest-append` / `manifest-union` /
+`alarms-check`): `state_inventory` (credential-WORD/SHAPE filtering
+identical, the COUNT is the audit trail), `append_manifest`
+(git-history recovery, schema migration keeping prior entries,
+idempotent note normalization, seq derivation, the
+main-push-failure streak), `merge_union` (the four parseability
+branches, the KEYS-and-VALUES scrub, the union that prefers OURS on
+a same-triple collision, the audited conflict/scrub markers), and
+`alarms_check`/`alarm_raise` (the failcount streak semantics + the
+exact banners; bash gathers the FACTS through the `_git` wrapper —
+a seam anomaly in the alarm path fails LOUD and FLAGGED, the
+fail-safe direction). The CLOCK SEAM landed: `utc_now()` default,
+`--test-clock=<iso>` translated from the TEST-mode-only
+`PC_TEST_CLOCK` (refused in PROD; validated; printed loudly) — the
+v10 E34 lane's bash TS patch RETIRED into the seam (no source
+patching). The MAIN-PUSH-ALARM message token is preserved (the
+bash detects the alarm on the module's stdout line). v10 E34's
+pytest twin landed (+1: merge_union union-prefers-OURS through the
+real CLI delivery path with the clock seam exercised — the
+coverage table's After-3c cell). The union's abort semantics are
+unchanged (module failure → merge --abort, loud label, _alarms,
+exit 8). Stage-boundary verification: full suite 741 passed + 9
+skipped IN THE EXECUTION SANDBOX (no rsync present and its
+installation blocked by the sandbox policy — the 12 rsync-dependent
+entrypoint lanes could not execute; IDENTICAL failure set pre- and
+post-change, disclosed in the session log; the CI legs are the
+authoritative full-suite confirmation) — CI on the 3c line: TO BE
+CONFIRMED.**
+
+2026-11-30 (**S8 STAGE 3b — THE INVERSION + LANE
 CONVERSION — LANDED (decision #24 execution, own commit): the
 allowlist inversion is LIVE in `scripts/backup_core.py` —
 `judge_target` refuses every non-path-typed effective target
@@ -262,17 +297,50 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **752 passed + 9 skipped** (the
-  728 baseline + the 24-test `tests/test_backup_core.py` module
+- **Test baseline**: local sandbox **755 passed + 9 skipped** (the
+  728 baseline + the 25-test `tests/test_backup_core.py` module
   battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
   pattern-parity lanes, the `_git`-wrapper sabotage lane, the
   device/inode containment lane, the E11b pytest twin and the
-  file-token unit, with the 3a family units converted in place;
-  the 16 integrity tests unchanged). Matrices post-3b:
-  20/23/25/19/26/9 = 122. CI **CONFIRMED GREEN on the 3a closing
-  line `cb1754d`** (run
-  46270108217, all 7 legs success, API-verified 2026-11-29; the
-  two intermediate remediation runs disclosed in the session log).
+  file-token unit, with the 3a family units converted in place, and
+  at 3c by v10 E34's pytest twin (merge_union union-prefers-OURS,
+  driven through the real CLI delivery path with the clock seam);
+  the 16 integrity tests unchanged; +2 at the 3c defect-fix line —
+  the relative-invocation PC_MODULE lane and the alarm-seam
+  exit-7 lane, both POSIX + rsync-gated). Matrices post-3c:
+  20/23/25/19/26/9 = 122 (unchanged — the E34 lane keeps its check
+  count; its TS pin retired into the module's clock seam). CI on
+  the 3c closing line: **CONFIRMED — run 46430463337 at `3f1035a`,
+  7/7 legs success, API-verified 2026-11-30: 761 passed + 1 skipped
+  on ALL FOUR POSIX legs (ubuntu/macos 3.12 AND both python:3.8-slim
+  legacy 3.8 legs — the legacy legs run the same 761, not the
+  historically smaller count, because they now run the full
+  entrypoint-lane battery), 616 passed + 146 skipped on windows,
+  wheel + Android green.** The 3c defect-fix line (two lanes added
+  on the PR branch pre-merge, both POSIX + rsync-gated): CI
+  CONFIRMED — run 46473525000 at the defect-fix #2 commit, 7/7 legs
+  success, API-verified 2026-11-30: 763 passed + 1 skipped × 4
+  POSIX legs, 616 passed + 148 skipped windows, wheel + Android
+  green (the derived numbers confirmed exactly). The path there (3 remediation rounds on
+  the PR branch, each own-commit, delivered as the repo's FIRST
+  PR-based stage): run 46425118036 (5/7) — the first pull_request-
+  event CI run — exposed (a) the hermetic lanes' clones of a
+  DETACHED PR checkout coming up branchless ("invalid reference:
+  main"; fixed in ci.yml by attaching HEAD to a local main at the
+  checked-out commit — `git checkout -q -B main`, round 2, after a
+  bare `git branch main` proved insufficient on the container legs,
+  plus the container's safe.directory the ownership guard demands,
+  round 3) and (b) a REAL 3c Windows port defect the new e34 twin
+  caught: os.path.join backslashes vs git's '/'-separated rev:path
+  grammar bricked both union sides (fixed: forward-slash literals +
+  os.sep normalization in the module's git-consuming helpers); run
+  46427466195 (5/7) exposed the alarms-check seam parse using bare
+  whole-string case patterns where the 3a precedent is
+  wildcard-anchored (every healthy check misrouted to the fail-closed
+  seam anomaly; fixed `*flagged=<n>`); run 46429511958 (5/7)
+  isolated the container ownership guard. (The 3b closing line
+  `3b3558b` run 46309043645 was 7/7 legs success, API-verified
+  2026-11-29.)
   Historical confirmations: **`1f3d1cf`** (run
   44358063985, job-log-verified): **737 × 4 POSIX legs, 605 passed
   + 132 skipped on windows**, wheel + Android green; `517ad3f`

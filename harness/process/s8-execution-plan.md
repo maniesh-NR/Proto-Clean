@@ -381,6 +381,47 @@ STAGE 3c: MERGE/ALARM/STATE.JSON CUTOVER (own commit; added at
          + identity pinned from 3a; merge/alarm/state.json
          pinned from 3c; the heredocs DELETE in this commit (no
          dual implementations).
+         **LANDED 2026-11-30 (the decision-#24 execution chain,
+         own commit): the module gained `state_inventory`,
+         `append_manifest`, `merge_union` (all behavior-preserving
+         ports of the three heredocs — the git-history recovery,
+         the schema migration KEEPING prior entries, the
+         idempotent note normalization, the KEYS-and-VALUES scrub,
+         the union that prefers OURS on a same-triple collision
+         with the audited `merge_triple_conflicts` /
+         `merge_scrubbed_entries` markers) and
+         `alarms_check`/`alarm_raise` (the failcount streak
+         semantics + the exact banners; bash gathers the FACTS
+         through the `_git` wrapper and delegates the semantics —
+         a seam anomaly in the alarm path fails LOUD and FLAGGED,
+         the fail-safe direction; the exit-8 abort sites keep
+         their outcomes). The CLOCK SEAM landed per the module
+         contract: `utc_now()` default + `--test-clock=<iso>`
+         (translated from the TEST-mode-only `PC_TEST_CLOCK`,
+         refused in PROD, validated against the ISO-8601 spelling,
+         printed loudly) — the v10 E34 lane's bash TS patch
+         RETIRED into the seam (the lane runs the REAL entrypoint
+         with the env pin, no source patching). The
+         MAIN-PUSH-ALARM message token is preserved (the bash
+         detects the alarm on the module's stdout line — the
+         machine alarm/redaction lanes pin it unedited). The
+         heredocs DELETE (grep "<<'PY'" = 0 in the script). The
+         battery +1: v10 E34's pytest twin (merge_union
+         union-prefers-OURS + the keys-and-values scrub + the
+         clock seam, through the real CLI delivery path —
+         Windows-runnable). ACTUAL numbers at the stage boundary:
+         the local execution sandbox has NO rsync and its
+         installation is blocked by the sandbox policy, so the 12
+         rsync-dependent entrypoint lanes could not execute
+         locally (IDENTICAL failure set pre- and post-change:
+         740→741 passed + 9 skipped, the +1 the twin; disclosed in
+         the session log) — CI on the 3c line is the
+         authoritative full-suite confirmation (ACTUAL: 7/7 legs,
+         run 46430463337 — 761+1 × 4 POSIX legs / 616+146 windows); the six matrices are not
+         re-runnable in this environment (every lane drives the
+         entrypoint through its rsync step) — they stay re-runnable
+         and green on any rsync-bearing machine, with the E34 lane
+         now seam-pinned. NEXT: STAGE 4a.**
 STAGE 4a: Matrix conversion + per-lane MECHANISM audit (deferred
          #12): every matrix lane maps to a ported test that still
          proves the MECHANISM, not just the outcome; the per-lane
@@ -718,7 +759,7 @@ item (e) always has a stable expected number)
 | Surface | Today | After 3a (expected) | After 3b (expected) | After 3c/4/5 |
 |---|---|---|---|---|
 | Matrix checks (bash) | v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9 = 121 | 121 total preserved; the five re-homed demo lanes (v8 E20, v9 E25/E29, v10 E31/E34) re-point at module seams, still 121 | **122** total: quartet lanes re-shaped in place (E3/E28/r2 → refusal expectations); E11 → the two-lane re-homing, BOTH lanes INSIDE v6 — v6 = 22−1+2 = **23 checks** (lane map: −1 old E11, +1 success lane, +1 hook-rejection failure lane) — CORRECTED at S8-PG1-iter3, RT-M1/Arch-M1/Steward-M1: all three roles derived 122 and the prior "121 preserved / (22, re-shaped)" cell was off by one and underivable; message-token rule keeps L989/L1151/L1187 + the matrix twins green unedited | unchanged **122** through the STAGE-6 gate; retirement BY that gate's finding (or later), with the per-lane table as the count map |
-| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | 3c: +1 — v10 E34's pytest twin lands with the 3c commit per the After-3a cell's staging (count recorded at the 3c commit; the heredoc cutover itself is behavior-preserving); Windows: +M unit-runnable (pure functions) per the platform section; the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
+| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | + LANDED at 3c: +1 — v10 E34's pytest twin (merge_union union-prefers-OURS through the real CLI delivery path + the keys-and-values scrub + the clock seam; Windows-runnable) = local **753+9** / CI CONFIRMED 761+1×4 POSIX / 616+146 windows (run 46430463337, 7/7 legs); the heredoc cutover itself behavior-preserving (actuals + the rsync-limited local-verification disclosure recorded at the 3c commit); the STAGE-4b planted-alias lane (count recorded at the 4b commit) |
 | The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a |
 
 Every stage commit records its ACTUAL numbers beside these expected

@@ -1020,3 +1020,118 @@ def test_e11_failure_redaction_label_witness(tmp_path):
         "the guarded push failure must label its redacted stderr: "
         + out[-800:])
     assert fake not in out, "the sentinel token leaked unredacted"
+
+
+def test_e34_twin_merge_union_prefers_ours(tmp_path):
+    """v10 E34's pytest twin (the coverage table's After-3c +1, staged
+    since the After-3a cell; S8-PG1-iter3 Arch-m3): the divergence
+    union keeps the LOCAL entry on a same-triple collision and audits
+    it (merge_triple_conflicts == 1), driven through the real CLI
+    delivery path of the module's merge_union (the manifest-union
+    subcommand the bash entrypoint delegates to at STAGE 3c). The
+    clock seam is exercised on the append path: --test-clock (the
+    seam the E34 matrix lane's bash TS patch retired into at 3c)
+    pins the manifest entry's timestamp, validated and printed
+    loudly; a bad spelling refuses."""
+    repo = tmp_path / "wt"
+    repo.mkdir()
+    man_dir = repo / "harness" / "backups"
+    man_dir.mkdir(parents=True)
+    man = man_dir / "manifest.json"
+
+    def git(*args):
+        return subprocess.run(["git", "-C", str(repo)] + list(args),
+                              capture_output=True, text=True, check=True,
+                              env=dict(os.environ,
+                                       GIT_AUTHOR_NAME="t",
+                                       GIT_AUTHOR_EMAIL="t@t",
+                                       GIT_COMMITTER_NAME="t",
+                                       GIT_COMMITTER_EMAIL="t@t",
+                                       GIT_CONFIG_GLOBAL=str(tmp_path / "g"),
+                                       GIT_CONFIG_SYSTEM=os.devnull,
+                                       HOME=str(tmp_path)))
+
+    def write_manifest(entries):
+        doc = {"schema": 2, "note": "Append-only audit trail.",
+               "backups": entries}
+        man.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+
+    def entry(seq, head, message="union demo"):
+        return {"seq": seq, "timestamp": "2077-01-01T00:00:00Z",
+                "trigger": "event", "message": message,
+                "git_head": head, "git_branch": "main", "main_push": "ok",
+                "prev_branch_push": "ok"}
+
+    git("init", "-q")
+    git("checkout", "-q", "-b", "sandbox/backups")
+    ours_head = "c1a1c1a1c1a"
+    write_manifest([entry(1, ours_head)])
+    git("add", "-A")
+    git("commit", "-qm", "ours")
+    # theirs: the same (seq, timestamp, message) triple, DIFFERENT
+    # git_head content (the E34 shape) + a second, non-colliding entry
+    # carrying a token-shaped VALUE and a token-shaped KEY (the
+    # keys-and-values scrub must neutralize both in the union output)
+    fake = "gh" + "p_" + "f" * 36
+    theirs_head = "c2b2c2b2c2b"
+    write_manifest([
+        entry(1, theirs_head),
+        {"seq": 2, "timestamp": "2077-01-02T00:00:00Z",
+         "trigger": "event", "message": "theirs extra",
+         "git_head": theirs_head, "git_branch": "main",
+         "main_push": "ok", "prev_branch_push": "ok",
+         ("leaked_" + fake): "value " + fake},
+    ])
+    git("add", "-A")
+    git("commit", "-qm", "theirs")
+    git("branch", "theirs-ref")
+    git("reset", "--hard", "-q", "HEAD~1")
+    assert json.loads(man.read_text())["backups"][0]["git_head"] == ours_head
+
+    env = dict(os.environ,
+               MERGE_HEAD_REF="theirs-ref",
+               SECRET_PATTERNS=r"ghp_[A-Za-z0-9]{36}",
+               GIT_CONFIG_GLOBAL=str(tmp_path / "g"),
+               GIT_CONFIG_SYSTEM=os.devnull,
+               HOME=str(tmp_path))
+    r = subprocess.run([sys.executable, str(MODULE), "manifest-union"],
+                       cwd=str(repo), env=env,
+                       capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "the LOCAL entry kept" in r.stderr, out
+    doc = json.loads(man.read_text(encoding="utf-8"))
+    assert doc["merged_divergence"] is True
+    assert doc.get("merge_triple_conflicts") == 1, out
+    rows = [e for e in doc["backups"]
+            if e.get("seq") == 1 and e.get("message") == "union demo"]
+    assert len(rows) == 1 and rows[0]["git_head"] == ours_head, doc
+    assert theirs_head not in [e.get("git_head") for e in rows]
+    scrubbed = [e for e in doc["backups"] if e.get("message") == "theirs extra"]
+    assert len(scrubbed) == 1, doc
+    assert fake not in json.dumps(doc), "the token survived the union"
+    assert any("REDACTED" in k for k in scrubbed[0]), doc
+    assert doc.get("merge_scrubbed_entries") == 1, doc
+
+    # the clock seam on the append path: the pinned timestamp lands in
+    # the entry; a bad spelling refuses (a vacuous probe is worse than
+    # none)
+    def append(clock_arg):
+        return subprocess.run(
+            [sys.executable, str(MODULE), "manifest-append"] + clock_arg,
+            cwd=str(repo),
+            env=dict(env, MSG="twin append", MAIN_HEAD=ours_head,
+                     MAIN_BRANCH="main", MAIN_PUSH="ok"),
+            capture_output=True, text=True, timeout=120)
+
+    r = append([])
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "2077" not in r.stdout
+    r = append(["--test-clock=2077-01-01T00:00:00Z"])
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "clock=2077-01-01T00:00:00Z" in r.stdout, r.stdout
+    doc = json.loads(man.read_text(encoding="utf-8"))
+    last = doc["backups"][-1]
+    assert last["timestamp"] == "2077-01-01T00:00:00Z", last
+    r = append(["--test-clock=not-a-clock"])
+    assert r.returncode == 6, r.stdout + r.stderr
