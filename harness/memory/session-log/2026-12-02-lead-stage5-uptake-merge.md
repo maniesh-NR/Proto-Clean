@@ -88,6 +88,15 @@ environmental) — resolved by the ci.yml-equivalent attach
 - **PR #7 MERGED at `02c51cc`** (a merge commit — the decision-#26/#28
   precedent, preserving the SHA↔CI-run evidence chains). Merged-main
   run **46738209765**: **7/7 legs success**, API-verified.
+- The records commit `de527d9`: run success, 7/7, API-verified. The
+  session-log-completion commit `31bfa7e`: run **46740714008** — the
+  macOS 3.12 leg's first attempt hit the DOCUMENTED bond-desktop
+  runner-variance flake (`test_bond_session_over_discovered_adapters`
+  — the runner's LAN address missing from the discovered set, the
+  eb459b1/44536786320 class; NOT a Stage-5 surface, the commit is
+  docs-only) — recovered by the failed-job API re-run per the
+  documented pattern; the run's conclusion is success, **7/7 legs**
+  after the recovery, disclosed.
 
 ### Disclosed corrections (append-only, never amended)
 
