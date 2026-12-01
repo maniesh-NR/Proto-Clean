@@ -23,7 +23,13 @@ verified: **777 passed + 1 skipped on ALL FOUR POSIX legs**
 (ubuntu/macos 3.12 AND both python:3.8 legacy legs), **620 passed +
 158 skipped on windows** (the parity lane ran, not skipped) — both
 derivations exact, no flake, no
-re-run.** open decision 4 DECIDED — SHIM (decision #27). The bash entrypoint
+re-run; the confirmation addendum `e194666` CI-verified run
+46737403188 7/7; **PR #7 MERGED at `02c51cc`** (merge commit,
+decision-#26/#28 precedent), merged-main CI run 46738209765 7/7,
+backup manifest entry #42 (`70f49fa`). CORRECTION (append-only, the
+session log 2026-12-02-lead-stage5-uptake-merge.md): the merge
+commit message's addendum-head run id 46736059376 was a guess — the
+API-verified id is 46737403188.** open decision 4 DECIDED — SHIM (decision #27). The bash entrypoint
 `scripts/sandbox_backup.sh` STAYS as the thin compatibility layer
 over `scripts/backup_core.py`; the 3a–3c cutovers already
 single-sourced every ported mechanism, and the Stage-5 audit found
