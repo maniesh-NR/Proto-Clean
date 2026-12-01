@@ -176,6 +176,94 @@ def python_repl(repl):
     return repl
 
 
+def test_redact_parity_remote_plumbing_sed_covers_redact():
+    """STAGE 5 SHIM AUDIT (decision #27 — the no-un-pinned-duplication
+    requirement): the THIRD redaction copy in the shim — the
+    remote-plumbing pre-check that echoes $PUSH_URL redacted on the
+    'not a configured remote' refusal (the v8-E22 no-token-echo
+    surface; the push helpers' two copies are pinned by the lane
+    above) — extracted from the LIVE script must redact every
+    credential the module's redact() redacts ON THE OPERAND SHAPE,
+    and one class MORE: its userinfo rule is LINE-ANCHORED (^…), so a
+    lone scp-shaped operand ('user:pass@host:x' — no leading
+    whitespace, the exact shape printf '%s\\n' "$PUSH_URL" emits) is
+    redacted whole, where redact()'s whitespace-anchored rule (built
+    for multi-word stderr context lines) would not match at the line
+    start. The two copies therefore AGREE on the shared families
+    (URL-position userinfo, token shapes) and DIVERGE only on the
+    anchor class — each scoped to its own input shape; the lane pins
+    the agreement, the operand-shape superset, and the structural
+    input-shape coupling (the sed only ever sees the lone-operand
+    line). With this lane NO duplicated redaction in the shim remains
+    un-pinned."""
+    text = SCRIPT.read_text(encoding="utf-8")
+    # structural: the pre-check site — the lone-operand printf echo,
+    # the sed following on the next line, its program single-quoted
+    i = text.find('_safe_tgt="$(printf')
+    assert i >= 0, (
+        "the remote-plumbing pre-check (the redacted operand echo) "
+        "not found in the live script")
+    j = text.find("sed -E ", i)
+    assert 0 <= j - i < 200, (
+        "the pre-check's sed invocation drifted away from the printf "
+        "echo — the input-shape coupling (a lone-operand line) is "
+        "itself the pin's scope")
+    m = re.compile(r"'([^']*)'").search(text, j)
+    assert m, "the pre-check's sed program not found"
+    prog = m.group(1)
+    rules = re.findall(
+        r"s(?P<del>[^a-zA-Z0-9\s])((?:(?!(?P=del)).)+)(?P=del)"
+        r"((?:(?!(?P=del)).)+)(?P=del)(?P<flags>[gi]*)", prog)
+    assert len(rules) == 3, (prog, rules)
+    redaction_rules = [(pat, repl) for _del, pat, repl, _fl in rules]
+
+    def sed_apply(sample):
+        out = sample
+        for pat, repl in redaction_rules:
+            out = re.sub(sed_class_to_python(pat), python_repl(repl), out)
+        return out
+
+    fake = "gh" + "p_" + "a" * 36
+    # (a) AGREEMENT on the shared families: URL-position userinfo and
+    # token shapes redact identically to redact() — no credential
+    # redact() catches survives the third copy
+    for sample in [
+        "https://u:secretpw@127.0.0.1/x.git",
+        "error %s denied" % fake,
+        "gho_" + "c" * 36 + " and github_pat_" + "d" * 40,
+        "https://user:pass@host/x.git",
+    ]:
+        got = sed_apply(sample)
+        assert got == backup_core.redact(sample), (sample, got)
+        assert "secretpw" not in got and "pass" not in got and fake \
+            not in got, (sample, got)
+    # (b) the OPERAND-SHAPE SUPERSET: a lone line-start userinfo
+    # (no leading whitespace) is redacted by the pre-check where
+    # redact() alone would leave it — the third copy's reason to
+    # exist as a separate line-anchored program, honestly labeled
+    lone = "git:secretpw@host:repo"
+    assert backup_core.redact(lone) == lone, (
+        "redact()'s whitespace-anchored rule should not match a "
+        "line-start userinfo — the divergence premise")
+    got = sed_apply(lone)
+    assert "secretpw" not in got and "[REDACTED]@" in got, got
+    # (c) no over-redaction of the clean operand (the E22 shape: a
+    # plain unresolvable remote name must stay readable)
+    clean = "definitely-not-a-remote"
+    assert sed_apply(clean) == clean, sed_apply(clean)
+    # (d) the no-credential-survives sweep across every credentialed
+    # operand spelling the refusal can echo
+    for sample in [
+        lone,
+        "https://u:secretpw@dead.example.com/x.git",
+        "ssh://git:pw@host/repo.git",
+        "scp-shaped %s operand" % fake,
+    ]:
+        got = sed_apply(sample)
+        assert "secretpw" not in got and "pw" not in got.replace(
+            "[REDACTED]", "") and fake not in got, (sample, got)
+
+
 class _StubConfig:
     """config_ctx seam — never pre-read content: the paths and the
     reader are injected, the production reader stays the module's."""
