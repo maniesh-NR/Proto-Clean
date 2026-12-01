@@ -108,6 +108,17 @@ Event-driven backup after the merge: manifest entry **#42**
 prev_branch_push ok, streak 0, timestamp 2026-12-01T20:34:04Z);
 cleanroom reconciled to `02c51cc` (ff-only).
 
+The final session-records backup initially MISSED: entry **#43**
+(`3547325`) recorded `git_head 02c51cc` because
+`scripts/sandbox_backup.sh`'s REPO operand defaults to the CLEANROOM
+(`/home/z/my-project/cleanroom`) and the cleanroom had not yet been
+reconciled to `de527d9` — an operational ordering miss, not a script
+defect (the manifest records facts accurately). CORRECTED: the
+cleanroom reconciled to `de527d9` and entry **#44** (`5f080ea`)
+re-backed it (repo HEAD `de527d9` on main, both pushes ok; the
+session log present in the backup tree). Entries #43/#44 both stand
+as append-only facts; the ordering lesson rides in the cron brief.
+
 ## NEXT
 
 **The STAGE-6 closing gate** (S8's own gate, adversarial-consensus
@@ -117,3 +128,13 @@ matrices retire BY the gate's finding, never before it. The
 `PC_SANDBOX_HOME` disclosure rides to the gate (both in this log's
 kept 2026-12-01 record and the state header). Nothing in this record
 marks the gate passed.
+
+## SESSION END — the cron chain
+
+Replacement cron job created BEFORE this one deleted, per the chain
+discipline: **557615 → 558475** (same name, cron '0 0 20 * * ?', tz
+UTC, priority 10), brief updated to the post-uptake-merge state —
+NEXT = the STAGE-6 closing gate as its own session, with the
+PC_SANDBOX_HOME disclosure named as a gate input and the
+cleanroom-before-backup ordering lesson added. Chain:
+555022 → 555461 → 557615 (deleted) → **558475**.
