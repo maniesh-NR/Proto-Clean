@@ -458,3 +458,23 @@ Format: **decision** — context — date. Newest last.
    pointing at them (the same-commit amendment obligation attaches
    only to a future retirement commit, should the gate order one).
    (2026-12-02, S8 STAGE 5)
+
+28. **Owner chat directive executed: "implement recommendations" —
+   the S8 STAGE-5 completion recommendations carried out and PR #8
+   MERGED (2026-12-02).** The clean local battery (ALL SIX matrices
+   in one consistent pass on an rsync-bearing machine, rsync 3.1.3 +
+   git 2.30.2: 20/23/25/19/26/9 = 122/0, integrity 18, module battery
+   + ported 38; the first-pass v8 17/2 was the disclosed 504 MB-rootfs
+   "No space left on device" ENVIRONMENTAL failure, recovered — not a
+   code defect); the CI-CONFIRMATION + LOCAL-BATTERY addendum
+   `2417635` (run 46701633223 at `6c401eb` 7/7, 776+1 ×4 POSIX /
+   619+158 windows, derivation confirmed exactly; CI re-confirmed 7/7
+   at the addendum head, run 46710835606); the LEAD review of PR #8
+   (docs + the five additive lanes only — no script/matrix/
+   invocation-site change, no existing-test weakening) and its MERGE
+   as a MERGE COMMIT `cffa1a8` (decision-#26 precedent, preserving the
+   SHA↔CI-run evidence chains). The S8 port chain 3a→3b→3c→4a→4b→5
+   now stands LANDED ON MAIN. STAGE 6 NOT run / NOT marked complete —
+   the closing gate is NEXT; the matrices stay re-runnable and green
+   THROUGH it, retiring BY its finding or later. (2026-12-02,
+   execution of the owner's "implement recommendations" directive)

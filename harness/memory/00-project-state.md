@@ -1,8 +1,11 @@
 # Project State (living snapshot)
 
 Last updated: 2026-12-02 (**S8 STAGE 5 — SHIM-OR-RETIRE —
-LANDED (own commit on the PR branch `s8-stage-5-shim`): open
-decision 4 DECIDED — SHIM (decision #27). The bash entrypoint
+LANDED ON MAIN (PR #8 MERGED at `cffa1a8`, a merge commit preserving
+the SHA↔CI-run evidence chains — decision #28, the owner's "implement
+recommendations" directive: clean local battery 122/0 + integrity 18
++ battery 38, the CI-confirmation addendum `2417635`, LEAD review +
+merge). open decision 4 DECIDED — SHIM (decision #27). The bash entrypoint
 `scripts/sandbox_backup.sh` STAYS as the thin compatibility layer
 over `scripts/backup_core.py`; the 3a–3c cutovers already
 single-sourced every ported mechanism, and the Stage-5 audit found
@@ -30,10 +33,12 @@ success, API + job-log verified 2026-12-02: **776+1 ×4 POSIX /
 619+158 windows**, wheel + Android green (the derivation confirmed
 exactly).
 The stale high-level roadmap "121 checks" reference corrected to
-122. The port chain stands 3a→3b→3c→4a→4b→5; NEXT: the STAGE-6
-closing gate (S8's own gate, before S2's stage gate) — NOT yet run,
-S8 stays ◐. Session log
-`session-log/2026-12-02-stage-5-shim.md`.**)
+122. The port chain stands 3a→3b→3c→4a→4b→5 LANDED ON MAIN; CI on the
+branch runs 46701633223 / 46710835606 verified 7/7 (776+1 ×4 POSIX /
+619+158 windows). NEXT: the STAGE-6 closing gate (S8's own gate,
+before S2's stage gate) — NOT yet run, S8 stays ◐. Session log
+`session-log/2026-12-02-stage-5-shim.md`; decision #28 records the
+merge directive.**)
 
 2026-12-01 (**THE S8 PR CHAIN MERGED — 3c/4a/4b ALL
 LANDED ON MAIN (decision #26, the owner's "review and merge PRs
