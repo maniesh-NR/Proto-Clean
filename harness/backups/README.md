@@ -601,6 +601,54 @@ full mechanism set on every CI leg; the bash matrices stay the
 outside-in oracle, retiring BY the STAGE-6 gate's finding).
 Deferred finding #12 is fully RESOLVED.
 
+**S8 STAGE 5 — SHIM-OR-RETIRE DECIDED: SHIM (2026-12-02, decision
+#27 in `harness/memory/01-decisions.md` — the execution plan's open
+decision 4 CLOSED):** `scripts/sandbox_backup.sh` STAYS as the thin
+compatibility layer over `scripts/backup_core.py`. The 3a–3c
+cutovers already single-sourced every ported mechanism (guard +
+identity, state inventory, manifest append, divergence union,
+alarms) in the module; the Stage-5 audit found NO duplicated
+business logic left to remove — what remains in bash is exactly the
+module contract's pinned stays-in-bash surface (worktree/rsync/
+commit orchestration, the lock, CLI/env parsing, the secret scan +
+self-test, the env-scrub loop, the guarded push helpers with their
+parity-pinned sed redaction, the `_git` transport wrapper, the 4b
+recan call sites). Retirement was rejected on the merits: every
+matrix lane (122 checks) and every entrypoint-driving pytest lane
+invokes this entrypoint, and the matrices stay the outside-in
+oracle, re-runnable and green THROUGH the STAGE-6 closing gate
+(Arch-M5) — retiring their entrypoint before that gate destroys the
+gate's independence. The documented contracts are unchanged and now
+PINNED mechanically by five Stage-5 lanes in
+`tests/test_backup_core.py` (battery 27 → 32): the
+thin-shim/no-duplicated-core structural pin (no python heredocs /
+inline python; every python3 call through "$PC_MODULE"; the invoked
+subcommand set equals the module's CLI dispatch set; the retired
+bash surfaces stay deleted; the module owns every state write;
+`_alarms` delegates with no bash streak arithmetic and never exits
+inside the function) + the seam-resolution/hook-guard/exit-code
+contract pin (the $0-relative absolute-physical module lookup
+before any cd; TEST-mode-only PC_TEST_NEUTRALIZE / PC_TEST_CLOCK
+translation with PROD refusals; the exit inventory exactly
+2/3/4/5/6/7/8 with 0 implicit and 1/128 pass-through, cross-checked
+against the Exit codes paragraph above) — both Windows-runnable —
+plus the clock-hook PROD-refusal lane, the unknown-neutralize
+fail-closed E2E lane (the shim never bypasses Python-side
+validation: an unknown check refuses in the module and the shim
+maps the malformed verdict to the SEAM ANOMALY exit 6), and the
+clock+message forwarding E2E lane (the argument and the pinned
+clock land in the pushed manifest entry; the module's loud +
+protocol output survives the shim). NO script change, NO matrix
+change, NO invocation-site change — this README, the process-doc
+checklist item (e), the execution-plan-template FINAL STAGE, the
+closure choreography step 6, the release runbook's event-backup
+step and harness/README all KEEP pointing at
+`scripts/sandbox_backup.sh` (the Arch-m6 same-commit amendment set
+attaches only to a future retirement commit, should the STAGE-6
+gate order one). The bash capability freeze (decision #18) ends
+with the port's landing at Stage 5 — post-port changes ride the
+ordinary consensus gates.
+
 ## Restore
 
 - Sandbox scripts: `git show sandbox/backups:harness/sandbox/scripts/<name>`
