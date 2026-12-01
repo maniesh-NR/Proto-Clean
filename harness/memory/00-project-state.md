@@ -364,9 +364,12 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   from `f42373d` BEFORE the defect fixes; integrated numbers:
   local **761 passed + 9 skipped** on an rsync-bearing machine,
   integrity **18**, matrices **122/0** (all three re-verified at
-  the uptake head); CI on the uptake line expected **769+1 × 4
-  POSIX legs / 616+154 windows** (the two defect-fix lanes ride
-  in; to be confirmed on this line's run).
+  the uptake head); CI on the uptake line **CONFIRMED — run
+  46588494107, 7/7 legs success, API-verified 2026-12-01: 769
+  passed + 1 skipped × 4 POSIX legs (ubuntu/macos 3.12 AND both
+  python:3.8-slim legacy legs), 616 passed + 154 skipped on
+  windows, wheel + Android green** (the two defect-fix lanes ride
+  in; the derived numbers confirmed exactly).
   Historical confirmations: **`1f3d1cf`** (run
   44358063985, job-log-verified): **737 × 4 POSIX legs, 605 passed
   + 132 skipped on windows**, wheel + Android green; `517ad3f`

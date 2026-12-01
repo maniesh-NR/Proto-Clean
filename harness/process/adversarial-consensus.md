@@ -61,9 +61,8 @@ MINOR:     [list or none]   — fix-or-file
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
 - Verdicts are judged against the **current test baseline** (769 per
-  POSIX CI leg expected on the 4a-uptake line — the pre-uptake 4a
-  line was CI-verified at 767, run 46442363933, API-verified
-  2026-11-30 — / 761+9 local on an rsync-bearing machine at the
+  POSIX CI leg — CI-verified on the 4a-uptake line, run 46588494107,
+  7/7 legs, API-verified 2026-12-01 — / 761+9 local on an rsync-bearing machine at the
   time of writing; the uptake rides in the two 3c defect-fix lanes
   the 4a branch was cut before — the S8 STAGE-3a
   module battery added 19, the S8 STAGE-3b lanes +5 net, the S8

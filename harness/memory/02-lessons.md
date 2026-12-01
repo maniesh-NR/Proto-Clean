@@ -60,11 +60,12 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   in tests/test_backup_matrices_ported.py +
   2 3c defect-fix lanes in the integrity suite via the uptake;
   rsync-less machines show 743+13 with the 12 disclosed rc-127
-  entrypoint-lane failures); CI on the 4a-uptake line expected
-  769+1 × 4 POSIX legs, 616+154 windows (the pre-uptake 4a line
-  CONFIRMED 767+1 ×4 POSIX, 616+152 windows — API-verified run
-  46442363933, 7/7 legs; the 3c defect-fix line CONFIRMED 763+1,
-  run 46473525000; recorded in the state file). A
+  entrypoint-lane failures); CI on the 4a-uptake line CONFIRMED
+  769+1 × 4 POSIX legs, 616+154 windows (run 46588494107, 7/7
+  legs, API-verified 2026-12-01 — exact; the pre-uptake 4a line
+  stood CONFIRMED at 767+1 ×4 POSIX, 616+152 windows — run
+  46442363933; the 3c defect-fix line at 763+1, run 46473525000;
+  recorded in the state file). A
   changed skip count on a leg means a test silently changed
   behavior — check before/after when adding tests.
   (One documented environmental variance: `517ad3f`'s ubuntu leg
