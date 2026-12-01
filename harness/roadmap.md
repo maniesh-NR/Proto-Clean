@@ -320,10 +320,11 @@ its results before the NEXT stage proceeds. Status legend:
   No script/matrix/invocation-site change — the SHIM option avoids the
   Arch-m6 retirement radius; checklist (e) + the README keep pointing
   at the matrices. The bash capability freeze (decision #18) ends with
-  the port's landing here. Suite local 768+9 derived on an rsync-bearing
-  machine, integrity 18, matrices 122/0 — actuals + CI confirmation in
-  the follow-up addendum (CI expected 776+1 ×4 POSIX / 619+158
-  windows). The stale high-level "121 checks" reference corrected to
+  the port's landing here. Local battery at 6c401eb on an rsync-bearing
+  machine: integrity 18, module battery + ported 38, matrices
+  20/23/25/19/26/9 = 122/0 (full-suite local baseline 768+9 derived).
+  CI CONFIRMED — run 46701633223, 7/7 legs, 776+1 ×4 POSIX / 619+158
+  windows, wheel + Android green (API + job-log verified 2026-12-02). The stale high-level "121 checks" reference corrected to
   122 in this commit. NEXT: the STAGE-6 closing gate (S8's own gate,
   before S2's stage gate) — NOT yet run.**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes

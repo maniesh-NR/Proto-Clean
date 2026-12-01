@@ -21,10 +21,14 @@ invocation-site change — the SHIM option avoids the Arch-m6
 retirement radius; checklist (e) + the README keep pointing at the
 matrices. The bash capability freeze (decision #18) ends with the
 port's landing here. Stage-boundary verification: the full battery
-executes at this head pre-push — derived suite **768 passed + 9
-skipped** on an rsync-bearing machine, integrity **18**, matrices
-**20/23/25/19/26/9 = 122/0**; actuals + CI confirmation in the
-follow-up addendum (CI expected 776+1 ×4 POSIX / 619+158 windows).
+executed at 6c401eb on an rsync-bearing machine (rsync 3.1.3 + git
+2.30.2): integrity **18 passed**, module battery + ported **38
+passed**, all six matrices **20/23/25/19/26/9 = 122/0**; the derived
+full-suite local baseline is **768 passed + 9 skipped** (763+9 + the
+5 Stage-5 lanes). CI CONFIRMED — run 46701633223 at 6c401eb, 7/7 legs
+success, API + job-log verified 2026-12-02: **776+1 ×4 POSIX /
+619+158 windows**, wheel + Android green (the derivation confirmed
+exactly).
 The stale high-level roadmap "121 checks" reference corrected to
 122. The port chain stands 3a→3b→3c→4a→4b→5; NEXT: the STAGE-6
 closing gate (S8's own gate, before S2's stage gate) — NOT yet run,

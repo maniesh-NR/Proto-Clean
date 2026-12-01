@@ -62,9 +62,10 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   +5 net at 3b, +1 at 3c with v10 E34's pytest twin — + the six
   4a matrix ports in tests/test_backup_matrices_ported.py + the
   two 4b recan lanes + 2 3c defect-fix lanes in the integrity
-  suite via the uptake); CI on the Stage-5 line expected
-  776+1 × 4 POSIX legs, 619+158 windows — TO BE CONFIRMED (the
-  4b-uptake line stood CONFIRMED 771+1 × 4 POSIX legs, 617+155
+  suite via the uptake); CI on the Stage-5 line CONFIRMED
+  776+1 × 4 POSIX legs, 619+158 windows (run 46701633223, 7/7 legs,
+  API + job-log verified 2026-12-02 — the derivation confirmed
+  exactly; the 4b-uptake line stood CONFIRMED 771+1 × 4 POSIX legs, 617+155
   windows (run 46593142995, 7/7 legs,
   API-verified 2026-12-01 — exact; the macOS leg's first attempt hit
   the documented bond-desktop byte-blob runner-variance flake

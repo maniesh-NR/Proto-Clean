@@ -61,7 +61,8 @@ MINOR:     [list or none]   — fix-or-file
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
 - Verdicts are judged against the **current test baseline** (776 per
-  POSIX CI leg — expected on the Stage-5 line, TO BE CONFIRMED — /
+  POSIX CI leg — CI-verified on the Stage-5 line, run 46701633223,
+  7/7 legs, API + job-log verified 2026-12-02 — /
   768+9 local on an rsync-bearing machine at the
   time of writing; the Stage-5 shim-contract lanes add 5 (battery
   27 → 32) — the S8 STAGE-3a
