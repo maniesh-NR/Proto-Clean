@@ -510,6 +510,54 @@ STAGE 3c: MERGE/ALARM/STATE.JSON CUTOVER (own commit; added at
          windows too; corrected with the derivation), wheel +
          Android green — the POSIX prediction confirmed
          exactly**. NEXT: STAGE 5.**
+         **STAGE 5 (shim-or-retire) — LANDED 2026-12-01 (own
+         commit): open decision 4 RESOLVED — the SHIM is RETAINED
+         (decision #27 in `memory/01-decisions.md`; the
+         decision-#18 bash capability freeze ENDS at this stage).
+         The retirement path was rejected on the four binding
+         constraints (the module contract's stays-in-bash list;
+         Arch-M5's by-the-STAGE-6-gate matrix retirement; the
+         E4/E18 bash-source sabotage lanes; the Arch-M6
+         same-commit re-pointing radius) and the shim stands as
+         the 3a→4b chain built it — every module-contract surface
+         delegated through the $0-relative fail-closed seam, ZERO
+         invocation sites changed. The Stage-5 shim audit's one
+         finding: the remote-plumbing pre-check's
+         operand-redaction sed — a THIRD redaction copy the
+         parity lanes' two-copy extraction never saw — closed in
+         the SAME commit with a new parity lane
+         (`test_redact_parity_remote_plumbing_sed_covers_redact`):
+         agreement with `redact()` on the shared families
+         (URL-position userinfo, token shapes), the honest
+         operand-shape SUPERSET pinned (its line-anchored userinfo
+         rule redacts a lone `user:pass@host:x` operand whole
+         where `redact()`'s whitespace-anchored rule — built for
+         multi-word stderr context — would not match at the line
+         start), and the structural input-shape coupling (the sed
+         only ever sees the `printf '%s\n' "$PUSH_URL"`
+         lone-operand line). With that pin NO duplicated logic in
+         the shim remains un-parity-pinned. The shim's header
+         self-description is synced to the actual architecture
+         (the pre-3b host-family enumeration marked as historical
+         provenance, superseded by the module's allowlist type
+         check — comments only, zero behavior change). DISCLOSED
+         FOR THE STAGE-6 GATE (not residual-listed — additions
+         need a gate finding): exit-criterion item 5's
+         `PC_SANDBOX_HOME` operand face is not mechanically
+         enforced (read-only source; copied content
+         secret-scanned before push; the all-three-or-none rule
+         blocks the env-loss shape) — the gate judges whether the
+         refusal-class fix is ordered. The battery at the stage
+         commit: suite local **764 passed + 9 skipped** (the +1
+         the parity lane; the module battery 27 → 28 — the
+         3c-era "25" cell predates the two 4b lanes, corrected
+         here), integrity
+         **18**, matrices 20/23/25/19/26/9 = **122/0** (all six
+         re-run on the rsync-bearing machine); CI expected
+         772+1 ×4 POSIX / 618+155 windows (the lane is
+         Windows-runnable, no bash execution) — the confirmation
+         recorded in the addendum at the branch head. NEXT: the
+         STAGE-6 closing gate.**
 STAGE 4a: Matrix conversion + per-lane MECHANISM audit (deferred
          #12): every matrix lane maps to a ported test that still
          proves the MECHANISM, not just the outcome; the per-lane
@@ -575,7 +623,13 @@ STAGE 5: scripts/sandbox_backup.sh becomes a thin shim over the
          module (or retires — open decision 4, blast radius: every
          one of the 16 tests + 6 matrices invokes this entrypoint;
          retirement also deletes the last bash surface the README
-         documents); the bash capability freeze (decision #18)
+         documents) — **DECIDED at the stage commit (2026-12-01,
+         decision #27): the SHIM is RETAINED; the blast-radius
+         count stands corrected to the current arithmetic (the
+         integrity battery 18 + the six matrices 122 = 140 checks
+         invoke the entrypoint; the plan's "16 tests / 137 checks"
+         was the at-writing count)**; the bash capability freeze
+         (decision #18)
          ends at the port; the frozen residual list shrinks by
          gate finding. AT THE RETIREMENT COMMIT, checklist item
          (e) of process/adversarial-consensus.md AND the backups
@@ -590,8 +644,10 @@ STAGE 5: scripts/sandbox_backup.sh becomes a thin shim over the
          release runbook's event-backup step, and harness/README
          — all name scripts/sandbox_backup.sh and must flip to
          the ported equivalent in the SAME retire commit; the
-         SHIM option (open decision 4's default lean) avoids the
-         entire radius.
+         SHIM option (open decision 4's default lean, now the
+         DECIDED path) avoids the entire radius — the same-commit
+         amendment set binds any FUTURE retirement (by the
+         STAGE-6 gate's finding or later), not this stage.
 STAGE 6: Adversarial consensus gate on the port's RESULTS (S8's
          closing gate; before S2's stage gate). The bash matrices
          retire BY this gate's finding (or later) — never before
@@ -847,7 +903,7 @@ item (e) always has a stable expected number)
 | Surface | Today | After 3a (expected) | After 3b (expected) | After 3c/4/5 |
 |---|---|---|---|---|
 | Matrix checks (bash) | v5 20 · v6 22 · v7 25 · v8 19 · v9 26 · v10 9 = 121 | 121 total preserved; the five re-homed demo lanes (v8 E20, v9 E25/E29, v10 E31/E34) re-point at module seams, still 121 | **122** total: quartet lanes re-shaped in place (E3/E28/r2 → refusal expectations); E11 → the two-lane re-homing, BOTH lanes INSIDE v6 — v6 = 22−1+2 = **23 checks** (lane map: −1 old E11, +1 success lane, +1 hook-rejection failure lane) — CORRECTED at S8-PG1-iter3, RT-M1/Arch-M1/Steward-M1: all three roles derived 122 and the prior "121 preserved / (22, re-shaped)" cell was off by one and underivable; message-token rule keeps L989/L1151/L1187 + the matrix twins green unedited | unchanged **122** through the STAGE-6 gate; retirement BY that gate's finding (or later), with the per-lane table as the count map |
-| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | + LANDED at 3c: +1 — v10 E34's pytest twin (merge_union union-prefers-OURS through the real CLI delivery path + the keys-and-values scrub + the clock seam; Windows-runnable) = local **753+9** / CI CONFIRMED 761+1×4 POSIX / 616+146 windows (run 46430463337, 7/7 legs); the heredoc cutover itself behavior-preserving (actuals + the rsync-limited local-verification disclosure recorded at the 3c commit); + LANDED at 4a: +6 — the six home-less matrix lanes ported (`tests/test_backup_matrices_ported.py`: E1/E2/E6/E8 rsync-gated skips on the rsync-less sandbox, E4/E5 pre-rsync) = local **743+13** (the 12 rsync-lane failures disclosed at 3c unchanged), CI CONFIRMED **767+1×4 POSIX / 616+152 windows** (run 46442363933, 7/7 legs, API-verified 2026-11-30 — the prediction confirmed exactly); the STAGE-4b planted-alias lane (count recorded at the 4b commit) | + LANDED at 4b: +2 — the planted-alias push-time-recan driver lane (the ordering observable per 4b (a): the guard's verdict consumed first, the suffix symlink planted after judgment with the lstat+readlink loud verification, the LIVE-extracted `_pc_recan_push_target` driven with `_alarms` stubbed — exit 6 + `verdict=refuse` + the `production checkout` criterion + `alarms-fed branch_push=failed`; E30-style LOUD skip where the production anchor is absent; scratch-only plant per (b), zero push, zero mutation) + the structural call-site pin (Windows-runnable; the three call sites + the refusal-path ordering) = local **745+13** (the 12 rsync-lane failures disclosed at 3c unchanged), CI CONFIRMED **769+1 ×4 POSIX / 617+153 windows** (run 46459636835, 7/7 legs, API-verified 2026-11-30 — the POSIX prediction confirmed exactly; the windows skip prediction was off by one — the planted-alias lane's POSIX skip counts on windows too — corrected with the derivation) |
+| Integrity suite | 16 tests (728+9 local; 737×4 POSIX; 605+132 Windows) | LANDED at 3a: 16 + 19 (`tests/test_backup_core.py`) = local **747+9**; expected CI 756×4 POSIX / 614+142 windows — the module unit tests + the seam-anomaly lane + the demo re-homes' pytest twins (all FOUR at 3a: E20/E25/E29/E31); v10 E34's twin lands at 3c (its mechanism, merge_union's union-prefers-OURS, is 3c surface — S8-PG1-iter3 Arch-m3; counts recorded at each stage commit); +1 at 3a from the item-(6) root-scope-protection integrity lane (S8-PG1-iter4-i1, A-C1 — recorded at the 3a commit) | + LANDED at 3b: the battery 19 → **24** (the two pattern-parity lanes, the `_git`-wrapper sabotage lane, the device/inode containment lane, the E11b pytest twin, the file-token unit — net +5; the 3a family units CONVERTED to the inverted semantics in place; `_norm_url`'s unit retired with the normalizer) — actual recorded at the 3b commit | + LANDED at 3c: +1 — v10 E34's pytest twin (merge_union union-prefers-OURS through the real CLI delivery path + the keys-and-values scrub + the clock seam; Windows-runnable) = local **753+9** / CI CONFIRMED 761+1×4 POSIX / 616+146 windows (run 46430463337, 7/7 legs); the heredoc cutover itself behavior-preserving (actuals + the rsync-limited local-verification disclosure recorded at the 3c commit); + LANDED at 4a: +6 — the six home-less matrix lanes ported (`tests/test_backup_matrices_ported.py`: E1/E2/E6/E8 rsync-gated skips on the rsync-less sandbox, E4/E5 pre-rsync) = local **743+13** (the 12 rsync-lane failures disclosed at 3c unchanged), CI CONFIRMED **767+1×4 POSIX / 616+152 windows** (run 46442363933, 7/7 legs, API-verified 2026-11-30 — the prediction confirmed exactly); the STAGE-4b planted-alias lane (count recorded at the 4b commit) | + LANDED at 4b: +2 — the planted-alias push-time-recan driver lane (the ordering observable per 4b (a): the guard's verdict consumed first, the suffix symlink planted after judgment with the lstat+readlink loud verification, the LIVE-extracted `_pc_recan_push_target` driven with `_alarms` stubbed — exit 6 + `verdict=refuse` + the `production checkout` criterion + `alarms-fed branch_push=failed`; E30-style LOUD skip where the production anchor is absent; scratch-only plant per (b), zero push, zero mutation) + the structural call-site pin (Windows-runnable; the three call sites + the refusal-path ordering) = local **745+13** (the 12 rsync-lane failures disclosed at 3c unchanged), CI CONFIRMED **769+1 ×4 POSIX / 617+153 windows** (run 46459636835, 7/7 legs, API-verified 2026-11-30 — the POSIX prediction confirmed exactly; the windows skip prediction was off by one — the planted-alias lane's POSIX skip counts on windows too — corrected with the derivation); + LANDED at 5: +1 — the remote-plumbing redaction parity lane (`test_redact_parity_remote_plumbing_sed_covers_redact` — the Stage-5 shim audit's closure of the third sed copy; Windows-runnable, no bash execution) = local **764+9**, CI expected 772+1×4 POSIX / 618+155 windows — confirmation recorded at the 5 commit's addendum |
 | The quartet | E3, E11, E28 rc-0/exemption lanes; machine-r2 rc-0 | unchanged (no 3a edits — no quartet lane references the identity) | E3/E28/r2 → refusal lanes; E11 → v6 two-lane re-homing (success + hook-rejection failure); scrub unit-pin + parity lanes | ported per-lane equivalents at 4a (LANDED: the quartet's homes are in the map below; the six home-less lanes ported +6) |
 
 Every stage commit records its ACTUAL numbers beside these expected
@@ -940,7 +996,13 @@ entrypoint.
   v5.sh` … `v10.sh` (all six) + the module unit tests; STAGE 3b
   additionally: the quartet lanes' new expectations + the scrub
   unit-pin; STAGE 4: the per-lane mechanism table complete;
-  STAGE 5: the amended checklist (e) + README in the same commit.
+  STAGE 5: the amended checklist (e) + README in the same commit
+  (the RETIREMENT branch only — decision #27 retained the shim;
+  the same-commit amendment set binds any future retirement, by
+  the STAGE-6 gate's finding or later. The SHIM path's stage
+  verification: the shim audit — every module-contract surface
+  delegated, no un-pinned duplicated logic — + the full battery
+  + all six matrices; recorded in the STAGE 5 LANDED block).
 - STAGE 6: pre-gate verification per the process doc (CI on the
   closing line, check-runs + job logs).
 - HERMETICITY CAVEAT (added at the S8-PG1-iter4-i2 closure —
@@ -976,6 +1038,8 @@ entrypoint.
    repo-only (not in the wheel), imported via tests/conftest.py;
    `harness/` rejected because the module is the ported
    implementation, not governance process documentation.
-4. Shim vs retire for the bash entrypoint at STAGE 5 — still open,
-   with the blast radius stated (all 137 checks invoke the
+4. ~~Shim vs retire for the bash entrypoint at STAGE 5~~ —
+   DECIDED at the stage commit (2026-12-01, decision #27): the
+   SHIM is RETAINED, with the blast radius restated at the
+   corrected arithmetic (all 140 checks invoke the
    entrypoint; retirement deletes the last documented bash surface).

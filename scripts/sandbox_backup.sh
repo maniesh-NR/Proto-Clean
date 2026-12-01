@@ -6,6 +6,30 @@
 #   PC_BACKUP_REPO=… PC_SANDBOX_HOME=… PC_BACKUP_PUSH_REMOTE=… \
 #     scripts/sandbox_backup.sh "msg"                              # test / CI (never github)
 #
+# S8 STAGE 5 — THE THIN-SHIM ARCHITECTURE (decision #27, the shim-or-
+# retire disposition of open decision 4; harness/process/
+# s8-execution-plan.md): this file is the entrypoint SHIM, not the
+# implementation. The guard (both-directions operand judgment), the
+# guarded identity, the sandbox-inventory serialization, the manifest
+# append, the divergence union and the alarm semantics ALL live in
+# scripts/backup_core.py (Python 3.8 floor, stdlib-only, repo-only),
+# delegated $0-RELATIVE through the fail-closed seam protocol below
+# (any module anomaly → the refusal exit 6 with a SEAM ANOMALY
+# label). What stays in bash is the module contract's pinned surface —
+# the worktree/rsync/commit orchestration, the lock, CLI/env parsing
+# at the entrypoint, the secret scan + its runtime-built canary
+# self-test, the env-scrub loop (a child process cannot scrub the
+# parent's environment; parity-pinned to the module's sanitize_env),
+# the guarded push helpers with their stderr redaction
+# (parity-pinned to redact) and the STAGE-4b push-time
+# re-canonicalization, and the `_git` transport-allowlist wrapper.
+# Retiring this entrypoint was REJECTED (the decision record in
+# harness/memory/01-decisions.md carries the full rationale: the
+# matrices retire BY the STAGE-6 gate's finding, never before it —
+# Arch-M5 — and the six matrices' 122 checks all drive this
+# entrypoint); the decision-#18 bash capability freeze ENDS at this
+# stage (the port is complete).
+#
 # Design (see harness/backups/README.md + consensus-log 2026-11-13):
 #   * the MAIN CHECKOUT IS NEVER WRITTEN: all backup state is built
 #     inside a temporary git worktree on the 'sandbox/backups' branch
@@ -25,7 +49,26 @@
 #   * test isolation (G1-iter3 major #1, hardened G1-iter4-i2, then
 #     G1-iter5 and G1-iter5-i2, then G1-iter6): overrides are
 #     ALL-THREE or NONE (a partial set — the exact accident shape of
-#     the seq-3/seq-5 incidents — refuses exit 2); a TEST run refuses
+#     the seq-3/seq-5 incidents — refuses exit 2). S8 STAGE 3b — the
+#     ALLOWLIST INVERSION (decision #20) superseded the host-family
+#     enumeration below: since 3b the guard is the MODULE's
+#     judge_target and a TEST-mode resolved effective target that is
+#     not a local absolute filesystem path REFUSES BY CONSTRUCTION
+#     (`url-target`) — whatever the host, scheme, spelling or
+#     transport; the host-suffix matching, the empty-credential /
+#     empty-authority / multi-@ / percent-encoding / scp-port /
+#     trailing-dot normalizations and the raw-IP refusal WITH the
+#     loopback exemption are all RETIRED (subsumed by the type
+#     check; the loopback QUARTET converted at 3b), and the RETAINED
+#     refusals are the config-level scans (ANY url.*.pushInsteadOf
+#     key; any [include]/[includeIf] section by FILE CONTENT), the
+#     RELATIVE-target refusal, and the production containment — now
+#     with DEVICE/INODE identity (bind-mount aliases refuse; see
+#     harness/backups/README.md's inversion block). The enumeration
+#     narrative that follows is the HISTORICAL PROVENANCE of the
+#     surviving checks (each family cost an executed Red Team probe
+#     to learn; it stands as the record of WHY the allowlist is the
+#     safe shape). A TEST run refused
 #     ANY github host (github.com, ssh.github.com and EVERY subdomain
 #     — gist./www./api./… — matched by host SUFFIX, not enumeration;
 #     empty-credential spellings — https://@github.com/…, github.com:/…

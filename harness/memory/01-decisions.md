@@ -412,3 +412,68 @@ Format: **decision** — context — date. Newest last.
    port chain now stands 3a→3b→3c→4a→4b LANDED; NEXT: STAGE 5
    (shim-or-retire, open decision 4), then the STAGE-6 closing
    gate. (2026-12-01, LEAD execution of the owner's chat directive)
+
+27. **The STAGE-5 shim-or-retire decision: RETAIN
+    `scripts/sandbox_backup.sh` as the THIN SHIM — open decision 4
+    RESOLVED; the decision-#18 bash capability freeze ENDS at this
+    stage (the port is complete)** — evaluated against backward
+    compatibility, maintainability, operational safety, test coverage,
+    invocation dependencies, and release/backup workflow
+    compatibility. RETIRE was REJECTED on four binding constraints:
+    (1) the module contract's cap-closure "stays in bash" list
+    (worktree/rsync/commit orchestration, the lock, CLI/env parsing,
+    the secret scan + canary self-test, the env-scrub loop — a child
+    process cannot scrub the parent's environment —, the guarded
+    push helpers + the 4b push-time recan, and the `_git`
+    transport-allowlist wrapper) means the entrypoint IS bash: a
+    retirement would either port all of that to Python (a rewrite no
+    stage authorizes — the rewrite-with-extra-steps class the module
+    contract exists to prevent) or keep the file under another name
+    (a renaming with the full blast radius and zero benefit);
+    (2) Arch-M5 — the six bash matrices (122 checks) retire BY the
+    STAGE-6 closing gate's finding, never before it, and every one of
+    their checks drives THIS entrypoint: retiring it pre-gate
+    destroys the outside-in oracle the closing gate exists to judge
+    the port with; (3) the E4/E18 sabotage classes prove their
+    mechanisms by patching bash source text — retirement breaks the
+    lanes' mechanism before the gate; (4) the Arch-M6 same-commit
+    re-pointing radius (the adversarial-consensus checklist (e), the
+    backups README, execution-plan-template FINAL STAGE, the process
+    doc's closure choreography step 6, the release runbook's
+    event-backup step, harness/README, and every
+    entrypoint-invoking test and matrix) — the plan's own default
+    lean, which this decision confirms. The SHIM stands as the
+    3a→4b chain built it: guard + identity + sandbox-inventory +
+    manifest-append + divergence-union + alarm semantics ALL
+    delegated to `scripts/backup_core.py` through the $0-relative
+    fail-closed seam (any anomaly → exit 6 with a SEAM ANOMALY
+    label), ZERO invocation sites changed. The Stage-5 shim audit's
+    one finding — the remote-plumbing pre-check's operand-redaction
+    sed, a THIRD redaction copy the parity lanes never extracted —
+    is closed in the SAME commit with a parity lane pinning it
+    (agreement with `redact()` on the shared families; its
+    line-anchored userinfo rule is the honest operand-shape SUPERSET
+    — a lone `user:pass@host:x` operand is redacted where redact()'s
+    whitespace-anchored rule would not match at the line start; the
+    structural input-shape coupling pinned: the sed only ever sees
+    the `printf '%s\n' "$PUSH_URL"` lone-operand line). With that
+    pin, NO duplicated logic in the shim remains un-parity-pinned:
+    the env-scrub loop ↔ `sanitize_env`, the two push helpers' sed
+    ↔ `redact`, the remote-plumbing sed ↔ `redact`. DISCLOSED FOR
+    THE STAGE-6 GATE (not self-fixed, not residual-listed — list
+    additions require a gate finding): exit-criterion item 5's
+    `PC_SANDBOX_HOME` operand face is enforced for NEITHER the bash
+    REPO checks NOR the module judge today — the operand is a
+    read-only source (scan + rsync + inventory listing) whose copied
+    content is secret-scanned before anything is pushed, the
+    all-three-or-none override rule blocks the env-loss accident
+    shape, and the only exposure is copying already-committed repo
+    content, but the "same rule governs all three operands" claim is
+    NOT mechanically enforced for the third operand; the gate is to
+    judge whether the refusal-class fix is ordered. The bash
+    capability freeze (decision #18) ENDS HERE per the plan's Stage-5
+    line ("the bash capability freeze ends at the port"): normal
+    governance (refusal-class fixes under the gates) resumes from
+    this commit. The STAGE-6 closing gate is the next required
+    step — nothing in this decision marks it passed. (2026-12-01,
+    S8 STAGE 5 per `harness/process/s8-execution-plan.md`)

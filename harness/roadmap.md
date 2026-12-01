@@ -50,7 +50,9 @@ its results before the NEXT stage proceeds. Status legend:
   structurally impossible; ledger #10 (glyph-check date-semantics
   residuals) DEFERRED OUT of S8 at the cap closure — next
   record-format change; keep the repo-resident
-  matrices v5–v10 green (121 checks). **Its own gate before S2's
+  matrices v5–v10 green (122 checks; corrected from the stale
+  121 at STAGE 5 — v6's E11 two-lane re-homing took the count to
+  122 at 3b). **Its own gate before S2's
   stage gate** (the decision-#18 port schedule, now a stage).
   **Pre-gate S8-PG1 (2026-11-19): CLOSED AT THE 2-ITERATION CAP —
   NO CONSENSUS, escalated to the project owner.** Iteration 1 (on
@@ -301,6 +303,25 @@ its results before the NEXT stage proceeds. Status legend:
   the planted-alias lane's POSIX skip counts on windows too —
   corrected in the addendum)**; matrices 122 untouched.
   NEXT: STAGE 5.**
+  **STAGE 5 (shim-or-retire — open decision 4) — LANDED 2026-12-01
+  (own commit): decision #27 — the SHIM is RETAINED** (the
+  retirement path rejected on the module contract's
+  stays-in-bash list, Arch-M5's by-the-STAGE-6-gate matrix
+  retirement, the E4/E18 bash-source sabotage lanes, and the
+  Arch-M6 same-commit re-pointing radius); the decision-#18
+  bash capability freeze ENDS at this stage. The Stage-5 shim
+  audit closed its one finding — the remote-plumbing pre-check's
+  operand-redaction sed, a third redaction copy the parity lanes
+  never extracted — with a parity lane in the SAME commit
+  (agreement with `redact()` on the shared families; the honest
+  operand-shape superset pinned); the shim's header synced to
+  the actual architecture (comments only). ZERO invocation sites
+  changed; the exit-criterion item-5 `PC_SANDBOX_HOME` face
+  disclosed for the STAGE-6 gate's judgment. Battery at the
+  stage commit: suite 764+9, integrity 18, matrices 122/0;
+  the CI confirmation rides the branch's addendum.
+  NEXT: the STAGE-6 closing gate (S8's own gate, adversarial
+  consensus, before S2's stage gate).**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

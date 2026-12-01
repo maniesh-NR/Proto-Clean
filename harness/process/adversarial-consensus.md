@@ -60,14 +60,17 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (771 per
-  POSIX CI leg — CI-verified on the 4b-uptake line, run 46593142995,
-  7/7 legs, API-verified 2026-12-01 — / 763+9 local on an rsync-bearing machine at the
-  time of writing; the uptake rides the two 3c defect-fix lanes
-  into the 4b line — the S8 STAGE-3a
+- Verdicts are judged against the **current test baseline** (772 per
+  POSIX CI leg — expected on the S8 STAGE-5 line (the +1 the
+  remote-plumbing redaction parity lane; CI confirmation rides the
+  branch's addendum) — / 764+9 local on an rsync-bearing machine at the
+  time of writing (the +1 the Stage-5 parity lane — the shim audit's
+  closure of the third redaction copy);
+  the S8 STAGE-3a
   module battery added 19, the S8 STAGE-3b lanes +5 net, the S8
   STAGE-3c E34 twin +1, the 3c defect-fix lanes +2, the S8 STAGE-4a
-  matrix ports +6, the S8 STAGE-4b push-time-recan lanes +2; see
+  matrix ports +6, the S8 STAGE-4b push-time-recan lanes +2, the
+  S8 STAGE-5 parity lane +1; see
   `memory/00-project-state.md` for the live number).
 - **Fix-cycle doc checklist (G1-iter5, after the same stale-baseline
   class recurred in THREE consecutive gates — G1-iter4 A-m6,

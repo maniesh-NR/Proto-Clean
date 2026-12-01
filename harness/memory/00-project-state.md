@@ -1,6 +1,42 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-01 (**THE S8 PR CHAIN MERGED — 3c/4a/4b ALL
+Last updated: 2026-12-01 (**S8 STAGE 5 — SHIM-OR-RETIRE — LANDED
+(decision #27; own commit; PR-based delivery on branch
+`vibe/stage-5-shim-decision-b27976`, awaiting review-and-merge):
+open decision 4 RESOLVED — the SHIM is RETAINED;
+`scripts/sandbox_backup.sh` stays as the thin entrypoint shim over
+`scripts/backup_core.py` (the retirement path rejected on the
+module contract's stays-in-bash list, Arch-M5's by-the-STAGE-6-gate
+matrix retirement, the E4/E18 bash-source sabotage lanes, and the
+Arch-M6 same-commit re-pointing radius); the decision-#18 bash
+capability freeze ENDS at this stage. The Stage-5 shim audit's one
+finding closed in the SAME commit: the remote-plumbing pre-check's
+operand-redaction sed — a THIRD redaction copy the parity lanes'
+two-copy extraction never saw — pinned by the new lane
+`test_redact_parity_remote_plumbing_sed_covers_redact`
+(agreement with `redact()` on the shared families + the honest
+operand-shape superset: the line-anchored userinfo rule; the sed
+only ever sees the `printf '%s\n' "$PUSH_URL"` lone-operand line);
+with that pin NO duplicated logic in the shim remains
+un-parity-pinned (env scrub ↔ sanitize_env, both push helpers' sed
+↔ redact, remote-plumbing sed ↔ redact). The shim's header
+synced to the actual architecture (comments only, zero behavior
+change); ZERO invocation sites changed. DISCLOSED for the STAGE-6
+gate (not residual-listed — additions need a gate finding):
+exit-criterion item 5's `PC_SANDBOX_HOME` operand face is not
+mechanically enforced (read-only source, secret-scanned before
+push, all-three-or-none blocks the env-loss shape). Battery at the
+stage commit: suite **764 passed + 9 skipped** (the +1 the parity
+lane; the module battery 27 → 28 — the 3c-era "25" count predates
+the two 4b lanes, corrected here), integrity **18**, matrices
+**20/23/25/19/26/9 = 122/0** (all six re-run on this rsync-bearing
+machine); CI expected 772+1 ×4 POSIX / 618+155 windows — the
+confirmation rides the branch's addendum. NEXT: the STAGE-6
+closing gate (S8's own gate, adversarial-consensus 3-role, before
+S2's stage gate; the matrices retire BY its finding). Session log
+`session-log/2026-12-01-stage-5-shim-decision.md`.**
+
+2026-12-01 (**THE S8 PR CHAIN MERGED — 3c/4a/4b ALL
 LANDED ON MAIN (decision #26, the owner's "review and merge PRs
 #4, #5 and #6" directive executed by the LEAD): PR #4 (STAGE 3c)
 merged at `e4e7653`, PR #5 (STAGE 4a, uptake-merged) at
@@ -321,26 +357,27 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **763 passed + 9 skipped** on an
-  rsync-bearing machine (the 728 baseline + the 25-test
+- **Test baseline**: local sandbox **764 passed + 9 skipped** on an
+  rsync-bearing machine (the 728 baseline + the 28-test
   `tests/test_backup_core.py` module
   battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
   pattern-parity lanes, the `_git`-wrapper sabotage lane, the
   device/inode containment lane, the E11b pytest twin and the
-  file-token unit, with the 3a family units converted in place, and
+  file-token unit, with the 3a family units converted in place,
   at 3c by v10 E34's pytest twin (merge_union union-prefers-OURS,
-  driven through the real CLI delivery path with the clock seam);
+  driven through the real CLI delivery path with the clock seam),
+  at 4b by the two push-time-recan lanes, and at 5 by the
+  remote-plumbing redaction parity lane (the
+  Stage-5 shim audit's closure of the third sed copy;
+  Windows-runnable — the prior bullet's "25-test" count predated
+  the two 4b lanes, corrected here);
   + the six 4a matrix ports in `tests/test_backup_matrices_ported.py`
   (E1/E2/E6/E8 rsync-gated — skip, never fail, on rsync-less
-  machines; E4/E5 run pre-rsync anywhere bash runs); + the two 4b
-  push-time-recan lanes in `tests/test_backup_core.py` (the
-  planted-alias judge-seam driver — POSIX, an E30-style LOUD skip
-  where the production .git anchor is absent — and the structural
-  call-site pin, Windows-runnable); +2 at the 3c
+  machines; E4/E5 run pre-rsync anywhere bash runs); +2 at the 3c
   defect-fix line in the integrity suite — the relative-invocation
   PC_MODULE lane and the alarm-seam exit-7 lane, both POSIX +
   rsync-gated; the integrity suite is 18 through the uptake).
-  Matrices post-4b:
+  Matrices post-5:
   20/23/25/19/26/9 = 122 (untouched — re-runnable through the
   STAGE-6 gate). CI on
   the 3c closing line: **CONFIRMED — run 46430463337 at `3f1035a`,

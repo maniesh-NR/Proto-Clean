@@ -52,17 +52,20 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the S8 STAGE-4b push-time recan + the 4b-uptake of
-  the 4a/3c line): local **763
+- Baseline (after the S8 STAGE-5 shim decision — the retained
+  shim + the remote-plumbing redaction parity lane): local **764
   passed + 9 skipped** on an rsync-bearing machine (728 +
-  the 25-test backup_core module battery — 19 at 3a, +5 net at 3b,
-  +1 at 3c with v10 E34's pytest twin — + the six 4a matrix ports
+  the 26-test backup_core module battery — 19 at 3a, +5 net at 3b,
+  +1 at 3c with v10 E34's pytest twin, +1 at 5 with the
+  remote-plumbing redaction parity lane — + the six 4a matrix ports
   in tests/test_backup_matrices_ported.py + the two 4b recan lanes
   (the planted-alias driver + the structural call-site pin) +
   2 3c defect-fix lanes in the integrity suite via the uptake;
-  rsync-less machines show 745+13 with the 12 disclosed rc-127
-  entrypoint-lane failures); CI on the 4b-uptake line CONFIRMED
-  771+1 × 4 POSIX legs, 617+155 windows (run 46593142995, 7/7 legs,
+  rsync-less machines show the 12 disclosed rc-127
+  entrypoint-lane failures); CI on the Stage-5 line expected
+  772+1 × 4 POSIX legs, 618+155 windows (confirmation rides the
+  branch's addendum; the 4b-uptake line stood at
+  771+1 ×4 POSIX, 617+155 — run 46593142995, 7/7 legs,
   API-verified 2026-12-01 — exact; the macOS leg's first attempt hit
   the documented bond-desktop byte-blob runner-variance flake
   (eb459b1/44536786320 class), recovered by the failed-job API
