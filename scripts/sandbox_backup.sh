@@ -147,8 +147,17 @@ LOCK="/tmp/pc-sandbox-backup.lock"
 # i2-RT-M1 — the cwd-relative form is the rejected candidate (b); it
 # would red v5 E5's `cd / && run` lane): $0-RELATIVE, no absolute
 # paths, no cwd-dependence; a missing module maps to the fail-closed
-# refusal exit 6 (the seam protocol below).
-PC_MODULE="$(dirname "$0")/backup_core.py"
+# refusal exit 6 (the seam protocol below). The $0-relative lookup is
+# resolved to an ABSOLUTE PHYSICAL path HERE, BEFORE any `cd` — the
+# S8 STAGE 3c sequels run the module AFTER `cd "$REPO"` and
+# `cd "$TMPWT"` (the temp worktree of the backup branch, which
+# carries no scripts/), so a cwd-relative PC_MODULE would resolve
+# inside the worktree and fail-closed on every production run.
+_pc_dir="$(cd "$(dirname "$0")" 2>/dev/null && pwd -P)" || {
+  echo "!! SEAM ANOMALY: cannot resolve the script directory — refusing fail-closed (exit 6)." >&2
+  exit 6
+}
+PC_MODULE="$_pc_dir/backup_core.py"
 
 MSG="${1:-checkpoint}"
 if [ "$#" -gt 1 ]; then
@@ -889,11 +898,15 @@ _alarms() {
   # S8 STAGE 3c CUTOVER: the streak semantics + banners are the
   # MODULE's (alarms_check/alarm_raise); bash gathers the FACTS
   # through the _git wrapper (fetch ok / ahead / this run's push
-  # verdict) and delegates. A seam anomaly here fails LOUD and FLAGGED
-  # -- the alarm direction is the fail-safe side (a false alarm is
-  # acceptable; a silent swallow is not), and the exit-8 abort call
-  # sites' outcomes are unchanged while the module is healthy.
-  local _out _rc _prev _ahead _flagged
+  # verdict) and delegates. A module failure or malformed output here
+  # fails LOUD — the SEAM-ANOMALY label goes to stderr and _alarms
+  # RETURNS 1 (never exits from inside _alarms; the alarm direction
+  # is the fail-safe side — a false alarm is acceptable; a silent
+  # swallow is not). At the step-7 call site (`_alarms || exit 7`)
+  # the run exits 7; at the exit-8 abort sites (`_alarms || true`)
+  # the abort still reaches exit 8. Those outcomes are unchanged
+  # while the module is healthy.
+  local _out _rc _prev _ahead
   fetch_branch
   _prev=0
   if [ -f "$_GITDIR/pc-backup-failcount" ]; then
@@ -924,7 +937,8 @@ python3 "$PC_MODULE" alarms-check)" || _rc=$?
       *flagged=1) return 1 ;;
     esac
   fi
-  _pc_seam_anomaly "the backup core module could not run the alarm check (rc=$_rc)"
+  echo "!! SEAM ANOMALY: the backup core module could not run the alarm check (rc=$_rc) — raising the alarm as FLAGGED (the fail-safe side: a false alarm is acceptable; a silent swallow is not)." >&2
+  return 1
 }
 
 # (both push helpers live above step 1 — the main push needs the

@@ -12,6 +12,7 @@ automated test).
 import json
 import os
 import re
+import shutil
 import subprocess
 import threading
 from pathlib import Path
@@ -1314,6 +1315,116 @@ def test_backup_script_alarm_survives_unreachable_remote(tmp_path):
     out = r2.stdout + r2.stderr
     assert r2.returncode == 7, (r2.returncode, out)
     assert "BRANCH-PUSH-ALARM" in out, out
+
+
+@pytest.mark.skipif(os.name != "posix", reason="backup script is POSIX")
+def test_backup_script_relative_invocation_resolves_module(tmp_path):
+    """S8 STAGE 3c defect #1 regression: PC_MODULE was the raw
+    cwd-relative `$(dirname "$0")/backup_core.py`, so the documented
+    production invocation `scripts/sandbox_backup.sh "msg"` produced
+    a RELATIVE module path — and the script `cd`s into its temp
+    worktree of the backup branch (which carries no scripts/) before
+    the stage-3c module calls run, so every production run resolved
+    the module inside the worktree (python rc 2 -> fail-closed exit
+    6). The lookup must be resolved to an absolute physical path
+    BEFORE any cd, still $0-relative in spirit (the v5 E5 `cd / &&
+    run` lane stays green). The lane invokes the script by a RELATIVE
+    path and the scratch clone's own scripts/backup_core.py is
+    removed, so the module is present ONLY beside the real script — a
+    worktree- or clone-relative lookup cannot satisfy the seam."""
+    if shutil.which("rsync") is None:
+        pytest.skip("rsync not installed — the entrypoint lanes need it "
+                    "(the script's harness/ refresh step)")
+    repo = tmp_path / "clone"
+    bare = tmp_path / "bare.git"
+    home = tmp_path / "home"
+    subprocess.run(["git", "clone", "-q", str(ROOT), str(repo)],
+                   check=True, timeout=120)
+    if subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify",
+                       "-q", "main"],
+                      capture_output=True).returncode != 0:
+        subprocess.run(["git", "-C", str(repo), "branch", "main"],
+                       check=True)
+    (repo / "scripts" / "backup_core.py").unlink()
+    subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+    subprocess.run(["git", "-C", str(repo), "remote", "set-url",
+                    "origin", str(bare)], check=True)
+    (home / "scripts").mkdir(parents=True)
+    (home / "scripts" / "ok.py").write_text("print('hi')\n")
+
+    e = dict(os.environ)
+    empty_home = tmp_path / "home-env"
+    empty_home.mkdir(exist_ok=True)
+    e.update({"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
+              "PC_BACKUP_PUSH_REMOTE": str(bare), "HOME": str(empty_home)})
+    r = subprocess.run(["bash", "scripts/sandbox_backup.sh",
+                        "relative module invocation"],
+                       cwd=str(ROOT), env=e, capture_output=True,
+                       text=True, timeout=240)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out
+    assert "SEAM ANOMALY" not in out, out
+
+
+@pytest.mark.skipif(os.name != "posix", reason="backup script is POSIX")
+def test_backup_script_alarms_seam_failure_exits_seven(tmp_path,
+                                                       tmp_path_factory):
+    """S8 STAGE 3c defect #2 regression: _alarms ended with
+    _pc_seam_anomaly (exit 6) while its comment promised a failure
+    that is LOUD and FLAGGED. An exit inside a function exits the
+    shell, so a module failure at the step-7 call (`_alarms || exit
+    7`) surfaced as 6 instead of 7, and an exit-8 abort site
+    (`_alarms || true; exit 8`) never reached 8. The seam path must
+    print the loud SEAM-ANOMALY label and RETURN 1 — the entrypoint
+    exits 7, not 6 (the abort sites keep their exit 8 by
+    construction). The lane forces the module failure with a copied
+    scripts dir whose alarms-check subcommand exits non-zero."""
+    if shutil.which("rsync") is None:
+        pytest.skip("rsync not installed — the entrypoint lanes need it "
+                    "(the script's harness/ refresh step)")
+    # the faulted copy lives OUTSIDE tmp_path on purpose: the guard
+    # derives the production identity TWO-UP from the module file, so
+    # a copy under tmp_path would make the scratch clone "inside the
+    # production checkout" and refuse before the seam ever runs
+    script_root = tmp_path_factory.mktemp("alarm-fault")
+    script_dir = script_root / "scripts"
+    shutil.copytree(ROOT / "scripts", script_dir)
+    core = script_dir / "backup_core.py"
+    core.write_text(core.read_text(encoding="utf-8").replace(
+        "def _cli_alarms_check():",
+        "def _cli_alarms_check():\n"
+        "    sys.stderr.write('!! forced alarms-check failure\\n')\n"
+        "    return 1"))
+    repo = tmp_path / "clone"
+    bare = tmp_path / "bare.git"
+    home = tmp_path / "home"
+    subprocess.run(["git", "clone", "-q", str(ROOT), str(repo)],
+                   check=True, timeout=120)
+    if subprocess.run(["git", "-C", str(repo), "rev-parse", "--verify",
+                       "-q", "main"],
+                      capture_output=True).returncode != 0:
+        subprocess.run(["git", "-C", str(repo), "branch", "main"],
+                       check=True)
+    subprocess.run(["git", "init", "-q", "--bare", str(bare)], check=True)
+    subprocess.run(["git", "-C", str(repo), "remote", "set-url",
+                    "origin", str(bare)], check=True)
+    (home / "scripts").mkdir(parents=True)
+    (home / "scripts" / "ok.py").write_text("print('hi')\n")
+
+    e = dict(os.environ)
+    empty_home = tmp_path / "home-env"
+    empty_home.mkdir(exist_ok=True)
+    e.update({"PC_BACKUP_REPO": str(repo), "PC_SANDBOX_HOME": str(home),
+              "PC_BACKUP_PUSH_REMOTE": str(bare), "HOME": str(empty_home)})
+    r = subprocess.run(["bash", str(script_dir / "sandbox_backup.sh"),
+                        "alarm seam failure"],
+                       cwd=str(repo), env=e, capture_output=True,
+                       text=True, timeout=240)
+    out = r.stdout + r.stderr
+    assert "forced alarms-check failure" in out, (
+        "the injected fault never fired — the lane proves nothing")
+    assert r.returncode == 7, (r.returncode, out)
+    assert "SEAM ANOMALY" in out, out
 
 
 @pytest.mark.skipif(os.name != "posix", reason="backup script is POSIX")
