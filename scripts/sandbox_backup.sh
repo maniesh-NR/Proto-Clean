@@ -665,6 +665,109 @@ fi
 echo $$ > "$LOCK/pid"
 trap 'rm -rf "$LOCK" 2>/dev/null || true' EXIT
 
+# _alarms: exit-7 alarm machinery, MOVED UP at S8 STAGE 4b — the
+# first use is now INSIDE the push-time recan below (step 1 precedes
+# the old definition's position), besides the exit-8 aborts inside
+# 6b — G1-iter3 Architect major #2 (main push streak) + G1-iter3-i2
+# RT major (persistent branch-push failure was masked forever: exit
+# 0 every run, no alarm, no manifest field) + G1-iter3-i2 Architect
+# minor (an exit-8 abort used to skip the banner entirely). The
+# snapshot being safe LOCALLY is not the bar — memory must SURVIVE
+# the machine.
+_alarms() {
+  # S8 STAGE 3c CUTOVER: the streak semantics + banners are the
+  # MODULE's (alarms_check/alarm_raise); bash gathers the FACTS
+  # through the _git wrapper (fetch ok / ahead / this run's push
+  # verdict) and delegates. A module failure or malformed output here
+  # fails LOUD — the SEAM-ANOMALY label goes to stderr and _alarms
+  # RETURNS 1 (never exits from inside _alarms; the alarm direction
+  # is the fail-safe side — a false alarm is acceptable; a silent
+  # swallow is not). At the step-7 call site (`_alarms || exit 7`)
+  # the run exits 7; at the exit-8 abort sites (`_alarms || true`)
+  # the abort still reaches exit 8. Those outcomes are unchanged
+  # while the module is healthy. (The 4b uptake re-applies the 3c
+  # defect fix cc8de16 at this MOVED position — the move and the fix
+  # combine.)
+  local _out _rc _prev _ahead
+  fetch_branch
+  _prev=0
+  if [ -f "$_GITDIR/pc-backup-failcount" ]; then
+    _prev="$(cat "$_GITDIR/pc-backup-failcount" 2>/dev/null || echo 0)"
+    case "$_prev" in ''|*[!0-9]*) _prev=0 ;; esac
+  fi
+  _ahead=0
+  if [ "$FETCH_OK" = 1 ]; then
+    if _git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
+      _ahead=$(_git rev-list --count "$RBRANCH..$BRANCH" 2>/dev/null || echo 0)
+      case "$_ahead" in ''|*[!0-9]*) _ahead=0 ;; esac
+    elif _git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
+      _ahead=1   # remote never received the branch at all
+    else
+      _ahead=0
+    fi
+  fi
+  _rc=0
+  _out="$(PC_ALARM_PREV_COUNT="$_prev" PC_ALARM_FETCH_OK="$FETCH_OK" \
+PC_ALARM_AHEAD="$_ahead" \
+PC_ALARM_BRANCH_PUSH_FAILED="$([ "$BRANCH_PUSH" = failed ] && echo 1 || echo 0)" \
+PC_ALARM_MAINPUSH_ALARM="$MAINPUSH_ALARM" \
+PC_ALARM_FAILCOUNT="$_GITDIR/pc-backup-failcount" \
+python3 "$PC_MODULE" alarms-check)" || _rc=$?
+  if [ "$_rc" -eq 0 ]; then
+    case "$_out" in
+      *flagged=0) return 0 ;;
+      *flagged=1) return 1 ;;
+    esac
+  fi
+  echo "!! SEAM ANOMALY: the backup core module could not run the alarm check (rc=$_rc) — raising the alarm as FLAGGED (the fail-safe side: a false alarm is acceptable; a silent swallow is not)." >&2
+  return 1
+}
+
+# -- S8 STAGE 4b: the PUSH-TIME RE-CANONICALIZATION (residual-list
+#    item 3's filesystem face). The guard (_pc_judge_target above)
+#    judges $PUSH_URL ONCE, before step 1; judge_target's
+#    canonicalization is the ancestor-canonicalized realpath (the
+#    deepest EXISTING chain), so re-running the SAME judge seam on
+#    the SAME operand AT PUSH TIME IS the re-canonicalization: an
+#    alias (e.g. a suffix symlink into the production checkout)
+#    planted AFTER the guard's judgment resolves here and refuses —
+#    the guard->push window closes structurally. TEST-mode only: in
+#    PROD the PUSH_URL defaults to origin (a github remote) and a
+#    recan here would refuse the LEGITIMATE production target the
+#    guard exists to allow. The neutralize hook passes through
+#    UNCHANGED (same seam, same flags, only the timing differs — the
+#    neutralize lanes' operands re-judge identically). The pinned
+#    refusal ordering (plan 4b (c)/A-m3): the module's refusal
+#    surface prints (it never echoes the operand), the loud banner
+#    prints, the push verdict records failed, _alarms sees the
+#    failure — and NOTHING is recorded for the refused push.
+_pc_recan_push_target() {
+  [ "$TEST_MODE" = 1 ] || return 0
+  local _out _rc _refused
+  _rc=0
+  if [ -n "$_PC_NEUT" ]; then
+    _out="$(python3 "$PC_MODULE" judge-target "--test-neutralize=$_PC_NEUT" -- "$PUSH_URL")" || _rc=$?
+  else
+    _out="$(python3 "$PC_MODULE" judge-target -- "$PUSH_URL")" || _rc=$?
+  fi
+  _refused=""
+  case "$_out" in
+    *verdict=allow*)  _refused=0 ;;
+    *verdict=refuse*) _refused=1 ;;
+  esac
+  if [ "$_rc" -eq 0 ] && [ "$_refused" = 0 ]; then
+    return 0
+  fi
+  if [ "$_rc" -eq 6 ] && [ "$_refused" = 1 ]; then
+    printf '%s\n' "$_out" >&2
+    echo "== STAGE 4B PUSH-TIME RECAN: the push target REFUSED after re-canonicalization — nothing is recorded for the refused push" >&2
+    BRANCH_PUSH="failed"
+    _alarms || true
+    exit 6
+  fi
+  _pc_seam_anomaly "the backup core module could not re-judge the push target (rc=$_rc) — push-time recan"
+}
+
 # _push_main / _push_branch: EVERY push — main AND branch — goes
 # through a guarded helper (G1-iter4 RT major #5 + minor #1 /
 # Architect major #2 for the branch side; G1-iter4-i2 RT major #1 /
@@ -678,6 +781,9 @@ trap 'rm -rf "$LOCK" 2>/dev/null || true' EXIT
 # are never masked. No push anywhere in this script bypasses these
 # helpers.
 _push_main() {
+  # S8 STAGE 4b: the recan is the main push's FIRST statement —
+  # naturally pre-append (step 1 precedes the manifest append at 5c).
+  _pc_recan_push_target
   local _pe
   _pe="$(mktemp /tmp/pc-mainpush.XXXXXX)"
   if _git push "$PUSH_URL" main 2>"$_pe"; then
@@ -691,6 +797,9 @@ _push_main() {
   return 1
 }
 _push_branch() {
+  # S8 STAGE 4b: fail-closed backstop for the tighter gate->push
+  # window (covers the healed-merge retry push too).
+  _pc_recan_push_target
   local _pe
   _pe="$(mktemp /tmp/pc-branchpush.XXXXXX)"
   if _git push "$PUSH_URL" "$BRANCH" 2>"$_pe"; then
@@ -709,6 +818,7 @@ _push_branch() {
 # manifest entry, continue — but 2+ consecutive failures raise a loud
 # alarm after the backup completes (exit 7; G1-iter3 Architect major #2).
 MAIN_PUSH="ok"
+MAINPUSH_ALARM=0
 fetch_main
 if _git rev-parse --verify "$RMAIN" >/dev/null 2>&1; then
   AHEAD=$(_git rev-list --count "$RMAIN..main" 2>/dev/null || echo 0)
@@ -838,6 +948,12 @@ if [ "$_rc" -ne 0 ]; then
   _pc_seam_anomaly "the backup core module could not write the sandbox state (rc=$_rc)"
 fi
 
+# 5b-2. STAGE 4b: the PRE-APPEND gate — the recan fires BEFORE the
+#       manifest append, so nothing is recorded for a refused push
+#       (plan 4b (c)/A-m3's pinned placement); _push_branch and
+#       _push_main re-check as the backstop for the tighter window.
+_pc_recan_push_target
+
 # 5c. append to the manifest (branch-owned; main keeps the empty seed).
 #     The write is ATOMIC (tmpfile + os.replace); a corrupt working copy
 #     is recovered by walking the branch's git history for the last
@@ -887,59 +1003,6 @@ fi
 
 # -- 6. commit (append-only; -f: harness/sandbox/ is gitignored on
 #    main by design — the ignore protects main, the branch tracks it) --
-# _alarms: exit-7 alarm machinery, defined HERE (before first use at
-# the exit-8 aborts inside 6b) — G1-iter3 Architect major #2 (main
-# push streak) + G1-iter3-i2 RT major (persistent branch-push failure
-# was masked forever: exit 0 every run, no alarm, no manifest field)
-# + G1-iter3-i2 Architect minor (an exit-8 abort used to skip the
-# banner entirely). The snapshot being safe LOCALLY is not the bar —
-# memory must SURVIVE the machine.
-_alarms() {
-  # S8 STAGE 3c CUTOVER: the streak semantics + banners are the
-  # MODULE's (alarms_check/alarm_raise); bash gathers the FACTS
-  # through the _git wrapper (fetch ok / ahead / this run's push
-  # verdict) and delegates. A module failure or malformed output here
-  # fails LOUD — the SEAM-ANOMALY label goes to stderr and _alarms
-  # RETURNS 1 (never exits from inside _alarms; the alarm direction
-  # is the fail-safe side — a false alarm is acceptable; a silent
-  # swallow is not). At the step-7 call site (`_alarms || exit 7`)
-  # the run exits 7; at the exit-8 abort sites (`_alarms || true`)
-  # the abort still reaches exit 8. Those outcomes are unchanged
-  # while the module is healthy.
-  local _out _rc _prev _ahead
-  fetch_branch
-  _prev=0
-  if [ -f "$_GITDIR/pc-backup-failcount" ]; then
-    _prev="$(cat "$_GITDIR/pc-backup-failcount" 2>/dev/null || echo 0)"
-    case "$_prev" in ''|*[!0-9]*) _prev=0 ;; esac
-  fi
-  _ahead=0
-  if [ "$FETCH_OK" = 1 ]; then
-    if _git rev-parse --verify "$RBRANCH" >/dev/null 2>&1; then
-      _ahead=$(_git rev-list --count "$RBRANCH..$BRANCH" 2>/dev/null || echo 0)
-      case "$_ahead" in ''|*[!0-9]*) _ahead=0 ;; esac
-    elif _git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
-      _ahead=1   # remote never received the branch at all
-    else
-      _ahead=0
-    fi
-  fi
-  _rc=0
-  _out="$(PC_ALARM_PREV_COUNT="$_prev" PC_ALARM_FETCH_OK="$FETCH_OK" \
-PC_ALARM_AHEAD="$_ahead" \
-PC_ALARM_BRANCH_PUSH_FAILED="$([ "$BRANCH_PUSH" = failed ] && echo 1 || echo 0)" \
-PC_ALARM_MAINPUSH_ALARM="$MAINPUSH_ALARM" \
-PC_ALARM_FAILCOUNT="$_GITDIR/pc-backup-failcount" \
-python3 "$PC_MODULE" alarms-check)" || _rc=$?
-  if [ "$_rc" -eq 0 ]; then
-    case "$_out" in
-      *flagged=0) return 0 ;;
-      *flagged=1) return 1 ;;
-    esac
-  fi
-  echo "!! SEAM ANOMALY: the backup core module could not run the alarm check (rc=$_rc) — raising the alarm as FLAGGED (the fail-safe side: a false alarm is acceptable; a silent swallow is not)." >&2
-  return 1
-}
 
 # (both push helpers live above step 1 — the main push needs the
 #  same guarding as the branch pushes; see _push_main / _push_branch)

@@ -297,7 +297,7 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **761 passed + 9 skipped** on an
+- **Test baseline**: local sandbox **763 passed + 9 skipped** on an
   rsync-bearing machine (the 728 baseline + the 25-test
   `tests/test_backup_core.py` module
   battery — 19 landed at S8 STAGE 3a, extended at 3b by the two
@@ -308,11 +308,15 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   driven through the real CLI delivery path with the clock seam);
   + the six 4a matrix ports in `tests/test_backup_matrices_ported.py`
   (E1/E2/E6/E8 rsync-gated — skip, never fail, on rsync-less
-  machines; E4/E5 run pre-rsync anywhere bash runs); +2 at the 3c
+  machines; E4/E5 run pre-rsync anywhere bash runs); + the two 4b
+  push-time-recan lanes in `tests/test_backup_core.py` (the
+  planted-alias judge-seam driver — POSIX, an E30-style LOUD skip
+  where the production .git anchor is absent — and the structural
+  call-site pin, Windows-runnable); +2 at the 3c
   defect-fix line in the integrity suite — the relative-invocation
   PC_MODULE lane and the alarm-seam exit-7 lane, both POSIX +
-  rsync-gated; the integrity suite is 18 through the 4a uptake).
-  Matrices post-4a:
+  rsync-gated; the integrity suite is 18 through the uptake).
+  Matrices post-4b:
   20/23/25/19/26/9 = 122 (untouched — re-runnable through the
   STAGE-6 gate). CI on
   the 3c closing line: **CONFIRMED — run 46430463337 at `3f1035a`,
@@ -387,9 +391,58 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   green — exact, expectation met. **CONFIRMED on the S1-closing line `5bf91ad` (run
 45551538029, all 7 jobs success via the API, S1-closing-gate
 Steward)**; the documents-only commits between are green except
-`eb459b1` (run 44536786320 — macOS-latest 3.12 leg only, recovered
+`eb459b1` (  run 44536786320 — macOS-latest 3.12 leg only, recovered
 on the next push; S2 release-watch note, roadmap S2 row). Any change must keep the suite
   green; new features add tests to the baseline.
+  STAGE 4b (2026-11-30): the push-time re-canonicalization LANDED
+  in the guarded push helpers (`_pc_recan_push_target` — the same
+  judge seam re-run on the same operand at push time; the
+  pre-append gate between 5b and 5c fires first, nothing is
+  recorded for a refused push; `_push_main`/`_push_branch`
+  re-check as the fail-closed backstop; TEST-mode-gated) + the
+  two recan lanes (+2) + the CI-forcing decision PORTED-PYTEST-ONLY
+  (decision #25; deferred #12 fully RESOLVED) — suite local
+  **745 passed + 13 skipped** (the 12 rsync-lane failures
+  disclosed at 3c unchanged), CI **CONFIRMED — run 46459636835 on
+  the 4b line, 7/7 legs success, API-verified 2026-11-30: 769
+  passed + 1 skipped on ALL FOUR POSIX legs (ubuntu/macos 3.12 AND
+  both python:3.8-slim legacy legs — the POSIX prediction
+  confirmed exactly), 617 passed + 153 skipped on windows — the
+  windows prediction (617+152) was off by ONE skip: the
+  planted-alias lane's POSIX skip counts on windows too
+  (collection 770 = 617 + 153, exact), corrected here with the
+  derivation; wheel + Android green.**;
+  matrices 122 untouched. CI remediation round 1 (run 46456871451,
+  5/7 — windows/wheel/Android green): the FOUR POSIX legs failed
+  ONE lane — the E31 twin, whose PRE-4b expectation (the unjudged
+  includeIf-materialized landing) the recan now correctly REFUSES
+  (the retained pushinsteadof scan fires on the config materialized
+  inside the backup worktree); the twin's expectation UPDATED to
+  the post-4b reality (nothing lands unjudged — the hazard is
+  CLOSED), seam-level + script-level verification in the session
+  log; no script/module/matrix change.
+  The 4b UPTAKE (2026-12-01, pre-merge on the PR branch): main at
+  83ec1d1 (PR #5 merged — the 4a-uptake line carrying the two 3c
+  defect-fix lanes) taken into the 4b line, which was cut from
+  the pre-uptake 4a head ea0c8a4; the moved `_alarms` RE-INHERITS
+  the cc8de16 return-1 anomaly path at its new position (the
+  4b move and the 3c fix combine); integrated numbers: local
+  **763 passed + 9 skipped** on an rsync-bearing machine,
+  integrity **18**, matrices 122 (with the v10 E31
+  mechanism-demo lane's post-4b expectation update in the
+  follow-up commit — the LEAD's local matrix re-run during the
+  PR #6 review found the lane still expecting the PRE-4b
+  unjudged landing: 8 passed / 1 failed at the pre-uptake 4b
+  head); CI on the uptake line **CONFIRMED — run 46593142995, 7/7 legs
+  success, API-verified 2026-12-01: 771 passed + 1 skipped × 4
+  POSIX legs (ubuntu/macos 3.12 AND both python:3.8-slim legacy
+  legs; the macOS leg's first attempt hit the documented
+  bond-desktop byte-blob runner-variance flake — the
+  eb459b1/44536786320 class — recovered by the failed-job API
+  re-run per the documented pattern, disclosed), 617 passed +
+  155 skipped on windows, wheel + Android green** (the two
+  defect-fix lanes riding in; the derived numbers confirmed
+  exactly).
 
 ## Feature inventory
 

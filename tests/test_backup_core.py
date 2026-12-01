@@ -649,12 +649,26 @@ def test_neutralized_relative_reaches_unjudged_sink(tmp_path):
 
 @POSIX
 def test_neutralized_includeif_materializes_rewrite(tmp_path):
-    """The E31 twin: with the include refusal NEUTRALIZED, the
+    """The E31 twin (expectation UPDATED at S8 STAGE 4b — the CI
+    remediation round 1): with the include refusal NEUTRALIZED, the
     branch-conditional (includeIf onbranch:sandbox/backups)
     pushInsteadOf is INVISIBLE at guard time (the repo sits on
     main) and ACTIVE at push time (the temporary worktree sits on
-    sandbox/backups) — the checkpoint lands in the unjudged rewrite
-    target; the refusal is load-bearing."""
+    sandbox/backups). PRE-4b this landed the checkpoint in the
+    unjudged rewrite target — the executed proof that the guard's
+    include refusal is load-bearing. POST-4b the push-time recan
+    (`_pc_recan_push_target`) re-runs the SAME judge seam INSIDE
+    the backup worktree, where the include is ACTIVE: the
+    materialized url.*.pushInsteadOf key is VISIBLE and the
+    RETAINED fail-closed scan (not the neutralized check — the
+    hook neutralizes ONE check) refuses AT PUSH TIME, before the
+    branch push, feeding the pinned refusal path. The lane now
+    proves BOTH halves: the guard's blind spot (the hook was
+    consumed and the guard allowed — the run got past it, the 4b
+    banner only prints at the post-guard recan call sites) AND the
+    recan catching the push-time materialization — the unjudged-
+    landing hazard is CLOSED (nothing lands in the rewrite target).
+    The control (hook unset) still refuses at the GUARD."""
     repo, bare, home = _mk_lane(tmp_path)
     rewrite = tmp_path / "rewrite-target.git"
     subprocess.run(["git", "init", "-q", "--bare", str(rewrite)],
@@ -674,12 +688,20 @@ def test_neutralized_includeif_materializes_rewrite(tmp_path):
                        capture_output=True, text=True, timeout=240)
     out = r.stdout + r.stderr
     assert "NEUTRALIZED CHECK: include" in out, out
+    assert r.returncode == 6, (
+        "the push-time recan should refuse the includeIf-materialized "
+        "pushInsteadOf (STAGE 4b): " + out)
+    assert "STAGE 4B PUSH-TIME RECAN" in out, out
+    assert "pushInsteadOf key exists in visible git config" in out, (
+        "the RETAINED pushinsteadof scan must fire on the materialized "
+        "config (the hook neutralizes the include check only)", out)
     got = subprocess.run(
         ["git", "--git-dir", str(rewrite), "rev-parse", "--verify",
          "sandbox/backups"], capture_output=True, text=True)
-    assert got.returncode == 0, (
-        "the neutralized includeIf did not materialize at push time: "
-        + out)
+    assert got.returncode != 0, (
+        "the push-time recan did NOT catch the includeIf-materialized "
+        "pushInsteadOf — the checkpoint landed in the unjudged rewrite "
+        "target (a 4b regression): " + out)
     # control: the refusal fires with the hook unset
     e2 = dict(e); e2.pop("PC_TEST_NEUTRALIZE")
     r2 = subprocess.run(["bash", str(SCRIPT), "e31 twin control"],
@@ -1135,3 +1157,163 @@ def test_e34_twin_merge_union_prefers_ours(tmp_path):
     assert last["timestamp"] == "2077-01-01T00:00:00Z", last
     r = append(["--test-clock=not-a-clock"])
     assert r.returncode == 6, r.stdout + r.stderr
+
+
+# --------------------------------------- 4b: the push-time re-canonicalization
+
+def _extract_fn(src, name):
+    """Extract one bash function from the LIVE script by boundaries:
+    from the `name() {` line through the first column-0 `}`."""
+    lines = src.splitlines()
+    start = next(i for i, l in enumerate(lines)
+                 if l.startswith(name + "() {"))
+    end = next(i for i in range(start, len(lines)) if lines[i] == "}")
+    return "\n".join(lines[start:end + 1])
+
+
+@POSIX
+def test_4b_planted_alias_push_time_recan_refuses(tmp_path):
+    """STAGE 4b (residual-list item 3's filesystem face): the guard
+    judges $PUSH_URL once, BEFORE step 1; the recan re-runs the SAME
+    judge seam on the SAME operand AT PUSH TIME — which IS the
+    re-canonicalization, because judge_target's canonicalization is
+    the ancestor-canonicalized realpath (the deepest EXISTING chain).
+    The pinned scenario follows the guard->push ordering observably:
+    (1) the judge seam ALLOWS the operand (a non-existent path under a
+    scratch ancestor — the ordering marker: the guard's judgment is
+    consumed first), (2) a suffix symlink into the production
+    checkout's .git is planted AT the operand — verified LOUDLY
+    (lstat S_ISLNK + readlink asserted; a missing anchor is an
+    INCONCLUSIVE probe and FAILS the lane, never skips silently),
+    (3) the push helper's recan — driven by the instrumented
+    extraction driver (the house pattern: the functions extracted
+    from the LIVE script by boundaries, _alarms stubbed to record the
+    feed) — refuses with exit 6, the module's refusal surface (the
+    ``production checkout`` criterion, the operand never echoed), the
+    4b banner, and the stub trace ``alarms-fed branch_push=failed``
+    proving the pinned refusal ordering (plan 4b (c)/A-m3).
+    PRODUCTION CONTAINMENT: the lane executes NO push — the driver
+    runs the recan function only, zero mutation anywhere; the
+    production checkout's only contact is the read-only realpath
+    resolution of the planted alias. Where the production checkout is
+    ABSENT the probe is inconclusive and the lane skips LOUDLY
+    (E30-style: counted and labeled, never a silent pass)."""
+    import shlex
+    import stat as stat_mod
+    repo, bare, home = _mk_lane(tmp_path, name="recan4b")
+    operand = tmp_path / "recan4b-operand"
+    anchor = ROOT / ".git"
+    if not anchor.is_dir():
+        pytest.skip(
+            "E30-style LOUD skip: the production checkout's .git is "
+            "ABSENT — the planted-alias recan probe is INCONCLUSIVE "
+            "without the anchor (counted as a skip, labeled, never a "
+            "silent pass)")
+    # (1) the guard's judgment verdict, consumed FIRST (ordering
+    # marker): the seam allows the not-yet-planted operand
+    r0 = subprocess.run(
+        [sys.executable, str(MODULE), "judge-target", "--", str(operand)],
+        cwd=str(repo), capture_output=True, text=True, timeout=120)
+    assert r0.returncode == 0 and "verdict=allow" in r0.stdout, (
+        r0.returncode, r0.stdout, r0.stderr)
+    # (2) plant the alias AFTER the judgment — the race shape itself
+    os.symlink(str(anchor), str(operand))
+    st = os.lstat(str(operand))
+    assert stat_mod.S_ISLNK(st.st_mode), (
+        "the alias did not plant — the probe is INCONCLUSIVE, failing "
+        "the lane rather than passing vacuously")
+    assert os.readlink(str(operand)) == str(anchor)
+    # (3) the push helper's recan, via the instrumented extraction
+    # driver (functions from the LIVE script; _alarms stubbed)
+    src = SCRIPT.read_text(encoding="utf-8")
+    seam_fn = _extract_fn(src, "_pc_seam_anomaly")
+    recan_fn = _extract_fn(src, "_pc_recan_push_target")
+    trace = tmp_path / "alarms-trace"
+    driver = (
+        "set -euo pipefail\n"
+        "TEST_MODE=1\n"
+        "_PC_NEUT=\"\"\n"
+        "PC_MODULE=%s\n"
+        "PUSH_URL=%s\n"
+        "BRANCH_PUSH=ok\n"
+        "MAINPUSH_ALARM=0\n"
+        "_alarms() { printf 'alarms-fed branch_push=%%s\\n' "
+        "\"$BRANCH_PUSH\" >> %s; }\n"
+        "%s\n"
+        "%s\n"
+        "_pc_recan_push_target\n"
+    ) % (shlex.quote(str(MODULE)), shlex.quote(str(operand)),
+         shlex.quote(str(trace)), seam_fn, recan_fn)
+    r = subprocess.run(["bash", "-c", driver], cwd=str(repo),
+                       capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 6, (r.returncode, out)
+    assert "verdict=refuse" in out, out
+    assert "production checkout" in out, (
+        "the module's refusal surface (the canonicalized production "
+        "criterion) must print — the operand itself must not", out)
+    assert str(ROOT) not in out.split("verdict=refuse")[0], (
+        "the operand's resolution must never be echoed raw", out)
+    assert "STAGE 4B PUSH-TIME RECAN" in out, out
+    assert "SEAM ANOMALY" not in out, (
+        "the refusal path fired, not the seam-anomaly taxonomy", out)
+    trace_lines = trace.read_text(encoding="utf-8").splitlines()
+    assert trace_lines == ["alarms-fed branch_push=failed"], trace_lines
+
+
+def test_4b_recan_call_site_positions():
+    """STAGE 4b: the recan's THREE call sites and its refusal-path
+    ordering, pinned structurally (grep-based, Windows-runnable —
+    the honest label of the index-rescan position lane applies: a
+    position pin, not a behavioral one; the behavioral surface is
+    the planted-alias driver lane above). Pins: the function is
+    defined BEFORE the push helpers (with _alarms, whose first use
+    is inside the recan — the move is load-bearing); it is the FIRST
+    statement of _push_main and _push_branch (the helper backstops,
+    covering the healed-merge retry); it sits between the 5b
+    state-inventory seam check and the 5c manifest-append delegation
+    (the pre-append gate: nothing is recorded for a refused push);
+    and inside the function the refusal path is ordered print ->
+    banner -> BRANCH_PUSH=failed -> _alarms -> exit 6."""
+    src = (ROOT / "scripts" / "sandbox_backup.sh").read_text(encoding="utf-8")
+    lines = src.splitlines()
+
+    def find(pred, start=0):
+        return next(i for i, l in enumerate(lines)
+                    if i >= start and pred(l))
+
+    recan_def = find(lambda l: l.startswith("_pc_recan_push_target() {"))
+    recan_end = find(lambda l: l == "}", recan_def)
+    alarms_def = find(lambda l: l.startswith("_alarms() {"))
+    push_main = find(lambda l: l.strip() == "_push_main() {")
+    push_branch = find(lambda l: l.strip() == "_push_branch() {")
+    assert alarms_def < recan_def, (
+        "_alarms must be defined before the recan (the recan's "
+        "refusal path feeds it)")
+    assert recan_end < push_main < push_branch, (
+        "the recan must be defined before BOTH push helpers")
+    for name, idx in (("_push_main", push_main), ("_push_branch",
+                                                   push_branch)):
+        head = lines[idx + 1:idx + 6]
+        assert any(l.strip() == "_pc_recan_push_target" for l in head), (
+            "the recan must be the push helper's first statement "
+            "(%s): %r" % (name, head[:2]))
+    inv5b = find(lambda l: "state-inventory" in l)
+    seam5b = find(lambda l: "could not write the sandbox state" in l,
+                  inv5b)
+    inv5c = find(lambda l: '"$PC_MODULE" manifest-append' in l, seam5b)
+    gate = find(lambda l: l.strip() == "_pc_recan_push_target", seam5b)
+    assert seam5b < gate < inv5c, (
+        "the pre-append gate must sit between the 5b seam check and "
+        "the 5c manifest-append delegation (nothing is recorded for "
+        "a refused push)")
+    body = "\n".join(lines[recan_def:recan_end + 1])
+    assert '[ "$TEST_MODE" = 1 ] || return 0' in body, (
+        "the recan is TEST-mode-gated — a PROD-mode recan would "
+        "refuse the legitimate origin target")
+    order = [body.index(t) for t in (
+        "verdict=refuse", "PUSH-TIME RECAN", 'BRANCH_PUSH="failed"',
+        "_alarms || true", "exit 6")]
+    assert order == sorted(order), (
+        "the pinned refusal ordering (print -> banner -> failed -> "
+        "_alarms -> exit 6) is load-bearing", body)

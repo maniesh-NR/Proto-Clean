@@ -364,3 +364,19 @@ Format: **decision** — context — date. Newest last.
     bumps sooner absent a further owner order. No outcome for any
     stage is pre-recorded (hard rule 7). (2026-11-29, owner
     disposition on the S8-PG1-iter4 cap-closure escalation)
+
+25. **The STAGE-4b CI-forcing decision: PORTED-PYTEST-ONLY** — the
+   E4-class stale-lane drift the deferred entry describes closes
+   through the port, not through a second CI job: since STAGE 4a the
+   ported suite runs the FULL matrix mechanism set (the guard
+   spellings, the pattern parity, the extraction drivers, the
+   planted-alias recan) on every CI leg of every run, so the
+   between-gate window in which a matrix lane could silently rot no
+   longer exists for any mechanism the battery carries. The bash
+   matrices stay the outside-in oracle exactly as Arch-M5 pinned —
+   re-runnable by hand on rsync-bearing machines, retiring BY the
+   STAGE-6 closing gate's finding, never before it — and a dedicated
+   bash-matrix CI job would spend a leg per run re-executing an
+   oracle whose every mechanism the ported battery now carries and
+   whose entrypoint lanes already drive the real script in CI.
+   (2026-11-30, STAGE 4b — closes deferred #12)
