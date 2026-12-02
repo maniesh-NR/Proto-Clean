@@ -1,0 +1,933 @@
+{
+ "exact_failure_trace": {
+  "ips": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "dest": "127.0.0.1",
+  "member": 0,
+  "pre_connect": 0.0,
+  "pre_handshake": 0.0,
+  "error": null,
+  "roundtrip_ok": true,
+  "got_len": 262144,
+  "want_len": 262144,
+  "peers": [
+   "127.0.0.1"
+  ],
+  "expected_peers": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "client_members": {
+   "21.0.6.69": {
+    "up": 0,
+    "down": 0,
+    "alive": false
+   },
+   "127.0.0.1": {
+    "up": 262144,
+    "down": 262144,
+    "alive": true
+   }
+  },
+  "exact_ci_failure": true,
+  "byteblob_failure": false,
+  "events": [
+   {
+    "kind": "accept",
+    "t": 0.0056,
+    "peer": "127.0.0.1",
+    "run": 1
+   },
+   {
+    "kind": "accept",
+    "t": 0.006,
+    "peer": "21.0.6.69",
+    "run": 1
+   },
+   {
+    "kind": "connect_done",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 0.0061,
+    "run": 1
+   },
+   {
+    "kind": "connect_done",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.0061,
+    "run": 1
+   },
+   {
+    "kind": "handshake_sent",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.0061,
+    "run": 1
+   },
+   {
+    "kind": "join",
+    "t": 0.0063,
+    "member_index": 1,
+    "peer": "21.0.6.69",
+    "session_existed": false,
+    "decision": "REJECTED-first-member(index!=0,no-session)",
+    "run": 1
+   },
+   {
+    "kind": "handshake_sent",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 0.0064,
+    "run": 1
+   },
+   {
+    "kind": "join",
+    "t": 0.0065,
+    "member_index": 0,
+    "peer": "127.0.0.1",
+    "session_existed": false,
+    "decision": "accepted",
+    "run": 1
+   },
+   {
+    "kind": "session_member_down",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.007,
+    "run": 1
+   },
+   {
+    "kind": "client_member_down",
+    "bind_ip": "21.0.6.69",
+    "t": 0.007,
+    "run": 1
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 0,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0071
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 1,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0072
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 2,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0073
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 3,
+    "n": 16336,
+    "ok": true,
+    "t": 0.0073
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 4,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0076
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 5,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0076
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 6,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0076
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 7,
+    "n": 16336,
+    "ok": true,
+    "t": 0.0077
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 8,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0078
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 9,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0078
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 10,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0078
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 11,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0078
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 12,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0078
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 13,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0078
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 14,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0078
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 15,
+    "n": 16288,
+    "ok": true,
+    "t": 0.0078
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 16,
+    "n": 192,
+    "ok": true,
+    "t": 0.0079
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 3,
+    "seq": 0,
+    "n": 0,
+    "ok": true,
+    "t": 0.0101
+   },
+   {
+    "kind": "session_member_down",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 0.0102,
+    "run": 1
+   }
+  ],
+  "join_order": [
+   [
+    1,
+    "REJECTED-first-member(index!=0,no-session)"
+   ],
+   [
+    0,
+    "accepted"
+   ]
+  ],
+  "accept_order": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "client_connect_order": [
+   0,
+   1
+  ]
+ },
+ "byteblob_trace": {
+  "ips": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "dest": "127.0.0.1",
+  "member": 0,
+  "pre_connect": 0.0,
+  "pre_handshake": 0.0,
+  "error": null,
+  "roundtrip_ok": false,
+  "got_len": 16384,
+  "want_len": 262144,
+  "peers": [
+   "127.0.0.1"
+  ],
+  "expected_peers": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "client_members": {
+   "21.0.6.69": {
+    "up": 16384,
+    "down": 0,
+    "alive": false
+   },
+   "127.0.0.1": {
+    "up": 245760,
+    "down": 16384,
+    "alive": true
+   }
+  },
+  "exact_ci_failure": false,
+  "byteblob_failure": true,
+  "events": [
+   {
+    "kind": "accept",
+    "t": 0.0038,
+    "peer": "127.0.0.1",
+    "run": 13
+   },
+   {
+    "kind": "accept",
+    "t": 0.0038,
+    "peer": "21.0.6.69",
+    "run": 13
+   },
+   {
+    "kind": "connect_done",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 0.004,
+    "run": 13
+   },
+   {
+    "kind": "connect_done",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.004,
+    "run": 13
+   },
+   {
+    "kind": "handshake_sent",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.004,
+    "run": 13
+   },
+   {
+    "kind": "handshake_sent",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 0.0041,
+    "run": 13
+   },
+   {
+    "kind": "join",
+    "t": 0.0042,
+    "member_index": 1,
+    "peer": "21.0.6.69",
+    "session_existed": false,
+    "decision": "REJECTED-first-member(index!=0,no-session)",
+    "run": 13
+   },
+   {
+    "kind": "join",
+    "t": 0.0043,
+    "member_index": 0,
+    "peer": "127.0.0.1",
+    "session_existed": false,
+    "decision": "accepted",
+    "run": 13
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 0,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0046
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 1,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0046
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 2,
+    "n": 16384,
+    "ok": true,
+    "t": 0.005
+   },
+   {
+    "kind": "session_member_down",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.005,
+    "run": 13
+   },
+   {
+    "kind": "client_member_down",
+    "bind_ip": "21.0.6.69",
+    "t": 0.005,
+    "run": 13
+   },
+   {
+    "kind": "session_member_down",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.0052,
+    "run": 13
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 3,
+    "n": 16336,
+    "ok": false,
+    "t": 0.0052
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 3,
+    "n": 16336,
+    "ok": true,
+    "t": 0.0052
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 4,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0053
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 5,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0053
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 6,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0053
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 7,
+    "n": 16336,
+    "ok": true,
+    "t": 0.0053
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 8,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0054
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 9,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0054
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 10,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0055
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 11,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0055
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 12,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0055
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 13,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0055
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 14,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0055
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 15,
+    "n": 16288,
+    "ok": true,
+    "t": 0.0055
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 16,
+    "n": 192,
+    "ok": true,
+    "t": 0.0055
+   },
+   {
+    "kind": "session_member_down",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 20.0057,
+    "run": 13
+   }
+  ],
+  "join_order": [
+   [
+    1,
+    "REJECTED-first-member(index!=0,no-session)"
+   ],
+   [
+    0,
+    "accepted"
+   ]
+  ],
+  "accept_order": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "client_connect_order": [
+   0,
+   1
+  ]
+ },
+ "clean_trace": {
+  "ips": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "dest": "127.0.0.1",
+  "member": 0,
+  "pre_connect": 0.0,
+  "pre_handshake": 0.0,
+  "error": null,
+  "roundtrip_ok": true,
+  "got_len": 262144,
+  "want_len": 262144,
+  "peers": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "expected_peers": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "client_members": {
+   "21.0.6.69": {
+    "up": 130880,
+    "down": 49152,
+    "alive": true
+   },
+   "127.0.0.1": {
+    "up": 131264,
+    "down": 212992,
+    "alive": true
+   }
+  },
+  "exact_ci_failure": false,
+  "byteblob_failure": false,
+  "events": [
+   {
+    "kind": "connect_done",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 0.0044,
+    "run": 9
+   },
+   {
+    "kind": "connect_done",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.0045,
+    "run": 9
+   },
+   {
+    "kind": "handshake_sent",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.0045,
+    "run": 9
+   },
+   {
+    "kind": "accept",
+    "t": 0.0047,
+    "peer": "127.0.0.1",
+    "run": 9
+   },
+   {
+    "kind": "accept",
+    "t": 0.0047,
+    "peer": "21.0.6.69",
+    "run": 9
+   },
+   {
+    "kind": "join",
+    "t": 0.0048,
+    "member_index": 0,
+    "peer": "127.0.0.1",
+    "session_existed": false,
+    "decision": "accepted",
+    "run": 9
+   },
+   {
+    "kind": "join",
+    "t": 0.0048,
+    "member_index": 1,
+    "peer": "21.0.6.69",
+    "session_existed": true,
+    "decision": "accepted",
+    "run": 9
+   },
+   {
+    "kind": "handshake_sent",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 0.0049,
+    "run": 9
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 0,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0054
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 1,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0054
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 2,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0054
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 3,
+    "n": 16336,
+    "ok": true,
+    "t": 0.0055
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 4,
+    "n": 16384,
+    "ok": true,
+    "t": 0.006
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 5,
+    "n": 16384,
+    "ok": true,
+    "t": 0.006
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 6,
+    "n": 16384,
+    "ok": true,
+    "t": 0.006
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 7,
+    "n": 16384,
+    "ok": true,
+    "t": 0.006
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 8,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0061
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 9,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0061
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 10,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0061
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 11,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0061
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 12,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0061
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 13,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0061
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 14,
+    "n": 16384,
+    "ok": true,
+    "t": 0.0061
+   },
+   {
+    "kind": "send",
+    "member": 1,
+    "bind_ip": "21.0.6.69",
+    "ftype": 2,
+    "seq": 15,
+    "n": 16240,
+    "ok": true,
+    "t": 0.0062
+   },
+   {
+    "kind": "send",
+    "member": 0,
+    "bind_ip": "127.0.0.1",
+    "ftype": 2,
+    "seq": 16,
+    "n": 192,
+    "ok": true,
+    "t": 0.0062
+   },
+   {
+    "kind": "session_member_down",
+    "index": 0,
+    "bind_ip": "127.0.0.1",
+    "t": 0.0079,
+    "run": 9
+   },
+   {
+    "kind": "session_member_down",
+    "index": 1,
+    "bind_ip": "21.0.6.69",
+    "t": 0.008,
+    "run": 9
+   }
+  ],
+  "join_order": [
+   [
+    0,
+    "accepted"
+   ],
+   [
+    1,
+    "accepted"
+   ]
+  ],
+  "accept_order": [
+   "127.0.0.1",
+   "21.0.6.69"
+  ],
+  "client_connect_order": [
+   0,
+   1
+  ]
+ }
+}

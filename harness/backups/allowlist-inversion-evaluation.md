@@ -381,10 +381,17 @@ and their subtree); an alias mounted at a path whose chain never
 carries an identity inode cannot be distinguished by any realpath-
 based containment and remains the class's theoretical remainder —
 if a gate finds an exploitable face there, it joins the frozen list
-by that finding (the two-directional freeze governs). The REPO-
+by that finding (the two-directional freeze governs). CORRECTION
+(S8 STAGE-6 gate, 2026-12-03, RT-M1/Arch-M1): the next sentence's
+claim that the REPO-operand face rides the STAGE-4b push-time
+re-canonicalization was FALSE — the recan judges only `$PUSH_URL`;
+the gate DID find the exploitable face (the REPO operand in TEST
+mode) and it JOINED the frozen list as item 7 (backups README +
+deferred-findings #17) by that finding. The REPO-
 operand face of the same class rides the STAGE-4b push-time
 re-canonicalization surface per the plan's staging of the
-exit-criterion items (the item-2 precedent).
+exit-criterion items (the item-2 precedent) [superseded by the
+correction above].
 
 **The retirement landed**: `_norm_url` and the host rules are
 DELETED from the module (the disposition table's operand-shape

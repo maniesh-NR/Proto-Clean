@@ -76,3 +76,6 @@ deb+portable+flatpak bundle, android apk x2).
 - Append a session-log entry.
 - Run `PC_BACKUP_ALLOW_PRODUCTION=1 scripts/sandbox_backup.sh "release vX.Y.Z"`
   (v5+: production is OPT-IN — a bare invocation refuses exit 6).
+- Re-run the six matrices (`harness/backups/matrices/verify_backup_v5.sh`
+  … `verify_backup_v10.sh`) — a named standing trigger of the
+  outside-in oracle (the backups README + the S8 STAGE-6 record).

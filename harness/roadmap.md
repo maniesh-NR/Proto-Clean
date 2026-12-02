@@ -35,7 +35,7 @@ its results before the NEXT stage proceeds. Status legend:
 
 ## Near term
 
-- ◐ **S8. Harness subsystem hardening + Python port** (decision #19,
+- ☑ **S8. Harness subsystem hardening + Python port** (decision #19,
   split out of S1 at G1-iter6 after five subsystem-concentrated
   cap-exhaustions) — port the backup merge/alarm/guard core to a
   tested Python module against the PROPERTY-based exit criterion
@@ -338,8 +338,15 @@ its results before the NEXT stage proceeds. Status legend:
   46735848910 at the uptake merge bfbd427, 7/7 legs, 777+1 ×4 POSIX /
   620+158 windows (API + job-log verified 2026-12-02; the parity lane
   ran on windows). Local battery at the uptake head: suite 769+9,
-  integrity 18, matrices 122/0. NEXT: the STAGE-6 closing gate (S8's own gate,
-  before S2's stage gate) — NOT yet run.**
+  integrity 18, matrices 122/0. STAGE 6 CLOSED (2026-12-03, decision
+  #29): iteration 1 NO CONSENSUS (RT BLOCK — the REPO bind-alias
+  face's false "rides the STAGE-4b recan" closure claim + the
+  SANDBOX_HOME face) → remediation PR #11 (a4b1215, docs/comment-only)
+  MERGED at c42c63f (residual-listed faces + honest item 5 + matrix
+  ownership named) → iteration 2 CONSENSUS REACHED (3 ×
+  PROCEED-WITH-FINDINGS, 0 critical / 0 major). Record:
+  memory/consensus-log/2026-12-03-s8-stage6.md. NEXT: S2 (its
+  adversarial pre-gate has not run).**
 - ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in

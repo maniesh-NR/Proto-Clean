@@ -1,6 +1,6 @@
 {
   "git_branch": "main",
-  "git_head": "bb60794",
+  "git_head": "285e9ff",
   "main_push": "ok",
   "sandbox": {
     "download": [
@@ -49,10 +49,14 @@
     "harness_skipped_shaped_count": 0,
     "scripts": [
       "__pycache__",
+      "b2zero_probe.json",
+      "b2zero_probe.py",
       "battery.sh",
       "bench_crypto.py",
       "bench_e2e.py",
       "bench_xor.py",
+      "bond_order_experiment.py",
+      "bond_repro.py",
       "check_ublock_urls.py",
       "ci_counts.py",
       "ci_fail.py",
@@ -73,6 +77,9 @@
       "inspect_page.py",
       "inspect_page2.py",
       "inspect_page3.py",
+      "job_135604208151.log",
+      "job_140308290413.log",
+      "job_142903625082.log",
       "make_logo_assets.py",
       "make_proto_assets.py",
       "new_bg_funcs.py",
@@ -87,6 +94,7 @@
       "resolve_4b_uptake.py",
       "resolve_pm_conflict.py",
       "resolve_uptake_conflicts.py",
+      "results_part2.json",
       "rewire_git_3b.py",
       "socks_min.py",
       "tnacl_mirror.py",
@@ -127,5 +135,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-12-01T21:01:29Z"
+  "timestamp": "2026-12-02T21:20:49Z"
 }

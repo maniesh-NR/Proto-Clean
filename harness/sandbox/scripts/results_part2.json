@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Cj member0 +10ms",
+  "n": 10,
+  "errors": 0,
+  "roundtrip_ok": 10,
+  "rejected_first": 10,
+  "peers_fail": 10,
+  "exact": 10,
+  "blob": 0
+ },
+ {
+  "name": "Cj member0 +20ms",
+  "n": 10,
+  "errors": 0,
+  "roundtrip_ok": 10,
+  "rejected_first": 10,
+  "peers_fail": 10,
+  "exact": 10,
+  "blob": 0
+ },
+ {
+  "name": "Cj member0 +50ms",
+  "n": 10,
+  "errors": 0,
+  "roundtrip_ok": 10,
+  "rejected_first": 10,
+  "peers_fail": 10,
+  "exact": 10,
+  "blob": 0
+ },
+ {
+  "name": "Csanity member1 +5ms",
+  "n": 5,
+  "errors": 0,
+  "roundtrip_ok": 5,
+  "rejected_first": 0,
+  "peers_fail": 0,
+  "exact": 0,
+  "blob": 0
+ },
+ {
+  "name": "Csanity member1 +20ms",
+  "n": 5,
+  "errors": 0,
+  "roundtrip_ok": 5,
+  "rejected_first": 0,
+  "peers_fail": 0,
+  "exact": 0,
+  "blob": 0
+ },
+ {
+  "name": "Csanity member1 +50ms",
+  "n": 5,
+  "errors": 0,
+  "roundtrip_ok": 5,
+  "rejected_first": 0,
+  "peers_fail": 0,
+  "exact": 0,
+  "blob": 0
+ }
+]

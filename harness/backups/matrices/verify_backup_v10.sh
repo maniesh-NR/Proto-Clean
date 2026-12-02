@@ -33,9 +33,10 @@
 #
 # All fake tokens are built at runtime. Everything stays under
 # /tmp/pc-v10-verify; production is never contacted or written (the
-# mutated-copy probes patch PROD_CHECKOUT to a stand-in with LOUD
-# anchors — the G1-iter6-i2 hardening of the both-sides rule, process
-# doc item (f) — and every lane references only scratch paths).
+# mutated-copy probe class was retired at the 3a/3c re-homes — the
+# mechanism demo runs through the REAL entrypoint with NO source
+# patching: the depth-mirrored probe dir + the module clock seam,
+# see the E34 block below; every lane references only scratch paths).
 set -u
 # G1-iter6 (Architect major #2): matrices are REPO-RESIDENT
 # (CI-visible) — ROOT derives from this file's location so the matrix

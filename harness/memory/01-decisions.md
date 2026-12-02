@@ -478,3 +478,39 @@ Format: **decision** — context — date. Newest last.
    the closing gate is NEXT; the matrices stay re-runnable and green
    THROUGH it, retiring BY its finding or later. (2026-12-02,
    execution of the owner's "implement recommendations" directive)
+
+29. **The S8 STAGE-6 closing gate: CONSENSUS REACHED (2026-12-03) —
+   the S8 port chain 3a→3b→3c→4a→4b→5→6 is COMPLETE.** Executed as
+   its own session per the owner's standing directive (decision #24,
+   the cron chain). Iteration 1 (record `04e380f`, on main
+   `bb60794`, CI run 46743455542 7/7): three independent roles —
+   Red Team BLOCK (two majors: the REPO-operand bind-alias face's
+   "rides the STAGE-4b recan" closure claim is FALSE — the recan
+   judges only $PUSH_URL; and the PC_SANDBOX_HOME face unjudged),
+   Devil's Architect PROCEED-WITH-FINDINGS (the same two + the
+   matrices' post-gate disposition must be closed by the gate's
+   finding), Ship Steward PROCEED-WITH-FINDINGS (its SHA-pin major
+   dissolved by API evidence — run 46735848910's head is `bfbd427…`,
+   the repo records were correct, the orchestrator briefs carried the
+   transposition; and its SANDBOX_HOME major: the Stage-5 disclosure
+   ACCEPTED and DEFERRED with recorded reason). Record-before-fix-cycle
+   honored (the iteration-1 record landed BEFORE the remediation).
+   Remediation (PR #11, commit `a4b1215`, docs/comment-only, zero
+   behavior change, MERGED at `c42c63f`): the four false claim sites
+   corrected in place with dated markers; the two faces RESIDUAL-LISTED
+   BY the gate's finding (README frozen items 7/8 + deferred-findings
+   #17/#18, gate-before S6 security review); the plan's exit-criterion
+   item 5 amended to the honest not-covered form; the six matrices
+   RETAINED as the standing outside-in oracle with trigger/owner/
+   rot-risk NAMED (retirement stays available to a later gate); the
+   minors swept or filed (ledger #19). Battery at `a4b1215`: suite
+   769+9 / 0 failed, integrity 18, matrices 122/0; CI 7/7 at the
+   record commit (46965399392), the PR head (46967642809, first
+   attempt) and merged main (46968442099, attempt 1). Iteration 2
+   (three fresh roles): ALL THREE PROCEED-WITH-FINDINGS, 0 critical /
+   0 major — the Red Team explicitly accepted the dispositions ("the
+   security claim is now honest end-to-end"); the Steward certified
+   the closure choreography. Roadmap S8 flipped ◐→☑ in the SAME
+   commit as this record's closure (the machine-enforced rule).
+   NEXT: S2 (release v0.6.3), whose adversarial pre-gate has not run.
+   (2026-12-03, the S8 STAGE-6 gate session, cron job 558475)

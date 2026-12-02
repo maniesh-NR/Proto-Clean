@@ -1,6 +1,23 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-02 (**S8 STAGE 5 — SHIM-OR-RETIRE —
+Last updated: 2026-12-03 (**S8 CLOSED — the STAGE-6 gate reached
+CONSENSUS (decision #29, this session): iteration 1 NO CONSENSUS
+(RT BLOCK — the REPO bind-alias face's "rides the STAGE-4b recan"
+closure claim FALSE + the PC_SANDBOX_HOME face unjudged) →
+remediation PR #11 (a4b1215, docs/comment-only) MERGED at c42c63f →
+iteration 2 CONSENSUS (3 × PROCEED-WITH-FINDINGS, 0 critical /
+0 major). Battery at a4b1215: suite 769+9 / 0 failed, integrity 18,
+matrices 122/0; CI 7/7: 46965399392 (record 04e380f), 46967642809
+(PR head), 46968442099 (merged main). The two faces residual-listed
+(README frozen items 7/8, ledger #17/#18, gate-before S6); the six
+matrices RETAINED as the standing outside-in oracle (trigger/owner/
+rot-risk named); record: memory/consensus-log/2026-12-03-s8-stage6.md;
+the session log: session-log/2026-12-03-s8-stage6-gate.md.
+Out-of-scope this session: Execution 3 (owner directive) — PR #10
+(bond handshake arrival-order fix) OPEN, CI 7/7 on two attempts incl.
+repeated macOS, NOT merged per its directive. NEXT: S2.)**
+
+2026-12-02 (**S8 STAGE 5 — SHIM-OR-RETIRE —
 LANDED ON MAIN (PR #8 MERGED at `cffa1a8`, a merge commit preserving
 the SHA↔CI-run evidence chains — decision #28, the owner's "implement
 recommendations" directive: clean local battery 122/0 + integrity 18
@@ -120,8 +137,10 @@ skipped IN THE EXECUTION SANDBOX (no rsync present and its
 installation blocked by the sandbox policy — the 12 rsync-dependent
 entrypoint lanes could not execute; IDENTICAL failure set pre- and
 post-change, disclosed in the session log; the CI legs are the
-authoritative full-suite confirmation) — CI on the 3c line: TO BE
-CONFIRMED.**
+authoritative full-suite confirmation) — CI on the 3c line:
+CONFIRMED — run 46430463337, 7/7 legs success, API-verified
+2026-11-30 (the hedge replaced at the 2026-12-03 S8-closing sweep;
+see the baseline section).**
 
 2026-11-30 (**S8 STAGE 3b — THE INVERSION + LANE
 CONVERSION — LANDED (decision #24 execution, own commit): the
@@ -138,7 +157,10 @@ residual-listed — an unprivileged `unshare -rm mount --bind` alias
 refuses; the mechanics pinned in the module, the synthetic-identity
 namespace lane skips loudly where unavailable; the REPO-operand
 face rides the STAGE-4b push-time re-canonicalization per the
-plan's staging). The message-token rule held: every listed lane
+plan's staging [CORRECTED 2026-12-03 at the S8 STAGE-6 gate:
+FALSE — the recan judges only $PUSH_URL; the REPO bind-alias face
+is residual-listed by the gate's finding (README item 7,
+deferred-findings #17)]). The message-token rule held: every listed lane
 assert (tests L989/L1153/L1189 + v8 E20 / v9 E29 / v10 E32 +
 v7 E15 + machine-L962) stayed green UNEDITED. The `_git` transport
 backstop landed (exit-criterion item 7): EVERY TEST-mode git
