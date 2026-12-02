@@ -51,9 +51,17 @@ compared, from the position where it diverges from the identity's
 own chain, against the identity's directory-inode set; a component
 whose (st_dev, st_ino) belongs to a production directory refuses
 (the common prefix is skipped, so legitimate siblings of production
-stay legal). The REPO-operand face of the same class rides the
-push-time re-canonicalization surface (STAGE 4b per the plan's
-staging of the exit-criterion items — the item-2 precedent).
+stay legal). Scope, corrected at the S8 STAGE-6 gate (2026-12-03,
+RT-M1/Arch-M1): the device/inode containment is wired for the
+PUSH_REMOTE operand only — the judge seam and the 4b push-time
+recans judge $PUSH_URL, never $REPO. The REPO operand is guarded by
+the shim's path-spelling compares (literal, physical pwd -P,
+git-dir identity/containment); a bind-mount alias of the production
+checkout presented as PC_BACKUP_REPO in TEST mode passes those
+compares, and that face is RESIDUAL-LISTED by this gate's finding
+(the backups README frozen list item 7 + deferred-findings #17) —
+the earlier claim that this face "rides the push-time
+re-canonicalization" was false and is corrected here.
 
   * ``resolve_prod_checkout()`` — the single-source guarded
     identity: canonicalized dirname(dirname(<module file>)) — the

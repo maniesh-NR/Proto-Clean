@@ -138,7 +138,10 @@ residual-listed — an unprivileged `unshare -rm mount --bind` alias
 refuses; the mechanics pinned in the module, the synthetic-identity
 namespace lane skips loudly where unavailable; the REPO-operand
 face rides the STAGE-4b push-time re-canonicalization per the
-plan's staging). The message-token rule held: every listed lane
+plan's staging [CORRECTED 2026-12-03 at the S8 STAGE-6 gate:
+FALSE — the recan judges only $PUSH_URL; the REPO bind-alias face
+is residual-listed by the gate's finding (README item 7,
+deferred-findings #17)]). The message-token rule held: every listed lane
 assert (tests L989/L1153/L1189 + v8 E20 / v9 E29 / v10 E32 +
 v7 E15 + machine-L962) stayed green UNEDITED. The `_git` transport
 backstop landed (exit-criterion item 7): EVERY TEST-mode git

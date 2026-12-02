@@ -390,6 +390,11 @@ _pc_judge_target() {
 #    PHYSICAL canonicalized compare (cd + pwd -P) catches relative,
 #    symlinked and // spellings where the path exists (G1-iter5 RT
 #    critical #2: the logical-pwd compare let symlinks and // through).
+#    S8 STAGE-6 gate (2026-12-03, Arch-m4): these path-spelling compares
+#    and the module's judge seam (device/inode containment) embody the
+#    same semantics for DIFFERENT operands — these guard REPO, the
+#    module judges PUSH_REMOTE (guard + 4b recans). Do not harmonize
+#    one side silently (the REPO bind-alias face is residual-listed).
 if [ "$TEST_MODE" = 1 ]; then
   # S8 STAGE 3a: the guarded identity is module-derived here (the
   # bash PROD_CHECKOUT constant is DELETED — decision #19c; the
