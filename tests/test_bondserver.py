@@ -9,14 +9,15 @@ wire behaviour itself.
 from __future__ import annotations
 
 import socket
+import struct
 import time
 
 import pytest
 
 from bond_harness import _BondServerThread, _EchoServer
 from proto_clean.vpn.bondproto import (
-    FRAME_DATA, FRAME_FIN, FRAME_HANDSHAKE, FrameReader,
-    new_session_id, pack_frame, pack_handshake,
+    FRAME_DATA, FRAME_FIN, FRAME_HANDSHAKE, NULL_AUTH, FrameReader,
+    new_session_id, pack_address, pack_frame, pack_handshake,
 )
 
 
@@ -66,6 +67,43 @@ def _drain_until(sock: socket.socket, reader: FrameReader,
             if ftype == FRAME_DATA:
                 out += payload
     return bytes(out)
+
+
+def _wait_session(bond: _BondServerThread, sid: bytes, want_members: int,
+                  timeout: float = 5.0):
+    """Poll the server thread until `sid` exists with `want_members`
+    registered members (None on timeout). Condition-based, never a
+    fixed sleep."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        sess = bond.server.sessions.get(sid)
+        if sess is not None and len(sess.members) >= want_members:
+            return sess
+        time.sleep(0.02)
+    return None
+
+
+def _expect_closed(sock: socket.socket, timeout: float = 5.0) -> None:
+    """Assert the server dropped this connection: recv EOFs (or the
+    socket resets). A silent timeout is a FAILURE — the server must
+    actively close rejected members."""
+    sock.settimeout(timeout)
+    try:
+        data = sock.recv(1024)
+    except socket.timeout:
+        raise AssertionError("server did not close the connection")
+    except (ConnectionError, OSError):
+        return                      # reset/abort == dropped
+    assert data == b"", "server did not close the connection"
+
+
+def _raw_handshake(sock: socket.socket, sid: bytes, index: int,
+                   count: int, host: str, port: int) -> None:
+    """Send a handshake the wire-level way (no pack_handshake range
+    checks) — for pinning the SERVER's own index/count validation."""
+    payload = (NULL_AUTH + sid + struct.pack(">HH", index, count)
+               + pack_address(host, port))
+    sock.sendall(pack_frame(FRAME_HANDSHAKE, 0, payload))
 
 
 class TestBondServer:
@@ -250,14 +288,137 @@ class TestBondServer:
             pass
         m.close()
 
-    def test_session_requires_member_zero_first(self, bond):
+    # ------------------------------------------------ session creation
+    # Session creation is ARRIVAL-ORDER independent: the client's
+    # member connections race each other over the network, so any
+    # member may reach the server first (the observed macOS CI
+    # failure was exactly this race under the old member-0-first
+    # rule). The tests below pin the replacement contract.
+
+    def test_member_zero_first_creates_session(self, echo, bond):
+        """Case A — member 0 first: session created, then member 1
+        joins; both end up registered."""
+        sid = new_session_id()
+        m0 = _connect(bond.port)
+        m1 = _connect(bond.port)
+        _handshake(m0, bond.port, "", sid, 0, 2,
+                   "127.0.0.1", echo.port)
+        sess = _wait_session(bond, sid, 1)
+        assert sess is not None and set(sess.members) == {0}
+        _handshake(m1, bond.port, "", sid, 1, 2,
+                   "127.0.0.1", echo.port)
+        sess = _wait_session(bond, sid, 2)
+        assert sess is not None and set(sess.members) == {0, 1}
+        m0.close()
+        m1.close()
+
+    def test_member_one_first_creates_session(self, echo, bond):
+        """Case B — member 1 first: the arrival-order contract. Member
+        1's handshake creates the session (under index 1, with its
+        declared metadata), member 0 joins afterwards, and neither
+        connection is dropped for its index — the session is live
+        right after the reversed join."""
+        sid = new_session_id()
+        m1 = _connect(bond.port)
+        m0 = _connect(bond.port)
+        _handshake(m1, bond.port, "", sid, 1, 2,
+                   "127.0.0.1", echo.port)
+        sess = _wait_session(bond, sid, 1)
+        assert sess is not None and set(sess.members) == {1}
+        assert sess.member_count == 2
+        assert (sess.host, sess.port) == ("127.0.0.1", echo.port)
+        _handshake(m0, bond.port, "", sid, 0, 2,
+                   "127.0.0.1", echo.port)
+        sess = _wait_session(bond, sid, 2)
+        assert sess is not None and set(sess.members) == {0, 1}
+        # the reversed-order session actually moves data: upload a
+        # chunk from the member that arrived FIRST, read the echo
+        # reply from whichever member(s) the scheduler picks
+        m1.sendall(pack_frame(FRAME_DATA, 0, b"ping"))
+        r0, r1 = FrameReader(), FrameReader()
+        got = _drain_until(m0, r0, 4, timeout=2) \
+            + _drain_until(m1, r1, 4, timeout=2)
+        assert got == b"ping"
+        m0.close()
+        m1.close()
+
+    def test_duplicate_member_index_rejected(self, echo, bond):
+        """Case C — a second connection claiming an already-registered
+        (session, index) pair is dropped; the original member stays
+        registered and usable."""
+        sid = new_session_id()
+        m0 = _connect(bond.port)
+        _handshake(m0, bond.port, "", sid, 0, 2,
+                   "127.0.0.1", echo.port)
+        assert _wait_session(bond, sid, 1) is not None
+        dup = _connect(bond.port)
+        _handshake(dup, bond.port, "", sid, 0, 2,
+                   "127.0.0.1", echo.port)
+        _expect_closed(dup)
+        dup.close()
+        sess = bond.server.sessions.get(sid)
+        assert sess is not None and set(sess.members) == {0}
+        # the ORIGINAL member still carries traffic
+        m0.sendall(pack_frame(FRAME_DATA, 0, b"ok"))
+        r = FrameReader()
+        assert _drain_until(m0, r, 2) == b"ok"
+        m0.close()
+
+    def test_invalid_member_index_rejected(self, echo, bond):
+        """Case D — an index outside [0, member_count) is refused on
+        the wire (the client-side packer can never send one; the
+        server must not trust it) without corrupting the session."""
+        sid = new_session_id()
+        m0 = _connect(bond.port)
+        _handshake(m0, bond.port, "", sid, 0, 2,
+                   "127.0.0.1", echo.port)
+        assert _wait_session(bond, sid, 1) is not None
+        bad = _connect(bond.port)
+        _raw_handshake(bad, sid, 2, 2, "127.0.0.1", echo.port)
+        _expect_closed(bad)
+        bad.close()
+        sess = bond.server.sessions.get(sid)
+        assert sess is not None and set(sess.members) == {0}
+        assert sess.member_count == 2
+        m0.close()
+
+    def test_joiner_metadata_mismatch_rejected(self, echo, bond):
+        """Case E — every member of a session describes the SAME
+        tunnel: a joiner whose member count or destination disagrees
+        with the session is refused, and the existing session stays
+        exactly as its creator declared it."""
+        sid = new_session_id()
+        m0 = _connect(bond.port)
+        _handshake(m0, bond.port, "", sid, 0, 2,
+                   "127.0.0.1", echo.port)
+        assert _wait_session(bond, sid, 1) is not None
+        # joiner with a different member count
+        bad_count = _connect(bond.port)
+        _handshake(bad_count, bond.port, "", sid, 1, 3,
+                   "127.0.0.1", echo.port)
+        _expect_closed(bad_count)
+        bad_count.close()
+        # joiner with a different destination port
+        bad_dest = _connect(bond.port)
+        _handshake(bad_dest, bond.port, "", sid, 1, 2,
+                   "127.0.0.1", echo.port + 1)
+        _expect_closed(bad_dest)
+        bad_dest.close()
+        # the session is untouched: creator's metadata, creator only
+        sess = bond.server.sessions.get(sid)
+        assert sess is not None
+        assert set(sess.members) == {0}
+        assert sess.member_count == 2
+        assert (sess.host, sess.port) == ("127.0.0.1", echo.port)
+        m0.close()
+
+    def test_invalid_member_count_rejected(self, bond):
+        """A session can never be created with an unusable member
+        count (0): the handshake is dropped and no session exists."""
         sid = new_session_id()
         m = _connect(bond.port)
-        _handshake(m, bond.port, "", sid, 1, 2, "127.0.0.1", 80)
-        m.settimeout(3)
-        try:
-            assert m.recv(1024) == b""
-        except (ConnectionError, OSError):
-            pass
+        _raw_handshake(m, sid, 0, 0, "127.0.0.1", 80)
+        _expect_closed(m)
         m.close()
+        time.sleep(0.2)             # let any (wrong) session land
         assert not bond.server.sessions
