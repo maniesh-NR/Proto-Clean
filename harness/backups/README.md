@@ -458,10 +458,12 @@ or removing from this list requires a gate finding, not prose**
    it: route the REPO operand through the module judge seam in TEST
    mode (one delegation + lanes; a deliberate behavior change for
    relative REPO spellings, which currently resolve-and-allow). The
-   three artifacts that claimed this face "rides the STAGE-4b
+   FOUR artifacts that claimed this face "rides the STAGE-4b
    push-time re-canonicalization" were corrected at the gate's
    remediation commit (the module docstring, this README, the
-   allowlist-inversion evaluation).
+   allowlist-inversion evaluation, and the 00-project-state 3b entry;
+   the count corrected at the gate's iteration-2 findings — the
+   residual set is unchanged).
 8. **`PC_SANDBOX_HOME` operand unjudged** (S8 STAGE-6 gate,
    2026-12-03, RT-M2/Arch-M2 — added by gate finding; the Stage-5
    disclosure's disposition, ACCEPTED and DEFERRED by the Ship
