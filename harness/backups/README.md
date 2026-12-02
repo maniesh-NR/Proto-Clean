@@ -171,8 +171,12 @@ execution order:
   compared, from its divergence from the identity's own chain,
   against the production directory-inode set; a component carrying a
   production inode refuses — legitimate siblings of production stay
-  legal; the REPO-operand face of the same class rides the STAGE-4b
-  push-time re-canonicalization). A prod-under-`file://` spelling
+  legal; scope corrected at the S8 STAGE-6 gate (2026-12-03): the
+  device/inode containment covers the PUSH_REMOTE operand (the judge
+  seam + the 4b recans judge $PUSH_URL only) — the REPO operand is
+  guarded by the path-spelling compares and its bind-alias face is
+  RESIDUAL-LISTED below as item 7, by that gate's finding). A
+  prod-under-`file://` spelling
   keeps the `production checkout` refusal message (the
   message-token rule); any other `file://` PUSH or REPO spelling now
   REFUSES (exit-criterion item 6 — a behavior change: `file://` REPO
@@ -437,6 +441,44 @@ or removing from this list requires a gate finding, not prose**
    invisible to any URL resolution; both are now REFUSED outright).
    The residual that remains: a hostile non-git wrapper around the
    script is outside the threat model entirely.
+7. **REPO-operand bind-mount alias face** (S8 STAGE-6 gate,
+   2026-12-03, RT-M1/Arch-M1 — added by gate finding): the
+   device/inode containment (exit-criterion item 4) is wired for the
+   PUSH_REMOTE operand only (the judge seam + the 4b recans judge
+   `$PUSH_URL`, never `$REPO`); the REPO operand's bash compares are
+   path-spelling compares (literal, physical `pwd -P`, git-dir
+   identity/containment), and realpath/pwd cannot see through an
+   unprivileged bind mount — a `mount --bind` alias of the production
+   checkout presented as `PC_BACKUP_REPO` in TEST mode passes every
+   compare and would run the checkpoint's git operations THROUGH the
+   alias into the production checkout's git state. Exposure shape:
+   TEST mode only (deliberate all-three override), mount privileges on
+   the machine, REPO pointed at the alias; no executed E2E exists
+   (inspection-derived finding). Candidate fix if a later gate orders
+   it: route the REPO operand through the module judge seam in TEST
+   mode (one delegation + lanes; a deliberate behavior change for
+   relative REPO spellings, which currently resolve-and-allow). The
+   three artifacts that claimed this face "rides the STAGE-4b
+   push-time re-canonicalization" were corrected at the gate's
+   remediation commit (the module docstring, this README, the
+   allowlist-inversion evaluation).
+8. **`PC_SANDBOX_HOME` operand unjudged** (S8 STAGE-6 gate,
+   2026-12-03, RT-M2/Arch-M2 — added by gate finding; the Stage-5
+   disclosure's disposition, ACCEPTED and DEFERRED by the Ship
+   Steward with recorded reason): the operand is a read-only SOURCE
+   (secret-scan surface, the `rsync` of `$SANDBOX_HOME/scripts` into
+   the pushed tree, the state-inventory listing) with NO containment
+   judgment — the exposure is broader than the Stage-5 disclosure
+   stated: the scripts/ subtree copied into the branch includes
+   UNTRACKED files, and the state inventory records the production
+   download/skills/scripts FILE NAMES into state.json (this README
+   itself declares user-content names sensitive — that is why
+   `upload/` is excluded). Mitigations that stand: the copied content
+   is secret-scanned before anything is pushed; the push remote is
+   confined to local paths by the inversion; the all-three-or-none
+   rule blocks the env-loss accident shape; local-only. Candidate fix
+   if a later gate orders it: one TEST-mode containment block
+   mirroring the REPO block + one lane (the disclosure's own shape).
 
 ## Running
 
@@ -600,6 +642,18 @@ decision: PORTED-PYTEST-ONLY (decision #25 in
 full mechanism set on every CI leg; the bash matrices stay the
 outside-in oracle, retiring BY the STAGE-6 gate's finding).
 Deferred finding #12 is fully RESOLVED.
+
+**S8 STAGE-6 gate remediation (2026-12-03) — the matrices' post-gate
+disposition CLOSED by the gate's finding (Arch-M3):** the six
+matrices are RETAINED as the standing outside-in oracle — NOT
+retired — with the arrangement's ownership NAMED: re-run trigger =
+every fix cycle touching the backup surfaces (process-doc checklist
+item (e), all six re-run), every stage boundary, and the release
+runbook's event-backup step; owner = the LEAD session chain (the
+session brief carries the discipline); accepted risk = the
+E31-class silent rot between triggers, bounded by the mandatory
+full re-run. Retirement stays available to a later gate's finding.
+(The gate's FINAL OUTCOME lives only in its consensus-log record.)
 
 **S8 STAGE 5 — SHIM-OR-RETIRE DECIDED: SHIM (2026-12-02, decision
 #27 in `harness/memory/01-decisions.md` — the execution plan's open
