@@ -1,6 +1,6 @@
 {
   "git_branch": "main",
-  "git_head": "2ab0189",
+  "git_head": "59c12b5",
   "main_push": "ok",
   "sandbox": {
     "download": [
@@ -76,6 +76,9 @@
       "exec6_phase_d_jobs.sh",
       "exec6_phase_d_maclogs.sh",
       "exec7_review.py",
+      "execution10_ci_verify.py",
+      "execution10_ci_verify.sh",
+      "execution10_consistency_audit.py",
       "extract_wg_section.py",
       "g1i6_mutation_probes.sh",
       "g1i6i2_probe_battery.sh",
@@ -142,5 +145,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-12-03T12:01:46Z"
+  "timestamp": "2026-12-03T13:26:17Z"
 }
