@@ -1,6 +1,54 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-03, latest session (**S2 EXECUTION PLAN AUTHORED
+Last updated: 2026-12-04, latest session (**S2 ADVERSARIAL PRE-GATE
+— CONSENSUS REACHED** (the cron-560054 session, docs-only): the
+packet's two prerequisites discharged — the owner's 2026-12-04 cron
+brief (job 560054, the decision-#24 chain) ORDERED the pre-gate
+verbatim (prerequisite 1) and the judge-able plan had landed
+(prerequisite 2, corrected by Execution 10 at `59c12b5`).
+**Iteration 1** (record `c620759` on main `59c12b5`): three
+independent read-only roles — Red Team **BLOCK** (RT-C1 critical:
+the D5 checksum asset-set guard was specified against a false model
+of the publish job's `dist/` — the `merge-multiple` download-artifact
+brings the lantern-box residue into every run, so the
+unexpected-file fail condition would fail the v0.6.3 tag;
+LEAD-verified independently), Devil's Architect + Ship Steward
+PROCEED-WITH-FINDINGS (5 majors + 22 minor IDs) → NO CONSENSUS;
+record-before-fix-cycle honored. **Fix cycle 1** (PR #12, `c6abbc6`,
+MERGED at `eedcc24`, CI run 47198158496 — 7/7, API-verified): every
+finding dispositioned docs-only — D5's guard re-scoped to the
+glob-matched PUBLISHED set with the residue modeled in the dry-runs;
+D4's WeakMethod registry + hygiene lane; D2 quotes ledger #19's two
+columns verbatim with the adopted reading; D8's count stamped from
+the S2.7 pre-tag run; the D7 #1 halt branch before the bump; D6's
+rationale corrected to painted-UI facts; the fix-cycle doc-refresh
+instruction added; all minors fixed/filed. **Iteration 2** (three
+FRESH roles at `eedcc24`): ALL THREE PROCEED-WITH-FINDINGS, 0
+critical — the Red Team re-derived the D5 model as genuinely fixed;
+the Ship Steward ACCEPTED the #19 exclusion (recorded per D2
+criterion 3); 6 majors + 12 minors, every one FIXED or FILED in the
+closure commit (the D6 corpus EXTENDED to 12 pairs / 4,800 checks
+incl. the two painted `on_surface_variant` pairs; the D4 residual
+rewritten to the true one-probe-per-re-apply shape; the D6
+negative-proof direction corrected to RAISE; the version-lane
+extension to all seven bump files ordered for an S2.6-window commit;
+the header/§18/§20 governance state refreshed). Record:
+`memory/consensus-log/2026-12-04-s2-pre-gate.md` (single FINAL
+OUTCOME: CONSENSUS REACHED; the 2-iteration cap NOT exhausted —
+consensus on iteration 2). The roadmap S2 glyph stays ☐ — it flips
+only at the S2.11 results gate. Battery this session: suite **777+9
+/ 0 failed** (132 s), integrity **18**, matrices **20/23/25/19/26/9
+= 122/0** — all green before the gate; the gate and its remediations
+are docs-only (zero code/test delta). NO release, tag, bump, glyph,
+ledger, source, test, or workflow change. NEXT: S2 implementation
+per the amended plan — S2.2 (#13+#16) → S2.3 (#2+#7+#14) → S2.4 (#3)
+→ S2.5 (#4 + the #1 QA record; the device/emulator environment is
+still the open §17.2 item) → S2.6 (the 12-pair contrast test + the
+checksum workflow + the version-lane extension) → S2.7 pre-tag →
+S2.8 bump → S2.9 tag → S2.10 close-out → S2.11 results gate; the #1
+halt branch governs the bump/tag.)
+
+2026-12-03, prior session (**S2 EXECUTION PLAN AUTHORED
 — Execution 9, planning/docs-only: NEW
 `harness/process/s2-execution-plan.md` — the consolidated,
 implementation-ready S2 plan, the pre-gate's judge-able deliverable
