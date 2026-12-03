@@ -399,6 +399,23 @@ its results before the NEXT stage proceeds. Status legend:
     settings-loader dict-type guard, `_hex_to_rgb` hardening, the
     QSS/comment nits) — the ledger is authoritative; runbook §2
     derives from it
+  The pre-gate RAN (2026-12-04, ordered by the owner's cron brief,
+  job 560054): iteration 1 NO CONSENSUS (RT-C1 critical: the D5
+  checksum asset-set guard was specified against a false model of the
+  publish job's dist/ — the merge-multiple download-artifact brings
+  the lantern-box residue into every run and the unexpected-file fail
+  condition would fail the v0.6.3 tag; LEAD-verified) → fix cycle 1
+  (PR #12, docs-only, MERGED at `eedcc24`, CI 7/7) → iteration 2
+  CONSENSUS REACHED (3 × PROCEED-WITH-FINDINGS, 0 critical; the Red
+  Team re-derived the D5 model as genuinely fixed; every major FIXED
+  and minor FIXED/FILED in the closure commit — incl. the D6 corpus
+  extended to 12 pairs / 4,800 checks and the version-lane extension
+  to all seven bump files; the Ship Steward ACCEPTED the #19
+  exclusion per D2 criterion 3). Record:
+  memory/consensus-log/2026-12-04-s2-pre-gate.md. Glyph ☐ UNCHANGED —
+  it flips only at the S2.11 results gate. NEXT: S2 implementation
+  (S2.2 onward) per the amended plan; the #1 QA-environment halt
+  branch governs the bump/tag.
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before
