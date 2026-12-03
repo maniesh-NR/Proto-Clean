@@ -140,7 +140,7 @@ imports them and its six literal sites (`:36`, `:67`, `:72`, `:74`,
 `tray.py` and `main_window.py` carry ZERO raw hex) switch to the
 names; `bolt_icon`'s default parameter becomes `LOAD_WARN` (bound at
 def time — correct, the constant is semantic and never scheme-derived).
-The allow-list test (D4 below, same file as S2-R2) bans hex-shaped
+The allow-list test (§6.2 below, same file as S2-R2) bans hex-shaped
 string literals from the three painter modules' runtime paths with an
 explicit exception for `semantic_colors.py` module-level definitions.
 
