@@ -157,13 +157,19 @@ relying on it: NO test asserts the `QLabel#Plan` dead line or the
   suite re-run after the fix: **777 passed + 9 skipped, 0 failed**
   (138.4 s). All six matrices: **20/23/25/19/26/9 = 122/0**.
 - The Phase 5 validation script: ALL CHECKS PASSED.
-- CI on the pushed commit: verified after push (run ID in the final
-  report).
-- Working tree clean after completion; the event backup runs after
-  push per the mandatory-last-step rule (this session works directly
-  in the production checkout on main — the REPO operand is at the
-  pushed HEAD by construction; the entry-#48 ordering lesson
-  satisfied).
+- CI on the pushed commit [API]: run **47100565726** on `8141412`
+  — completed **success, 7/7 jobs**, job list verified (ubuntu/
+  windows/macos 3.12, both 3.8 legacy legs, wheel, Android compile).
+  (The commit was amended once pre-push to fold in the post-commit
+  hook's auto-activity refresh, hook moved aside for the amend — the
+  clean-tree close; disclosed.)
+- Event backup (production, opt-in): manifest entry **#50**, backup
+  commit `b356878` on sandbox/backups, `git_head=8141412` on main —
+  the entry verified by reading the manifest ON the backups branch
+  (the documented verification; this session works directly in the
+  production checkout, so the REPO operand stood at the pushed HEAD
+  by construction — the entry-#48 ordering lesson satisfied).
+- Working tree clean after completion.
 
 ## Release boundary
 
