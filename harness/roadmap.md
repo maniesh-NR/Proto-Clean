@@ -367,6 +367,15 @@ its results before the NEXT stage proceeds. Status legend:
   46740714008) is separate from the fixed server-side race. S2's
   adversarial pre-gate still has not run; the fix is NOT released
   (v0.6.2 stands).
+  Pre-gate PREPARATION (2026-12-03, docs-only): the readiness packet
+  landed at `process/s2-pregate-packet.md` — the traceable checklist
+  (all eight S2-gated ledger rows audited UNFIXED at `dbc6c1e`;
+  checksums + contrast test absent; version/release-evidence map),
+  the pre-gate requirements audit, and the two missing prerequisites
+  it identifies: owner authorization to run the pre-gate, and the S2
+  execution plan as the gate's judge-able deliverable (the S8
+  precedent). The pre-gate itself has still not run; no outcome is
+  pre-recorded.
   - SHA-256 checksums of every asset in the release body
   - seed-corpus WCAG contrast property test (≥ 4.5 on the fixed tone
     pairs across ~200 seeds) gating the tag

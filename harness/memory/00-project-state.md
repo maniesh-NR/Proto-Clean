@@ -1,6 +1,47 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-03, later session (**PR #10 — the bond handshake
+Last updated: 2026-12-03, latest session (**S2 PRE-GATE PREPARATION —
+the readiness packet landed (docs-only, one commit): NEW
+`harness/process/s2-pregate-packet.md` — the governance chain to S2
+(S1 + S8 both closed; decision #22's chain complete; the next gate in
+sequence is S2's adversarial pre-gate, verified NOT run — no
+`Stage: S2` record exists), the AUTHORITATIVE scope derivation (the
+ledger governs: EIGHT S2-gated rows #1–#4, #7, #13, #14, #16 +
+#19 conditional; the runbook's transcribed list predates the
+S1-closing additions), the 17-row traceable readiness checklist with
+code-level evidence at `dbc6c1e` (ALL EIGHT ledger rows verified
+UNFIXED — code matches each ledgered defect exactly; ZERO sha256/
+checksum references in release.yml; NO contrast test in the suite —
+the `ui/md3.py:365` docstring mention is a forward reference to the
+G1-iter3 ad-hoc, 4,000 checks / worst 6.42:1; release body stale
+counts 684/678 + 13 hardcoded 0.6.2 filenames; all version files at
+0.6.2 / versionCode 8, in agreement; the 13-asset list enumerated
+from the v0.6.2 release via the API), the pre-gate requirements
+audit (roles, verdict format, 2-iteration cap, record format,
+record-before-fix, closure choreography — nothing invented), open
+design questions for the S2 execution plan, and the TWO missing
+prerequisites the packet identifies: (1) AUTHORIZATION — no recorded
+owner disposition orders the S2 pre-gate to run (every prior gate
+was owner-initiated or ran under a recorded disposition; decision
+#29's "NEXT: S2" is a status statement, not an order); (2) the
+gate's judge-able deliverable — a consolidated S2 execution plan
+(the S8 precedent: pre-gate deliverables land BEFORE the gate) —
+does not exist. The gate was therefore NOT run and no outcome is
+pre-recorded. Verification this session at `dbc6c1e` (before the doc
+edits, local-branch main): full suite **777 passed + 9 skipped,
+0 failed** (135 s — the recorded baseline exactly), integrity **18**,
+all six matrices **20/23/25/19/26/9 = 122/0**; CI on main [API]:
+`47083929898` (`dbc6c1e`) 7/7 + `47079311252` (`3e1bde2`) 7/7; PR
+#10 merged-state + the 13-asset v0.6.2 release re-verified via the
+API. PROJECT_MEMORY's stale S2 bullet refreshed (it listed only
+#1–#4+#7); the S8 playbook checkbox corrected [x] with a closing
+note. NO release, tag, version, glyph, ledger, or source change.
+Session log: session-log/2026-12-03-s2-pregate-preparation.md.
+NEXT: the owner orders the S2 pre-gate, or an authorized session
+authors the S2 execution plan first (the packet §5 holds its open
+design questions).)**
+
+2026-12-03, later session (**PR #10 — the bond handshake
 ARRIVAL-ORDER fix — MERGED at `3e1bde2`** (owner-authorized normal
 merge commit, parents `0dfc43ef` + PR head `e821dff`; PR closed /
 merged 2026-12-03T09:46:06Z). Exactly the three expected files
