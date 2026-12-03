@@ -65,7 +65,7 @@
 ## 3. Verification Contracts
 
 - **Full suite**: `python -m pytest -q -p no:asyncio` from repo root → **777 passed, 9 skipped, 0 failed** on an rsync-bearing machine at the PR #10 merge head `3e1bde2` (the 769+9 Stage-6-closure baseline + the eight net PR #10 bond-arrival-order regression lanes: the arrival-order contract suite in `tests/test_bondserver.py` — member-zero-first lane retired — + the reversed-arrival e2e in `tests/test_bond_desktop.py`; earlier: 728 + the 33-test backup_core module battery — 19 at S8 STAGE 3a, +5 net at 3b, +1 at 3c with v10 E34's pytest twin, +2 at 4b with the push-time-recan lanes, +5 at STAGE 5 with the shim-contract lanes, +1 at the Stage-5 uptake with the remote-plumbing redaction-parity lane — + the six S8 STAGE-4a matrix ports in `tests/test_backup_matrices_ported.py` + the two 3c defect-fix lanes in the integrity suite via the 4b uptake; ~130 s). PR #10 CI CONFIRMED 785+1 ×4 POSIX / 628+158 windows on the head `e821dff` (runs 47065015819 / 47066126281 / 47066889928, 7/7 legs each) and 7/7 on merged main (run 47079311252); the uptake line CI CONFIRMED 777+1 ×4 POSIX / 620+158 windows (run 46735848910 at the uptake merge bfbd427, 7/7 legs, API + job-log verified 2026-12-02 — the parity lane ran on windows, not skipped); the landed Stage-5 line CI CONFIRMED 776+1 ×4 POSIX / 619+158 windows (run 46701633223, 7/7 legs); local battery at the uptake head integrity 18 + matrices 122/0. The 2026-11-30 execution sandboxes have NO rsync: their local run is 745+13 with 12 disclosed env-limited entrypoint-lane failures — CI is the authoritative full-suite confirmation. Matrices post-4b: 20/23/25/19/26/9 = 122 (the v10 E31 mechanism-demo lane took its post-4b expectation update at `21d8dcc`, decision #26). CI CONFIRMED on the 3c closing line (run 46430463337), the 3c defect-fix line (run 46473525000: 763+1 × 4 POSIX), the pre-uptake 4a line (run 46442363933: 767+1, 616+152), the 4a-uptake line (run 46588494107: 769+1 × 4 POSIX, 616+154 Windows) and the pre-uptake 4b line (run 46459636835: 769+1 × 4 POSIX, 617+153 Windows — all 7/7 legs, API-verified); the 4b-uptake line CONFIRMED **771+1 × 4 POSIX legs / 617+155 Windows** (run 46593142995, 7/7 legs, API-verified 2026-12-01; the macOS leg recovered by the failed-job API re-run after the documented bond-desktop byte-blob flake, disclosed).
-- **CI green on `main`**: latest confirmed run 47079311252 on `3e1bde2` (7/7 legs, the PR #10 merge, API-verified 2026-12-03); prior: 46968442099 on `c42c63f` (7/7 legs, attempt 1, API-verified 2026-12-03 — the S8-closing merge); earlier: 46967642809 (PR #11 head a4b1215, 7/7 first attempt), 46965399392 (04e380f, the gate record), 46743455542 on `bb60794` (7/7 legs, attempt 1, API-verified 2026-12-03), 46740714008 on `31bfa7e` (7/7 legs after the documented macOS bond-desktop runner-variance flake was recovered by the failed-job API re-run, disclosed), de527d9 (7/7), 02c51cc run 46738209765 (7/7), 491382d run 46712177107 (7/7), 46252277067 on `c958c09` + 46253045239 on `0c372fb` (2026-11-29), 45940488026 on `3beb3d1`, 45938867875 on `171fd9b` (the decision-#23 disposition commit; 7/7 on attempt 2 — the macOS leg's first attempt hit the documented runner-variance flake, recovered by a failed-job API re-run, disclosed), `253e01c` (run 45567864237, 7/7), `7c3bd4b` (run 45560767073), the S1-closing line `5bf91ad` (run 45551538029) also 7/7. Any change must keep the suite green; new features add tests to the baseline.
+- **CI green on `main`**: latest confirmed run 47100565726 on `8141412` (7/7 legs, the S2 execution-plan landing, API-verified 2026-12-03); prior: 47091354180 on `afc2aad` (7/7 legs, API-verified 2026-12-03), 47089115657 on `f8149f2` (7/7, the packet landing), 47083929898 on `dbc6c1e` (7/7 legs, the PR #10 records sync, API-verified 2026-12-03), 47079311252 on `3e1bde2` (7/7 legs, the PR #10 merge, API-verified 2026-12-03); earlier: 46968442099 on `c42c63f` (7/7 legs, attempt 1, API-verified 2026-12-03 — the S8-closing merge), then: 46967642809 (PR #11 head a4b1215, 7/7 first attempt), 46965399392 (04e380f, the gate record), 46743455542 on `bb60794` (7/7 legs, attempt 1, API-verified 2026-12-03), 46740714008 on `31bfa7e` (7/7 legs after the documented macOS bond-desktop runner-variance flake was recovered by the failed-job API re-run, disclosed), de527d9 (7/7), 02c51cc run 46738209765 (7/7), 491382d run 46712177107 (7/7), 46252277067 on `c958c09` + 46253045239 on `0c372fb` (2026-11-29), 45940488026 on `3beb3d1`, 45938867875 on `171fd9b` (the decision-#23 disposition commit; 7/7 on attempt 2 — the macOS leg's first attempt hit the documented runner-variance flake, recovered by a failed-job API re-run, disclosed), `253e01c` (run 45567864237, 7/7), `7c3bd4b` (run 45560767073), the S1-closing line `5bf91ad` (run 45551538029) also 7/7. Any change must keep the suite green; new features add tests to the baseline.
 - **Backup**: `git push` exit 0; `git status -sb` → `## main...origin/main` with no ahead marker.
 - **Memory**: `python3 update_memory.py` from repo root exits 0 and refreshes the auto activity section; post-commit hook installed (`.git/hooks/post-commit`, local-only).
 - **Governance**: consensus records live only in `harness/memory/consensus-log/`; outcomes are never pre-recorded anywhere.
@@ -82,6 +82,15 @@ Revert = restore those three lines from the upload. The script replaces everythi
 ## Recent Progress & Git Activity
 
 ```diff
+### Commit: 59c12b5 - Execution 10 (docs-only): two S2 pre-gate input corrections — the plan's D1 allow-list cross-reference re-pointed D4→§6.2 (S2-R2/ledger #2); PROJECT_MEMORY activity SHA corrected to the actual plan commit 8141412 (was the pre-amend 26d8aa3); focused consistency audit 12/12; no gate run (Z User, 2026-12-03)
+ PROJECT_MEMORY.md                    | 2 +-
+ harness/process/s2-execution-plan.md | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+### Commit: 2ab0189 - S2 execution plan addendum: CI record completed — run 47100565726 on 8141412 verified 7/7; backup entry #50 recorded (docs-only) (Z User, 2026-12-03)
+ .../session-log/2026-12-03-s2-execution-plan.md      | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
 ### Commit: 8141412 - S2 execution plan authored (docs-only): the consolidated v0.6.3 plan — the pre-gate's judge-able deliverable; #19 explicitly excluded; no gate run (Z User, 2026-12-03)
  PROJECT_MEMORY.md                                  |  32 +-
  harness/memory/00-project-state.md                 |  59 +-
@@ -89,15 +98,5 @@ Revert = restore those three lines from the upload. The script replaces everythi
  harness/process/s2-execution-plan.md               | 901 +++++++++++++++++++++
  harness/roadmap.md                                 |  13 +
  5 files changed, 1172 insertions(+), 16 deletions(-)
-
-### Commit: afc2aad - S2 preparation postscript: the event-backup ordering incident disclosed + the corrective path recorded (docs-only) (Z User, 2026-12-03)
- harness/memory/00-project-state.md                 | 10 +++++++++
- .../2026-12-03-s2-pregate-preparation.md           | 25 +++++++++++++++++++++-
- 2 files changed, 34 insertions(+), 1 deletion(-)
-
-### Commit: 1952610 - S2 preparation addendum: CI record completed — run 47089115657 on f8149f2 verified 7/7 (docs-only) (Z User, 2026-12-03)
- harness/memory/00-project-state.md                              | 5 ++++-
- harness/memory/session-log/2026-12-03-s2-pregate-preparation.md | 8 +++++---
- 2 files changed, 9 insertions(+), 4 deletions(-)
 ```
 
