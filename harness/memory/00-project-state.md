@@ -39,6 +39,16 @@ session's pushed commit `f8149f2` (the packet landing): run
 API. PROJECT_MEMORY's stale S2 bullet refreshed (it listed only
 #1–#4+#7); the S8 playbook checkbox corrected [x] with a closing
 note. NO release, tag, version, glyph, ledger, or source change.
+Backup postscript: the FIRST event backup (manifest entry #48,
+backup commit `4ca2047`) ran on an UNRECONCILED cleanroom — the
+backup script's production repo (`/home/z/my-project/cleanroom`)
+still stood at `285e9ff`, so entry #48's harness snapshot is stale
+(missing `0dfc43e`/`dbc6c1e`/this session's records; it added only
+the manifest + sandbox-home scripts). Corrected the same session:
+postscript pushed, cleanroom fast-forwarded `--ff-only` to the
+session HEAD, fresh production backup **entry #49** on the
+reconciled cleanroom (the ordering lesson re-applied; the entry
+verified ON the backups branch). See the session log's postscript.
 Session log: session-log/2026-12-03-s2-pregate-preparation.md.
 NEXT: the owner orders the S2 pre-gate, or an authorized session
 authors the S2 execution plan first (the packet §5 holds its open

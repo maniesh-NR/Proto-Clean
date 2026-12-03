@@ -135,8 +135,31 @@ declared ready by this session — eight ledger rows are unfixed and
 both headline additions are unimplemented; the packet says exactly
 that.
 
+## Postscript — the event-backup ordering incident (same session)
+
+The first event backup (manifest entry **#48**, backup commit
+`4ca2047`) ran WITHOUT reconciling the cleanroom
+(`/home/z/my-project/cleanroom` — the backup script's production
+repo, the REPO default) to the session's pushed HEAD: the cleanroom
+still stood at `285e9ff` (the STAGE-6 closure — the last reconciled
+state, entry #47's), so entry #48's harness snapshot is frozen at
+`285e9ff` and does NOT carry this session's packet/records (nor
+`dbc6c1e`'s PR #10 records sync); it added only the manifest + the
+sandbox-home scripts. The ordering lesson (reconcile the cleanroom
+BEFORE the run — recorded at entry #47's session) was not re-applied
+this session; disclosed here rather than papered over. CORRECTIVE,
+same session: this postscript committed and pushed FIRST, then the
+cleanroom fast-forwarded to the new HEAD (`--ff-only`, clean tree,
+0 local modifications), then a fresh production backup (manifest
+entry **#49**) run on the reconciled cleanroom — restoring backup
+continuity; the entry verified by reading the manifest ON the
+backups branch (the documented verification). Entry #48 stands in
+the append-only manifest as the partial snapshot it is.
+
 FINAL DISPOSITION: COMPLETE — readiness established, gate packet
 landed, prerequisites identified (owner authorization + the S2
-execution plan), no gate run, boundary held. NEXT: the owner orders
+execution plan), no gate run, boundary held; the first event backup
+(entry #48) ran on an unreconciled cleanroom and was corrected by
+entry #49 on the reconciled cleanroom (postscript above). NEXT: the owner orders
 the S2 pre-gate (or an authorized session authors the S2 execution
 plan first — the packet §5 lists its open design questions).
