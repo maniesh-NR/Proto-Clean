@@ -52,9 +52,17 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after S8 STAGE 5 — the SHIM decision #27 + the uptake):
-  local **769 passed + 9 skipped** on an rsync-bearing machine
-  (the 768+9 landed Stage-5 baseline + the uptake's remote-plumbing
+- Baseline (after PR #10 — the bond arrival-order fix, merged at
+  `3e1bde2` 2026-12-03): local **777 passed + 9 skipped** on an
+  rsync-bearing machine (the 769+9 Stage-6-closure baseline + the
+  eight net PR #10 regression lanes — the arrival-order contract
+  suite in tests/test_bondserver.py, member-zero-first lane retired,
+  + the deterministic reversed-arrival e2e; CI at the same content
+  785+1 × 4 POSIX legs, 628+158 windows — runs 47065015819 /
+  47066126281 / 47066889928 on the PR head + 47079311252 on merged
+  main; earlier: after S8 STAGE 5 — the SHIM decision #27 + the
+  uptake — the 768+9 landed Stage-5 baseline + the uptake's
+  remote-plumbing
   redaction-parity lane — the landed five Stage-5 shim-contract
   lanes took the backup_core module battery 27 → 32: two
   Windows-runnable structural pins + two pre-rsync POSIX

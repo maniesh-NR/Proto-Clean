@@ -355,6 +355,18 @@ its results before the NEXT stage proceeds. Status legend:
   macOS-latest 3.12 CI leg flaked once on the documents-only `eb459b1`
   (run 44536786320, sole failing leg; recovered on the next push) —
   watch that leg at the v0.6.3 tag.
+  Landed toward this scope, not a stage flip (2026-12-03,
+  owner-authorized): PR #10 — the bond handshake ARRIVAL-ORDER race,
+  the server-side cause behind the macOS bond-desktop flake class —
+  MERGED at `3e1bde2` (PR head `e821dff`; exactly the three expected
+  files; +8 net regression lanes — suite 769+9 → 777+9 local, CI
+  POSIX 777 → 785/leg, windows 620 → 628; runs 47065015819 /
+  47066126281 / 47066889928 on the head + 47079311252 on merged
+  main, all 7/7). The release-watch item above still stands — the
+  byte-blob runner-variance class (eb459b1 / 44536786320 /
+  46740714008) is separate from the fixed server-side race. S2's
+  adversarial pre-gate still has not run; the fix is NOT released
+  (v0.6.2 stands).
   - SHA-256 checksums of every asset in the release body
   - seed-corpus WCAG contrast property test (≥ 4.5 on the fixed tone
     pairs across ~200 seeds) gating the tag

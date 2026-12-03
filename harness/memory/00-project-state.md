@@ -1,6 +1,42 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-03 (**S8 CLOSED — the STAGE-6 gate reached
+Last updated: 2026-12-03, later session (**PR #10 — the bond handshake
+ARRIVAL-ORDER fix — MERGED at `3e1bde2`** (owner-authorized normal
+merge commit, parents `0dfc43ef` + PR head `e821dff`; PR closed /
+merged 2026-12-03T09:46:06Z). Exactly the three expected files
+merged, blob-identical to the PR head: `proto_clean/vpn/bondserver.py`,
+`tests/test_bondserver.py`, `tests/test_bond_desktop.py`. The fix:
+the first VALID member handshake creates the session under its actual
+index (arrival-order independent — the server-side cause of the macOS
+bond-desktop flake class); a joiner's member_count + destination
+host:port must match the session's; indices validated against
+[0, member_count) on both the creation and join path; duplicate-index
+protection unchanged; `_join()` stays await-free (no lock, no client
+serialization). CI on the PR head `e821dff`: 3 runs × 7/7 legs
+(47065015819 pull_request, 47066126281 + 47066889928 workflow_dispatch)
+— all four POSIX legs 785 passed + 1 skipped each (macOS ×3 included),
+windows 628 passed + 158 skipped; post-merge main CI 7/7 at the merge
+commit (run 47079311252, macOS 785+1). Suite baseline moves
+769+9 → **777+9 local** (verified at the merge commit on local-branch
+main, 130 s, 0 failed) — the +8 PR #10 regression lanes (net): the
+arrival-order contract suite in tests/test_bondserver.py (member-0-
+first, member-1-first with live data, duplicate index, invalid index,
+invalid FIRST index with same-session recovery, member-count/host/port
+mismatch, member_count 0) — the member-zero-first contract lane retired
+— plus the deterministic reversed-arrival e2e in tests/test_bond_desktop.py
+(real server-side arrival == [1, 0], both members registered, both
+adapter source IPs, byte-identical 256-KiB roundtrip);
+test_two_adapters_distinct_source_ips assertions untouched. Executions
+5/6 verified implementation + CI but ended (session context exhausted
+mid-review) BEFORE the merge action — no repository blocker existed
+(unprotected main, no required reviews — the repo's PR #4-#11
+convention; mergeable clean); this session completed the authorized
+merge. NO release created (v0.6.2 stands; the fix rides the S2/v0.6.3
+scope — S2's adversarial pre-gate has NOT run). Session log:
+session-log/2026-12-03-pr10-bond-arrival-order-merge.md.
+NEXT: S2.)**
+
+2026-12-03, earlier session (**S8 CLOSED — the STAGE-6 gate reached
 CONSENSUS (decision #29, this session): iteration 1 NO CONSENSUS
 (RT BLOCK — the REPO bind-alias face's "rides the STAGE-4b recan"
 closure claim FALSE + the PC_SANDBOX_HOME face unjudged) →
@@ -15,7 +51,9 @@ rot-risk named); record: memory/consensus-log/2026-12-03-s8-stage6.md;
 the session log: session-log/2026-12-03-s8-stage6-gate.md.
 Out-of-scope this session: Execution 3 (owner directive) — PR #10
 (bond handshake arrival-order fix) OPEN, CI 7/7 on two attempts incl.
-repeated macOS, NOT merged per its directive. NEXT: S2.)**
+repeated macOS, NOT merged per its directive. NEXT: S2. Postscript,
+later session the same date: PR #10 was MERGED at `3e1bde2` — see the
+top header.)**
 
 2026-12-02 (**S8 STAGE 5 — SHIM-OR-RETIRE —
 LANDED ON MAIN (PR #8 MERGED at `cffa1a8`, a merge commit preserving
@@ -407,10 +445,17 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **769 passed + 9 skipped** on an
-  rsync-bearing machine (the 768+9 landed Stage-5 baseline + the
-  Stage-5 uptake's remote-plumbing redaction-parity lane — the
-  landed five S8 STAGE-5 shim-contract lanes took the
+- **Test baseline**: local sandbox **777 passed + 9 skipped** on an
+  rsync-bearing machine (the 769+9 Stage-6-closure baseline + the
+  eight net PR #10 bond-arrival-order regression lanes — seven net
+  contract lanes in `tests/test_bondserver.py` (the member-zero-first
+  contract lane retired) + the deterministic reversed-arrival e2e in
+  `tests/test_bond_desktop.py`; verified at the merge commit
+  `3e1bde2`, 0 failed, 130 s; CI at the same content: 785+1 on all
+  four POSIX legs, 628+158 windows; earlier history: the 768+9 landed
+  Stage-5 baseline + the Stage-5 uptake's remote-plumbing
+  redaction-parity lane — the landed five S8 STAGE-5 shim-contract
+  lanes took the
   `tests/test_backup_core.py`
   module battery 27 → 32, the uptake lane 32 → 33: the thin-shim/no-duplicated-core structural
   pin + the seam/hook/exit-code contract pin (Windows-runnable), the

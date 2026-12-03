@@ -60,12 +60,15 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (777 per
-  POSIX CI leg — CI-verified at the Stage-5 uptake head, run
-  46735848910, 7/7 legs, API + job-log verified 2026-12-02; the
-  landed Stage-5 line was 776/leg, run 46701633223 — /
-  769+9 local on an rsync-bearing machine at the
-  time of writing; the landed Stage-5 shim-contract lanes added 5
+- Verdicts are judged against the **current test baseline** (**777+9
+  local** on an rsync-bearing machine at the time of writing — the
+  769+9 Stage-6-closure baseline + the eight net PR #10
+  bond-arrival-order regression lanes, verified at the merge commit
+  `3e1bde2`; 785 per POSIX CI leg — CI-verified on the PR head
+  `e821dff` and the merge commit, runs 47065015819 / 47066126281 /
+  47066889928 + 47079311252, all 7/7 legs, windows 628+158; the
+  Stage-5-uptake figure was 777/leg, run 46735848910, and the
+  landed Stage-5 line 776/leg, run 46701633223 — historical; the landed Stage-5 shim-contract lanes added 5
   (battery 27 → 32) and the Stage-5 uptake's remote-plumbing
   redaction-parity lane adds 1 (battery 32 → 33) — the S8 STAGE-3a
   module battery added 19, the S8 STAGE-3b lanes +5 net, the S8
