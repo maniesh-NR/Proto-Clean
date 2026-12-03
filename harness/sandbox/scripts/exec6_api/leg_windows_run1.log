@@ -1,0 +1,419 @@
+﻿2026-12-03T08:16:16.2010300Z Current runner version: '2.338.2'
+2026-12-03T08:16:16.2042168Z ##[group]Runner Image Provisioner
+2026-12-03T08:16:16.2043737Z Hosted Compute Agent
+2026-12-03T08:16:16.2044590Z Version: 20261111.635
+2026-12-03T08:16:16.2045491Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T08:16:16.2046457Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T08:16:16.2047363Z Worker ID: {5973fcba-a5b0-4ae5-9a3f-3d958845e4e7}
+2026-12-03T08:16:16.2048318Z Region: eastus2
+2026-12-03T08:16:16.2049006Z Cloud: Azure
+2026-12-03T08:16:16.2049708Z ##[endgroup]
+2026-12-03T08:16:16.2051763Z ##[group]Operating System
+2026-12-03T08:16:16.2052595Z Microsoft Windows Server 2025
+2026-12-03T08:16:16.2053561Z 10.0.26100
+2026-12-03T08:16:16.2054244Z Datacenter
+2026-12-03T08:16:16.2054914Z ##[endgroup]
+2026-12-03T08:16:16.2055592Z ##[group]Runner Image
+2026-12-03T08:16:16.2056363Z Image: windows-2025-vs2026
+2026-12-03T08:16:16.2057201Z Version: 20261123.321.1
+2026-12-03T08:16:16.2059421Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-03T08:16:16.2062331Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-03T08:16:16.2063705Z ##[endgroup]
+2026-12-03T08:16:16.2065439Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T08:16:16.2068237Z Contents: read
+2026-12-03T08:16:16.2069013Z Metadata: read
+2026-12-03T08:16:16.2069733Z Packages: read
+2026-12-03T08:16:16.2070414Z ##[endgroup]
+2026-12-03T08:16:16.2073156Z Secret source: Actions
+2026-12-03T08:16:16.2074289Z Cache mode: write
+2026-12-03T08:16:16.2075209Z Prepare workflow directory
+2026-12-03T08:16:16.2461460Z Prepare all required actions
+2026-12-03T08:16:16.2532498Z Getting action download info
+2026-12-03T08:16:16.4888673Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T08:16:16.6061446Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T08:16:16.8610014Z Complete job name: Test (windows-latest, Python 3.12)
+2026-12-03T08:16:16.9944099Z ##[group]Run actions/checkout@v4
+2026-12-03T08:16:16.9945530Z with:
+2026-12-03T08:16:16.9946053Z   fetch-depth: 0
+2026-12-03T08:16:16.9946572Z   repository: maniesh-NR/Proto-Clean
+2026-12-03T08:16:16.9950754Z   token: ***
+2026-12-03T08:16:16.9951165Z   ssh-strict: true
+2026-12-03T08:16:16.9951783Z   ssh-user: git
+2026-12-03T08:16:16.9952257Z   persist-credentials: true
+2026-12-03T08:16:16.9952729Z   clean: true
+2026-12-03T08:16:16.9953182Z   sparse-checkout-cone-mode: true
+2026-12-03T08:16:16.9953696Z   fetch-tags: false
+2026-12-03T08:16:16.9954148Z   show-progress: true
+2026-12-03T08:16:16.9954614Z   lfs: false
+2026-12-03T08:16:16.9955017Z   submodules: false
+2026-12-03T08:16:16.9955470Z   set-safe-directory: true
+2026-12-03T08:16:16.9956092Z   allow-unsafe-pr-checkout: false
+2026-12-03T08:16:16.9957122Z env:
+2026-12-03T08:16:16.9957594Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:16:16.9958103Z ##[endgroup]
+2026-12-03T08:16:17.1409219Z Syncing repository: maniesh-NR/Proto-Clean
+2026-12-03T08:16:17.1410959Z ##[group]Getting Git version info
+2026-12-03T08:16:17.1411578Z Working directory is 'D:\a\Proto-Clean\Proto-Clean'
+2026-12-03T08:16:17.2195392Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T08:16:17.5623967Z git version 2.56.1.windows.1
+2026-12-03T08:16:17.5677853Z ##[endgroup]
+2026-12-03T08:16:17.5698344Z Temporarily overriding HOME='D:\a\_temp\46cfc261-14a8-435a-9c74-9bb8dd3e0af9' before making global git config changes
+2026-12-03T08:16:17.5699753Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T08:16:17.5708183Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Proto-Clean\Proto-Clean
+2026-12-03T08:16:17.6406486Z Deleting the contents of 'D:\a\Proto-Clean\Proto-Clean'
+2026-12-03T08:16:17.6412864Z ##[group]Initializing the repository
+2026-12-03T08:16:17.6421311Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Proto-Clean\Proto-Clean
+2026-12-03T08:16:17.7164390Z Initialized empty Git repository in D:/a/Proto-Clean/Proto-Clean/.git/
+2026-12-03T08:16:17.7213676Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/maniesh-NR/Proto-Clean
+2026-12-03T08:16:17.7878950Z ##[endgroup]
+2026-12-03T08:16:17.7880642Z ##[group]Disabling automatic garbage collection
+2026-12-03T08:16:17.7886568Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-03T08:16:17.8269174Z ##[endgroup]
+2026-12-03T08:16:17.8270736Z ##[group]Setting up auth
+2026-12-03T08:16:17.8281563Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:16:17.8655368Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T08:16:19.2912216Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:16:19.3290496Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T08:16:19.8666267Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:16:19.9055510Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T08:16:20.4663630Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-03T08:16:20.5060466Z ##[endgroup]
+2026-12-03T08:16:20.5061630Z ##[group]Fetching the repository
+2026-12-03T08:16:20.5076868Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +6b3ffea1a0d801b07506ad86277ec40f13b9a2d9:refs/remotes/pull/10/merge
+2026-12-03T08:16:21.6857327Z From https://github.com/maniesh-NR/Proto-Clean
+2026-12-03T08:16:21.6858430Z  * [new branch]      blocklists-ublock-defaults               -> origin/blocklists-ublock-defaults
+2026-12-03T08:16:21.6860091Z  * [new branch]      copilot/review-base                      -> origin/copilot/review-base
+2026-12-03T08:16:21.6861093Z  * [new branch]      copilot/review-v061                      -> origin/copilot/review-v061
+2026-12-03T08:16:21.6862139Z  * [new branch]      dependabot/pip/packaging/windows/pip-bbf36862e1 -> origin/dependabot/pip/packaging/windows/pip-bbf36862e1
+2026-12-03T08:16:21.6863276Z  * [new branch]      fix/bond-join-arrival-order              -> origin/fix/bond-join-arrival-order
+2026-12-03T08:16:21.6864211Z  * [new branch]      fix/s8-stage6-remediation                -> origin/fix/s8-stage6-remediation
+2026-12-03T08:16:21.6865528Z  * [new branch]      main                                     -> origin/main
+2026-12-03T08:16:21.6866363Z  * [new branch]      recover-stage5-omissions                 -> origin/recover-stage5-omissions
+2026-12-03T08:16:21.6867357Z  * [new branch]      s8-stage-5-shim                          -> origin/s8-stage-5-shim
+2026-12-03T08:16:21.6869101Z  * [new branch]      sandbox/backups                          -> origin/sandbox/backups
+2026-12-03T08:16:21.6870174Z  * [new branch]      vibe/stage-3c-cutover-b27976             -> origin/vibe/stage-3c-cutover-b27976
+2026-12-03T08:16:21.6871275Z  * [new branch]      vibe/stage-4a-matrix-audit-b27976        -> origin/vibe/stage-4a-matrix-audit-b27976
+2026-12-03T08:16:21.6872338Z  * [new branch]      vibe/stage-4b-recan-b27976               -> origin/vibe/stage-4b-recan-b27976
+2026-12-03T08:16:21.6873344Z  * [new branch]      vibe/stage-5-shim-decision-b27976        -> origin/vibe/stage-5-shim-decision-b27976
+2026-12-03T08:16:21.6875424Z  * [new tag]         v0.1.0                                   -> v0.1.0
+2026-12-03T08:16:21.6876139Z  * [new tag]         v0.3.0                                   -> v0.3.0
+2026-12-03T08:16:21.6876780Z  * [new tag]         v0.4.0                                   -> v0.4.0
+2026-12-03T08:16:21.6877449Z  * [new tag]         v0.5.0                                   -> v0.5.0
+2026-12-03T08:16:21.6878049Z  * [new tag]         v0.6.0                                   -> v0.6.0
+2026-12-03T08:16:21.6878697Z  * [new tag]         v0.6.1                                   -> v0.6.1
+2026-12-03T08:16:21.6879266Z  * [new tag]         v0.6.2                                   -> v0.6.2
+2026-12-03T08:16:21.6880190Z  * [new ref]         6b3ffea1a0d801b07506ad86277ec40f13b9a2d9 -> pull/10/merge
+2026-12-03T08:16:21.6911648Z ##[endgroup]
+2026-12-03T08:16:21.6912621Z ##[group]Determining the checkout info
+2026-12-03T08:16:21.6913327Z ##[endgroup]
+2026-12-03T08:16:21.6923237Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-03T08:16:21.7512265Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-03T08:16:21.7900285Z ##[group]Checking out the ref
+2026-12-03T08:16:21.7919527Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/10/merge
+2026-12-03T08:16:21.9456099Z Note: switching to 'refs/remotes/pull/10/merge'.
+2026-12-03T08:16:21.9457271Z 
+2026-12-03T08:16:21.9458427Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-03T08:16:21.9459292Z changes and commit them, and you can discard any commits you make in this
+2026-12-03T08:16:21.9460055Z state without impacting any branches by switching back to a branch.
+2026-12-03T08:16:21.9460445Z 
+2026-12-03T08:16:21.9460693Z If you want to create a new branch to retain commits you create, you may
+2026-12-03T08:16:21.9461268Z do so (now or later) by using -c with the switch command. Example:
+2026-12-03T08:16:21.9461715Z 
+2026-12-03T08:16:21.9462718Z   git switch -c <new-branch-name>
+2026-12-03T08:16:21.9462992Z 
+2026-12-03T08:16:21.9463206Z Or undo this operation with:
+2026-12-03T08:16:21.9463368Z 
+2026-12-03T08:16:21.9463520Z   git switch -
+2026-12-03T08:16:21.9463651Z 
+2026-12-03T08:16:21.9463906Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-03T08:16:21.9464229Z 
+2026-12-03T08:16:21.9464604Z HEAD is now at 6b3ffea Merge e821dff0833207d3059ea8a82829a4119de1f6f1 into 0dfc43ef3fbd09f02fe185b352490dba237c2b0f
+2026-12-03T08:16:21.9566813Z ##[endgroup]
+2026-12-03T08:16:22.0124420Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-03T08:16:22.0464136Z 6b3ffea1a0d801b07506ad86277ec40f13b9a2d9
+2026-12-03T08:16:22.0877097Z ##[group]Run git config --global --add safe.directory "$GITHUB_WORKSPACE"
+2026-12-03T08:16:22.0877937Z [36;1mgit config --global --add safe.directory "$GITHUB_WORKSPACE"[0m
+2026-12-03T08:16:22.0878465Z [36;1mgit checkout -q -B main[0m
+2026-12-03T08:16:22.0895805Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-03T08:16:22.0896580Z env:
+2026-12-03T08:16:22.0896890Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:16:22.0897200Z ##[endgroup]
+2026-12-03T08:16:22.4562504Z ##[group]Run actions/setup-python@v5
+2026-12-03T08:16:22.4563132Z with:
+2026-12-03T08:16:22.4563460Z   python-version: 3.12
+2026-12-03T08:16:22.4563785Z   check-latest: false
+2026-12-03T08:16:22.4566390Z   token: ***
+2026-12-03T08:16:22.4566694Z   update-environment: true
+2026-12-03T08:16:22.4567059Z   allow-prereleases: false
+2026-12-03T08:16:22.4567392Z   freethreaded: false
+2026-12-03T08:16:22.4567686Z env:
+2026-12-03T08:16:22.4568311Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:16:22.4568734Z ##[endgroup]
+2026-12-03T08:16:22.6188747Z ##[group]Installed versions
+2026-12-03T08:16:22.6392261Z (node:1320) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T08:16:22.6393751Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T08:16:22.6394650Z Successfully set up CPython (3.12.10)
+2026-12-03T08:16:22.6395591Z ##[endgroup]
+2026-12-03T08:16:22.6699425Z ##[group]Run python -m pip install --upgrade pip
+2026-12-03T08:16:22.6699990Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-03T08:16:22.6700413Z [36;1mpip install -e ".[dev]"[0m
+2026-12-03T08:16:22.7438094Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T08:16:22.7438568Z env:
+2026-12-03T08:16:22.7438864Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:16:22.7439298Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:16:22.7439877Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T08:16:22.7440377Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:16:22.7440925Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:16:22.7441371Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:16:22.7441787Z ##[endgroup]
+2026-12-03T08:16:27.2079784Z Requirement already satisfied: pip in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (26.3)
+2026-12-03T08:16:28.9870041Z Obtaining file:///D:/a/Proto-Clean/Proto-Clean
+2026-12-03T08:16:28.9903569Z   Installing build dependencies: started
+2026-12-03T08:16:31.2258802Z   Installing build dependencies: finished with status 'done'
+2026-12-03T08:16:31.2277523Z   Checking if build backend supports build_editable: started
+2026-12-03T08:16:31.8398369Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-03T08:16:31.8422297Z   Getting requirements to build editable: started
+2026-12-03T08:16:32.3489532Z   Getting requirements to build editable: finished with status 'done'
+2026-12-03T08:16:32.3546050Z   C:\Users\runneradmin\AppData\Local\Temp\pip-build-env-op9yx3lp\overlay\Lib\site-packages\setuptools\config\_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-03T08:16:32.3547600Z   !!
+2026-12-03T08:16:32.3547950Z   
+2026-12-03T08:16:32.3548449Z           ********************************************************************************
+2026-12-03T08:16:32.3549758Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-03T08:16:32.3550869Z   
+2026-12-03T08:16:32.3551408Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-03T08:16:32.3552121Z           or your builds will no longer be supported.
+2026-12-03T08:16:32.3552659Z   
+2026-12-03T08:16:32.3553627Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-03T08:16:32.3554502Z           ********************************************************************************
+2026-12-03T08:16:32.3555139Z   
+2026-12-03T08:16:32.3555457Z   !!
+2026-12-03T08:16:32.3555863Z     corresp(dist, value, root_dir)
+2026-12-03T08:16:32.3576363Z   Preparing editable metadata (pyproject.toml): started
+2026-12-03T08:16:32.6639900Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-03T08:16:32.6648086Z   C:\Users\runneradmin\AppData\Local\Temp\pip-build-env-op9yx3lp\overlay\Lib\site-packages\setuptools\config\_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-03T08:16:32.6649307Z   !!
+2026-12-03T08:16:32.6649647Z   
+2026-12-03T08:16:32.6650354Z           ********************************************************************************
+2026-12-03T08:16:32.6651844Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-03T08:16:32.6653375Z   
+2026-12-03T08:16:32.6654044Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-03T08:16:32.6654777Z           or your builds will no longer be supported.
+2026-12-03T08:16:32.6655297Z   
+2026-12-03T08:16:32.6657975Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-03T08:16:32.6658946Z           ********************************************************************************
+2026-12-03T08:16:32.6659544Z   
+2026-12-03T08:16:32.6659865Z   !!
+2026-12-03T08:16:32.6660232Z     corresp(dist, value, root_dir)
+2026-12-03T08:16:32.9660664Z Collecting PySide6>=6.6 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.1545494Z   Downloading pyside6-6.12.1-cp310-abi3-win_amd64.whl.metadata (5.7 kB)
+2026-12-03T08:16:33.2469844Z Collecting playwright>=1.40 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.2562578Z   Downloading playwright-1.65.3-py3-none-win_amd64.whl.metadata (3.3 kB)
+2026-12-03T08:16:33.3027319Z Collecting dnslib>=0.9.25 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.3126673Z   Downloading dnslib-0.9.26-py3-none-any.whl.metadata (19 kB)
+2026-12-03T08:16:33.3787228Z Collecting httpx>=0.25 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.3872001Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-03T08:16:33.4492571Z Collecting keyring>=24 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.4600859Z   Downloading keyring-25.7.0-py3-none-any.whl.metadata (21 kB)
+2026-12-03T08:16:33.5684529Z Collecting aioquic>=1.2 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.5781252Z   Downloading aioquic-1.9.2-cp310-abi3-win_amd64.whl.metadata (7.1 kB)
+2026-12-03T08:16:33.6538032Z Collecting pyyaml>=6.0 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.6630990Z   Downloading pyyaml-6.0.4-cp312-cp312-win_amd64.whl.metadata (2.4 kB)
+2026-12-03T08:16:33.7184562Z Collecting zxing-cpp>=2.1 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.7274701Z   Downloading zxing_cpp-3.2.0.post1-cp312-abi3-win_amd64.whl.metadata (3.0 kB)
+2026-12-03T08:16:33.7747190Z Collecting segno>=1.5 (from proto-clean==0.6.2)
+2026-12-03T08:16:33.7827274Z   Downloading segno-1.6.6-py3-none-any.whl.metadata (7.7 kB)
+2026-12-03T08:16:33.9880766Z Collecting pillow>=10.0 (from proto-clean==0.6.2)
+2026-12-03T08:16:34.0004553Z   Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+2026-12-03T08:16:34.0726476Z Collecting pytest>=7 (from proto-clean==0.6.2)
+2026-12-03T08:16:34.0817640Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-03T08:16:34.1282140Z Collecting certifi (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:34.1375281Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-03T08:16:34.3464418Z Collecting cryptography>=48.0.0 (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:34.3557046Z   Downloading cryptography-51.0.0-cp311-abi3-win_amd64.whl.metadata (4.5 kB)
+2026-12-03T08:16:34.4177752Z Collecting pylsqpack<2.0.0,>=1.1.1 (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:34.4337077Z   Downloading pylsqpack-1.1.3-cp310-abi3-win_amd64.whl.metadata (2.2 kB)
+2026-12-03T08:16:34.4785035Z Collecting pyopenssl>=24 (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:34.4863918Z   Downloading pyopenssl-26.5.1-py3-none-any.whl.metadata (23 kB)
+2026-12-03T08:16:34.5314380Z Collecting service-identity>=24.1.0 (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:34.5408817Z   Downloading service_identity-26.1.0-py3-none-any.whl.metadata (4.8 kB)
+2026-12-03T08:16:34.6670529Z Collecting cffi>=2.0.0 (from cryptography>=48.0.0->aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:34.6759911Z   Downloading cffi-2.1.1-cp312-cp312-win_amd64.whl.metadata (2.6 kB)
+2026-12-03T08:16:34.7202049Z Collecting pycparser (from cffi>=2.0.0->cryptography>=48.0.0->aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:34.7284214Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-03T08:16:34.7746897Z Collecting anyio (from httpx>=0.25->proto-clean==0.6.2)
+2026-12-03T08:16:34.7827160Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-03T08:16:34.8276543Z Collecting httpcore==1.* (from httpx>=0.25->proto-clean==0.6.2)
+2026-12-03T08:16:34.8366654Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-03T08:16:34.8839329Z Collecting idna (from httpx>=0.25->proto-clean==0.6.2)
+2026-12-03T08:16:34.8922384Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-12-03T08:16:34.9361290Z Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.25->proto-clean==0.6.2)
+2026-12-03T08:16:34.9440271Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-03T08:16:34.9998901Z Collecting pywin32-ctypes>=0.2.0 (from keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:16:35.0078788Z   Downloading pywin32_ctypes-0.2.3-py3-none-any.whl.metadata (3.9 kB)
+2026-12-03T08:16:35.0478966Z Collecting jaraco.classes (from keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:16:35.0557090Z   Downloading jaraco.classes-3.4.0-py3-none-any.whl.metadata (2.6 kB)
+2026-12-03T08:16:35.0991390Z Collecting jaraco.functools (from keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:16:35.1079492Z   Downloading jaraco_functools-4.6.0-py3-none-any.whl.metadata (2.9 kB)
+2026-12-03T08:16:35.1578413Z Collecting jaraco.context (from keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:16:35.1660011Z   Downloading jaraco_context-6.1.2-py3-none-any.whl.metadata (4.2 kB)
+2026-12-03T08:16:35.3529751Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright>=1.40->proto-clean==0.6.2)
+2026-12-03T08:16:35.3619957Z   Downloading greenlet-3.5.6-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+2026-12-03T08:16:35.4378507Z Collecting typing-extensions>=4.9 (from pyopenssl>=24->aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:35.4463169Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-03T08:16:35.4977373Z Collecting PySide6_Essentials==6.12.1 (from PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:16:35.5073652Z   Downloading pyside6_essentials-6.12.1-cp310-abi3-win_amd64.whl.metadata (3.9 kB)
+2026-12-03T08:16:35.5590974Z Collecting PySide6_Addons==6.12.1 (from PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:16:35.5707721Z   Downloading pyside6_addons-6.12.1-cp310-abi3-win_amd64.whl.metadata (4.4 kB)
+2026-12-03T08:16:35.6127639Z Collecting PySide6_WebEngine==6.12.1.140 (from PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:16:35.6218794Z   Downloading pyside6_webengine-6.12.1.140-cp310-abi3-win_amd64.whl.metadata (3.7 kB)
+2026-12-03T08:16:35.6639078Z Collecting PySide6_Pdf==6.12.1.140 (from PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:16:35.6733004Z   Downloading pyside6_pdf-6.12.1.140-cp310-abi3-win_amd64.whl.metadata (3.6 kB)
+2026-12-03T08:16:35.7239619Z Collecting shiboken6==6.12.1 (from PySide6_Essentials==6.12.1->PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:16:35.7329502Z   Downloading shiboken6-6.12.1-cp310-abi3-win_amd64.whl.metadata (2.6 kB)
+2026-12-03T08:16:35.7555574Z Requirement already satisfied: colorama>=0.4 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pytest>=7->proto-clean==0.6.2) (0.4.6)
+2026-12-03T08:16:35.7805371Z Collecting iniconfig>=2 (from pytest>=7->proto-clean==0.6.2)
+2026-12-03T08:16:35.7885403Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-03T08:16:35.8061026Z Requirement already satisfied: packaging>=24 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pytest>=7->proto-clean==0.6.2) (26.4)
+2026-12-03T08:16:35.8356028Z Collecting pluggy<2,>=1.6 (from pytest>=7->proto-clean==0.6.2)
+2026-12-03T08:16:35.8436799Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-03T08:16:35.8883252Z Collecting pygments>=2.15 (from pytest>=7->proto-clean==0.6.2)
+2026-12-03T08:16:35.8974891Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-03T08:16:35.9506158Z Collecting attrs>=19.1.0 (from service-identity>=24.1.0->aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:16:35.9584280Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-03T08:16:36.0137230Z Collecting more-itertools (from jaraco.classes->keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:16:36.0215726Z   Downloading more_itertools-11.2.1-py3-none-any.whl.metadata (42 kB)
+2026-12-03T08:16:36.0541906Z Downloading aioquic-1.9.2-cp310-abi3-win_amd64.whl (137 kB)
+2026-12-03T08:16:36.0912308Z Downloading pylsqpack-1.1.3-cp310-abi3-win_amd64.whl (164 kB)
+2026-12-03T08:16:36.1244459Z Downloading cryptography-51.0.0-cp311-abi3-win_amd64.whl (4.0 MB)
+2026-12-03T08:16:36.3402674Z    ---------------------------------------- 4.0/4.0 MB 18.3 MB/s  0:00:00
+2026-12-03T08:16:36.3486808Z Downloading cffi-2.1.1-cp312-cp312-win_amd64.whl (185 kB)
+2026-12-03T08:16:36.3737116Z Downloading dnslib-0.9.26-py3-none-any.whl (64 kB)
+2026-12-03T08:16:36.3977503Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-03T08:16:36.4190694Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-03T08:16:36.4425474Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-03T08:16:36.4699741Z Downloading keyring-25.7.0-py3-none-any.whl (39 kB)
+2026-12-03T08:16:36.4929373Z Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+2026-12-03T08:16:36.6701225Z    ---------------------------------------- 7.3/7.3 MB 40.8 MB/s  0:00:00
+2026-12-03T08:16:36.6827984Z Downloading playwright-1.65.3-py3-none-win_amd64.whl (42.6 MB)
+2026-12-03T08:16:38.1277769Z    ---------------------------------------- 42.6/42.6 MB 29.5 MB/s  0:00:01
+2026-12-03T08:16:38.1379492Z Downloading greenlet-3.5.6-cp312-cp312-win_amd64.whl (324 kB)
+2026-12-03T08:16:38.1847965Z Downloading pyopenssl-26.5.1-py3-none-any.whl (56 kB)
+2026-12-03T08:16:38.2092288Z Downloading pyside6-6.12.1-cp310-abi3-win_amd64.whl (3.6 kB)
+2026-12-03T08:16:38.2363389Z Downloading pyside6_addons-6.12.1-cp310-abi3-win_amd64.whl (40.5 MB)
+2026-12-03T08:16:38.8608811Z    ---------------------------------------- 40.5/40.5 MB 64.5 MB/s  0:00:00
+2026-12-03T08:16:38.8735653Z Downloading pyside6_essentials-6.12.1-cp310-abi3-win_amd64.whl (81.9 MB)
+2026-12-03T08:16:40.3078441Z    ---------------------------------------- 81.9/81.9 MB 56.8 MB/s  0:00:01
+2026-12-03T08:16:40.3192886Z Downloading pyside6_pdf-6.12.1.140-cp310-abi3-win_amd64.whl (3.0 MB)
+2026-12-03T08:16:40.3735994Z    ---------------------------------------- 3.0/3.0 MB 58.0 MB/s  0:00:00
+2026-12-03T08:16:40.3845764Z Downloading pyside6_webengine-6.12.1.140-cp310-abi3-win_amd64.whl (132.0 MB)
+2026-12-03T08:16:43.0562973Z    ---------------------------------------- 132.0/132.0 MB 49.6 MB/s  0:00:02
+2026-12-03T08:16:43.0667713Z Downloading shiboken6-6.12.1-cp310-abi3-win_amd64.whl (1.3 MB)
+2026-12-03T08:16:43.0978936Z    ---------------------------------------- 1.3/1.3 MB 33.0 MB/s  0:00:00
+2026-12-03T08:16:43.1061724Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-03T08:16:43.1318125Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-03T08:16:43.1561090Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-03T08:16:43.1798069Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-03T08:16:43.2102971Z    ---------------------------------------- 1.3/1.3 MB 65.9 MB/s  0:00:00
+2026-12-03T08:16:43.2180819Z Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+2026-12-03T08:16:43.2409286Z Downloading pyyaml-6.0.4-cp312-cp312-win_amd64.whl (154 kB)
+2026-12-03T08:16:43.2665162Z Downloading segno-1.6.6-py3-none-any.whl (76 kB)
+2026-12-03T08:16:43.2910599Z Downloading service_identity-26.1.0-py3-none-any.whl (11 kB)
+2026-12-03T08:16:43.3137958Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-03T08:16:43.3384131Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-03T08:16:43.3594793Z Downloading zxing_cpp-3.2.0.post1-cp312-abi3-win_amd64.whl (1.2 MB)
+2026-12-03T08:16:43.3917261Z    ---------------------------------------- 1.2/1.2 MB 30.5 MB/s  0:00:00
+2026-12-03T08:16:43.3997403Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-03T08:16:43.4214818Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-12-03T08:16:43.4440383Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-03T08:16:43.4660787Z Downloading jaraco.classes-3.4.0-py3-none-any.whl (6.8 kB)
+2026-12-03T08:16:43.4887554Z Downloading jaraco_context-6.1.2-py3-none-any.whl (7.9 kB)
+2026-12-03T08:16:43.5119545Z Downloading jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
+2026-12-03T08:16:43.5337431Z Downloading more_itertools-11.2.1-py3-none-any.whl (74 kB)
+2026-12-03T08:16:43.5552513Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-03T08:16:44.1394873Z Building wheels for collected packages: proto-clean
+2026-12-03T08:16:44.1426914Z   Building editable for proto-clean (pyproject.toml): started
+2026-12-03T08:16:44.4933702Z   Building editable for proto-clean (pyproject.toml): finished with status 'done'
+2026-12-03T08:16:44.4941645Z   C:\Users\runneradmin\AppData\Local\Temp\pip-build-env-op9yx3lp\overlay\Lib\site-packages\setuptools\config\_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-03T08:16:44.4943008Z   !!
+2026-12-03T08:16:44.4943342Z   
+2026-12-03T08:16:44.4943738Z           ********************************************************************************
+2026-12-03T08:16:44.4944866Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-03T08:16:44.4945664Z   
+2026-12-03T08:16:44.4946064Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-03T08:16:44.4946547Z           or your builds will no longer be supported.
+2026-12-03T08:16:44.4946879Z   
+2026-12-03T08:16:44.4947364Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-03T08:16:44.4947908Z           ********************************************************************************
+2026-12-03T08:16:44.4948278Z   
+2026-12-03T08:16:44.4948561Z   !!
+2026-12-03T08:16:44.4948817Z     corresp(dist, value, root_dir)
+2026-12-03T08:16:44.4951147Z   C:\Users\runneradmin\AppData\Local\Temp\pip-build-env-op9yx3lp\overlay\Lib\site-packages\setuptools\command\editable_wheel.py:354: BuildBackendWarning: Editable installation.
+2026-12-03T08:16:44.4951958Z   !!
+2026-12-03T08:16:44.4952256Z   
+2026-12-03T08:16:44.4952588Z           ********************************************************************************
+2026-12-03T08:16:44.4953085Z           Please be careful with folders in your working directory with the same
+2026-12-03T08:16:44.4953694Z           name as your package as they may take precedence during imports.
+2026-12-03T08:16:44.4954152Z           ********************************************************************************
+2026-12-03T08:16:44.4954585Z   
+2026-12-03T08:16:44.4954836Z   !!
+2026-12-03T08:16:44.4955156Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2026-12-03T08:16:44.4987672Z   Created wheel for proto-clean: filename=proto_clean-0.6.2-0.editable-py3-none-any.whl size=32462 sha256=ef089363ee20a27cc4f436f0749197cf6870e9d5e1097a36a985d74b1921e3ad
+2026-12-03T08:16:44.4989191Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-96e3kzlk\wheels\15\d6\5f\eeada18c517453f3b85bfd79d4de5a68068658ffccd39a109d
+2026-12-03T08:16:44.5038949Z Successfully built proto-clean
+2026-12-03T08:16:44.6050148Z Installing collected packages: dnslib, zxing-cpp, typing-extensions, shiboken6, segno, pyyaml, pywin32-ctypes, pylsqpack, pygments, pycparser, pluggy, pillow, more-itertools, jaraco.context, iniconfig, idna, h11, greenlet, certifi, attrs, pytest, PySide6_Essentials, playwright, jaraco.functools, jaraco.classes, httpcore, cffi, anyio, PySide6_Pdf, PySide6_Addons, keyring, httpx, cryptography, service-identity, PySide6_WebEngine, pyopenssl, PySide6, aioquic, proto-clean
+2026-12-03T08:17:02.0580383Z 
+2026-12-03T08:17:02.0620094Z Successfully installed PySide6-6.12.1 PySide6_Addons-6.12.1 PySide6_Essentials-6.12.1 PySide6_Pdf-6.12.1.140 PySide6_WebEngine-6.12.1.140 aioquic-1.9.2 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 cryptography-51.0.0 dnslib-0.9.26 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.20 iniconfig-2.3.1 jaraco.classes-3.4.0 jaraco.context-6.1.2 jaraco.functools-4.6.0 keyring-25.7.0 more-itertools-11.2.1 pillow-13.0.0 playwright-1.65.3 pluggy-1.7.0 proto-clean-0.6.2 pycparser-3.12 pygments-2.21.0 pylsqpack-1.1.3 pyopenssl-26.5.1 pytest-9.2.0 pywin32-ctypes-0.2.3 pyyaml-6.0.4 segno-1.6.6 service-identity-26.1.0 shiboken6-6.12.1 typing-extensions-4.16.0 zxing-cpp-3.2.0.post1
+2026-12-03T08:17:02.3966809Z ##[group]Run python -m compileall -q proto_clean
+2026-12-03T08:17:02.3967624Z [36;1mpython -m compileall -q proto_clean[0m
+2026-12-03T08:17:02.4038744Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T08:17:02.4039078Z env:
+2026-12-03T08:17:02.4039334Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:17:02.4039777Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:17:02.4040301Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T08:17:02.4040858Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:17:02.4041320Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:17:02.4041760Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:17:02.4042168Z ##[endgroup]
+2026-12-03T08:17:03.7054833Z ##[group]Run pytest tests/ -q
+2026-12-03T08:17:03.7055392Z [36;1mpytest tests/ -q[0m
+2026-12-03T08:17:03.7124172Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-03T08:17:03.7124592Z env:
+2026-12-03T08:17:03.7124941Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:17:03.7125405Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:17:03.7125939Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-03T08:17:03.7126478Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:17:03.7126938Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:17:03.7127429Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-03T08:17:03.7127818Z ##[endgroup]
+2026-12-03T08:17:55.1597027Z .....s.....ssssssssss.sss.s...sssssssss................................. [  9%]
+2026-12-03T08:18:05.5581974Z ........................................................................ [ 18%]
+2026-12-03T08:18:09.2600410Z ..................................s...............................ss.... [ 27%]
+2026-12-03T08:18:09.9557547Z sssssss..........................................................sss.... [ 36%]
+2026-12-03T08:18:11.2236634Z ...................................s.sssssssssss.................sssssss [ 45%]
+2026-12-03T08:18:11.5342034Z sss.............................................ssssssssssssssssssssssss [ 54%]
+2026-12-03T08:18:11.8113598Z ssssssssssssssssss............sssssssssss............................... [ 64%]
+2026-12-03T08:18:12.5073902Z ..................s......ssss........................................... [ 73%]
+2026-12-03T08:18:16.1576225Z ........................................................................ [ 82%]
+2026-12-03T08:18:18.7945983Z ..sssssssssssss................................................ss....... [ 91%]
+2026-12-03T08:18:21.3673967Z ...ssssssssssssssssssssssssss.....................................       [100%]
+2026-12-03T08:18:21.3674621Z 628 passed, 158 skipped in 76.05s (0:01:16)
+2026-12-03T08:18:21.6065281Z Post job cleanup.
+2026-12-03T08:18:21.7689269Z (node:2452) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T08:18:21.7690272Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T08:18:21.8027116Z Post job cleanup.
+2026-12-03T08:18:21.9977894Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-03T08:18:22.0389074Z git version 2.56.1.windows.1
+2026-12-03T08:18:22.0454947Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\aab2349f-9c8b-4d08-98ab-342e30cca1e6\.gitconfig'
+2026-12-03T08:18:22.0478883Z Temporarily overriding HOME='D:\a\_temp\aab2349f-9c8b-4d08-98ab-342e30cca1e6' before making global git config changes
+2026-12-03T08:18:22.0480299Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T08:18:22.0492947Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Proto-Clean\Proto-Clean
+2026-12-03T08:18:22.1015590Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:18:22.1492434Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-03T08:18:22.7568416Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:18:22.7919254Z http.https://github.com/.extraheader
+2026-12-03T08:18:22.7972824Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T08:18:22.8421558Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-03T08:18:23.4334538Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:18:23.4769827Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-03T08:18:24.0938692Z Cleaning up orphan processes
+2026-12-03T08:18:24.1037345Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

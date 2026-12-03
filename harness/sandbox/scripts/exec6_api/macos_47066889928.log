@@ -1,0 +1,528 @@
+﻿2026-12-03T08:29:01.1301000Z Current runner version: '2.338.2'
+2026-12-03T08:29:01.1316760Z ##[group]Runner Image Provisioner
+2026-12-03T08:29:01.1317320Z Hosted Compute Agent
+2026-12-03T08:29:01.1317700Z Version: 20261111.635
+2026-12-03T08:29:01.1318110Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T08:29:01.1318590Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T08:29:01.1319040Z Worker ID: {b375bb79-d867-45e6-ac44-1a540af5d03c}
+2026-12-03T08:29:01.1319500Z Region: westus
+2026-12-03T08:29:01.1319860Z Cloud: MacCloud
+2026-12-03T08:29:01.1320210Z ##[endgroup]
+2026-12-03T08:29:01.1321070Z ##[group]Operating System
+2026-12-03T08:29:01.1321460Z macOS
+2026-12-03T08:29:01.1321800Z 26.7.2
+2026-12-03T08:29:01.1322130Z 25G332
+2026-12-03T08:29:01.1322460Z ##[endgroup]
+2026-12-03T08:29:01.1322830Z ##[group]Runner Image
+2026-12-03T08:29:01.1323200Z Image: macos-26-arm64
+2026-12-03T08:29:01.1323580Z Version: 20261130.0538.1
+2026-12-03T08:29:01.1324390Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md
+2026-12-03T08:29:01.1325430Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261130.0538
+2026-12-03T08:29:01.1326090Z ##[endgroup]
+2026-12-03T08:29:01.1326870Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T08:29:01.1327890Z Contents: read
+2026-12-03T08:29:01.1328260Z Metadata: read
+2026-12-03T08:29:01.1328620Z Packages: read
+2026-12-03T08:29:01.1328990Z ##[endgroup]
+2026-12-03T08:29:01.1330270Z Secret source: Actions
+2026-12-03T08:29:01.1330830Z Cache mode: write
+2026-12-03T08:29:01.1331260Z Prepare workflow directory
+2026-12-03T08:29:01.1584660Z Prepare all required actions
+2026-12-03T08:29:01.1641470Z Getting action download info
+2026-12-03T08:29:01.5265860Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T08:29:01.6921180Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T08:29:01.9193760Z Complete job name: Test (macos-latest, Python 3.12)
+2026-12-03T08:29:01.9851000Z ##[group]Run actions/checkout@v4
+2026-12-03T08:29:01.9852820Z with:
+2026-12-03T08:29:01.9853670Z   fetch-depth: 0
+2026-12-03T08:29:01.9854630Z   repository: maniesh-NR/Proto-Clean
+2026-12-03T08:29:01.9862020Z   token: ***
+2026-12-03T08:29:01.9862920Z   ssh-strict: true
+2026-12-03T08:29:01.9863810Z   ssh-user: git
+2026-12-03T08:29:01.9864710Z   persist-credentials: true
+2026-12-03T08:29:01.9865670Z   clean: true
+2026-12-03T08:29:01.9866570Z   sparse-checkout-cone-mode: true
+2026-12-03T08:29:01.9867650Z   fetch-tags: false
+2026-12-03T08:29:01.9868560Z   show-progress: true
+2026-12-03T08:29:01.9869490Z   lfs: false
+2026-12-03T08:29:01.9870360Z   submodules: false
+2026-12-03T08:29:01.9871280Z   set-safe-directory: true
+2026-12-03T08:29:01.9872320Z   allow-unsafe-pr-checkout: false
+2026-12-03T08:29:01.9874350Z env:
+2026-12-03T08:29:01.9875260Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:29:01.9876270Z ##[endgroup]
+2026-12-03T08:29:02.4035710Z Syncing repository: maniesh-NR/Proto-Clean
+2026-12-03T08:29:02.4038380Z ##[group]Getting Git version info
+2026-12-03T08:29:02.4058580Z Working directory is '/Users/runner/work/Proto-Clean/Proto-Clean'
+2026-12-03T08:29:02.4059690Z [command]/opt/homebrew/bin/git version
+2026-12-03T08:29:02.4358320Z git version 2.56.1
+2026-12-03T08:29:02.4376590Z ##[endgroup]
+2026-12-03T08:29:02.4385350Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/4bd8b2e3-c5f2-4915-b2bd-160c6766107e/.gitconfig'
+2026-12-03T08:29:02.4400010Z Temporarily overriding HOME='/Users/runner/work/_temp/4bd8b2e3-c5f2-4915-b2bd-160c6766107e' before making global git config changes
+2026-12-03T08:29:02.4403140Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T08:29:02.4405590Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/Proto-Clean/Proto-Clean
+2026-12-03T08:29:02.4558590Z Deleting the contents of '/Users/runner/work/Proto-Clean/Proto-Clean'
+2026-12-03T08:29:02.4568190Z ##[group]Initializing the repository
+2026-12-03T08:29:02.4574930Z [command]/opt/homebrew/bin/git init /Users/runner/work/Proto-Clean/Proto-Clean
+2026-12-03T08:29:02.4877800Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T08:29:02.4878710Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T08:29:02.4879540Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T08:29:02.4880200Z hint: call:
+2026-12-03T08:29:02.4880510Z hint:
+2026-12-03T08:29:02.4880900Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T08:29:02.4881390Z hint:
+2026-12-03T08:29:02.4881870Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T08:29:02.4883310Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T08:29:02.4884040Z hint:
+2026-12-03T08:29:02.4884370Z hint: 	git branch -m <name>
+2026-12-03T08:29:02.4884760Z hint:
+2026-12-03T08:29:02.4885280Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T08:29:02.4889070Z Initialized empty Git repository in /Users/runner/work/Proto-Clean/Proto-Clean/.git/
+2026-12-03T08:29:02.4897620Z [command]/opt/homebrew/bin/git remote add origin https://github.com/maniesh-NR/Proto-Clean
+2026-12-03T08:29:02.5005640Z ##[endgroup]
+2026-12-03T08:29:02.5006410Z ##[group]Disabling automatic garbage collection
+2026-12-03T08:29:02.5015620Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-03T08:29:02.5109540Z ##[endgroup]
+2026-12-03T08:29:02.5111490Z ##[group]Setting up auth
+2026-12-03T08:29:02.5119760Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:29:02.5212150Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T08:29:02.6426870Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:29:02.6517850Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T08:29:02.8069260Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:29:02.8392060Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T08:29:03.0047790Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T08:29:03.0184750Z ##[endgroup]
+2026-12-03T08:29:03.0186590Z ##[group]Fetching the repository
+2026-12-03T08:29:03.0190630Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-03T08:29:04.3496560Z From https://github.com/maniesh-NR/Proto-Clean
+2026-12-03T08:29:04.3573280Z  * [new branch]      blocklists-ublock-defaults -> origin/blocklists-ublock-defaults
+2026-12-03T08:29:04.3583630Z  * [new branch]      copilot/review-base -> origin/copilot/review-base
+2026-12-03T08:29:04.3584610Z  * [new branch]      copilot/review-v061 -> origin/copilot/review-v061
+2026-12-03T08:29:04.3586150Z  * [new branch]      dependabot/pip/packaging/windows/pip-bbf36862e1 -> origin/dependabot/pip/packaging/windows/pip-bbf36862e1
+2026-12-03T08:29:04.3589670Z  * [new branch]      fix/bond-join-arrival-order -> origin/fix/bond-join-arrival-order
+2026-12-03T08:29:04.3591940Z  * [new branch]      fix/s8-stage6-remediation -> origin/fix/s8-stage6-remediation
+2026-12-03T08:29:04.3592930Z  * [new branch]      main                -> origin/main
+2026-12-03T08:29:04.3594780Z  * [new branch]      recover-stage5-omissions -> origin/recover-stage5-omissions
+2026-12-03T08:29:04.3597990Z  * [new branch]      s8-stage-5-shim     -> origin/s8-stage-5-shim
+2026-12-03T08:29:04.3599700Z  * [new branch]      sandbox/backups     -> origin/sandbox/backups
+2026-12-03T08:29:04.3601230Z  * [new branch]      vibe/stage-3c-cutover-b27976 -> origin/vibe/stage-3c-cutover-b27976
+2026-12-03T08:29:04.3603000Z  * [new branch]      vibe/stage-4a-matrix-audit-b27976 -> origin/vibe/stage-4a-matrix-audit-b27976
+2026-12-03T08:29:04.3606650Z  * [new branch]      vibe/stage-4b-recan-b27976 -> origin/vibe/stage-4b-recan-b27976
+2026-12-03T08:29:04.3608280Z  * [new branch]      vibe/stage-5-shim-decision-b27976 -> origin/vibe/stage-5-shim-decision-b27976
+2026-12-03T08:29:04.3608870Z  * [new tag]         v0.1.0              -> v0.1.0
+2026-12-03T08:29:04.3609280Z  * [new tag]         v0.3.0              -> v0.3.0
+2026-12-03T08:29:04.3609680Z  * [new tag]         v0.4.0              -> v0.4.0
+2026-12-03T08:29:04.3610070Z  * [new tag]         v0.5.0              -> v0.5.0
+2026-12-03T08:29:04.3612800Z  * [new tag]         v0.6.0              -> v0.6.0
+2026-12-03T08:29:04.3613250Z  * [new tag]         v0.6.1              -> v0.6.1
+2026-12-03T08:29:04.3613900Z  * [new tag]         v0.6.2              -> v0.6.2
+2026-12-03T08:29:04.3615940Z [command]/opt/homebrew/bin/git branch --list --remote origin/fix/bond-join-arrival-order
+2026-12-03T08:29:04.3841960Z   origin/fix/bond-join-arrival-order
+2026-12-03T08:29:04.4024930Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/fix/bond-join-arrival-order
+2026-12-03T08:29:04.4028800Z e821dff0833207d3059ea8a82829a4119de1f6f1
+2026-12-03T08:29:04.4033050Z ##[endgroup]
+2026-12-03T08:29:04.4040800Z ##[group]Determining the checkout info
+2026-12-03T08:29:04.4043000Z ##[endgroup]
+2026-12-03T08:29:04.4044530Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-03T08:29:04.4293640Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-03T08:29:04.4401010Z ##[group]Checking out the ref
+2026-12-03T08:29:04.4403100Z [command]/opt/homebrew/bin/git checkout --progress --force -B fix/bond-join-arrival-order refs/remotes/origin/fix/bond-join-arrival-order
+2026-12-03T08:29:04.5316380Z Switched to a new branch 'fix/bond-join-arrival-order'
+2026-12-03T08:29:04.5329610Z branch 'fix/bond-join-arrival-order' set up to track 'origin/fix/bond-join-arrival-order'.
+2026-12-03T08:29:04.5338720Z ##[endgroup]
+2026-12-03T08:29:04.5486030Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-03T08:29:04.5592030Z e821dff0833207d3059ea8a82829a4119de1f6f1
+2026-12-03T08:29:04.5775910Z ##[group]Run git config --global --add safe.directory "$GITHUB_WORKSPACE"
+2026-12-03T08:29:04.5777320Z [36;1mgit config --global --add safe.directory "$GITHUB_WORKSPACE"[0m
+2026-12-03T08:29:04.5778700Z [36;1mgit checkout -q -B main[0m
+2026-12-03T08:29:04.5854560Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T08:29:04.5855200Z env:
+2026-12-03T08:29:04.5855500Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:29:04.5855870Z ##[endgroup]
+2026-12-03T08:29:04.6930780Z ##[group]Run actions/setup-python@v5
+2026-12-03T08:29:04.6931190Z with:
+2026-12-03T08:29:04.6931480Z   python-version: 3.12
+2026-12-03T08:29:04.6931800Z   check-latest: false
+2026-12-03T08:29:04.6933990Z   token: ***
+2026-12-03T08:29:04.6934280Z   update-environment: true
+2026-12-03T08:29:04.6934620Z   allow-prereleases: false
+2026-12-03T08:29:04.6934930Z   freethreaded: false
+2026-12-03T08:29:04.6935260Z env:
+2026-12-03T08:29:04.6935780Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:29:04.6936270Z ##[endgroup]
+2026-12-03T08:29:04.8490380Z ##[group]Installed versions
+2026-12-03T08:29:04.8612870Z (node:1106) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T08:29:04.8614830Z Successfully set up CPython (3.12.10)
+2026-12-03T08:29:04.8616340Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T08:29:04.8619280Z ##[endgroup]
+2026-12-03T08:29:04.8704220Z ##[group]Run python -m pip install --upgrade pip
+2026-12-03T08:29:04.8706190Z [36;1mpython -m pip install --upgrade pip[0m
+2026-12-03T08:29:04.8706620Z [36;1mpip install -e ".[dev]"[0m
+2026-12-03T08:29:04.8769970Z shell: /bin/bash -e {0}
+2026-12-03T08:29:04.8770360Z env:
+2026-12-03T08:29:04.8770840Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:29:04.8771290Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:04.8771950Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-03T08:29:04.8772530Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:04.8773070Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:04.8773610Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:04.8774070Z ##[endgroup]
+2026-12-03T08:29:06.6298810Z Requirement already satisfied: pip in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (26.3)
+2026-12-03T08:29:07.4799970Z Obtaining file:///Users/runner/work/Proto-Clean/Proto-Clean
+2026-12-03T08:29:07.5012970Z   Installing build dependencies: started
+2026-12-03T08:29:08.7674130Z   Installing build dependencies: finished with status 'done'
+2026-12-03T08:29:08.7683270Z   Checking if build backend supports build_editable: started
+2026-12-03T08:29:09.0974050Z   Checking if build backend supports build_editable: finished with status 'done'
+2026-12-03T08:29:09.1004660Z   Getting requirements to build editable: started
+2026-12-03T08:29:09.6658290Z   Getting requirements to build editable: finished with status 'done'
+2026-12-03T08:29:09.6670070Z   /private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/pip-build-env-grqrhj7x/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-03T08:29:09.6672940Z   !!
+2026-12-03T08:29:09.6673530Z   
+2026-12-03T08:29:09.6674400Z           ********************************************************************************
+2026-12-03T08:29:09.6676790Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-03T08:29:09.6678620Z   
+2026-12-03T08:29:09.6679500Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-03T08:29:09.6680690Z           or your builds will no longer be supported.
+2026-12-03T08:29:09.6681640Z   
+2026-12-03T08:29:09.6682610Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-03T08:29:09.6683990Z           ********************************************************************************
+2026-12-03T08:29:09.6684770Z   
+2026-12-03T08:29:09.6685170Z   !!
+2026-12-03T08:29:09.6685770Z     corresp(dist, value, root_dir)
+2026-12-03T08:29:09.6686590Z   Preparing editable metadata (pyproject.toml): started
+2026-12-03T08:29:09.9382280Z   /private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/pip-build-env-grqrhj7x/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-03T08:29:09.9383800Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+2026-12-03T08:29:09.9490130Z   !!
+2026-12-03T08:29:09.9536130Z   
+2026-12-03T08:29:09.9536580Z           ********************************************************************************
+2026-12-03T08:29:09.9537430Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-03T08:29:09.9538510Z   
+2026-12-03T08:29:09.9538910Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-03T08:29:09.9539370Z           or your builds will no longer be supported.
+2026-12-03T08:29:09.9540680Z   
+2026-12-03T08:29:09.9541210Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-03T08:29:09.9657750Z           ********************************************************************************
+2026-12-03T08:29:09.9658590Z   
+2026-12-03T08:29:09.9658960Z   !!
+2026-12-03T08:29:09.9659620Z     corresp(dist, value, root_dir)
+2026-12-03T08:29:10.0567530Z Collecting PySide6>=6.6 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.1331440Z   Downloading pyside6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl.metadata (5.5 kB)
+2026-12-03T08:29:10.1923320Z Collecting playwright>=1.40 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.2074450Z   Downloading playwright-1.65.3-py3-none-macosx_11_0_arm64.whl.metadata (3.3 kB)
+2026-12-03T08:29:10.2417380Z Collecting dnslib>=0.9.25 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.2554680Z   Downloading dnslib-0.9.26-py3-none-any.whl.metadata (19 kB)
+2026-12-03T08:29:10.2913070Z Collecting httpx>=0.25 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.3041230Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+2026-12-03T08:29:10.3767160Z Collecting keyring>=24 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.3898030Z   Downloading keyring-25.7.0-py3-none-any.whl.metadata (21 kB)
+2026-12-03T08:29:10.4412510Z Collecting aioquic>=1.2 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.4555020Z   Downloading aioquic-1.9.2-cp310-abi3-macosx_11_0_arm64.whl.metadata (6.9 kB)
+2026-12-03T08:29:10.5096670Z Collecting pyyaml>=6.0 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.5228530Z   Downloading pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.3 kB)
+2026-12-03T08:29:10.5584210Z Collecting zxing-cpp>=2.1 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.5722470Z   Downloading zxing_cpp-3.2.0.post1-cp312-abi3-macosx_11_0_arm64.whl.metadata (3.0 kB)
+2026-12-03T08:29:10.6046620Z Collecting segno>=1.5 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.6178190Z   Downloading segno-1.6.6-py3-none-any.whl.metadata (7.7 kB)
+2026-12-03T08:29:10.7903990Z Collecting pillow>=10.0 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.8105810Z   Downloading pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (9.1 kB)
+2026-12-03T08:29:10.8667690Z Collecting pytest>=7 (from proto-clean==0.6.2)
+2026-12-03T08:29:10.8796430Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-03T08:29:10.8872680Z Requirement already satisfied: certifi in /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages (from aioquic>=1.2->proto-clean==0.6.2) (2026.11.20)
+2026-12-03T08:29:11.0020180Z Collecting cryptography>=48.0.0 (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:29:11.0154250Z   Downloading cryptography-51.0.0-cp311-abi3-macosx_11_0_arm64.whl.metadata (4.5 kB)
+2026-12-03T08:29:11.0675700Z Collecting pylsqpack<2.0.0,>=1.1.1 (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:29:11.0823560Z   Downloading pylsqpack-1.1.3-cp310-abi3-macosx_11_0_arm64.whl.metadata (2.1 kB)
+2026-12-03T08:29:11.1058580Z Collecting pyopenssl>=24 (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:29:11.1195420Z   Downloading pyopenssl-26.5.1-py3-none-any.whl.metadata (23 kB)
+2026-12-03T08:29:11.1496460Z Collecting service-identity>=24.1.0 (from aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:29:11.1622060Z   Downloading service_identity-26.1.0-py3-none-any.whl.metadata (4.8 kB)
+2026-12-03T08:29:11.2487000Z Collecting cffi>=2.0.0 (from cryptography>=48.0.0->aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:29:11.2616060Z   Downloading cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (2.5 kB)
+2026-12-03T08:29:11.2849140Z Collecting pycparser (from cffi>=2.0.0->cryptography>=48.0.0->aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:29:11.2975650Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-03T08:29:11.3255470Z Collecting anyio (from httpx>=0.25->proto-clean==0.6.2)
+2026-12-03T08:29:11.3384960Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-03T08:29:11.3978240Z Collecting httpcore==1.* (from httpx>=0.25->proto-clean==0.6.2)
+2026-12-03T08:29:11.4124760Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-12-03T08:29:11.4447730Z Collecting idna (from httpx>=0.25->proto-clean==0.6.2)
+2026-12-03T08:29:11.4584640Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-12-03T08:29:11.4851040Z Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.25->proto-clean==0.6.2)
+2026-12-03T08:29:11.4995270Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-03T08:29:11.5549890Z Collecting jaraco.classes (from keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:29:11.5681160Z   Downloading jaraco.classes-3.4.0-py3-none-any.whl.metadata (2.6 kB)
+2026-12-03T08:29:11.6017560Z Collecting jaraco.functools (from keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:29:11.6162910Z   Downloading jaraco_functools-4.6.0-py3-none-any.whl.metadata (2.9 kB)
+2026-12-03T08:29:11.6512460Z Collecting jaraco.context (from keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:29:11.6650460Z   Downloading jaraco_context-6.1.2-py3-none-any.whl.metadata (4.2 kB)
+2026-12-03T08:29:11.8395270Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright>=1.40->proto-clean==0.6.2)
+2026-12-03T08:29:11.8536530Z   Downloading greenlet-3.5.6-cp312-cp312-macosx_11_0_universal2.whl.metadata (3.8 kB)
+2026-12-03T08:29:11.8905210Z Collecting typing-extensions>=4.9 (from pyopenssl>=24->aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:29:11.9034430Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-03T08:29:11.9504430Z Collecting PySide6_Essentials==6.12.1 (from PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:29:11.9664480Z   Downloading pyside6_essentials-6.12.1-cp310-abi3-macosx_14_0_universal2.whl.metadata (3.7 kB)
+2026-12-03T08:29:12.0093070Z Collecting PySide6_Addons==6.12.1 (from PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:29:12.0237200Z   Downloading pyside6_addons-6.12.1-cp310-abi3-macosx_14_0_universal2.whl.metadata (4.2 kB)
+2026-12-03T08:29:12.0518610Z Collecting PySide6_WebEngine==6.12.1.140 (from PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:29:12.0667700Z   Downloading pyside6_webengine-6.12.1.140-cp310-abi3-macosx_14_0_universal2.whl.metadata (3.5 kB)
+2026-12-03T08:29:12.0989300Z Collecting PySide6_Pdf==6.12.1.140 (from PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:29:12.1142920Z   Downloading pyside6_pdf-6.12.1.140-cp310-abi3-macosx_14_0_universal2.whl.metadata (3.5 kB)
+2026-12-03T08:29:12.1599420Z Collecting shiboken6==6.12.1 (from PySide6_Essentials==6.12.1->PySide6>=6.6->proto-clean==0.6.2)
+2026-12-03T08:29:12.1774400Z   Downloading shiboken6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl.metadata (2.5 kB)
+2026-12-03T08:29:12.2121540Z Collecting iniconfig>=2 (from pytest>=7->proto-clean==0.6.2)
+2026-12-03T08:29:12.2254170Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-03T08:29:12.2550110Z Collecting packaging>=24 (from pytest>=7->proto-clean==0.6.2)
+2026-12-03T08:29:12.2680190Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-03T08:29:12.2906630Z Collecting pluggy<2,>=1.6 (from pytest>=7->proto-clean==0.6.2)
+2026-12-03T08:29:12.3051620Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-03T08:29:12.3468020Z Collecting pygments>=2.15 (from pytest>=7->proto-clean==0.6.2)
+2026-12-03T08:29:12.3609500Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-03T08:29:12.4020580Z Collecting attrs>=19.1.0 (from service-identity>=24.1.0->aioquic>=1.2->proto-clean==0.6.2)
+2026-12-03T08:29:12.4167960Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-03T08:29:12.4760160Z Collecting more-itertools (from jaraco.classes->keyring>=24->proto-clean==0.6.2)
+2026-12-03T08:29:12.4906170Z   Downloading more_itertools-11.2.1-py3-none-any.whl.metadata (42 kB)
+2026-12-03T08:29:12.5288980Z Downloading aioquic-1.9.2-cp310-abi3-macosx_11_0_arm64.whl (135 kB)
+2026-12-03T08:29:12.5585100Z Downloading pylsqpack-1.1.3-cp310-abi3-macosx_11_0_arm64.whl (173 kB)
+2026-12-03T08:29:12.5775810Z Downloading cryptography-51.0.0-cp311-abi3-macosx_11_0_arm64.whl (4.0 MB)
+2026-12-03T08:29:12.6290240Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 85.3 MB/s  0:00:00
+2026-12-03T08:29:12.6435320Z Downloading cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl (184 kB)
+2026-12-03T08:29:12.6662240Z Downloading dnslib-0.9.26-py3-none-any.whl (64 kB)
+2026-12-03T08:29:12.6857150Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+2026-12-03T08:29:12.7251760Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-12-03T08:29:12.7437660Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-03T08:29:12.7649260Z Downloading keyring-25.7.0-py3-none-any.whl (39 kB)
+2026-12-03T08:29:12.7915840Z Downloading pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl (4.9 MB)
+2026-12-03T08:29:12.8317620Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 127.2 MB/s  0:00:00
+2026-12-03T08:29:12.8520530Z Downloading playwright-1.65.3-py3-none-macosx_11_0_arm64.whl (48.8 MB)
+2026-12-03T08:29:13.2160910Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.8/48.8 MB 136.3 MB/s  0:00:00
+2026-12-03T08:29:13.2378690Z Downloading greenlet-3.5.6-cp312-cp312-macosx_11_0_universal2.whl (295 kB)
+2026-12-03T08:29:13.2596600Z Downloading pyopenssl-26.5.1-py3-none-any.whl (56 kB)
+2026-12-03T08:29:13.2837780Z Downloading pyside6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl (3.1 kB)
+2026-12-03T08:29:13.3076150Z Downloading pyside6_addons-6.12.1-cp310-abi3-macosx_14_0_universal2.whl (90.7 MB)
+2026-12-03T08:29:14.0801370Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.7/90.7 MB 117.8 MB/s  0:00:00
+2026-12-03T08:29:14.1052060Z Downloading pyside6_essentials-6.12.1-cp310-abi3-macosx_14_0_universal2.whl (116.2 MB)
+2026-12-03T08:29:14.8130020Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 116.2/116.2 MB 165.4 MB/s  0:00:00
+2026-12-03T08:29:14.8306160Z Downloading pyside6_pdf-6.12.1.140-cp310-abi3-macosx_14_0_universal2.whl (8.7 MB)
+2026-12-03T08:29:14.9038980Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 123.1 MB/s  0:00:00
+2026-12-03T08:29:14.9221380Z Downloading pyside6_webengine-6.12.1.140-cp310-abi3-macosx_14_0_universal2.whl (250.5 MB)
+2026-12-03T08:29:17.6040290Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.5/250.5 MB 93.7 MB/s  0:00:02
+2026-12-03T08:29:17.6328710Z Downloading shiboken6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl (498 kB)
+2026-12-03T08:29:17.6892900Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-03T08:29:17.7369790Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-03T08:29:17.7695020Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-03T08:29:17.8096080Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-03T08:29:17.8307800Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-03T08:29:17.8464190Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 77.7 MB/s  0:00:00
+2026-12-03T08:29:17.8602300Z Downloading pyyaml-6.0.4-cp312-cp312-macosx_11_0_arm64.whl (179 kB)
+2026-12-03T08:29:17.8791620Z Downloading segno-1.6.6-py3-none-any.whl (76 kB)
+2026-12-03T08:29:17.8979860Z Downloading service_identity-26.1.0-py3-none-any.whl (11 kB)
+2026-12-03T08:29:17.9182430Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-03T08:29:17.9374060Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-03T08:29:17.9589040Z Downloading zxing_cpp-3.2.0.post1-cp312-abi3-macosx_11_0_arm64.whl (885 kB)
+2026-12-03T08:29:17.9758690Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 885.2/885.2 kB 48.5 MB/s  0:00:00
+2026-12-03T08:29:17.9913300Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-03T08:29:18.0153230Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-12-03T08:29:18.0380790Z Downloading jaraco.classes-3.4.0-py3-none-any.whl (6.8 kB)
+2026-12-03T08:29:18.0604970Z Downloading jaraco_context-6.1.2-py3-none-any.whl (7.9 kB)
+2026-12-03T08:29:18.0833760Z Downloading jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
+2026-12-03T08:29:18.1250440Z Downloading more_itertools-11.2.1-py3-none-any.whl (74 kB)
+2026-12-03T08:29:18.1495440Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-03T08:29:19.4396390Z Building wheels for collected packages: proto-clean
+2026-12-03T08:29:19.4718930Z   Building editable for proto-clean (pyproject.toml): started
+2026-12-03T08:29:20.3099800Z   Building editable for proto-clean (pyproject.toml): finished with status 'done'
+2026-12-03T08:29:20.3113840Z   /private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/pip-build-env-grqrhj7x/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-03T08:29:20.3115310Z   !!
+2026-12-03T08:29:20.3115580Z   
+2026-12-03T08:29:20.3115880Z           ********************************************************************************
+2026-12-03T08:29:20.3116890Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-03T08:29:20.3117680Z   
+2026-12-03T08:29:20.3118100Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-03T08:29:20.3118520Z           or your builds will no longer be supported.
+2026-12-03T08:29:20.3118870Z   
+2026-12-03T08:29:20.3119280Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-03T08:29:20.3119870Z           ********************************************************************************
+2026-12-03T08:29:20.3120300Z   
+2026-12-03T08:29:20.3120560Z   !!
+2026-12-03T08:29:20.3120890Z     corresp(dist, value, root_dir)
+2026-12-03T08:29:20.3140740Z   /private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/pip-build-env-grqrhj7x/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:354: BuildBackendWarning: Editable installation.
+2026-12-03T08:29:20.3142280Z   !!
+2026-12-03T08:29:20.3146990Z   
+2026-12-03T08:29:20.3148840Z           ********************************************************************************
+2026-12-03T08:29:20.3150740Z           Please be careful with folders in your working directory with the same
+2026-12-03T08:29:20.3152380Z           name as your package as they may take precedence during imports.
+2026-12-03T08:29:20.3154110Z           ********************************************************************************
+2026-12-03T08:29:20.3155710Z   
+2026-12-03T08:29:20.3155970Z   !!
+2026-12-03T08:29:20.3158820Z     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2026-12-03T08:29:20.3189700Z   Created wheel for proto-clean: filename=proto_clean-0.6.2-0.editable-py3-none-any.whl size=32183 sha256=bd1226a209bda28e39babcaa7bb13083e82cf618339d60a066e6688635e51239
+2026-12-03T08:29:20.3191270Z   Stored in directory: /private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/pip-ephem-wheel-cache-6b30vwkz/wheels/ca/e0/aa/a6b95cc5beaf962d1d97ace74e5f5bd9de3d48e57439ddf1a2
+2026-12-03T08:29:20.3302340Z Successfully built proto-clean
+2026-12-03T08:29:20.4833430Z Installing collected packages: dnslib, zxing-cpp, typing-extensions, shiboken6, segno, pyyaml, pylsqpack, pygments, pycparser, pluggy, pillow, packaging, more-itertools, jaraco.context, iniconfig, idna, h11, greenlet, attrs, pytest, PySide6_Essentials, playwright, jaraco.functools, jaraco.classes, httpcore, cffi, anyio, PySide6_Pdf, PySide6_Addons, keyring, httpx, cryptography, service-identity, PySide6_WebEngine, pyopenssl, PySide6, aioquic, proto-clean
+2026-12-03T08:29:31.6911040Z 
+2026-12-03T08:29:31.7008800Z Successfully installed PySide6-6.12.1 PySide6_Addons-6.12.1 PySide6_Essentials-6.12.1 PySide6_Pdf-6.12.1.140 PySide6_WebEngine-6.12.1.140 aioquic-1.9.2 anyio-4.16.0 attrs-26.1.0 cffi-2.1.1 cryptography-51.0.0 dnslib-0.9.26 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.20 iniconfig-2.3.1 jaraco.classes-3.4.0 jaraco.context-6.1.2 jaraco.functools-4.6.0 keyring-25.7.0 more-itertools-11.2.1 packaging-26.4 pillow-13.0.0 playwright-1.65.3 pluggy-1.7.0 proto-clean-0.6.2 pycparser-3.12 pygments-2.21.0 pylsqpack-1.1.3 pyopenssl-26.5.1 pytest-9.2.0 pyyaml-6.0.4 segno-1.6.6 service-identity-26.1.0 shiboken6-6.12.1 typing-extensions-4.16.0 zxing-cpp-3.2.0.post1
+2026-12-03T08:29:32.0800790Z ##[group]Run python -m compileall -q proto_clean
+2026-12-03T08:29:32.0826310Z [36;1mpython -m compileall -q proto_clean[0m
+2026-12-03T08:29:32.0926620Z shell: /bin/bash -e {0}
+2026-12-03T08:29:32.0927640Z env:
+2026-12-03T08:29:32.0927880Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:29:32.0928270Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:32.0928730Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-03T08:29:32.0929280Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:32.0929680Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:32.0930170Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:32.0930540Z ##[endgroup]
+2026-12-03T08:29:32.6885980Z ##[group]Run pytest tests/ -q
+2026-12-03T08:29:32.6886400Z [36;1mpytest tests/ -q[0m
+2026-12-03T08:29:32.6924830Z shell: /bin/bash -e {0}
+2026-12-03T08:29:32.6925130Z env:
+2026-12-03T08:29:32.6925550Z   QT_QPA_PLATFORM: offscreen
+2026-12-03T08:29:32.6926040Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:32.6926730Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.12.10/arm64/lib/pkgconfig
+2026-12-03T08:29:32.6927310Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:32.6927760Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:32.6928300Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.12.10/arm64
+2026-12-03T08:29:32.6928730Z ##[endgroup]
+2026-12-03T08:30:52.0027480Z .......................s................................................ [  9%]
+2026-12-03T08:31:02.2817350Z ........................................................................ [ 18%]
+2026-12-03T08:31:04.0540980Z ........................................................................ [ 27%]
+2026-12-03T08:31:10.6419340Z ........................................................................ [ 36%]
+2026-12-03T08:32:35.7806430Z ........................................................................ [ 45%]
+2026-12-03T08:32:37.9935790Z ........................................................................ [ 54%]
+2026-12-03T08:32:38.9322670Z ........................................................................ [ 64%]
+2026-12-03T08:32:41.2378080Z ........................................................................ [ 73%]
+2026-12-03T08:32:43.6121610Z ........................................................................ [ 82%]
+2026-12-03T08:32:59.9406220Z ........................................................................ [ 91%]
+2026-12-03T08:33:01.1854590Z ..................................................................       [100%]
+2026-12-03T08:33:01.1855710Z =============================== warnings summary ===============================
+2026-12-03T08:33:01.1862490Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.1891720Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.1923500Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:38: DeprecationWarning: PKey.generate_key is deprecated. You should use the key generation APIs in cryptography instead.
+2026-12-03T08:33:01.1924600Z     key.generate_key(crypto.TYPE_RSA, 2048)
+2026-12-03T08:33:01.1926350Z 
+2026-12-03T08:33:01.1927260Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.1928790Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.1930910Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:40: DeprecationWarning: X509.get_subject is deprecated. You should use cryptography's X.509 APIs instead.
+2026-12-03T08:33:01.1933000Z     cert.get_subject().CN = "cover-dtls-test"
+2026-12-03T08:33:01.1933850Z 
+2026-12-03T08:33:01.1934440Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.1936910Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.1938040Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:41: DeprecationWarning: X509.set_serial_number is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.1973030Z     cert.set_serial_number(1)
+2026-12-03T08:33:01.1973430Z 
+2026-12-03T08:33:01.1973870Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.1974450Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.1975510Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:42: DeprecationWarning: X509.gmtime_adj_notBefore is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.1979690Z     cert.gmtime_adj_notBefore(0)
+2026-12-03T08:33:01.1980040Z 
+2026-12-03T08:33:01.1980390Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.1980990Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.1984040Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:43: DeprecationWarning: X509.gmtime_adj_notAfter is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.1986010Z     cert.gmtime_adj_notAfter(3600)
+2026-12-03T08:33:01.1986360Z 
+2026-12-03T08:33:01.1986950Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.1988250Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.1990250Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:44: DeprecationWarning: X509.get_subject is deprecated. You should use cryptography's X.509 APIs instead.
+2026-12-03T08:33:01.1992170Z     cert.set_issuer(cert.get_subject())
+2026-12-03T08:33:01.1992840Z 
+2026-12-03T08:33:01.1993270Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.1994510Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.1996620Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:44: DeprecationWarning: X509.set_issuer is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.1998430Z     cert.set_issuer(cert.get_subject())
+2026-12-03T08:33:01.1998970Z 
+2026-12-03T08:33:01.1999550Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.2001040Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.2003080Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:45: DeprecationWarning: X509.set_pubkey is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.2004940Z     cert.set_pubkey(key)
+2026-12-03T08:33:01.2005350Z 
+2026-12-03T08:33:01.2005880Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.2007110Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.2009620Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_coverdtls.py:46: DeprecationWarning: X509.sign is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.2063350Z     cert.sign(key, "sha256")
+2026-12-03T08:33:01.2063590Z 
+2026-12-03T08:33:01.2063880Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.2064390Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.2065480Z   /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/OpenSSL/SSL.py:837: DeprecationWarning: Passing pyOpenSSL X509 objects is deprecated. You should use a cryptography.x509.Certificate instead.
+2026-12-03T08:33:01.2066390Z     return f(self, *args, **kwargs)
+2026-12-03T08:33:01.2066630Z 
+2026-12-03T08:33:01.2066960Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[plain]
+2026-12-03T08:33:01.2068450Z tests/test_coverdtls.py::test_socks5_roundtrip_through_dtls_cover[psk]
+2026-12-03T08:33:01.2069430Z   /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/OpenSSL/SSL.py:837: DeprecationWarning: Passing pyOpenSSL PKey objects is deprecated. You should use a cryptography private key instead.
+2026-12-03T08:33:01.2070330Z     return f(self, *args, **kwargs)
+2026-12-03T08:33:01.2070530Z 
+2026-12-03T08:33:01.2070680Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2070960Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2071930Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:59: DeprecationWarning: PKey.generate_key is deprecated. You should use the key generation APIs in cryptography instead.
+2026-12-03T08:33:01.2073380Z     key.generate_key(crypto.TYPE_RSA, 2048)
+2026-12-03T08:33:01.2073580Z 
+2026-12-03T08:33:01.2073730Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2074640Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2076250Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:61: DeprecationWarning: X509.get_subject is deprecated. You should use cryptography's X.509 APIs instead.
+2026-12-03T08:33:01.2077850Z     cert.get_subject().CN = "hysteria-test"
+2026-12-03T08:33:01.2078690Z 
+2026-12-03T08:33:01.2079140Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2080230Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2082180Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:62: DeprecationWarning: X509.set_serial_number is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.2083490Z     cert.set_serial_number(7)
+2026-12-03T08:33:01.2083650Z 
+2026-12-03T08:33:01.2083810Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2084030Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2084650Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:63: DeprecationWarning: X509.gmtime_adj_notBefore is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.2085280Z     cert.gmtime_adj_notBefore(0)
+2026-12-03T08:33:01.2085440Z 
+2026-12-03T08:33:01.2085520Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2085780Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2086500Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:64: DeprecationWarning: X509.gmtime_adj_notAfter is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.2087420Z     cert.gmtime_adj_notAfter(3600)
+2026-12-03T08:33:01.2087990Z 
+2026-12-03T08:33:01.2088060Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2088350Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2088990Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:65: DeprecationWarning: X509.get_subject is deprecated. You should use cryptography's X.509 APIs instead.
+2026-12-03T08:33:01.2089770Z     cert.set_issuer(cert.get_subject())
+2026-12-03T08:33:01.2089960Z 
+2026-12-03T08:33:01.2090130Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2090370Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2091100Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:65: DeprecationWarning: X509.set_issuer is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.2091880Z     cert.set_issuer(cert.get_subject())
+2026-12-03T08:33:01.2092110Z 
+2026-12-03T08:33:01.2092250Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2092580Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2093420Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:66: DeprecationWarning: X509.set_pubkey is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.2094070Z     cert.set_pubkey(key)
+2026-12-03T08:33:01.2094180Z 
+2026-12-03T08:33:01.2094320Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2094670Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2095550Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:67: DeprecationWarning: X509.sign is deprecated. You should use cryptography's CertificateBuilder instead.
+2026-12-03T08:33:01.2097000Z     cert.sign(key, "sha256")
+2026-12-03T08:33:01.2097210Z 
+2026-12-03T08:33:01.2097280Z tests/test_hysteria2.py: 3 warnings
+2026-12-03T08:33:01.2097570Z tests/test_interop.py: 7 warnings
+2026-12-03T08:33:01.2098180Z   /Users/runner/work/Proto-Clean/Proto-Clean/tests/test_hysteria2.py:81: DeprecationWarning: dump_privatekey is deprecated. You should use the APIs in cryptography.
+2026-12-03T08:33:01.2098830Z     return crypto.dump_privatekey(crypto.FILETYPE_PEM, key)
+2026-12-03T08:33:01.2099200Z 
+2026-12-03T08:33:01.2099440Z tests/test_hysteria2.py::test_hy2_wrong_password_rejected
+2026-12-03T08:33:01.2100470Z   /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py:108: RuntimeWarning: coroutine '_FakeGuestAuth.fetch_logicals' was never awaited
+2026-12-03T08:33:01.2101080Z     doc = getattr(func, "__doc__", None)
+2026-12-03T08:33:01.2101420Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-03T08:33:01.2102700Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-03T08:33:01.2103030Z 
+2026-12-03T08:33:01.2103190Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-03T08:33:01.2103600Z 785 passed, 1 skipped, 123 warnings in 207.45s (0:03:27)
+2026-12-03T08:33:01.3748640Z Post job cleanup.
+2026-12-03T08:33:01.7516170Z (node:13210) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T08:33:01.7516970Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T08:33:01.7686860Z Post job cleanup.
+2026-12-03T08:33:01.8708450Z [command]/opt/homebrew/bin/git version
+2026-12-03T08:33:01.8813070Z git version 2.56.1
+2026-12-03T08:33:01.8840760Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/bd423bbf-c296-4e75-a9f8-0e765cb53d7f/.gitconfig'
+2026-12-03T08:33:01.8852260Z Temporarily overriding HOME='/Users/runner/work/_temp/bd423bbf-c296-4e75-a9f8-0e765cb53d7f' before making global git config changes
+2026-12-03T08:33:01.8853890Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T08:33:01.8855960Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/Proto-Clean/Proto-Clean
+2026-12-03T08:33:01.8930980Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T08:33:01.9002010Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T08:33:02.0187720Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T08:33:02.0248860Z http.https://github.com/.extraheader
+2026-12-03T08:33:02.0256170Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T08:33:02.0332760Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T08:33:02.1361200Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T08:33:02.1450740Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T08:33:02.2463250Z Cleaning up orphan processes
+2026-12-03T08:33:04.7120130Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

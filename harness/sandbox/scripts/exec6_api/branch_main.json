@@ -1,0 +1,63 @@
+{
+  "name": "main",
+  "commit": {
+    "sha": "0dfc43ef3fbd09f02fe185b352490dba237c2b0f",
+    "node_id": "C_kwDOVfBrgNoAKDBkZmM0M2VmM2ZiZDA5ZjAyZmUxODViMzUyNDkwZGJhMjM3YzJiMGY",
+    "commit": {
+      "author": {
+        "name": "Z User",
+        "email": "z@container",
+        "date": "2026-12-02T21:22:16Z"
+      },
+      "committer": {
+        "name": "Z User",
+        "email": "z@container",
+        "date": "2026-12-02T21:22:16Z"
+      },
+      "message": "Session-log completion (cron job 558475, 2026-12-03): the backup section added (manifest entry #47, backup commit a559d9e on sandbox/backups, repo HEAD 285e9ff, main_push ok, streak 0, cleanroom reconciled BEFORE the run per the ordering lesson, the entry verified on the backups branch) + the cron chain recorded (558475 -> 560054, the replacement created BEFORE the old one deleted per the chain discipline; the brief updated to the post-gate state with NEXT = S2 and its required adversarial pre-gate, the outstanding-owner PR #10 note, and the three new environment lessons). Docs-only.",
+      "tree": {
+        "sha": "e18b6a67cb3fdadc1801865aa1c937ae2ce16c91",
+        "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/git/trees/e18b6a67cb3fdadc1801865aa1c937ae2ce16c91"
+      },
+      "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/git/commits/0dfc43ef3fbd09f02fe185b352490dba237c2b0f",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/commits/0dfc43ef3fbd09f02fe185b352490dba237c2b0f",
+    "html_url": "https://github.com/maniesh-NR/Proto-Clean/commit/0dfc43ef3fbd09f02fe185b352490dba237c2b0f",
+    "comments_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/commits/0dfc43ef3fbd09f02fe185b352490dba237c2b0f/comments",
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "285e9ff76b4ef988c205cd4314ef18ae0bc5436f",
+        "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/commits/285e9ff76b4ef988c205cd4314ef18ae0bc5436f",
+        "html_url": "https://github.com/maniesh-NR/Proto-Clean/commit/285e9ff76b4ef988c205cd4314ef18ae0bc5436f"
+      }
+    ]
+  },
+  "_links": {
+    "self": "https://api.github.com/repos/maniesh-NR/Proto-Clean/branches/main",
+    "html": "https://github.com/maniesh-NR/Proto-Clean/tree/main"
+  },
+  "protected": false,
+  "protection": {
+    "enabled": false,
+    "required_status_checks": {
+      "enforcement_level": "off",
+      "contexts": [
+
+      ],
+      "checks": [
+
+      ]
+    }
+  },
+  "protection_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/branches/main/protection"
+}

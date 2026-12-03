@@ -70,6 +70,12 @@
       "dtls_probe.py",
       "dtls_repro.py",
       "ed25519_verify",
+      "exec5_impl_review.py",
+      "exec6_api",
+      "exec6_phase_ab.sh",
+      "exec6_phase_d_jobs.sh",
+      "exec6_phase_d_maclogs.sh",
+      "exec7_review.py",
       "extract_wg_section.py",
       "g1i6_mutation_probes.sh",
       "g1i6i2_probe_battery.sh",
@@ -135,5 +141,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-12-02T21:20:49Z"
+  "timestamp": "2026-12-03T10:55:12Z"
 }

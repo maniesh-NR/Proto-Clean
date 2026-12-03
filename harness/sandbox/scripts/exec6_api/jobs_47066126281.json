@@ -1,0 +1,809 @@
+{
+  "total_count": 7,
+  "jobs": [
+    {
+      "id": 144113471752,
+      "run_id": 47066126281,
+      "workflow_name": "CI",
+      "head_branch": "fix/bond-join-arrival-order",
+      "run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/runs/47066126281",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVfBrgM8AAAAhjdURCA",
+      "head_sha": "e821dff0833207d3059ea8a82829a4119de1f6f1",
+      "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/jobs/144113471752",
+      "html_url": "https://github.com/maniesh-NR/Proto-Clean/actions/runs/47066126281/job/144113471752",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T08:23:47Z",
+      "started_at": "2026-12-03T08:23:50Z",
+      "completed_at": "2026-12-03T08:27:06Z",
+      "name": "Test (ubuntu-latest, Python 3.12)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T08:23:51Z",
+          "completed_at": "2026-12-03T08:23:52Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T08:23:52Z",
+          "completed_at": "2026-12-03T08:23:53Z"
+        },
+        {
+          "name": "Attach the checkout to a local main branch (PR checkouts detach HEAD)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T08:23:53Z",
+          "completed_at": "2026-12-03T08:23:53Z"
+        },
+        {
+          "name": "Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T08:23:53Z",
+          "completed_at": "2026-12-03T08:23:53Z"
+        },
+        {
+          "name": "Install Qt system libraries (Linux)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T08:23:53Z",
+          "completed_at": "2026-12-03T08:24:08Z"
+        },
+        {
+          "name": "Install package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T08:24:08Z",
+          "completed_at": "2026-12-03T08:24:26Z"
+        },
+        {
+          "name": "Byte-compile check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T08:24:26Z",
+          "completed_at": "2026-12-03T08:24:26Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T08:24:26Z",
+          "completed_at": "2026-12-03T08:27:02Z"
+        },
+        {
+          "name": "Post Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T08:27:02Z",
+          "completed_at": "2026-12-03T08:27:03Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-03T08:27:03Z",
+          "completed_at": "2026-12-03T08:27:03Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T08:27:03Z",
+          "completed_at": "2026-12-03T08:27:03Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/check-runs/144113471752",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005749,
+      "runner_name": "GitHub Actions 1000005749",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144113471983,
+      "run_id": 47066126281,
+      "workflow_name": "CI",
+      "head_branch": "fix/bond-join-arrival-order",
+      "run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/runs/47066126281",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVfBrgM8AAAAhjdUR7w",
+      "head_sha": "e821dff0833207d3059ea8a82829a4119de1f6f1",
+      "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/jobs/144113471983",
+      "html_url": "https://github.com/maniesh-NR/Proto-Clean/actions/runs/47066126281/job/144113471983",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T08:23:47Z",
+      "started_at": "2026-12-03T08:23:49Z",
+      "completed_at": "2026-12-03T08:25:57Z",
+      "name": "Test (windows-latest, Python 3.12)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T08:23:50Z",
+          "completed_at": "2026-12-03T08:23:50Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T08:23:50Z",
+          "completed_at": "2026-12-03T08:23:55Z"
+        },
+        {
+          "name": "Attach the checkout to a local main branch (PR checkouts detach HEAD)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T08:23:55Z",
+          "completed_at": "2026-12-03T08:23:55Z"
+        },
+        {
+          "name": "Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T08:23:55Z",
+          "completed_at": "2026-12-03T08:23:56Z"
+        },
+        {
+          "name": "Install Qt system libraries (Linux)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-03T08:23:56Z",
+          "completed_at": "2026-12-03T08:23:56Z"
+        },
+        {
+          "name": "Install package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T08:23:56Z",
+          "completed_at": "2026-12-03T08:24:38Z"
+        },
+        {
+          "name": "Byte-compile check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T08:24:38Z",
+          "completed_at": "2026-12-03T08:24:38Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T08:24:38Z",
+          "completed_at": "2026-12-03T08:25:54Z"
+        },
+        {
+          "name": "Post Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T08:25:54Z",
+          "completed_at": "2026-12-03T08:25:54Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-03T08:25:54Z",
+          "completed_at": "2026-12-03T08:25:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T08:25:56Z",
+          "completed_at": "2026-12-03T08:25:56Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/check-runs/144113471983",
+      "labels": [
+        "windows-latest"
+      ],
+      "runner_id": 1000005750,
+      "runner_name": "GitHub Actions 1000005750",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144113472071,
+      "run_id": 47066126281,
+      "workflow_name": "CI",
+      "head_branch": "fix/bond-join-arrival-order",
+      "run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/runs/47066126281",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVfBrgM8AAAAhjdUSRw",
+      "head_sha": "e821dff0833207d3059ea8a82829a4119de1f6f1",
+      "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/jobs/144113472071",
+      "html_url": "https://github.com/maniesh-NR/Proto-Clean/actions/runs/47066126281/job/144113472071",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T08:23:47Z",
+      "started_at": "2026-12-03T08:23:49Z",
+      "completed_at": "2026-12-03T08:25:50Z",
+      "name": "Test legacy (Python 3.8, PySide2-Qt5)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T08:23:50Z",
+          "completed_at": "2026-12-03T08:23:51Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T08:23:51Z",
+          "completed_at": "2026-12-03T08:23:54Z"
+        },
+        {
+          "name": "Install Qt system libraries + git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T08:23:54Z",
+          "completed_at": "2026-12-03T08:24:06Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T08:24:06Z",
+          "completed_at": "2026-12-03T08:24:07Z"
+        },
+        {
+          "name": "Attach the checkout to a local main branch (PR checkouts detach HEAD)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T08:24:07Z",
+          "completed_at": "2026-12-03T08:24:08Z"
+        },
+        {
+          "name": "Install package (py3.8 pins, no resolver fights)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T08:24:08Z",
+          "completed_at": "2026-12-03T08:24:25Z"
+        },
+        {
+          "name": "Swap in PySide6 6.2 (the last Qt6 with py3.8 wheels)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-03T08:24:25Z",
+          "completed_at": "2026-12-03T08:24:25Z"
+        },
+        {
+          "name": "Byte-compile check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T08:24:25Z",
+          "completed_at": "2026-12-03T08:24:25Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T08:24:25Z",
+          "completed_at": "2026-12-03T08:25:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T08:25:46Z",
+          "completed_at": "2026-12-03T08:25:46Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-03T08:25:46Z",
+          "completed_at": "2026-12-03T08:25:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-03T08:25:49Z",
+          "completed_at": "2026-12-03T08:25:49Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/check-runs/144113472071",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005753,
+      "runner_name": "GitHub Actions 1000005753",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144113472085,
+      "run_id": 47066126281,
+      "workflow_name": "CI",
+      "head_branch": "fix/bond-join-arrival-order",
+      "run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/runs/47066126281",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVfBrgM8AAAAhjdUSVQ",
+      "head_sha": "e821dff0833207d3059ea8a82829a4119de1f6f1",
+      "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/jobs/144113472085",
+      "html_url": "https://github.com/maniesh-NR/Proto-Clean/actions/runs/47066126281/job/144113472085",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T08:23:47Z",
+      "started_at": "2026-12-03T08:23:49Z",
+      "completed_at": "2026-12-03T08:25:35Z",
+      "name": "Test legacy (Python 3.8, PySide6-6.2)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T08:23:50Z",
+          "completed_at": "2026-12-03T08:23:50Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T08:23:50Z",
+          "completed_at": "2026-12-03T08:23:53Z"
+        },
+        {
+          "name": "Install Qt system libraries + git",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T08:23:53Z",
+          "completed_at": "2026-12-03T08:24:03Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T08:24:03Z",
+          "completed_at": "2026-12-03T08:24:04Z"
+        },
+        {
+          "name": "Attach the checkout to a local main branch (PR checkouts detach HEAD)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T08:24:04Z",
+          "completed_at": "2026-12-03T08:24:05Z"
+        },
+        {
+          "name": "Install package (py3.8 pins, no resolver fights)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T08:24:05Z",
+          "completed_at": "2026-12-03T08:24:17Z"
+        },
+        {
+          "name": "Swap in PySide6 6.2 (the last Qt6 with py3.8 wheels)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T08:24:17Z",
+          "completed_at": "2026-12-03T08:24:21Z"
+        },
+        {
+          "name": "Byte-compile check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T08:24:21Z",
+          "completed_at": "2026-12-03T08:24:22Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T08:24:22Z",
+          "completed_at": "2026-12-03T08:25:29Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T08:25:29Z",
+          "completed_at": "2026-12-03T08:25:29Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-03T08:25:29Z",
+          "completed_at": "2026-12-03T08:25:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-03T08:25:33Z",
+          "completed_at": "2026-12-03T08:25:33Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/check-runs/144113472085",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005751,
+      "runner_name": "GitHub Actions 1000005751",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144113472214,
+      "run_id": 47066126281,
+      "workflow_name": "CI",
+      "head_branch": "fix/bond-join-arrival-order",
+      "run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/runs/47066126281",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVfBrgM8AAAAhjdUS1g",
+      "head_sha": "e821dff0833207d3059ea8a82829a4119de1f6f1",
+      "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/jobs/144113472214",
+      "html_url": "https://github.com/maniesh-NR/Proto-Clean/actions/runs/47066126281/job/144113472214",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T08:23:47Z",
+      "started_at": "2026-12-03T08:23:49Z",
+      "completed_at": "2026-12-03T08:25:23Z",
+      "name": "Android compile check",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T08:23:50Z",
+          "completed_at": "2026-12-03T08:23:51Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T08:23:51Z",
+          "completed_at": "2026-12-03T08:23:52Z"
+        },
+        {
+          "name": "Set up JDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T08:23:52Z",
+          "completed_at": "2026-12-03T08:23:53Z"
+        },
+        {
+          "name": "Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T08:23:53Z",
+          "completed_at": "2026-12-03T08:24:02Z"
+        },
+        {
+          "name": "Compile, assemble + unit tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T08:24:02Z",
+          "completed_at": "2026-12-03T08:25:19Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T08:25:19Z",
+          "completed_at": "2026-12-03T08:25:21Z"
+        },
+        {
+          "name": "Post Run gradle/actions/setup-gradle@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T08:25:21Z",
+          "completed_at": "2026-12-03T08:25:21Z"
+        },
+        {
+          "name": "Post Set up JDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T08:25:21Z",
+          "completed_at": "2026-12-03T08:25:21Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T08:25:21Z",
+          "completed_at": "2026-12-03T08:25:22Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T08:25:22Z",
+          "completed_at": "2026-12-03T08:25:22Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/check-runs/144113472214",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005752,
+      "runner_name": "GitHub Actions 1000005752",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144113472346,
+      "run_id": 47066126281,
+      "workflow_name": "CI",
+      "head_branch": "fix/bond-join-arrival-order",
+      "run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/runs/47066126281",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVfBrgM8AAAAhjdUTWg",
+      "head_sha": "e821dff0833207d3059ea8a82829a4119de1f6f1",
+      "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/jobs/144113472346",
+      "html_url": "https://github.com/maniesh-NR/Proto-Clean/actions/runs/47066126281/job/144113472346",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T08:23:47Z",
+      "started_at": "2026-12-03T08:23:49Z",
+      "completed_at": "2026-12-03T08:24:08Z",
+      "name": "Build wheel",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T08:23:50Z",
+          "completed_at": "2026-12-03T08:23:50Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T08:23:50Z",
+          "completed_at": "2026-12-03T08:23:51Z"
+        },
+        {
+          "name": "Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T08:23:51Z",
+          "completed_at": "2026-12-03T08:23:52Z"
+        },
+        {
+          "name": "Build wheel",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T08:23:52Z",
+          "completed_at": "2026-12-03T08:23:55Z"
+        },
+        {
+          "name": "Smoke-test wheel install",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T08:23:55Z",
+          "completed_at": "2026-12-03T08:24:05Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T08:24:05Z",
+          "completed_at": "2026-12-03T08:24:06Z"
+        },
+        {
+          "name": "Post Set up Python",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T08:24:06Z",
+          "completed_at": "2026-12-03T08:24:07Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T08:24:07Z",
+          "completed_at": "2026-12-03T08:24:07Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T08:24:07Z",
+          "completed_at": "2026-12-03T08:24:07Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/check-runs/144113472346",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000005754,
+      "runner_name": "GitHub Actions 1000005754",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144113472543,
+      "run_id": 47066126281,
+      "workflow_name": "CI",
+      "head_branch": "fix/bond-join-arrival-order",
+      "run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/runs/47066126281",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVfBrgM8AAAAhjdUUHw",
+      "head_sha": "e821dff0833207d3059ea8a82829a4119de1f6f1",
+      "url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/actions/jobs/144113472543",
+      "html_url": "https://github.com/maniesh-NR/Proto-Clean/actions/runs/47066126281/job/144113472543",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T08:23:47Z",
+      "started_at": "2026-12-03T08:23:50Z",
+      "completed_at": "2026-12-03T08:28:30Z",
+      "name": "Test (macos-latest, Python 3.12)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T08:23:51Z",
+          "completed_at": "2026-12-03T08:23:53Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T08:23:53Z",
+          "completed_at": "2026-12-03T08:23:56Z"
+        },
+        {
+          "name": "Attach the checkout to a local main branch (PR checkouts detach HEAD)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T08:23:56Z",
+          "completed_at": "2026-12-03T08:23:56Z"
+        },
+        {
+          "name": "Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T08:23:56Z",
+          "completed_at": "2026-12-03T08:23:56Z"
+        },
+        {
+          "name": "Install Qt system libraries (Linux)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-03T08:23:56Z",
+          "completed_at": "2026-12-03T08:23:56Z"
+        },
+        {
+          "name": "Install package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T08:23:56Z",
+          "completed_at": "2026-12-03T08:24:25Z"
+        },
+        {
+          "name": "Byte-compile check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T08:24:25Z",
+          "completed_at": "2026-12-03T08:24:26Z"
+        },
+        {
+          "name": "Run tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T08:24:26Z",
+          "completed_at": "2026-12-03T08:28:18Z"
+        },
+        {
+          "name": "Post Set up Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-03T08:28:18Z",
+          "completed_at": "2026-12-03T08:28:19Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-03T08:28:19Z",
+          "completed_at": "2026-12-03T08:28:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-03T08:28:20Z",
+          "completed_at": "2026-12-03T08:28:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/maniesh-NR/Proto-Clean/check-runs/144113472543",
+      "labels": [
+        "macos-latest"
+      ],
+      "runner_id": 1000005755,
+      "runner_name": "GitHub Actions 1000005755",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
