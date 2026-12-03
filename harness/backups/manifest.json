@@ -512,6 +512,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 49,
+      "timestamp": "2026-12-03T11:03:47Z",
+      "trigger": "event",
+      "message": "S2 pre-gate preparation: corrective entry \u2014 cleanroom reconciled to afc2aad (the ordering lesson re-applied); entry #48's snapshot was stale at 285e9ff",
+      "git_head": "afc2aad",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true

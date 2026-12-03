@@ -1,6 +1,96 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-03 (**S8 CLOSED — the STAGE-6 gate reached
+Last updated: 2026-12-03, latest session (**S2 PRE-GATE PREPARATION —
+the readiness packet landed (docs-only, one commit): NEW
+`harness/process/s2-pregate-packet.md` — the governance chain to S2
+(S1 + S8 both closed; decision #22's chain complete; the next gate in
+sequence is S2's adversarial pre-gate, verified NOT run — no
+`Stage: S2` record exists), the AUTHORITATIVE scope derivation (the
+ledger governs: EIGHT S2-gated rows #1–#4, #7, #13, #14, #16 +
+#19 conditional; the runbook's transcribed list predates the
+S1-closing additions), the 17-row traceable readiness checklist with
+code-level evidence at `dbc6c1e` (ALL EIGHT ledger rows verified
+UNFIXED — code matches each ledgered defect exactly; ZERO sha256/
+checksum references in release.yml; NO contrast test in the suite —
+the `ui/md3.py:365` docstring mention is a forward reference to the
+G1-iter3 ad-hoc, 4,000 checks / worst 6.42:1; release body stale
+counts 684/678 + 13 hardcoded 0.6.2 filenames; all version files at
+0.6.2 / versionCode 8, in agreement; the 13-asset list enumerated
+from the v0.6.2 release via the API), the pre-gate requirements
+audit (roles, verdict format, 2-iteration cap, record format,
+record-before-fix, closure choreography — nothing invented), open
+design questions for the S2 execution plan, and the TWO missing
+prerequisites the packet identifies: (1) AUTHORIZATION — no recorded
+owner disposition orders the S2 pre-gate to run (every prior gate
+was owner-initiated or ran under a recorded disposition; decision
+#29's "NEXT: S2" is a status statement, not an order); (2) the
+gate's judge-able deliverable — a consolidated S2 execution plan
+(the S8 precedent: pre-gate deliverables land BEFORE the gate) —
+does not exist. The gate was therefore NOT run and no outcome is
+pre-recorded. Verification this session at `dbc6c1e` (before the doc
+edits, local-branch main): full suite **777 passed + 9 skipped,
+0 failed** (135 s — the recorded baseline exactly), integrity **18**,
+all six matrices **20/23/25/19/26/9 = 122/0**; CI on main [API]:
+`47083929898` (`dbc6c1e`) 7/7 + `47079311252` (`3e1bde2`) 7/7; THIS
+session's pushed commit `f8149f2` (the packet landing): run
+**47089115657** — completed success, **7/7 jobs**, job list verified
+[API]; PR
+#10 merged-state + the 13-asset v0.6.2 release re-verified via the
+API. PROJECT_MEMORY's stale S2 bullet refreshed (it listed only
+#1–#4+#7); the S8 playbook checkbox corrected [x] with a closing
+note. NO release, tag, version, glyph, ledger, or source change.
+Backup postscript: the FIRST event backup (manifest entry #48,
+backup commit `4ca2047`) ran on an UNRECONCILED cleanroom — the
+backup script's production repo (`/home/z/my-project/cleanroom`)
+still stood at `285e9ff`, so entry #48's harness snapshot is stale
+(missing `0dfc43e`/`dbc6c1e`/this session's records; it added only
+the manifest + sandbox-home scripts). Corrected the same session:
+postscript pushed, cleanroom fast-forwarded `--ff-only` to the
+session HEAD, fresh production backup **entry #49** on the
+reconciled cleanroom (the ordering lesson re-applied; the entry
+verified ON the backups branch). See the session log's postscript.
+Session log: session-log/2026-12-03-s2-pregate-preparation.md.
+NEXT: the owner orders the S2 pre-gate, or an authorized session
+authors the S2 execution plan first (the packet §5 holds its open
+design questions).)**
+
+2026-12-03, later session (**PR #10 — the bond handshake
+ARRIVAL-ORDER fix — MERGED at `3e1bde2`** (owner-authorized normal
+merge commit, parents `0dfc43ef` + PR head `e821dff`; PR closed /
+merged 2026-12-03T09:46:06Z). Exactly the three expected files
+merged, blob-identical to the PR head: `proto_clean/vpn/bondserver.py`,
+`tests/test_bondserver.py`, `tests/test_bond_desktop.py`. The fix:
+the first VALID member handshake creates the session under its actual
+index (arrival-order independent — the server-side cause of the macOS
+bond-desktop flake class); a joiner's member_count + destination
+host:port must match the session's; indices validated against
+[0, member_count) on both the creation and join path; duplicate-index
+protection unchanged; `_join()` stays await-free (no lock, no client
+serialization). CI on the PR head `e821dff`: 3 runs × 7/7 legs
+(47065015819 pull_request, 47066126281 + 47066889928 workflow_dispatch)
+— all four POSIX legs 785 passed + 1 skipped each (macOS ×3 included),
+windows 628 passed + 158 skipped; post-merge main CI 7/7 at the merge
+commit (run 47079311252, macOS 785+1). Suite baseline moves
+769+9 → **777+9 local** (verified at the merge commit on local-branch
+main, 130 s, 0 failed) — the +8 PR #10 regression lanes (net): the
+arrival-order contract suite in tests/test_bondserver.py (member-0-
+first, member-1-first with live data, duplicate index, invalid index,
+invalid FIRST index with same-session recovery, member-count/host/port
+mismatch, member_count 0) — the member-zero-first contract lane retired
+— plus the deterministic reversed-arrival e2e in tests/test_bond_desktop.py
+(real server-side arrival == [1, 0], both members registered, both
+adapter source IPs, byte-identical 256-KiB roundtrip);
+test_two_adapters_distinct_source_ips assertions untouched. Executions
+5/6 verified implementation + CI but ended (session context exhausted
+mid-review) BEFORE the merge action — no repository blocker existed
+(unprotected main, no required reviews — the repo's PR #4-#11
+convention; mergeable clean); this session completed the authorized
+merge. NO release created (v0.6.2 stands; the fix rides the S2/v0.6.3
+scope — S2's adversarial pre-gate has NOT run). Session log:
+session-log/2026-12-03-pr10-bond-arrival-order-merge.md.
+NEXT: S2.)**
+
+2026-12-03, earlier session (**S8 CLOSED — the STAGE-6 gate reached
 CONSENSUS (decision #29, this session): iteration 1 NO CONSENSUS
 (RT BLOCK — the REPO bind-alias face's "rides the STAGE-4b recan"
 closure claim FALSE + the PC_SANDBOX_HOME face unjudged) →
@@ -15,7 +105,9 @@ rot-risk named); record: memory/consensus-log/2026-12-03-s8-stage6.md;
 the session log: session-log/2026-12-03-s8-stage6-gate.md.
 Out-of-scope this session: Execution 3 (owner directive) — PR #10
 (bond handshake arrival-order fix) OPEN, CI 7/7 on two attempts incl.
-repeated macOS, NOT merged per its directive. NEXT: S2.)**
+repeated macOS, NOT merged per its directive. NEXT: S2. Postscript,
+later session the same date: PR #10 was MERGED at `3e1bde2` — see the
+top header.)**
 
 2026-12-02 (**S8 STAGE 5 — SHIM-OR-RETIRE —
 LANDED ON MAIN (PR #8 MERGED at `cffa1a8`, a merge commit preserving
@@ -407,10 +499,17 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **769 passed + 9 skipped** on an
-  rsync-bearing machine (the 768+9 landed Stage-5 baseline + the
-  Stage-5 uptake's remote-plumbing redaction-parity lane — the
-  landed five S8 STAGE-5 shim-contract lanes took the
+- **Test baseline**: local sandbox **777 passed + 9 skipped** on an
+  rsync-bearing machine (the 769+9 Stage-6-closure baseline + the
+  eight net PR #10 bond-arrival-order regression lanes — seven net
+  contract lanes in `tests/test_bondserver.py` (the member-zero-first
+  contract lane retired) + the deterministic reversed-arrival e2e in
+  `tests/test_bond_desktop.py`; verified at the merge commit
+  `3e1bde2`, 0 failed, 130 s; CI at the same content: 785+1 on all
+  four POSIX legs, 628+158 windows; earlier history: the 768+9 landed
+  Stage-5 baseline + the Stage-5 uptake's remote-plumbing
+  redaction-parity lane — the landed five S8 STAGE-5 shim-contract
+  lanes took the
   `tests/test_backup_core.py`
   module battery 27 → 32, the uptake lane 32 → 33: the thin-shim/no-duplicated-core structural
   pin + the seam/hook/exit-code contract pin (Windows-runnable), the
