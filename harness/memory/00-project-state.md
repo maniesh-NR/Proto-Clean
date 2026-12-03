@@ -31,7 +31,10 @@ pre-recorded. Verification this session at `dbc6c1e` (before the doc
 edits, local-branch main): full suite **777 passed + 9 skipped,
 0 failed** (135 s — the recorded baseline exactly), integrity **18**,
 all six matrices **20/23/25/19/26/9 = 122/0**; CI on main [API]:
-`47083929898` (`dbc6c1e`) 7/7 + `47079311252` (`3e1bde2`) 7/7; PR
+`47083929898` (`dbc6c1e`) 7/7 + `47079311252` (`3e1bde2`) 7/7; THIS
+session's pushed commit `f8149f2` (the packet landing): run
+**47089115657** — completed success, **7/7 jobs**, job list verified
+[API]; PR
 #10 merged-state + the 13-asset v0.6.2 release re-verified via the
 API. PROJECT_MEMORY's stale S2 bullet refreshed (it listed only
 #1–#4+#7); the S8 playbook checkbox corrected [x] with a closing

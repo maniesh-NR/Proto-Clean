@@ -87,7 +87,8 @@ anti-pattern the process doc warns about. This session therefore
 PREPARED the gate packet and identified the missing prerequisites.
 No gate was run; no outcome exists or is pre-recorded.
 
-## Phase 6 — changes (docs-only, one commit)
+## Phase 6 — changes (docs-only; the packet landing commit plus a
+one-line CI-record addendum after the run confirmed)
 
 - NEW `harness/process/s2-pregate-packet.md` — the readiness packet:
   governance chain, authoritative scope derivation, the 17-row
@@ -121,8 +122,9 @@ No gate was run; no outcome exists or is pre-recorded.
   suite re-run green (doc references resolve; three-way baseline
   agreement untouched at 777+9; ledger lane green; version lane
   green; roadmap glyph lane green).
-- CI on the pushed commit: verified 7/7 (run id recorded in the
-  project-state top block after the push).
+- CI on the pushed commit [API]: run **47089115657** on `f8149f2` —
+  completed **success, 7/7 jobs** (job list verified: ubuntu/windows/
+  macOS 3.12, both 3.8 legacy legs, wheel, Android).
 - Working tree clean after completion.
 
 ## Release boundary
