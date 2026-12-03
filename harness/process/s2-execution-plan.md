@@ -7,6 +7,14 @@ Input: `harness/process/s2-pregate-packet.md` (the readiness packet,
 landed `f8149f2` + addenda). Per `harness/process/execution-plan-
 template.md`; stage S2 of `harness/roadmap.md`.
 
+**Revised 2026-12-04** (the S2 pre-gate's iteration-1 remediation;
+see `memory/consensus-log/2026-12-04-s2-pre-gate.md`): D2/D4/D5/D6/
+D7/D8 amended and the §6/§9/§11/§13/§15 specs updated per the
+iteration-1 verdicts (the RT-C1 critical + RT-M1/M2, Arch-M1/M2/M3,
+S-M1 majors + 20 minors, all dispositioned in the record); NO scope
+change — the eight-row set, the two headline mechanics, the
+sequencing skeleton, and the master table's S2-R1…S2-R22 IDs stand.
+
 **What this is:** the consolidated, implementation-ready S2 execution
 plan — the gate's judge-able deliverable per the S8 precedent (the
 pre-gate judges the stage's PLAN before work starts; deliverables land
@@ -141,8 +149,10 @@ imports them and its six literal sites (`:36`, `:67`, `:72`, `:74`,
 names; `bolt_icon`'s default parameter becomes `LOAD_WARN` (bound at
 def time — correct, the constant is semantic and never scheme-derived).
 The allow-list test (§6.2 below, same file as S2-R2) bans hex-shaped
-string literals from the three painter modules' runtime paths with an
-explicit exception for `semantic_colors.py` module-level definitions.
+string literals from the three painter modules' runtime paths — the
+scan is scoped to those three modules, so `semantic_colors.py`
+(outside the scan) needs no exception (the pre-gate's Arch-m4
+remediation: the original exception sentence was vacuous).
 
 **Rationale.** The ledger's own note: the load-bar colors are SEMANTIC
 traffic-light constants, not scheme colors — a "high load" bar must be
@@ -176,20 +186,33 @@ Full suite green; no visual change (the constants are the same bytes).
 scope (the eight rows + release mechanics, §3) touches ZERO lines of
 `scripts/backup_core.py` or `scripts/sandbox_backup.sh`; the close-out
 re-runs the matrices and the event backup but modifies no backup
-code. #19's own row gates it at "the next ordinary module touch …
-bundled by S2 if it lands first" — S2 is not a module touch, so the
-bundle does not trigger; it rides the next gate that actually edits
-the module (per its own row).
+code. Ledger row #19 quoted VERBATIM — its two operative columns
+carry a tension this declaration resolves ON THE RECORD rather than
+paraphrasing away (the pre-gate's RT-M2 remediation): deferred
+action — "Bundle at the next ordinary module touch (the bash
+capability freeze ended with Stage 5; post-port changes ride the
+ordinary gates)"; gate-before — "next module-touching gate; bundled
+by **S2** if it lands first". The gate-before column carries NO
+module-touch qualifier, and S2's gate IS the next gate in sequence —
+so a plain reading of that column alone would bundle #19 here. The
+ADOPTED READING: the deferred-action column is the operative bundle
+TRIGGER ("the next ordinary module touch"), and the gate-before
+column's "bundled by S2 if it lands first" is conditional on that
+trigger firing — S2 is not a module touch, so the condition is not
+met and the bundle rides the next gate that actually edits the
+module.
 
-**Rationale.** The ledger's bundle condition is landing-first over a
-MODULE-TOUCHING gate. Bundling #19's five fixes (CoreError exit-1,
+**Rationale.** Why this reading: the five #19 fixes (CoreError exit-1,
 append_manifest seq, union scrub key-collision + dead assignment, `::`
-over-refusal, inode-set memoization) into S2 would widen a release
-stage's blast radius into the backup core for zero release-relevant
-benefit — exactly the bundling pattern decision #19 (2026-11-19)
-split S8 out to stop. The S8 STAGE-6 record filed #19 as
-"fix-or-file" minors, all fail-closed or cosmetic in the delivered
-path.
+over-refusal, inode-set memoization) were filed by the S8 STAGE-6
+gate as fix-or-file MINORS — loud, fail-closed, or cosmetic in the
+delivered path, none ordered into a release. Bundling them into S2
+would widen a release stage's blast radius into the backup core for
+zero release-relevant benefit — exactly the bundling pattern decision
+#19 (2026-11-19) split S8 out to stop. The tension and the adopted
+reading are presented to the gate for the Ship Steward's EXPLICIT
+acceptance (acceptance criterion 3 below); a steward rejecting the
+reading re-scopes S2 before work starts, not after.
 
 **Alternatives considered.** Include the five fixes in S2 — rejected
 (scope creep into the backup subsystem inside a release stage; the
@@ -224,7 +247,7 @@ Settings screen before/after.
 **Rationale.** The ledger accepts "instrumented/emulator test OR
 documented manual QA pass". The repository has NO androidTest source
 set (only unit tests at `android/app/src/test/`), the CI Android job
-is a compile check only, and no emulator exists in CI — an
+runs compile + JVM unit tests only, and no emulator exists in CI — an
 instrumented test written now would be dead code that never executes
 on any runner, violating the "no test may be reported as passing
 without execution" discipline. The manual QA pass is the minimal
@@ -255,11 +278,22 @@ specified legacy-leg semantics true: "a settings re-apply picks up a
 changed accent"); (ii) `_on_scheme_changed` (Qt ≥ 6.5
 `colorSchemeChanged`) BEFORE it re-applies, so a desktop light/dark
 flip also refreshes a concurrently-changed accent. (c) Wire the third
-restyle path: a small listener registry (`add_theme_listener(fn)` /
-module list, invoked after the scheme flip in `_on_scheme_changed`);
-`MainWindow.__init__` registers `self._restyle`. The two existing
+restyle path: a listener registry — `add_theme_listener(fn)` storing
+`weakref.WeakMethod` entries (NO strong references; dead entries
+purged on every invocation) — invoked after the scheme flip in
+`_on_scheme_changed`; `MainWindow.__init__` registers
+`self._restyle`, and the weakref semantics release destroyed windows
+without an explicit unregister (the Qt-gated suite constructs several
+`MainWindow`s per process; a strong-ref list would retain widget
+graphs and invoke stale listeners across lanes — the pre-gate's
+RT-M1/Arch-m8 remediation). The two existing
 restyle paths (`_change_theme`, the settings-dialog path) already call
 `_restyle` and are NOT touched (idempotent repaint; no double-wiring).
+(d) Refresh, in the SAME fix, the two docstrings the cache falsifies
+(the pre-gate's Arch-m1 remediation): `theme.py:324-326` ("'system'
+probes the OS accent color each time…") and the `_resolve_seed`
+docstring (`:243-244`) now describe the probe-once/cache-serve
+behavior.
 
 Cache lifetime: process lifetime; not invalidated at runtime on Qt <
 6.5 legs (no signal exists — the SPECIFIED semantics per G1-iter3-i2
@@ -290,8 +324,11 @@ ledger row specifies; invalidation events are the specified model).
 **Acceptance criteria.** (1) A probe-count test: monkeypatch
 `system_accent_color` with a counter; `set_accent("system")` +
 `apply_theme` ×2 in sequence → exactly ONE probe. (2)
-`set_accent("system")` after a cache exists → next apply re-probes
-(the counter increments). (3) The public invalidation hook (or
+a stale cache is re-probed at `set_accent("system")` ITSELF — it
+returns `_resolve_seed()` (`theme.py:253-267`), so the counter
+increments DURING the call; applies after `set_accent` serve the
+fresh cache (0 probes) (the pre-gate's RT-m4/S-m7 remediation).
+(3) The public invalidation hook (or
 `_on_scheme_changed` directly where a QApplication exists) clears the
 cache — covered by a lane that calls it and asserts the counter
 increments on the next resolve. (4) A Qt-gated lane: register a
@@ -303,6 +340,9 @@ asserted headlessly. (6) Full suite green on all 7 CI legs (the two
 3.8 legacy legs are the compatibility proof). (7) No theme-switching
 regression: the existing `test_live_restyle_*` and
 `test_change_theme_routes_through_restyle` lanes stay green unedited.
+(8) Registry hygiene: a listener bound to a window that is then
+destroyed (`del` + `gc.collect()`) is NOT invoked by a later flip and
+raises nothing (the WeakMethod purge — the RT-M1 remediation lane).
 
 ### D5 (SHA-256 mechanics) — 13 asserted assets, sorted digests, body-only publication, no checksum asset file
 
@@ -323,22 +363,44 @@ regression: the existing `test_live_restyle_*` and
    `Proto-Clean-${V}-linux-x86_64-portable.tar.gz`,
    `Proto-Clean-${V}-x86_64.flatpak`,
    `Proto-Clean-${V}-android-armeabi-v7a.apk`,
-   `Proto-Clean-${V}-android-arm64-v8a.apk`); diff the actual `dist/`
-   set against it; FAIL the job (exit 1) on any missing, duplicate
-   (same name twice via merge-multiple), or unexpected file. The
+   `Proto-Clean-${V}-android-arm64-v8a.apk`); diff the PUBLISHED set
+   against it. The published set is NOT all of `dist/` — the
+   pre-gate's RT-C1 finding (critical, LEAD-verified): the publish
+   job's `download-artifact@v4` step (`merge-multiple: true`, no
+   `pattern:`) merges EVERY run artifact into `dist/`, including the
+   known-benign lantern-box residue (the binaries,
+   `lantern-box-LICENSE.GPL-3.0`, the two `liblanternbox.so`
+   payloads) that the six `files:` globs then filter out; a guard
+   keyed on ALL of `dist/` would fail every real run on that residue.
+   The guard therefore diffs the set of `dist/` entries matching the
+   six `files:` glob classes (`.tar.gz`, `.deb`, `.flatpak`, `.zip`,
+   `*-setup.exe`, `.apk`) — exactly the set the release step can
+   upload — against the expected 13: FAIL (exit 1) on any missing or
+   unexpected glob-matching file. Duplicate names are UNDETECTABLE at
+   this layer (`merge-multiple` overwrites same-named files into one
+   directory before any step runs) — the duplicate fail condition is
+   DROPPED (the pre-gate's S-m4/Arch-m5 remediation); the overwrite
+   risk is bounded upstream by the one-artifact-per-job upload layout
+   and `if-no-files-found: error`, and an overwrite that replaces a
+   DIFFERENT asset's file surfaces as missing+unexpected. The
    existing `fail_on_unmatched_files: true` already catches empty
    glob classes; this step catches per-file gaps the globs can't.
 2. **Checksum generation step** (NEW): `cd dist && sha256sum <the 13
    expected names, sorted> > checksums.txt` (deterministic order);
    assert the file has exactly 13 lines and each line's file exists.
+   `checksums.txt` is written INSIDE `dist/` — correct and intended:
+   the digest lines carry bare filenames (the body's Checksums
+   section requires filenames that match the released assets), and
+   `checksums.txt` matches none of the six `files:` globs, so it is
+   NOT uploaded (the pre-gate's S-m1 remediation — the original
+   step and rationale contradicted each other).
 3. **Body construction** (RESTRUCTURE): move the inline `body:` text
    into a step that writes `body.md` (verbatim current content,
    refreshed per S2-R13/D8), then append a `## Checksums` section
    containing the 13 `sha256sum`-format lines
    (`<digest>  <filename>`) in a fenced code block, and pass
    `body_path: body.md` to `softprops/action-gh-release@v2`
-   (supported). The `files:` globs stay byte-identical —
-   `checksums.txt` is written OUTSIDE `dist/` and is NOT uploaded.
+   (supported). The `files:` globs stay byte-identical.
 4. **Release body presents**: the fenced Checksums block placed after
    the Downloads table.
 
@@ -349,11 +411,17 @@ requirement ("Checksums section in the release body"). A checksum-file
 asset remains available to a later owner order.
 
 **How incompleteness/mismatch is prevented:** the guard step runs
-BEFORE release creation and fails the job on any set deviation;
-hashing reads the same `dist/` the `files:` globs upload (single
-artifact directory, no second download); digests and filenames come
-from one `sha256sum` invocation whose output format binds them
-unambiguously.
+BEFORE release creation and fails the job on any published-set
+deviation; hashing and upload address the same `dist/` files BY NAME
+(the guard pins the glob-matched set; the residue the globs filter is
+inert); digests and filenames come from one `sha256sum` invocation
+whose output format binds them unambiguously. Accepted coupling,
+documented (the pre-gate's Arch-m5 remediation): the 13 asset names
+exist in FOUR synchronized places — the guard's expected list, the
+per-job build/rename steps, the `files:` globs, the body's download
+table — a future platform/asset rename must touch all four, and the
+expected-set equality plus the body-table cross-check are the drift
+tripwires.
 
 **Acceptance criteria.** (1) The workflow diff shows the guard +
 generation steps before the release step and `body_path` wired. (2) At
@@ -362,21 +430,30 @@ the v0.6.3 tag the publish job is green with 12/12 jobs, 13 assets.
 `sha256sum` lines; every filename matches a released asset. (4)
 Post-release spot verification: download at least one asset (the
 linux portable tar.gz) and `sha256sum -c` its line — match recorded in
-the session log. (5) A dry-run of the guard step's logic (locally,
-against a scratch dist/ containing the v0.6.2-named set) fails on a
-planted 12-file and a planted 14-file set — the negative proof,
-executed pre-tag.
+the session log. (5) A dry-run of the guard step's logic (locally) models the REAL
+publish-job `dist/`: the 13 ${V}-named assets PLUS the lantern-box
+residue entries (the RT-C1 model correction) — the dry run PASSES on
+that model, and fails on a planted 12-file set (one asset missing)
+and a planted 14-glob-matching-file set (one extra asset-class file);
+planted non-glob-matching extras (the residue class) do NOT fail —
+the negative proof, executed pre-tag.
 
 ### D6 (contrast-test shape) — exactly 10 fixed CONTENT pairs, 200 deterministic seeds, both modes, pure Python
 
 **Recommendation.** NEW `tests/test_contrast.py`, Qt-free (imports
 only `proto_clean.ui.md3` — decision #3's headless architecture).
 Corpus: 200 seeds generated deterministically as
-`hct_to_rgb(hue=i*3.6, chroma=c, tone=50)` → `_rgb_to_hex`, for
+`hct_to_rgb(hue_deg=i*3.6, chroma=c, tone=50)` → `_rgb_to_hex`, for
 i in 0..99 and c in {4.0 (muted), 48.0 (vivid)} — 100 hue steps × 2
 chroma families = 200 seeds covering the full hue wheel and both
 seed-chroma regimes (chroma 48 is the `min(seed_chroma, 48)` ceiling;
-4 approximates a muted GNOME-slate seed). Modes: light AND dark
+4 approximates a muted GNOME-slate seed). Documented corpus property
+(the pre-gate's Arch-m6 remediation): at tone 50 the vivid family
+clips at the sRGB gamut boundary over part of the hue wheel (the
+corpus still exercises BOTH sides of the `min(seed_chroma, 48)`
+branch) and the muted family collapses to fewer distinct colors —
+both harmless: every derived scheme remains distinct and every check
+stays deterministic. Modes: light AND dark
 (`scheme_from_seed(seed, is_dark)` both ways). Pairs: EXACTLY the 10
 fixed CONTENT pairs — `on_primary`/`primary`,
 `on_primary_container`/`primary_container`,
@@ -386,35 +463,58 @@ fixed CONTENT pairs — `on_primary`/`primary`,
 `on_tertiary_container`/`tertiary_container`,
 `on_error`/`error`, `on_error_container`/`error_container`,
 `on_background`/`background`, `on_surface`/`surface` — 200 × 2 × 10 =
-4,000 checks, matching the G1-iter3 ad-hoc arithmetic exactly
-(the packet's own derivation hint). Decorative pairs
+4,000 checks, consistent with the G1-iter3 ad-hoc's recorded scale
+(the ad-hoc's corpus construction was NOT recorded — the record and
+decision #13 carry only "4,000 checks, worst 6.42:1"; the packet
+labels the arithmetic an inference, so this design RE-DERIVES the
+scale rather than reproducing an unrecorded corpus — the pre-gate's
+RT-m2 remediation). Decorative pairs
 (outline/outline_variant, scrim, shadow, inverse_*, surface_dim/
-bright, surface_container_* tiers, surface_variant) are EXCLUDED BY
-DESIGN (runbook §2). Ratio: WCAG 2.x relative luminance on the
+bright, surface_container_* tiers) are EXCLUDED BY DESIGN (runbook
+§2), and `on_surface_variant`/`surface_variant` is excluded on a
+painted-UI FACT, not an M3-conformance claim (the pre-gate's Arch-M3
+remediation — the original "M3 does not guarantee that pair at
+4.5:1" rationale was factually WRONG, in-role-verified: the pair
+passes ≥ 4.5:1 across the corpus): the pair as such — text painted
+ON a surface_variant background — appears NOWHERE in the shipped UI
+(`md3_qss`/`resources.py`, grep-verified in-role), while
+`on_surface_variant` as a text COLOR paints on background/container
+surfaces, which the 10-pair list already covers through
+`on_background`/`on_surface` and the container pairs. The exclusion
+is a scope statement about what the shipped UI paints, not a
+compliance claim about the pair's ratio. Ratio: WCAG 2.x relative
+luminance on the
 sRGB-linearized channels, `(L1+0.05)/(L2+0.05)`, assert ≥ 4.5:1.
 Failure diagnostics: every assertion reports seed index + seed hex +
 mode + pair name + both hex values + the computed ratio (a formatted
 assert message or per-pair parametrize ids). Determinism: pure
-arithmetic — no RNG, no Qt, no platform variance; every CI leg
-(incl. Windows and both 3.8 legacy legs) runs it.
+arithmetic — no RNG, no Qt, no platform variance; every pytest-bearing
+leg runs it (5 of 7 — see the acceptance criteria).
 
 **Rationale.** The runbook pins the pair families ("on_X/X,
 containers, surfaces"), the ~200-seed scale, the 4.5:1 floor and both
-modes; the 10-pair list is the unique 10-element reading of those
-families and reproduces the ad-hoc's 4,000 checks. The G1-iter3
+modes; the 10-pair list is the natural 10-element reading of those
+families at the ad-hoc's 4,000-check scale (an in-role corpus run
+reproduced the ad-hoc's recorded worst 6.42:1 to within 0.01,
+supporting the reading). The G1-iter3
 ad-hoc's worst case (6.42:1) leaves 1.92:1 of headroom over the
 4.5:1 floor, so the gate is a regression tripwire, not a redesign
 (decision #13: contrast is tone-driven; the chroma variant cannot
 move tones).
 
 **Alternatives considered.** 11 pairs adding
-`on_surface_variant`/`surface_variant` — rejected: breaks the 4,000
-arithmetic anchor and M3 does not guarantee that pair at 4.5:1 (it is
-a decorative-adjacent pair in this scheme). Hash-derived seeds —
+`on_surface_variant`/`surface_variant` — rejected: the pair is never
+painted as text-on-that-surface in the shipped UI (above), so it
+would gate an unpainted combination; the in-role verification shows
+the pair would PASS, so adding it is optional hardening available to
+a later gate without re-scoping this one. Hash-derived seeds —
 rejected: hue-sweep is inspectable and reproducible by hand.
 
 **Acceptance criteria.** (1) The file exists, is pure-Python (no Qt
-import), and adds its lanes to the suite on every leg. (2) The corpus
+import), and adds its lanes to every pytest-bearing CI leg — 5 of 7
+(ubuntu/macos/windows 3.12 + both 3.8 legacy legs); the wheel and
+Android-compile legs execute no pytest (the pre-gate's S-m3
+remediation). (2) The corpus
 lane asserts 200 seeds × 2 modes × 10 pairs = 4,000 checks per run
 (the count itself is asserted, so silent pair-loss fails). (3) A
 planted-battery negative proof pre-tag: lowering the floor to a value
@@ -432,19 +532,24 @@ green on each pushed head):
   THIS plan pinned at its commit SHA + the packet. Consensus required
   before ANY S2 work (roadmap: "required before work starts").
 - **S2.2** — independent small fixes, one commit each (or one commit,
-  three lanes — the pre-gate may re-order): #13 (S2-R6), #14 (S2-R7),
-  #16 (S2-R8). Each commit updates its ledger row (S2-R20).
-- **S2.3** — #2 + #7 together (S2-R2 + S2-R5): the semantic-constants
-  module + the AST allow-list/raw-hex test in one commit (one
-  mechanism, one test file).
+  two lanes — the pre-gate may re-order): #13 (S2-R6), #16 (S2-R8).
+  Each commit updates its ledger row (S2-R20).
+- **S2.3** — #2 + #7 + #14 together (S2-R2 + S2-R5 + S2-R7): the
+  semantic-constants module + the AST allow-list/raw-hex test + the
+  `_hex_to_rgb` hardening in one commit — honoring ledger #14's
+  explicit "bundle with the #2/#7 accessor/raw-hex hardening"
+  instruction (the pre-gate's RT-m3 remediation; the iteration-1
+  draft had #14 in S2.2 without a recorded deviation).
 - **S2.4** — #3 (S2-R3): the cache + invalidation + `_restyle`
   listener wiring.
 - **S2.5** — #4 (S2-R4): the finish-args fix + the settings-UI
   disclosure; #1's QA record lands when executed (may precede or ride
-  this commit; must land before S2.8).
+  this commit; MUST land before S2.8 — the halt branch below).
 - **S2.6** — the release mechanics: the contrast test (S2-R12) and
   the checksum workflow restructure (S2-R10/S2-R11). Two commits
-  (test vs workflow) preferred for reviewability.
+  (test vs workflow) preferred for reviewability. MAY PROCEED IN
+  PARALLEL with S2.5 (independent files) so a late QA environment
+  does not idle the mechanics work.
 - **S2.7** — pre-tag verification: full suite + integrity + all six
   matrices (122/0) + the ledger sweep (all eight rows resolved; #19
   disposition stands) + the guard-step dry runs (D5.5, D6.3).
@@ -461,6 +566,17 @@ green on each pushed head):
 - **S2.11** — the S2 RESULTS gate (a separate adversarial gate)
   before the next stage proceeds (roadmap preamble). Not part of this
   plan's execution.
+
+**The #1 halt branch (the pre-gate's Arch-M2 remediation):** the
+release's only non-synthesizable input is the S2-R1 QA environment
+(device/emulator, §17.2). S2.8 (the bump) and S2.9 (the tag) are
+BLOCKED until the QA record lands; if the environment cannot be
+provided by S2.7, the stage HALTS before the bump — no tag with
+ledger row #1 uncleared (runbook §2 forbids clearing-by-passing) —
+and the session escalates to the owner with the partial evidence and
+the named options (provide the environment; or an owner disposition
+re-scoping #1). Everything through S2.7 (all code fixes + both
+headline mechanics) proceeds normally and remains landed value.
 
 ### D8 (version bump + release body) — the seven files, one commit; body content rules
 
@@ -482,12 +598,22 @@ headline section (Material You across all OSes — dynamic-color seeds,
 OS accent detection; the bond handshake arrival-order fix; the S2
 hardening set at one line each); (2) the stale counts fixed — `:633`
 "684 tests passing" and `:684` "678 automated tests" both become the
-release-time count, defined as the per-POSIX-CI-leg passed count at
-the bump commit (predicted ≈ 785 + the S2.2–S2.6 lane additions; the
-exact number is stamped from the actual run, never estimated in
-prose); (3) all 13 download-table filenames re-stamped 0.6.2 → 0.6.3
-(exactly 13 replacements; the guard step's expected set is the
-cross-check); (4) the Checksums section is appended at runtime (D5).
+release-time count, defined as the per-POSIX-CI-leg passed count of
+the S2.7 pre-tag verification run (the LAST pre-bump CI run — the
+bump commit adds ZERO test lanes, so its own per-leg count is
+provably identical; the bump commit's own run then CONFIRMS the
+number and both run IDs are recorded in the session log). This is
+the resolution of the stamping chicken-and-egg (the pre-gate's
+Arch-M1 remediation): the body text IS the bump commit, the number
+comes from the S2.7 run's actual, and no post-bump amendment is
+needed (predicted scale ≈ 785 + the S2.2–S2.6 lane additions; the
+stamped number is the actual, never estimated in prose); (3) all 13
+download-table filenames re-stamped 0.6.2 → 0.6.3 — 13 filenames,
+14 table occurrences (the Flatpak Notes cell repeats the bundle
+name, `release.yml:648`); the headline is a separate replacement
+under rule (1); the guard step's expected set is the cross-check
+(the pre-gate's S-m2 remediation); (4) the Checksums section is
+appended at runtime (D5).
 
 ## 6. Finding-by-finding implementation specifications
 
@@ -524,9 +650,10 @@ import only accessors; `settings_dialog.py:786` imports
 scheme-derived names from `.md3`/`proto_clean.ui.md3` OR from
 `.theme`/`proto_clean.ui.theme` (theme re-exports are equally
 stale-capturing by value); assert the importing module ∈ the
-allow-list: `theme.py` (the rebinding owner) only — plus, by design,
-`semantic_colors.py` (D1: contains no imports of those names
-anyway). Tests import freely (test code, different tree). The dev
+allow-list: `theme.py` (the rebinding owner) ONLY — no
+`semantic_colors.py` entry (it imports none of the six names, and a
+vacuous entry would open a drift door; the pre-gate's Arch-m4
+remediation). Tests import freely (test code, different tree). The dev
 preview `scripts/render_md3_preview.py` is outside `proto_clean/` and
 unaffected. Tests for the test: a planted-battery lane (write a temp
 module under `proto_clean/ui/` — no: never mutate the package in a
@@ -536,6 +663,17 @@ tree; the scanner demonstrably flags synthetic offenders
 (`from .md3 import DARK_SCHEME` in a fake source). Risks: false
 positives if new legitimate always-brand consumers appear — they
 join the allow-list by an explicit, reviewed edit.
+
+Known limits, documented (the pre-gate's RT-m6/Arch-m2 remediation):
+the scanner flags ImportFrom of the six names and hex-shaped string
+literals in the three modules; it does NOT flag module-alias
+attribute access (`import proto_clean.ui.md3 as m` +
+`m.DARK_SCHEME`), dynamic imports, or hex built at runtime via
+f-strings/concatenation/`format`/bytes — today's painters are clean
+(verified by both iteration-1 roles), the ban's primary target is
+the accidental import-by-value class the ledger names, and the
+attribute-access extension is available to a later gate without
+re-scoping this one.
 
 ### 6.3 S2-R3 / ledger #3 — accent-probe caching + legacy legs + `_restyle` wiring
 
@@ -586,9 +724,17 @@ the landed evidence). Acceptance: finish-args carries the talk-name
 manifest; the UI text lands; ledger row #4 resolved-at-S2 with the
 verification evidence named (build run + manual observation or the
 disclosed limit). Risks: host-dconf reading depends on the host
-schema/layout — that is why the UI disclosure ships regardless; a
-portal-based probe (no permission widening) is a S5-family option
-(row #5's UX pass), recorded as the alternative, not S2's.
+schema/layout — that is why the UI disclosure ships regardless. The
+grant's breadth, stated plainly (the pre-gate's RT-m5 remediation):
+`--talk-name=ca.desrt.dconf` exposes the session dconf service's
+full API — read AND write of arbitrary user preferences — not
+accent-only access; ledger #4 sanctions this grant explicitly, and
+the portal-based probe (no permission widening) remains the narrow
+S5-family alternative (row #5's UX pass). A pre-tag manifest
+validity lint is MANDATORY when `flatpak-builder` is unavailable
+(the pre-gate's Arch-m7 remediation): S2.7 parses the amended
+manifest as JSON and asserts the finish-args carry the talk-name —
+the first real build must not be the tag run itself.
 
 ### 6.5 S2-R5 / ledger #7 — raw-hex ban in painter runtime paths
 
@@ -613,7 +759,7 @@ cheap belt-and-braces note in the session log, not a requirement.
 Ledger: "Guard `isinstance(raw, dict)` or broaden the except clause +
 a regression test alongside `test_corrupt_file_falls_back_to_defaults`.
 Gate before: v0.6.3 tag (S2)." Root cause (S1-closing RT M1,
-executed): `settings.py:497-513` — `raw = json.loads(...)`; the
+executed): `settings.py:496-513` — `raw = json.loads(...)`; the
 except catches only `JSONDecodeError, OSError`; a top-level `[]`/
 `null` (valid JSON, wrong type) reaches `raw.get(...)` →
 `AttributeError` → propagates through `apply_saved_theme` → failed
@@ -645,7 +791,7 @@ well-formed hex from fixed maps). Implementation: `s =
 hex_str.strip().lstrip("#")`; strict validation: the remainder must
 fullmatch `[0-9a-fA-F]{3}` or `[0-9a-fA-F]{6}` (after 3-digit
 expansion, 6); anything else raises `ValueError` with a message
-naming the input class. Because `scheme_from_seed` (`:365`) and the
+naming the input class. Because `scheme_from_seed` (`:355`) and the
 palette path call `_hex_to_rgb` directly, strictness lands at the
 public API boundary exactly as the row requires. Tests (in
 `tests/test_md3.py`): the S1-closing hostile classes — `" #2f6d3f"`
@@ -673,7 +819,8 @@ palette roles and does NOT contain a QLabel#Plan entry (verified at
 dead line (grep-verified: no lane references `on_surface_variant`
 inside a QLabel#Plan context). (b) `theme.py:433` — comment "State →
 (dot color, text color, label)" vs the actual 2-tuple (color, label)
-(md3.py:863-878; consumers unpack 2 — `main_window.py:490`): correct
+(md3.py:863-878; consumers unpack 2 — `main_window.py:489`, also
+:248): correct
 the comment to "State → (dot color, label)". Tests: none new — the
 suite's QSS lanes + the visual no-op rationale; the diff is
 one-line-delete + one-comment-edit. Acceptance: both diffs landed;
@@ -712,7 +859,12 @@ Consolidated from D1/§6.2/§6.5: the six-name ban set
 modules with `semantic_colors.py` as the single sanctioned home, the
 AST scanner + synthetic-offender negative proofs, and the byte-value
 preservation contract (the named constants equal today's literals
-exactly).
+exactly). The documented scanner limits apply (§6.2 — the Arch-m2
+remediation: attribute-access/dynamic-import/hex-construction classes
+unflagged), and md3's own `state_colors` traffic-light literals stay
+literal this stage — outside ledger #7's three-module scope; routing
+them through `semantic_colors.py` is an S5-family option (the
+Arch-m3 remediation).
 
 ## 10. Checksum and release-body requirements (S2-R10/R11/R13)
 
@@ -733,7 +885,8 @@ modes; the 200-seed deterministic corpus (100 hues × 2 chroma
 families at tone 50 via `hct_to_rgb`); the ≥ 4.5:1 WCAG ratio with
 the standard relative-luminance formula; the 4,000-check count
 asserted; failure diagnostics carrying seed/mode/pair/hexes/ratio;
-pure-Python (no Qt) so all 7 CI legs run it; the planted-floor
+pure-Python (no Qt) so every pytest-bearing leg (5 of 7) runs it; the
+planted-floor
 negative proof pre-tag; the design anchor (G1-iter3 ad-hoc: 4,000
 checks, worst 6.42:1 — a regression gate, not a redesign, decision
 #13).
@@ -763,6 +916,17 @@ the bump commit (they gate the tag per runbook §2). The two 3.8
 legacy legs are the #3 compatibility proof and the #14 3.8-clean
 proof.
 
+**Fix-cycle doc refresh (the consensus process's own rule,
+`adversarial-consensus.md` fix-cycle checklist items (a)-(c) — the
+pre-gate's S-M1 remediation):** every lane-adding S2.2–S2.6 commit
+refreshes, in the SAME commit — (a) the baseline parenthetical in
+`harness/process/adversarial-consensus.md`, (b) `00-project-state.md`'s
+numbers and CI confirmations, (c) `02-lessons.md`'s Baseline line —
+items (d)-(f) are declared NO-OPS for S2 (D2: zero backup-surface
+change; the matrices re-run is covered by S2.7 and the close-out).
+The release-time refresh of all three docs folds into close-out step
+(1) (§15).
+
 ## 14. Release-watch requirements (S2-R17)
 
 The macOS-latest 3.12 leg's byte-blob runner-variance class (eb459b1
@@ -784,7 +948,9 @@ not a stage flip (roadmap records it; no glyph action at S2.10).
 
 Runbook §5, in order: (1) `harness/memory/00-project-state.md` —
 version 0.6.3, the new baseline (suite + per-leg CI counts at the
-tag); (2) the dated session log with the release evidence (run IDs,
+tag) — together with the SAME-commit refresh of the consensus-process
+baseline parenthetical and the `02-lessons.md` Baseline line (the
+fix-cycle rule, §13); (2) the dated session log with the release evidence (run IDs,
 asset list, checksum spot check, the macOS-watch outcome); (3)
 `PC_BACKUP_ALLOW_PRODUCTION=1 scripts/sandbox_backup.sh "release
 v0.6.3"` (opt-in production backup; the REPO operand reconciled to
@@ -801,21 +967,24 @@ as its backing record (closure choreography) — NOT at S2.10.
 The dependency DAG (arrows = must precede):
 
 - Authorization (§17) → S2.1 pre-gate → everything else.
-- S2.2 (#13/#14/#16) — independent of each other and of S2.3–S2.5.
-- S2.3 (#2+#7) — independent of S2.2; MUST precede nothing else (but
-  one commit with S2.2 is acceptable if the pre-gate doesn't object).
+- S2.2 (#13/#16) — independent of each other and of S2.3–S2.5.
+- S2.3 (#2+#7+#14) — independent of S2.2; MUST precede nothing else
+  (but one commit with S2.2 is acceptable if the pre-gate doesn't
+  object).
 - S2.4 (#3) — independent; the only cross-module coupling is
   `theme.py` (also touched by S2.8's #16-comment? no — #16(b) is
   `theme.py:433`, a comment; land S2.2's #16 before S2.4 or rebase
   trivially).
 - S2.5 (#4 + #1's record) — independent; the QA record needs the
-  environment (§17).
+  environment (§17) and is a HARD BLOCKER for S2.8/S2.9 (the halt
+  branch in §5.D7); S2.6 may proceed in parallel.
 - S2.6 (contrast test + checksum workflow) — the contrast test
   MUST precede S2.8 (gates the tag); the checksum workflow MUST
   precede S2.8 (the bump edits the same file region — release.yml —
   so S2.6-then-S2.8 avoids a conflict).
 - S2.7 (pre-tag verification) — after S2.2–S2.6, before S2.8.
-- S2.8 (the bump) — LAST code commit; after S2.7.
+- S2.8 (the bump) — LAST code commit; after S2.7 AND after the
+  S2-R1 QA record has landed (the halt branch).
 - S2.9 (tag + watch) — after S2.8.
 - S2.10 (close-out) — after S2.9.
 - S2.11 (results gate) — after S2.10; before any next-stage work.
@@ -824,10 +993,10 @@ The dependency DAG (arrows = must precede):
 
 | # | Item | Status | Owner |
 |---|---|---|---|
-| 1 | Owner authorization to run the S2 pre-gate | UNRESOLVED — no recorded disposition orders it (the packet's prerequisite 1; decision #29's "NEXT: S2" is a status statement, not an order) | the project owner |
+| 1 | Owner authorization to run the S2 pre-gate | RESOLVED 2026-12-04 — discharged by the owner's standing-directive cron brief (job 560054, the decision-#24 chain), which orders the pre-gate verbatim; the gate's iteration 1 ran the same day (record `memory/consensus-log/2026-12-04-s2-pre-gate.md`) | resolved by the owner's brief |
 | 2 | The Android QA execution environment (device/emulator, API 12+) | UNRESOLVED — the repository cannot synthesize it; the QA record (D3) is the deliverable, its execution needs the environment | the project owner / the LEAD session |
 | 3 | The flatpak host-dconf observation (does the talk-name deliver the host accent on GNOME 47+?) | OPEN OBSERVATION — the finish-args diff + build verification are the landed evidence; the host-side read is a manual QA observation, recorded if executed, disclosed if not (§6.4) | the S2 executing session |
-| 4 | Release-time test count | DERIVED AT S2.8 — stamped from the actual per-leg CI count at the bump commit; never estimated in prose | the S2 executing session |
+| 4 | Release-time test count | DERIVED AT S2.7/S2.8 — stamped from the S2.7 pre-tag run's actual per-leg count (identical test set: the bump adds zero lanes), confirmed by the bump commit's own run; never estimated in prose (the Arch-M1 remediation) | the S2 executing session |
 | 5 | macOS byte-blob variance recurrence at the tag | WATCHED — protocol §14; recurrence beyond one API re-run escalates | the S2 executing session → owner on escalation |
 | 6 | #19 steward acceptance | AT THE GATE — this plan declares the exclusion (D2); the Ship Steward's acceptance is recorded in the gate record when the pre-gate runs | the pre-gate's Ship Steward |
 | 7 | All other packet §5 questions | RESOLVED HERE — D1–D8 (contrast pairs, corpus, checksum mechanics, sequencing, #3 approach, #1 form, #7 shape, #19) | closed by this plan, subject to pre-gate judgment |
@@ -868,10 +1037,10 @@ by this plan) / WATCH.
 | S2-R4 | Flatpak dconf finish-args + UI disclosure | ledger #4 | flatpak json, `settings_dialog.py` | §6.4: `--talk-name=ca.desrt.dconf` + radio help sentence | finish-args diff; flatpak build (release linux job / local); host observation or disclosed limit | talk-name in finish-args; build green from amended manifest; UI text landed | S2.1 | NOT-DONE |
 | S2-R5 | Raw-hex ban in painter runtime paths | ledger #7 | `semantic_colors.py` (new), `resources.py`, `tests/test_painter_allowlist.py` | D1: named constants + AST hex ban | zero `'#…'` in the 3 modules; constants byte-equal; planted-literal negative proof | grep zero; ban lane green; no visual change | S2-R2 (same test file) | NOT-DONE |
 | S2-R6 | `load_settings` dict guard | ledger #13 | `settings.py` | §6.6: `isinstance(raw, dict)` guard | parametrized regression lanes + negative proof | `[]`/`null`/str/num/bool top levels → defaults, no raise | S2.1 | NOT-DONE |
-| S2-R7 | `_hex_to_rgb` strict | ledger #14 | `md3.py` | §6.7: strip-then-lstrip + fullmatch validation | hostile-class lanes incl. misparse/negative classes now raising | all S1-closing hostile classes raise ValueError; valid forms parse; public boundary raises | S2.1 | NOT-DONE |
+| S2-R7 | `_hex_to_rgb` strict | ledger #14 | `md3.py` | §6.7: strip-then-lstrip + fullmatch validation | hostile-class lanes incl. misparse/negative classes now raising | all S1-closing hostile classes raise ValueError; valid forms parse; public boundary raises | S2.1; lands in the S2.3 commit with S2-R2/S2-R5 (the #14 bundling instruction) | NOT-DONE |
 | S2-R8 | The two cosmetic nits | ledger #16 | `md3.py:671`, `theme.py:433` | §6.8: delete dead line; fix comment | diffs + suite green | dead line gone; comment matches the 2-tuple; no test references the dead line | S2.1 | NOT-DONE |
 | S2-R9 | #19 disposition | ledger #19 | none (declaration) | D2: EXCLUDE — S2 touches zero backup-module lines; bundle rides the next module-touching gate | the S2 diff (no `scripts/` changes); row unchanged | declaration presented to the gate; steward acceptance recorded in the gate record | S2.1 | DECISION (made) |
-| S2-R10 | Checksum generation + verification in workflow | runbook §2 | `release.yml` publish job | D5: guard step (13-name assert) + sorted sha256sum step | workflow diff; dry-run negatives (12-file, 14-file sets fail); tag run green | guard fails job on missing/dup/unexpected before release creation | S2.1; before S2-R14 | NOT-DONE (workflow) |
+| S2-R10 | Checksum generation + verification in workflow | runbook §2 | `release.yml` publish job | D5: guard step (13-name assert) + sorted sha256sum step | workflow diff; dry-run negatives (12-file, 14-file sets fail; residue modeled) | tag run green | guard fails the job on missing/unexpected glob-matching files before release creation (duplicates undetectable post-merge — dropped, documented) | S2.1; before S2-R14 | NOT-DONE (workflow) |
 | S2-R11 | Checksums in the release body | runbook §2 | `release.yml` (body_path + Checksums section) | D5: fenced 13-line section after Downloads table | body inspection at the tag; spot check | body carries exactly 13 digest lines matching released assets; ≥1 asset sha256-verified post-release | S2-R10 | NOT-DONE (release-only content) |
 | S2-R12 | WCAG contrast property test | runbook §2; G1-iter3 ad-hoc | `tests/test_contrast.py` (new) | D6: 10 pairs × 200 seeds × 2 modes = 4,000 checks, ≥ 4.5:1, pure Python | new lanes on every CI leg; count asserted; planted-floor negative proof | 4,000-check count asserted; ratio floor holds; diagnostics carry seed/mode/pair/hexes/ratio | S2.1; before S2-R14 | NOT-DONE |
 | S2-R13 | Release-body counts + 13 filenames + v0.6.3 headline | runbook §2/§1 | `release.yml` body | D8: stale 684/678 → release-time per-leg count; 13 re-stamps; new headline | body inspection at the tag | both counts = the stamped actual; 13 filenames 0.6.3; headline present | S2-R14 (same commit) | RELEASE-ONLY |
@@ -882,7 +1051,7 @@ by this plan) / WATCH.
 | S2-R18 | Close-out: state, session log, backup, matrices, evidence | runbook §5 | docs only | §15: the five ordered steps | state file; session log; backup manifest entry; 122/0 matrices | all five steps executed + recorded | S2-R15/R16/R17 | RELEASE-ONLY |
 | S2-R19 | PR #10 rides the release (landed-toward) | roadmap S2 row | none (merged at `3e1bde2`) | verification only: its +8 lanes in the release-time baseline | baseline arithmetic (777+9 local / 785 POSIX leg) | fix ships in v0.6.3; NO stage flip; release-watch item stands | — | LANDED, NOT GATE-ACCEPTED |
 | S2-R20 | Ledger clearance before the tag | runbook §2 | `deferred-findings.md` | each fix commit marks its row resolved-at-S2 + SHA; S2.7 sweeps all 8 | ledger lane (integrity suite) green; sweep record | all eight rows resolved before tag; #19 disposition stands; no row reclassified silently | S2-R1…R8 | NOT-DONE |
-| S2-R21 | Suite green + baseline growth at every stage commit | governance | none | run the full battery at each boundary | run IDs + local outputs | 7/7 legs at each pushed head; baseline grows only by the new lanes; 0 failures | all stages | GREEN today; growth pending |
+| S2-R21 | Suite green + baseline growth at every stage commit | governance | none | run the full battery at each boundary + the fix-cycle doc refresh (§13) | run IDs + local outputs | 7/7 legs at each pushed head; baseline grows only by the new lanes; 0 failures; every lane-adding commit refreshes the three canonical baseline docs in the SAME commit | all stages | GREEN today; growth pending |
 | S2-R22 | S2 results gate after the release | roadmap preamble | none (separate gate) | sequencing note: a SECOND gate covers S2's results before the next stage | its own record (when run) | not part of this plan's completion | S2.10 | QUEUED (not this plan) |
 
 ## 20. Governance preservation (this plan's own boundary)
