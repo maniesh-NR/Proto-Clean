@@ -382,6 +382,46 @@ class TestBondServer:
         assert sess.member_count == 2
         m0.close()
 
+    def test_invalid_first_member_index_creates_no_session(self, echo,
+                                                            bond):
+        """Case D-first — the FIRST handshake for a session id carries
+        an out-of-range index: refused, NOTHING created (no session,
+        no member registered), and the same session id stays fully
+        usable — an invalid first handshake can neither poison nor
+        partially create the session.
+
+        Synchronization is deterministic: the server's rejection
+        decision precedes its connection close, so by the time the
+        client observes EOF the sessions dict is final."""
+        sid = new_session_id()
+        assert not bond.server.sessions
+        bad = _connect(bond.port)
+        _raw_handshake(bad, sid, 2, 2, "127.0.0.1", echo.port)
+        _expect_closed(bad)
+        bad.close()
+        # no session exists and nothing was registered under any index
+        assert not bond.server.sessions
+        assert sid not in bond.server.sessions
+        # the server state remains usable: the SAME session id, joined
+        # now by a valid member-0 handshake, creates the session exactly
+        # as if the invalid attempt had never happened
+        m0 = _connect(bond.port)
+        _handshake(m0, bond.port, "", sid, 0, 2,
+                   "127.0.0.1", echo.port)
+        sess = _wait_session(bond, sid, 1)
+        assert sess is not None
+        assert set(sess.members) == {0}
+        assert sess.member_count == 2
+        assert (sess.host, sess.port) == ("127.0.0.1", echo.port)
+        # exactly one session exists — nothing left over from the
+        # invalid attempt, no duplicate created by the valid one
+        assert list(bond.server.sessions) == [sid]
+        # and it is live: data flows through it
+        m0.sendall(pack_frame(FRAME_DATA, 0, b"ping"))
+        r = FrameReader()
+        assert _drain_until(m0, r, 4) == b"ping"
+        m0.close()
+
     def test_joiner_metadata_mismatch_rejected(self, echo, bond):
         """Case E — every member of a session describes the SAME
         tunnel: a joiner whose member count or destination disagrees
@@ -410,6 +450,37 @@ class TestBondServer:
         assert set(sess.members) == {0}
         assert sess.member_count == 2
         assert (sess.host, sess.port) == ("127.0.0.1", echo.port)
+        m0.close()
+
+    def test_joiner_destination_host_mismatch_rejected(self, echo, bond):
+        """Case E-host — a joiner whose destination HOST disagrees with
+        the session the first member created is refused (the same
+        string comparison the metadata validation uses — no hostname
+        normalization, no DNS resolution); the session keeps its
+        creator's metadata, its creator stays registered, and no
+        unintended session or member state appears."""
+        sid = new_session_id()
+        m0 = _connect(bond.port)
+        _handshake(m0, bond.port, "", sid, 0, 2,
+                   "127.0.0.1", echo.port)
+        assert _wait_session(bond, sid, 1) is not None
+        bad_host = _connect(bond.port)
+        _handshake(bad_host, bond.port, "", sid, 1, 2,
+                   "127.0.0.2", echo.port)
+        _expect_closed(bad_host)
+        bad_host.close()
+        # the session is untouched: creator's metadata (host included),
+        # creator only, and nothing else was created
+        sess = bond.server.sessions.get(sid)
+        assert sess is not None
+        assert (sess.host, sess.port) == ("127.0.0.1", echo.port)
+        assert sess.member_count == 2
+        assert set(sess.members) == {0}
+        assert list(bond.server.sessions) == [sid]
+        # the original member remains registered AND usable
+        m0.sendall(pack_frame(FRAME_DATA, 0, b"ok"))
+        r = FrameReader()
+        assert _drain_until(m0, r, 2) == b"ok"
         m0.close()
 
     def test_invalid_member_count_rejected(self, bond):
