@@ -1,6 +1,60 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-03, latest session (**S2 PRE-GATE PREPARATION —
+Last updated: 2026-12-03, latest session (**S2 EXECUTION PLAN AUTHORED
+— Execution 9, planning/docs-only: NEW
+`harness/process/s2-execution-plan.md` — the consolidated,
+implementation-ready S2 plan, the pre-gate's judge-able deliverable
+per the S8 precedent (deliverables land BEFORE the gate; the packet's
+prerequisite 2 now satisfied). The plan carries: the requirement
+inventory — all EIGHT S2-gated ledger rows (#1, #2, #3, #4, #7, #13,
+#14, #16) with per-finding implementation specs and file:line anchors
+RE-VERIFIED at `afc2aad` (all eight still unfixed; the three commits
+since the packet's `dbc6c1e` audit are docs-only); **#19 explicitly
+EXCLUDED** (D2: S2 touches zero backup-module lines; the bundle rides
+the next module-touching gate per its own row; the gate steward's
+acceptance to be recorded AT the gate) — plus every mandatory release
+requirement (13-asset SHA-256 checksums with a pre-release guard
+step, the WCAG contrast property test, the release-body refresh, the
+seven-file one-commit version bump, 12/12 jobs, the macOS
+release-watch protocol, the runbook §5 close-out, PR #10
+landed-toward). The packet §5 open design questions RESOLVED as
+decisions D1–D8: D1 named-semantic-constants + AST ban for #7 (the
+traffic lights are semantic, not scheme colors); D3 the manual-QA
+record form for #1 (no instrumented test — no emulator in CI); D4
+cache + `colorSchemeChanged`/`set_accent` invalidation + a listener
+registry wiring `_restyle` into the system-flip path (worker-thread
+probe rejected); D5 the checksum mechanics (13-name guard before
+release creation, sorted digests, body_path restructure, NO checksum
+asset file — the 13-asset contract stays); D6 the contrast corpus
+(10 fixed CONTENT pairs × 200 deterministic seeds × both modes =
+4,000 checks — the G1-iter3 ad-hoc arithmetic exactly; pure Python,
+all 7 CI legs); D7 the sequencing (pre-gate → findings → release
+mechanics → pre-tag verification → the bump commit LAST → tag →
+watch → close-out → the separate results gate); D8 the bump/body
+rules (counts stamped from the actual per-leg CI count at the bump
+commit, never estimated). Master traceability table S2-R1…S2-R22.
+Validation (mechanical, executed): all 8 ledger rows covered, #19
+explicit, all 14 mandatory tokens present, all path references
+resolve, all 22 stable IDs + the required column set present, no
+pre-recording language. Verification this session at `afc2aad` +
+docs deltas (env restored after a recycle — disclosed): full suite
+**777 passed + 9 skipped, 0 failed** (138.4 s, the recorded baseline
+exactly), integrity **18**, all six matrices **20/23/25/19/26/9 =
+122/0**; the doc-reference lane CAUGHT the plan's first draft (the
+future QA-record filename was a dangling reference) — fixed to the
+placeholder form, the lane green after; CI on main [API]:
+**47091354180** (`afc2aad`) 7/7, job list verified; this session's
+pushed commit verified after push (run ID in the session log). The
+one remaining pre-gate prerequisite: **the owner's authorization**
+(the packet's prerequisite 1 — no recorded disposition orders the
+gate; decision #29's "NEXT: S2" is a status statement, not an order).
+NO release, tag, version, glyph, ledger, source, test, or workflow
+change; the pre-gate NOT launched; no outcome pre-recorded. Session
+log: session-log/2026-12-03-s2-execution-plan.md. NEXT: the owner
+orders the S2 adversarial pre-gate (its inputs: the plan + the
+packet); S2 implementation begins only on the gate's consensus.)
+
+2026-12-03, prior session (**S2 PRE-GATE PREPARATION —
 the readiness packet landed (docs-only, one commit): NEW
 `harness/process/s2-pregate-packet.md` — the governance chain to S2
 (S1 + S8 both closed; decision #22's chain complete; the next gate in
@@ -26,7 +80,8 @@ was owner-initiated or ran under a recorded disposition; decision
 #29's "NEXT: S2" is a status statement, not an order); (2) the
 gate's judge-able deliverable — a consolidated S2 execution plan
 (the S8 precedent: pre-gate deliverables land BEFORE the gate) —
-does not exist. The gate was therefore NOT run and no outcome is
+does not exist [DISCHARGED by the session above]. The gate was
+therefore NOT run and no outcome is
 pre-recorded. Verification this session at `dbc6c1e` (before the doc
 edits, local-branch main): full suite **777 passed + 9 skipped,
 0 failed** (135 s — the recorded baseline exactly), integrity **18**,

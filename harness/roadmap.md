@@ -376,6 +376,19 @@ its results before the NEXT stage proceeds. Status legend:
   execution plan as the gate's judge-able deliverable (the S8
   precedent). The pre-gate itself has still not run; no outcome is
   pre-recorded.
+  The judge-able deliverable LANDED (2026-12-03, docs-only, the
+  Execution 9 planning session): the consolidated S2 execution plan
+  at `process/s2-execution-plan.md` — the requirement inventory (the
+  eight ledger rows with per-finding implementation specs; #19
+  explicitly EXCLUDED, riding the next module-touching gate per its
+  own row), the resolved design decisions D1–D8 (semantic-constant
+  shape, the QA-record form for #1, the cache+invalidation approach
+  for #3, the 13-asset checksum guard mechanics, the 10-pair ×
+  200-seed × 2-mode contrast corpus, the sequencing, the bump
+  rules), the master traceability table (S2-R1…S2-R22), and the
+  pre-gate deliverable checklist. The plan resolves the packet's §5
+  open questions; the remaining prerequisites are unchanged: the
+  owner's authorization to run the pre-gate, then the gate itself.
   - SHA-256 checksums of every asset in the release body
   - seed-corpus WCAG contrast property test (≥ 4.5 on the fixed tone
     pairs across ~200 seeds) gating the tag

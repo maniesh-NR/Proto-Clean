@@ -1,6 +1,6 @@
 {
   "git_branch": "main",
-  "git_head": "afc2aad",
+  "git_head": "8141412",
   "main_push": "ok",
   "sandbox": {
     "download": [
@@ -107,7 +107,8 @@
       "update_pm_suite_line.py",
       "update_pm_suite_line2.py",
       "uptake_addendum_4a.py",
-      "uptake_addendum_4b.py"
+      "uptake_addendum_4b.py",
+      "validate_s2_plan.py"
     ],
     "scripts_skipped_shaped_count": 0,
     "skills": [
@@ -141,5 +142,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-12-03T11:03:46Z"
+  "timestamp": "2026-12-03T12:00:38Z"
 }
