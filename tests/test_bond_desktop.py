@@ -33,6 +33,7 @@ from __future__ import annotations
 import asyncio
 import functools
 import socket
+import threading
 import time
 from types import SimpleNamespace
 from unittest import mock
@@ -41,7 +42,7 @@ import pytest
 
 from bond_harness import _BondServerThread, _EchoServer
 from proto_clean.vpn import bondnet
-from proto_clean.vpn.bond import BondManager, _Member, _Session
+from proto_clean.vpn.bond import BondEngine, BondManager, _Member, _Session
 from proto_clean.vpn.bondnet import Adapter, resolve_bind_ips
 from proto_clean.vpn.bondproto import (
     FRAME_DATA, FrameReader,
@@ -253,6 +254,81 @@ class TestMultiAdapterBonding:
             assert all(m["alive"] for m in st["members"].values())
         finally:
             mgr.stop()
+
+    def test_reversed_handshake_order_registers_both_members(
+            self, echo, bond_server):
+        """Regression (the intermittent macOS CI failure): member 1's
+        handshake reaches the server BEFORE member 0's — the client's
+        adapter connections race each other, so any member may arrive
+        first, and the old server refused to open a session for member
+        1 (killing that adapter's link while the stream still flowed on
+        member 0 — a green roundtrip with a one-peer session).
+
+        Deterministic reproduction: member 0's connection is held back
+        until the server has actually JOINED member 1 (observed inside
+        ``BondServer._join`` — real handshake arrival order at the
+        server, not client task-creation order). No sleeps: member 0
+        polls an event the server-side recorder sets; a 10 s deadline
+        turns a silent server into a failure instead of a hang.
+        """
+        ips, dest = _plan_bind_ips(bond_server.port)
+        if len(ips) < 2:
+            pytest.skip("host offers only one usable source address")
+        arrival: list = []
+        member1_joined = threading.Event()
+        real_join = BondServer._join
+
+        def recording_join(server, hs, writer):
+            arrival.append(hs["member_index"])
+            if hs["member_index"] == 1:
+                member1_joined.set()
+            return real_join(server, hs, writer)
+
+        real_connect_member = BondEngine._connect_member
+
+        async def gated_connect_member(engine, bind_ip, sid, index,
+                                       count, host, port):
+            if index == 0:
+                deadline = time.monotonic() + 10.0
+                while not member1_joined.is_set():
+                    if time.monotonic() > deadline:
+                        raise AssertionError(
+                            "member 1 never reached the bond server")
+                    await asyncio.sleep(0.01)
+            return await real_connect_member(engine, bind_ip, sid,
+                                             index, count, host, port)
+
+        with mock.patch.object(BondServer, "_join", recording_join), \
+                mock.patch.object(BondEngine, "_connect_member",
+                                  gated_connect_member):
+            mgr = BondManager()
+            try:
+                mgr.start(_settings(bond_server.port, mode="bond",
+                                    interfaces=ips, server=dest))
+                payload = bytes(range(256)) * 1024          # 256 KiB
+                c = _SocksClient(mgr.socks_port)
+                assert c.connect("127.0.0.1", echo.port)
+                c.send(payload)
+                assert c.recv_all(len(payload)) == payload
+                # the server REALLY saw member 1 first, member 0 second
+                assert arrival == [1, 0]
+                # both members are registered server-side (this is the
+                # assertion the old failure violated: the roundtrip
+                # succeeded over member 0 alone with member 1 rejected)
+                sessions = list(bond_server.server.sessions.values())
+                assert len(sessions) == 1
+                assert set(sessions[0].members) == {0, 1}
+                # one member per adapter, from the right sources
+                assert _peers(bond_server) == set(ips)
+                st = mgr.status()
+                assert st["mode"] == "bond"
+                assert set(st["members"]) == set(ips)
+                assert all(m["up"] > 0 for m in st["members"].values())
+                assert all(m["down"] > 0 for m in st["members"].values())
+                assert all(m["alive"] for m in st["members"].values())
+                c.close()
+            finally:
+                mgr.stop()
 
     def test_balance_mode_spreads_streams(self, echo, bond_server):
         """Balance mode: consecutive streams round-robin over the

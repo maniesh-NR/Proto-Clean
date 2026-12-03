@@ -63,6 +63,7 @@ class BondSession:
         self.session_id = session_id
         self.host = host
         self.port = port
+        self.member_count = member_count
         self.members: Dict[int, _Member] = {}
         self.down_sched = WeightedScheduler(
             [1] * max(1, member_count))
@@ -307,27 +308,65 @@ class BondServer:
                     pass
 
     def _join(self, hs: dict, writer: asyncio.StreamWriter):
-        """Register a member from a handshake; returns (session, member)."""
+        """Register a member from a handshake; returns (session, member).
+
+        Session creation is independent of member arrival order: the
+        client opens its member connections concurrently and they race
+        each other over the network, so the first handshake for a
+        session id may carry ANY member index — that handshake creates
+        the session (under its actual index), later ones join it. All
+        members of one session describe the same tunnel, so a joiner's
+        declared member count and destination must match what the
+        session was created with (disagreement means a bogus or buggy
+        peer, not a member to admit). The index must sit inside
+        [0, member_count) on every path — the client-side packer
+        enforces this, but the server never trusts the wire.
+
+        Deliberately synchronous: lookup, creation and registration
+        happen without an await, so within one event loop two nearly
+        simultaneous handshakes cannot interleave halfway — each
+        ``_join()`` call is atomic with respect to the other.
+        """
         sid = hs["session_id"]
+        index = hs["member_index"]
+        count = hs["member_count"]
         session = self.sessions.get(sid)
         if session is None:
-            if hs["member_index"] != 0:
-                # a session must be opened by member 0
-                log.info("first member of %s has index %d (want 0)",
-                         sid.hex()[:8], hs["member_index"])
+            if count < 1:
+                # a session with no members can never schedule traffic
+                log.info("session %s asked for %d members",
+                         sid.hex()[:8], count)
+                return None, None
+            if not 0 <= index < count:
+                log.info("member index %d out of range for %s "
+                         "(%d members)", index, sid.hex()[:8], count)
                 return None, None
             session = BondSession(self, sid, hs["host"], hs["port"],
-                                  max(1, hs["member_count"]))
+                                  count)
             self.sessions[sid] = session
             asyncio.ensure_future(session._connect_dest())
             log.info("session %s -> %s:%s (%d members)",
-                     sid.hex()[:8], hs["host"], hs["port"],
-                     hs["member_count"])
-        if hs["member_index"] in session.members:
+                     sid.hex()[:8], hs["host"], hs["port"], count)
+        else:
+            if (count != session.member_count
+                    or hs["host"] != session.host
+                    or hs["port"] != session.port):
+                log.info("joiner %d of %s disagrees with the session "
+                         "(%d members -> %s:%s, session: %d members "
+                         "-> %s:%s)", index, sid.hex()[:8], count,
+                         hs["host"], hs["port"], session.member_count,
+                         session.host, session.port)
+                return None, None
+            if not 0 <= index < session.member_count:
+                log.info("member index %d out of range for %s "
+                         "(%d members)", index, sid.hex()[:8],
+                         session.member_count)
+                return None, None
+        if index in session.members:
             log.info("duplicate member %d for %s",
-                     hs["member_index"], sid.hex()[:8])
+                     index, sid.hex()[:8])
             return None, None
-        member = _Member(hs["member_index"], writer)
+        member = _Member(index, writer)
         session.members[member.index] = member
         session.down_sched.revive(member.index)
         return session, member
