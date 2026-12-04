@@ -1,9 +1,49 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-05, latest session (**S2 IMPLEMENTATION — stage
-S2.6 COMPLETE (the contrast test + the checksum workflow + the S-M3-i2
-version-lane extension); FINDING #1's QA RECORD still BLOCKED — the halt
-branch holds (Execution 15)**: baseline verified at `b1680cea` (local main
+Last updated: 2026-12-05, latest session (**S2.7 PRE-TAG VERIFICATION
+EXECUTED — ALL MANDATED ITEMS GREEN; THE LEDGER SWEEP 7/8 — FINDING #1
+OPEN, THE HALT BRANCH FIRES (Execution 16)**: baseline reproduced at
+`3705ef0` — suite **853 passed + 13 skipped / 0 failed** (140.2 s), integrity **20**,
+matrices **20/23/25/19/26/9 = 122/0** (serial). The full battery: all
+three green pre-tag; the D6.3 contrast negative-proof re-run EXECUTED
+(the floor raised 4.5 → 7.0 — the corpus lane fails at **6.4698:1**
+with full diagnostics, the reference lane fails the boundary pin;
+restored sha256-verified, 3 passed); the D5.5 guard dry-run battery
+re-run EXECUTED **33/33** against the workflow's OWN extracted step
+scripts (structural checks, Model A the real dist/ shape with the
+lantern-box residue — guard passes, 13 sorted digests independently
+verified, generation deterministic, body byte-verbatim + the fenced
+Checksums section at the END, checksums.txt/body.md match no
+`files:` glob, the body-table drift tripwire green; the corruption +
+substitution negatives — `sha256sum -c` FAILS; Model B the 12-file
+set — the guard FAILS naming the missing asset + generation fails;
+Model C the 14-glob-matching set — the guard FAILS naming the
+unexpected asset; Model D residue-class extras — the guard does NOT
+fail). **The ledger sweep: #13/#16 resolved-at-S2.2, #2/#7/#14
+resolved-at-S2.3, #3 resolved-at-S2.4, #4 resolved-at-S2.5 — 7 of 8;
+row #1 OPEN (its gate-before is the v0.6.3 tag); #19's exclusion
+stands per D2 — the S2.8 halt branch FIRES.** Environment verified:
+adb/emulator/sdkmanager/gradle/flatpak-builder all ABSENT in the
+sandbox; all seven version files still 0.6.2 (the version lane green
+— the bump-blocked state intact). S2.8 (the bump) and S2.9 (the tag)
+remain BLOCKED per D7 — no tag with ledger row #1 uncleared; the
+owner escalation stands (provide the Android QA environment, or an
+owner disposition re-scoping #1). Session-start incident disclosed:
+the local clone sat at `38d887a` with a stale origin/main ref (the
+ritual lacked a fetch step) — a redundant S2.2 re-execution was
+started and PR #13 opened before the duplication was caught at
+CI-poll time; fetch revealed origin/main at `3705ef0` with
+Executions 12–15 having landed S2.2–S2.6; PR #13 closed UNMERGED with
+the explanation, the branch deleted, local main reset to origin/main
+— zero repository effect (the duplicate commit never touched
+origin/main; no history rewrite). The FETCH-FIRST lesson recorded in
+`02-lessons.md`. Session log: `session-log/2026-12-05-s2-impl-stage27.md`.)
+
+[2026-12-05 prior session — the S2.6 record (Execution 15), retained
+as the snapshot's prior state: **S2 IMPLEMENTATION — stage S2.6
+COMPLETE (the contrast test + the checksum workflow + the S-M3-i2
+version-lane extension); FINDING #1's QA RECORD still BLOCKED — the
+halt branch holds**: baseline verified at `b1680cea` (local main
 fast-forwarded to origin/main after the fetch — 0 ahead / 0 behind;
 the tree's only delta the documented update_memory.py refresh,
 preserved to evidence outside the repo and reset; the S2.5 close-out
@@ -92,7 +132,7 @@ D5 items (2)-(4), S2.9 items NOT claimed now. Session log:
 `session-log/2026-12-05-s2-impl-stage26.md`. NEXT: S2.7 (pre-tag
 verification — the full battery + the ledger sweep + the guard
 dry-run re-run) — the #1 halt branch still governs S2.8/S2.9 (the
-owner escalation stands).
+owner escalation stands).]
 
 2026-12-05, prior session (**S2 IMPLEMENTATION — stage
 S2.5 COMPLETE FOR FINDING #4; FINDING #1's QA RECORD BLOCKED — the

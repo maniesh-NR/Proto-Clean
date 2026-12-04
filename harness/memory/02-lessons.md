@@ -4,6 +4,20 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
 
 ## Sandbox environment
 
+- **FETCH FIRST (2026-12-05, the 561577 session)**: the session-start
+  ritual MUST begin with `git fetch origin` + an explicit
+  ahead/behind check BEFORE any baseline verification or stage work.
+  A session that skips the fetch sees a stale `origin/main` ref, and
+  `git status -sb`'s "in sync" compares two stale refs — it proves
+  nothing. Cost of the miss: a redundant S2.2 re-execution landed as
+  a pushed branch + PR #13 before the duplication was caught at
+  CI-poll time (origin/main had already received Executions 12–15 =
+  S2.2–S2.6); unwound cleanly (PR closed unmerged, branch deleted,
+  local main reset to origin/main, zero repository effect) but it
+  spent the session's opening budget and put a redundant PR on the
+  public record. The 2026-12-04 pre-gate session DID fetch (and
+  caught `afc2aad..59c12b5` upstream) — the ritual regressed when the
+  brief's cached state looked authoritative.
 - The sandbox is recycled between prompts: installed pip packages
   vanish (INCLUDING optional extras — reinstall `aioquic dnslib segno
   zxing-cpp` too or 21 test modules fail to collect). Re-run
