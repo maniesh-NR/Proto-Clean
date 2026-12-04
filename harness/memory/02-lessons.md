@@ -57,9 +57,9 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   9 skipped** on an rsync-bearing machine (the 777+9 PR #10 baseline +
   the five parametrized wrong-top-level-type fallback lanes in
   tests/test_settings.py — `[]`/`null`/`"str"`/`42`/`true` all return
-  `Settings()` defaults; CI at the same content expected 790+1 × 4
-  POSIX legs, 633+158 windows, confirmation run recorded in
-  00-project-state.md; the prior PR #10 figures — after the bond
+  `Settings()` defaults; CI CONFIRMED 790+1 × 4 POSIX legs, 633+158
+  windows (runs 47287391987 at `4521cb6` and 47288403315 at
+  `293ff49`, both 7/7 legs); the prior PR #10 figures — after the bond
   arrival-order fix, merged at `3e1bde2` 2026-12-03 — were
   785+1 × 4 POSIX legs, 628+158 windows — runs 47065015819 /
   47066126281 / 47066889928 on the PR head + 47079311252 on merged

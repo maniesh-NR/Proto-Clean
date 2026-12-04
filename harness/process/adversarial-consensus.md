@@ -66,12 +66,14 @@ MINOR:     [list or none]   — fix-or-file
   bond-arrival-order regression lanes, verified at the merge commit
   `3e1bde2`, + the five ledger-#13 wrong-top-level-type settings
   fallback lanes (the first S2.2 fix commit, 2026-12-04); 790 per
-  POSIX CI leg / 633+158 windows expected at the S2.2 push (the
-  785/628+158 PR #10 figures + 5 platform-independent lanes — the 785
+  POSIX CI leg / 633+158 windows (the
+  785/628+158 PR #10 figures + 5 platform-independent lanes — CI
+  CONFIRMED at both S2.2 heads: runs 47287391987 at `4521cb6` and
+  47288403315 at `293ff49`, both 7/7 legs, API + job-list verified,
+  790+1 on all four POSIX legs; the 785
   figure was CI-verified on the PR head
   `e821dff` and the merge commit, runs 47065015819 / 47066126281 /
-  47066889928 + 47079311252, all 7/7 legs; the S2.2 confirmation run
-  is recorded in `memory/00-project-state.md`); the
+  47066889928 + 47079311252, all 7/7 legs); the
   Stage-5-uptake figure was 777/leg, run 46735848910, and the
   landed Stage-5 line 776/leg, run 46701633223 — historical; the landed Stage-5 shim-contract lanes added 5
   (battery 27 → 32) and the Stage-5 uptake's remote-plumbing

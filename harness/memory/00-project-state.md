@@ -1,28 +1,40 @@
 # Project State (living snapshot)
 
 Last updated: 2026-12-04, latest session (**S2 IMPLEMENTATION — stage
-S2.2 OPENED (Execution 11, the owner-directed implementation session;
-first stage commit: ledger #13)**: baseline verified at `38d887a`
-(local == origin, clean tree, CI 7/7; only the unrelated dependabot
-PR #3 open) — full suite 777+9 / integrity 18 / matrices 122/0 all
-reproduced before any edit; plan/consensus/ledger/state/roadmap
-re-read in full (the plan's stage numbering governs: its S2.1 IS the
-pre-gate — closed at CONSENSUS — so this session's authorized
-implementation scope is the plan's S2.2: #13 + #16, one commit each).
-**Fix 1 (#13, S2-R6) LANDED**: the `isinstance(raw, dict)` guard in
-`load_settings()` (`settings.py`, after the json.loads try/except —
-valid-JSON/wrong-top-type now falls back to `Settings()` instead of
-an AttributeError through `apply_saved_theme`) + the five parametrized
-regression lanes beside `test_corrupt_file_falls_back_to_defaults`
-(`[]`/`null`/`"str"`/`42`/`true`); negative proof EXECUTED (the
-planted un-guarded loader fails all five, restored after); local
-suite **782+9 / 0 failed** (145 s), integrity **18**; ledger row #13
-marked resolved-at-S2.2; the fix-cycle doc refresh (a)-(c) done
-in-commit (adversarial-consensus parenthetical, this file,
-02-lessons Baseline; (d)-(f) S2 no-ops). CI confirmation on the
-push recorded below/at the session log. Fix 2 (#16, S2-R8) next. NO
-version bump, tag, release, glyph, workflow, or #19 change; S2.3+
-not started.)
+S2.2 COMPLETE (Execution 11, the owner-directed implementation session;
+both fixes landed, pushed, and CI-verified)**: baseline verified at
+`38d887a` (local == origin, clean tree, CI 7/7; only the unrelated
+dependabot PR #3 open) — full suite 777+9 / integrity 18 / matrices
+122/0 all reproduced before any edit; plan/consensus/ledger/state/
+roadmap re-read in full (the plan's stage numbering governs: its
+S2.1 IS the pre-gate — closed at CONSENSUS at `dddea17` — so this
+session's authorized implementation scope is the plan's S2.2: #13 +
+#16, one commit each). **Fix 1 (#13, S2-R6) at `4521cb6`**: the
+`isinstance(raw, dict)` guard in `load_settings()` + the five
+parametrized regression lanes beside
+`test_corrupt_file_falls_back_to_defaults`; negative proof EXECUTED
+(the planted un-guarded loader fails all five). **Fix 2 (#16,
+S2-R8) at `293ff49`**: the dead `color: on_surface_variant`
+declaration deleted from the `QLabel#Plan` QSS rule (visual no-op by
+the cascade; no test referenced it) + the `STATE_COLORS` comment
+corrected to the actual 2-tuple. **CI CONFIRMED on both heads**:
+`4521cb6` run **47287391987** and `293ff49` run **47288403315**, both
+7/7 legs, API-verified, job lists verified — per-leg counts 790
+passed + 1 skipped × 4 POSIX legs (785 + 5, the derivation confirmed
+exactly), 633 passed + 158 skipped windows (628 + 5), wheel +
+Android green. Local suite **782+9 / 0 failed** at both stage
+boundaries (145 s / 142 s), integrity **18** at both; ledger rows
+#13 and #16 marked resolved-at-S2.2; the fix-cycle doc refresh
+(a)-(c) done in-commit at `4521cb6` (the lane-adding one; #16 adds
+no lanes); (d)-(f) S2 no-ops. The integrity suite's
+canonical-baseline lane CAUGHT the first attempt at the doc refresh
+(the state file's Test-baseline bullet was missed — the three-way
+agreement now holds at 782+9). NO version bump, tag, release, glyph,
+workflow, or #19 change; S2.3 (#2+#7+#14), S2.4–S2.11 NOT started;
+the #1 QA-environment halt branch still governs the bump/tag.
+Session log: `session-log/2026-12-04-s2-impl-stage22.md`. NEXT
+stage: S2.3 (#2 + #7 + #14 in one commit per the ledger's #14
+bundling instruction).)
 
 2026-12-04, prior session (**S2 ADVERSARIAL PRE-GATE
 — CONSENSUS REACHED** (the cron-560054 session, docs-only): the
@@ -634,9 +646,10 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   `tests/test_bond_desktop.py`, verified at the merge commit
   `3e1bde2` — plus the five ledger-#13 wrong-top-level-type fallback
   lanes in `tests/test_settings.py` at the first S2.2 fix commit
-  (2026-12-04, 0 failed, 145 s; CI at the same content expected 790+1
-  on all four POSIX legs, 633+158 windows — the confirmation run
-  recorded in the dated session log; the PR #10 figures stood 785+1
+  (2026-12-04, 0 failed, 145 s; CI CONFIRMED 790+1
+  on all four POSIX legs, 633+158 windows — runs 47287391987 at
+  `4521cb6` and 47288403315 at `293ff49`, both 7/7 legs, API +
+  job-list verified; the PR #10 figures stood 785+1
   on all four POSIX legs, 628+158 windows; earlier history: the 768+9 landed
   Stage-5 baseline + the Stage-5 uptake's remote-plumbing
   redaction-parity lane — the landed five S8 STAGE-5 shim-contract
