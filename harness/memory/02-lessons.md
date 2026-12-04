@@ -52,12 +52,15 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after PR #10 — the bond arrival-order fix, merged at
-  `3e1bde2` 2026-12-03): local **777 passed + 9 skipped** on an
-  rsync-bearing machine (the 769+9 Stage-6-closure baseline + the
-  eight net PR #10 regression lanes — the arrival-order contract
-  suite in tests/test_bondserver.py, member-zero-first lane retired,
-  + the deterministic reversed-arrival e2e; CI at the same content
+- Baseline (after the first S2.2 fix commit — the ledger-#13
+  settings-loader dict-type guard, 2026-12-04): local **782 passed +
+  9 skipped** on an rsync-bearing machine (the 777+9 PR #10 baseline +
+  the five parametrized wrong-top-level-type fallback lanes in
+  tests/test_settings.py — `[]`/`null`/`"str"`/`42`/`true` all return
+  `Settings()` defaults; CI CONFIRMED 790+1 × 4 POSIX legs, 633+158
+  windows (runs 47287391987 at `4521cb6` and 47288403315 at
+  `293ff49`, both 7/7 legs); the prior PR #10 figures — after the bond
+  arrival-order fix, merged at `3e1bde2` 2026-12-03 — were
   785+1 × 4 POSIX legs, 628+158 windows — runs 47065015819 /
   47066126281 / 47066889928 on the PR head + 47079311252 on merged
   main; earlier: after S8 STAGE 5 — the SHIM decision #27 + the
