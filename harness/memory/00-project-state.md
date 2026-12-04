@@ -38,6 +38,17 @@ the explanation, the branch deleted, local main reset to origin/main
 — zero repository effect (the duplicate commit never touched
 origin/main; no history rewrite). The FETCH-FIRST lesson recorded in
 `02-lessons.md`. Session log: `session-log/2026-12-05-s2-impl-stage27.md`.)
+CI CONFIRMED on the close commit: run **47419751790** at `91beb78`
+— completed **success, 7/7 jobs** (ubuntu/macos/windows 3.12, both
+3.8 legacy legs, wheel, Android compile — job list verified via the
+API; per-leg counts read from the job logs: **865+1 × 4 POSIX /
+708+158 windows**, identical to the S2.6 heads — a docs-only commit
+adds zero lanes; this run is the count-stamping source for the
+eventual S2.8 bump). Cron chain: 560054 → **561577** (this session)
+→ **562909** (the replacement, same name/expr/tz/priority, the brief
+updated to the S2.7 outcome + the FETCH-FIRST lesson + the
+owner-input check as mandated step 2; created BEFORE 561577 is
+deleted, per the chain discipline).
 
 [2026-12-05 prior session — the S2.6 record (Execution 15), retained
 as the snapshot's prior state: **S2 IMPLEMENTATION — stage S2.6
