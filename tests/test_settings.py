@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from proto_clean import settings as S
 
 
@@ -156,6 +158,25 @@ def test_corrupt_file_falls_back_to_defaults(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "SETTINGS_FILE", tmp_path / "settings.json")
     (tmp_path / "settings.json").write_text("{not json")
     assert S.load_settings().autoconnect_fastest is True
+
+
+@pytest.mark.parametrize("content", [
+    "[]",        # top-level list
+    "null",      # top-level JSON null (None)
+    '"str"',     # top-level string
+    "42",        # top-level number
+    "true",      # top-level boolean
+])
+def test_wrong_top_level_type_falls_back_to_defaults(tmp_path, monkeypatch,
+                                                      content):
+    # Ledger #13: valid JSON whose top level is not an object must hit
+    # the same designed fallback as corrupt JSON — not an AttributeError
+    # at raw.get(...) that propagates through apply_saved_theme and
+    # blocks app startup until the config file is removed.
+    monkeypatch.setattr(S, "SETTINGS_FILE", tmp_path / "settings.json")
+    (tmp_path / "settings.json").write_text(content)
+    s = S.load_settings()
+    assert s.autoconnect_fastest is True   # Settings() defaults, no raise
 
 
 def test_missing_nested_keys_use_defaults(tmp_path, monkeypatch):

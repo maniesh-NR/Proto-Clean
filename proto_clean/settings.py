@@ -501,6 +501,11 @@ def load_settings() -> Settings:
             raw = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             return Settings()
+        if not isinstance(raw, dict):
+            # Valid JSON whose top level is not an object (e.g. "[]",
+            # "null") hits the same designed fallback as unparseable
+            # JSON instead of an AttributeError at raw.get() below.
+            return Settings()
         theme = raw.get("theme")
         if theme is None:  # migrate the legacy boolean (False meant light)
             theme = "dark" if raw.get("prefer_dark_theme", True) else "light"

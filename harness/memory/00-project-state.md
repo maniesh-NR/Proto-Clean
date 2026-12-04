@@ -1,6 +1,30 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-04, latest session (**S2 ADVERSARIAL PRE-GATE
+Last updated: 2026-12-04, latest session (**S2 IMPLEMENTATION — stage
+S2.2 OPENED (Execution 11, the owner-directed implementation session;
+first stage commit: ledger #13)**: baseline verified at `38d887a`
+(local == origin, clean tree, CI 7/7; only the unrelated dependabot
+PR #3 open) — full suite 777+9 / integrity 18 / matrices 122/0 all
+reproduced before any edit; plan/consensus/ledger/state/roadmap
+re-read in full (the plan's stage numbering governs: its S2.1 IS the
+pre-gate — closed at CONSENSUS — so this session's authorized
+implementation scope is the plan's S2.2: #13 + #16, one commit each).
+**Fix 1 (#13, S2-R6) LANDED**: the `isinstance(raw, dict)` guard in
+`load_settings()` (`settings.py`, after the json.loads try/except —
+valid-JSON/wrong-top-type now falls back to `Settings()` instead of
+an AttributeError through `apply_saved_theme`) + the five parametrized
+regression lanes beside `test_corrupt_file_falls_back_to_defaults`
+(`[]`/`null`/`"str"`/`42`/`true`); negative proof EXECUTED (the
+planted un-guarded loader fails all five, restored after); local
+suite **782+9 / 0 failed** (145 s), integrity **18**; ledger row #13
+marked resolved-at-S2.2; the fix-cycle doc refresh (a)-(c) done
+in-commit (adversarial-consensus parenthetical, this file,
+02-lessons Baseline; (d)-(f) S2 no-ops). CI confirmation on the
+push recorded below/at the session log. Fix 2 (#16, S2-R8) next. NO
+version bump, tag, release, glyph, workflow, or #19 change; S2.3+
+not started.)
+
+2026-12-04, prior session (**S2 ADVERSARIAL PRE-GATE
 — CONSENSUS REACHED** (the cron-560054 session, docs-only): the
 packet's two prerequisites discharged — the owner's 2026-12-04 cron
 brief (job 560054, the decision-#24 chain) ORDERED the pre-gate
@@ -602,14 +626,18 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **777 passed + 9 skipped** on an
+- **Test baseline**: local sandbox **782 passed + 9 skipped** on an
   rsync-bearing machine (the 769+9 Stage-6-closure baseline + the
   eight net PR #10 bond-arrival-order regression lanes — seven net
   contract lanes in `tests/test_bondserver.py` (the member-zero-first
   contract lane retired) + the deterministic reversed-arrival e2e in
-  `tests/test_bond_desktop.py`; verified at the merge commit
-  `3e1bde2`, 0 failed, 130 s; CI at the same content: 785+1 on all
-  four POSIX legs, 628+158 windows; earlier history: the 768+9 landed
+  `tests/test_bond_desktop.py`, verified at the merge commit
+  `3e1bde2` — plus the five ledger-#13 wrong-top-level-type fallback
+  lanes in `tests/test_settings.py` at the first S2.2 fix commit
+  (2026-12-04, 0 failed, 145 s; CI at the same content expected 790+1
+  on all four POSIX legs, 633+158 windows — the confirmation run
+  recorded in the dated session log; the PR #10 figures stood 785+1
+  on all four POSIX legs, 628+158 windows; earlier history: the 768+9 landed
   Stage-5 baseline + the Stage-5 uptake's remote-plumbing
   redaction-parity lane — the landed five S8 STAGE-5 shim-contract
   lanes took the
