@@ -59,10 +59,10 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   scanner battery — the six-name ImportFrom allow-list (theme.py
   only), the three-module raw-hex ban, the synthetic-offender
   negative proofs, the semantic_colors module contract — and the 22
-  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py`; 846+1 × 4
-  POSIX legs / 689+158 windows expected at the S2.3 push — CI
-  confirmation pending, recorded in 00-project-state.md at the
-  session close); prior: after the first S2.2 fix commit — the
+  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py`; CI CONFIRMED
+  846+1 × 4 POSIX legs, 689+158 windows (run 47335056198 at
+  `ccf601c`, 7/7 legs, API + per-leg verified)); prior: after the
+  first S2.2 fix commit — the
   ledger-#13 settings-loader dict-type guard, 2026-12-04 — local
   **782 passed + 9 skipped** on an rsync-bearing machine (the 777+9
   PR #10 baseline + the five parametrized wrong-top-level-type

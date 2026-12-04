@@ -33,10 +33,13 @@ reconciliation recorded (the padded seed PARSES under strip-then-
 lstrip — the implementation spec governs; both public-boundary
 behaviors pinned). NO version bump, tag, release, glyph, workflow,
 or #19 change; S2.4–S2.11 NOT started; the #1 QA-environment halt
-branch still governs the bump/tag. CI at the S2.3 head: 7/7 legs
-EXPECTED (846+1 × 4 POSIX, 689+158 windows) — confirmation pending
-at push, recorded at the session close. NEXT stage: S2.4 (#3, the
-cache + invalidation + `_restyle` listener wiring).
+branch still governs the bump/tag. **CI CONFIRMED at the S2.3 head:
+run 47335056198 on `ccf601c`, 7/7 legs, API + job-list + per-leg
+verified — 846 passed + 1 skipped × 4 POSIX legs (790 + 56, the
+derivation confirmed exactly), 689 passed + 158 skipped windows (633
++ 56), wheel + Android green; no macOS variance flake this run.**
+Session log: `session-log/2026-12-04-s2-impl-stage23.md`. NEXT stage:
+S2.4 (#3, the cache + invalidation + `_restyle` listener wiring).
 
 2026-12-04, prior session (**S2 IMPLEMENTATION — stage
 S2.2 COMPLETE (Execution 11, the owner-directed implementation session;
@@ -680,9 +683,9 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   rsync-bearing machine (the S2.2-close 782+9 baseline + the 56 S2.3
   lanes at the S2.3 commit (2026-12-04, 0 failed, 139.55 s): the
   34-lane `tests/test_painter_allowlist.py` scanner battery + the 22
-  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py` — 846+1 × 4
-  POSIX legs / 689+158 windows expected at the S2.3 push, CI
-  confirmation recorded at the session close; prior — the 769+9
+  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py` — CI CONFIRMED
+  846+1 × 4 POSIX legs, 689+158 windows (run 47335056198 at
+  `ccf601c`, 7/7 legs, API + per-leg verified); prior — the 769+9
   Stage-6-closure baseline + the
   eight net PR #10 bond-arrival-order regression lanes — seven net
   contract lanes in `tests/test_bondserver.py` (the member-zero-first

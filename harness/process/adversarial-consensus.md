@@ -69,15 +69,16 @@ MINOR:     [list or none]   — fix-or-file
   S2.3 lanes (2026-12-04: the 34-lane `tests/test_painter_allowlist.py`
   painter allow-list + raw-hex scanner battery + the 22
   `_hex_to_rgb`-hardening lanes in `tests/test_md3.py`); 846 per
-  POSIX CI leg / 689+158 windows expected at the S2.3 push (the
+  POSIX CI leg / 689+158 windows (the
   790/633+158 S2.2 figures + 56 platform-independent lanes — CI
-  CONFIRMED at both S2.2 heads: runs 47287391987 at `4521cb6` and
+  CONFIRMED at the S2.3 head: run 47335056198 at `ccf601c`, 7/7 legs,
+  API + job-list + per-leg verified, 846+1 on all four POSIX legs;
+  CI CONFIRMED at both S2.2 heads: runs 47287391987 at `4521cb6` and
   47288403315 at `293ff49`, both 7/7 legs, API + job-list verified,
   790+1 on all four POSIX legs; the 785
   figure was CI-verified on the PR head
   `e821dff` and the merge commit, runs 47065015819 / 47066126281 /
-  47066889928 + 47079311252, all 7/7 legs; the S2.3 confirmation run
-  is recorded in `memory/00-project-state.md`); the
+  47066889928 + 47079311252, all 7/7 legs); the
   Stage-5-uptake figure was 777/leg, run 46735848910, and the
   landed Stage-5 line 776/leg, run 46701633223 — historical; the landed Stage-5 shim-contract lanes added 5
   (battery 27 → 32) and the Stage-5 uptake's remote-plumbing
