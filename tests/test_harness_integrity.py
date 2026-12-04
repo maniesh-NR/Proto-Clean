@@ -632,6 +632,40 @@ def test_version_strings_agree():
             f"{rel} does not carry version {version}")
 
 
+def test_flatpak_manifest_finish_args_carry_dconf_talk_name():
+    """The Flatpak manifest must stay valid JSON and carry the dconf
+    talk-name (ledger #4 / plan §6.4, S2-R4; the Arch-m7 pre-tag
+    validity lint: flatpak-builder is unavailable in the executing
+    sandbox, so this lane IS the pre-tag manifest check — the release
+    linux job's build at the tag is the build-validity check)."""
+    manifest = json.loads((ROOT / "packaging" / "flatpak" /
+                           "app.protoclean.ProtoClean.json")
+                          .read_text(encoding="utf-8"))
+    finish_args = manifest["finish-args"]
+    assert isinstance(finish_args, list)
+    assert "--talk-name=ca.desrt.dconf" in finish_args, (
+        "the Flatpak sandbox grants no dconf access — the GNOME accent "
+        "probe silently no-ops and 'Follow my system accent' falls "
+        "back to brand (ledger #4)")
+    # Security-surface pin (the RT-m5 remediation stated plainly: the
+    # dconf talk-name exposes the FULL session dconf service — read
+    # AND write of user preferences — not accent settings alone; the
+    # sanctioned grant). The set is exact: any future permission
+    # widening is a reviewed edit to this lane, never a silent drift.
+    assert finish_args == [
+        "--share=network",
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--device=dri",
+        "--talk-name=org.freedesktop.secrets",
+        "--talk-name=org.kde.StatusNotifierWatcher",
+        "--talk-name=org.freedesktop.Notifications",
+        "--talk-name=ca.desrt.dconf",
+        "--env=PROTO_CLEAN_FLATPAK=1",
+    ]
+
+
 # ------------------------------------------------- hermetic backup cycle
 @pytest.mark.skipif(os.name != "posix", reason="backup script is POSIX")
 def test_backup_script_hermetic_cycle(tmp_path):

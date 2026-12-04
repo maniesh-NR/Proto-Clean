@@ -60,7 +60,7 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (**848+13
+- Verdicts are judged against the **current test baseline** (**849+13
   local** on an rsync-bearing machine at the time of writing — the
   769+9 Stage-6-closure baseline + the eight net PR #10
   bond-arrival-order regression lanes, verified at the merge commit
@@ -72,8 +72,15 @@ MINOR:     [list or none]   — fix-or-file
   S2.4 ledger-#3 lanes (2026-12-04: the accent-probe cache +
   invalidation + `_restyle` listener-wiring battery in
   `tests/test_material_you.py` — 10 headless lanes pass locally, the
-  4 Qt-gated flip lanes skip on the no-Qt sandbox); 860 per
-  POSIX CI leg / 703+158 windows, CI CONFIRMED at the S2.4 head:
+  4 Qt-gated flip lanes skip on the no-Qt sandbox), + the 1 S2.5
+  ledger-#4 lane (2026-12-05: the flatpak-manifest finish-args lint
+  `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in
+  `tests/test_harness_integrity.py` — JSON validity + the dconf
+  talk-name + the exact-set security-surface pin; platform-
+  independent, passes headless); 861 per
+  POSIX CI leg / 704+158 windows expected at the S2.5 push (the
+  860/703+158 S2.4 figures + 1 platform-independent lane); the
+  S2.4 figures were CI CONFIRMED at the S2.4 head:
   run 47382122281 at `0e16b88`, 7/7 legs, API + job-list + per-leg
   verified, 860+1 on all four POSIX legs (the
   846/689+158 S2.3 figures + 14 platform-independent lanes; the

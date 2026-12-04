@@ -767,7 +767,11 @@ class SettingsDialog(QDialog):
             "Follow my system accent\n"
             "Derive the whole palette from the operating system accent "
             "color — Windows DWM, macOS highlight color, GNOME accent — "
-            "the desktop Material You")
+            "the desktop Material You. Inside a Flatpak sandbox the "
+            "system accent needs host dconf access (granted by this "
+            "build; the grant reaches the whole dconf settings service, "
+            "not accent settings alone); otherwise it falls back to "
+            "Proto green")
         self.accent_radio_custom = QRadioButton(
             "Custom color…\n"
             "Pick any color as the seed; every surface, button and tint is "

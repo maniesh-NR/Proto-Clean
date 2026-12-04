@@ -1,6 +1,59 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-04, latest session (**S2 IMPLEMENTATION — stage
+Last updated: 2026-12-05, latest session (**S2 IMPLEMENTATION — stage
+S2.5 COMPLETE FOR FINDING #4; FINDING #1's QA RECORD BLOCKED — the
+halt branch holds (Execution 14)**: baseline verified at `f369824`
+(local == origin/main; the tree's only delta the documented
+update_memory.py one-commit-lag refresh, preserved to evidence
+outside the repo and reset before the battery; CI 7/7 confirmed on
+the S2.4 heads — runs 47382122281 at `0e16b88`, 47383381667 at
+`15b8a10`, and the postscript head `f369824`; only the unrelated
+dependabot PR #3 open) — full suite 848+13 / integrity 18 / matrices
+20/23/25/19/26/9 = 122/0 all reproduced before any edit; the six
+authority docs + the S2.4 session log re-read in full. **The S2.5
+#4 implementation (one commit, plan §6.4 — BOTH prongs, the grant
+AND the disclosure)**: (1) `--talk-name=ca.desrt.dconf` appended to
+the finish-args of `packaging/flatpak/app.protoclean.ProtoClean.json`
+(grouped after the other three talk-names; 10 args); (2) the
+settings-UI disclosure sentence in the system-accent radio's help
+text (`settings_dialog.py:766-774`) with the RT-m5 breadth clause
+(the grant reaches the whole dconf settings service, not accent
+settings alone); (3) the Arch-m7 pre-tag manifest validity lint as a
+PERMANENT integrity lane in `tests/test_harness_integrity.py`
+(`test_flatpak_manifest_finish_args_carry_dconf_talk_name`): JSON
+validity + the talk-name assertion + the EXACT-set security-surface
+pin (any permission widening becomes a reviewed edit to the lane).
+Three EXECUTED negative proofs (the planted no-talk-name /
+invalid-JSON / extra-permission manifests each FAIL the lane;
+restored + byte-verified). Environment limits DISCLOSED per §6.4:
+flatpak-builder UNAVAILABLE in the sandbox (the release linux job's
+build at the tag, `release.yml:200`, is the build-validity check);
+the host-dconf read against a live GNOME 47+ host NOT executed (no
+such host) — §17.3 keeps it an OPEN OBSERVATION. Ledger row #4
+resolved-at-S2.5; the fix-cycle doc refresh (a)-(c) in-commit
+((d)-(f) S2 no-ops — zero backup surface touched). **#1 / S2-R1:
+the QA record is BLOCKED — no Android device/emulator/SDK in the
+executing sandbox (adb, emulator, sdkmanager, gradle all absent;
+§17.2: the repository cannot synthesize the environment). The
+independently verifiable part executed: the complete dynamic-color
+flow static trace (SettingsScreen.kt:38-43 the toggle →
+Settings.kt:336 the DataStore write, key :189, reads :242/:301 with
+`?: true` default → MainActivity.kt:41 → Theme.kt:152-159 the
+SDK>=S wallpaper branch + the Proto-palette fallback). Android code
+UNTOUCHED (D3: implementation NONE — the code is correct per the S1
+judgment; the gap is evidence; the instrumented-test alternative is
+NOT part of S2, Robolectric rejected as evidence-theater). Row #1
+UNRESOLVED; the D7 halt branch HOLDS: S2.8/S2.9 blocked until the
+QA record lands; the session escalates to the owner with the named
+options (provide the environment; or an owner disposition
+re-scoping #1).** CI figures HEDGED in this commit (861+1 × 4 POSIX
+/ 704+158 windows expected at the S2.5 push — the S2.4 figures + 1
+platform-independent lane); the session-close commit replaces the
+hedges with the confirmed figures. NEXT: S2.6 (the contrast test +
+the checksum workflow — independent files, may proceed in parallel)
++ the #1 environment escalation to the owner.
+
+2026-12-04, prior session (**S2 IMPLEMENTATION — stage
 S2.4 COMPLETE (Execution 13 recovery, Path C — the prior completion
 claim could NOT be substantiated anywhere (main at `1d8bcb5` with
 nothing after it; no branch local/remote, no stash, no dangling
@@ -734,8 +787,17 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **848 passed + 13 skipped** on an
-  rsync-bearing machine (the S2.3-close 838+9 baseline + the 14 S2.4
+- **Test baseline**: local sandbox **849 passed + 13 skipped** on an
+  rsync-bearing machine (the S2.4-close 848+13 baseline + the 1 S2.5
+  ledger-#4 lane at the S2.5 commit (2026-12-05, 0 failed, 145.31 s;
+  the standard no-Qt sandbox shape — the flatpak-manifest finish-args
+  lint `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in
+  `tests/test_harness_integrity.py`: JSON validity + the dconf
+  talk-name + the exact-set security-surface pin; platform-
+  independent; the SAME tree with a Qt binding enabled runs 862+0);
+  861+1 × 4 POSIX legs, 704+158 windows expected at the S2.5 push
+  (the 860+1/703+158 S2.4 figures + 1 platform-independent lane);
+  prior — the S2.3-close 838+9 baseline + the 14 S2.4
   lanes at the S2.4 commit (2026-12-04, 0 failed, 141.48 s; the
   standard no-Qt sandbox shape — 10 headless cache/registry lanes
   pass, the 4 Qt-gated flip lanes skip; the SAME tree with a Qt
