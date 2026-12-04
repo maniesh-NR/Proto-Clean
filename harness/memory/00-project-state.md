@@ -1,10 +1,9 @@
 # Project State (living snapshot)
 
 Last updated: 2026-12-05, latest session (**S2 IMPLEMENTATION — stage
-S2.6, WORK ITEM A LANDED (the S2-R12 contrast test) + the S-M3-i2
-version-lane extension; work item B (the checksum workflow) follows in
-its own commit — FINDING #1's QA RECORD still BLOCKED, the halt branch
-holds (Execution 15)**: baseline verified at `b1680cea` (local main
+S2.6 COMPLETE (the contrast test + the checksum workflow + the S-M3-i2
+version-lane extension); FINDING #1's QA RECORD still BLOCKED — the halt
+branch holds (Execution 15)**: baseline verified at `b1680cea` (local main
 fast-forwarded to origin/main after the fetch — 0 ahead / 0 behind;
 the tree's only delta the documented update_memory.py refresh,
 preserved to evidence outside the repo and reset; the S2.5 close-out
@@ -57,14 +56,43 @@ past the D5 asset guard, same ${VERSION} source);
 853+13 / 0 failed (849 + 4 new lanes, 150.69 s; the standard no-Qt
 shape), integrity 20, matrices 20/23/25/19/26/9 = 122/0 pre- AND
 post-change (serial, under the global lock); 3.8-clean ast parse +
-byte-compile on both changed .py files. CI figures HEDGED in this
-commit (865+1 × 4 POSIX / 708+158 windows expected at the S2.6 push
-— the S2.5 figures + 4 platform-independent lanes); the
-session-close commit replaces the hedges with the confirmed figures.
-NEXT: work item B — the checksum workflow restructure of
-`release.yml` per D5 (the asset-set guard + the sorted sha256sum
-generation + the body_path/Checksums-section restructure) in its own
-commit, then the session close.
+byte-compile on both changed .py files. CI CONFIRMED at the S2.6
+heads: run 47402757871 at `cd71f56` (the test commit) and run
+47403526282 at `b8ad514` (the workflow commit), both 7/7 legs, API +
+job-list + per-leg verified — 865+1 × 4 POSIX / 708+158 windows (the
++4-lane derivation confirmed exactly on every leg). **Work item B
+(the checksum workflow, commit `b8ad514`)**: the release.yml publish
+job restructured per D5 — the asset-set guard step (the glob-matched
+published set diffed against the expected 13 names from ${VERSION};
+missing/unexpected fail exit 1 BEFORE release creation, both sides
+named via comm; duplicates undetectable post-merge, dropped per
+S-m4/Arch-m5; the lantern-box residue class does NOT fail — the
+RT-C1 model), the sorted deterministic sha256 generation (the guard's
+persisted expected list; the 13-line assert; checksums.txt inside
+dist/, matching none of the six files globs — NOT uploaded, the
+13-asset contract), and the body restructure (the VERBATIM body into
+body.md via a quoted heredoc + the fenced `## Checksums` section
+appended at the END after the attribution footer per RT-m3-i2;
+`body_path: body.md` wired to softprops/action-gh-release@v2; the
+six `files:` globs byte-identical; `fail_on_unmatched_files: true` +
+`generate_release_notes: true` + permissions untouched); the D5.5
+dry-run battery 20/20 EXECUTED pre-tag against the workflow's OWN
+step scripts extracted from the parsed YAML (Model A the real
+publish-job dist/ shape — 13 assets + the lantern-box residue —
+guard/generation/body all green, digests independently verified,
+generation deterministic, body byte-verbatim; the corruption +
+substitution negatives — a one-byte change or a byte swap FAILS
+`sha256sum -c`; Model B the planted 12-file set — the guard FAILS
+naming the missing asset, the generation fails on the missing file;
+Model C the planted 14-glob-matching set — the guard FAILS naming
+the unexpected asset; Model D planted non-glob-matching extras — the
+guard does NOT fail). Release-time acceptance (12/12 jobs at the
+tag, the body's Checksums section, the post-release spot check) =
+D5 items (2)-(4), S2.9 items NOT claimed now. Session log:
+`session-log/2026-12-05-s2-impl-stage26.md`. NEXT: S2.7 (pre-tag
+verification — the full battery + the ledger sweep + the guard
+dry-run re-run) — the #1 halt branch still governs S2.8/S2.9 (the
+owner escalation stands).
 
 2026-12-05, prior session (**S2 IMPLEMENTATION — stage
 S2.5 COMPLETE FOR FINDING #4; FINDING #1's QA RECORD BLOCKED — the
@@ -867,8 +895,11 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   `test_release_side_version_strings_agree` in the integrity suite
   (19 → 20; the S-M3-i2 all-seven-files extension); all four
   platform-independent, pure Python, Qt-free);
-  865+1 × 4 POSIX legs, 708+158 windows expected at the S2.6 push
-  (the 861+1/704+158 S2.5 figures + 4 platform-independent lanes);
+  CI CONFIRMED 865+1 × 4 POSIX legs, 708+158 windows
+  (runs 47402757871 at `cd71f56` and 47403526282 at `b8ad514`, both
+  7/7 legs, API + job-list + per-leg verified — the +4-lane
+  derivation confirmed exactly; the 861+1/704+158 S2.5 figures + 4
+  platform-independent lanes);
   prior — the S2.4-close 848+13 baseline + the 1 S2.5
   ledger-#4 lane at the S2.5 commit (2026-12-05, 0 failed, 145.31 s;
   the standard no-Qt sandbox shape — the flatpak-manifest finish-args

@@ -84,7 +84,11 @@ MINOR:     [list or none]   — fix-or-file
   extension `test_release_side_version_strings_agree` in the
   integrity suite, the S-M3-i2 all-seven-files extension; all four
   platform-independent, pure Python, Qt-free); 865 per
-  POSIX CI leg / 708+158 windows expected at the S2.6 push (the
+  POSIX CI leg / 708+158 windows, CI CONFIRMED at the S2.6 heads:
+  runs 47402757871 at `cd71f56` (the S2.6 test commit) and 47403526282
+  at `b8ad514` (the checksum-workflow commit), both 7/7 legs, API +
+  job-list + per-leg verified, 865+1 on all four POSIX legs /
+  708+158 windows (the
   861/704+158 S2.5 figures + 4 platform-independent lanes); the
   S2.5 figures were CI CONFIRMED at the S2.5 head:
   run 47392147316 at `d44ee87`, 7/7 legs, API + job-list + per-leg

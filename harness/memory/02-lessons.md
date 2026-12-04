@@ -67,8 +67,11 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   extension: build.gradle.kts versionName + versionCode
   well-formedness, the metainfo `<release>` entry, release.yml
   env.VERSION); integrity 19 → 20; all four lanes
-  platform-independent, pure Python, Qt-free); 865+1 × 4 POSIX /
-  708+158 windows expected at the S2.6 push (the 861+1/704+158
+  platform-independent, pure Python, Qt-free); CI CONFIRMED
+  at the S2.6 heads: runs 47402757871 at `cd71f56` (the test commit)
+  and 47403526282 at `b8ad514` (the workflow commit), both 7/7 legs,
+  API + job-list + per-leg verified, 865+1 × 4 POSIX / 708+158
+  windows (the 861+1/704+158
   figures + 4); prior — the S2.5 commit (the #4 flatpak dconf finish-args
   + settings-UI disclosure + the Arch-m7 manifest lint lane,
   2026-12-05): local 849 passed + 13 skipped in the standard no-Qt
