@@ -548,159 +548,232 @@ jobs:
       - name: List assets
         run: ls -la dist/
 
+      - name: Guard asset set (exactly the 13 expected release assets)
+        run: |
+          set -euo pipefail
+          cd dist
+          expected="$(printf '%s\n' \
+            "Proto-Clean-${VERSION}-win7-x64-portable.zip" \
+            "Proto-Clean-${VERSION}-win7-x86-portable.zip" \
+            "Proto-Clean-${VERSION}-win-x64-portable.zip" \
+            "Proto-Clean-${VERSION}-win-x64-setup.exe" \
+            "Proto-Clean-${VERSION}-macos-10.15-catalina-x86_64-portable.zip" \
+            "Proto-Clean-${VERSION}-macos-11.0-arm64-portable.zip" \
+            "proto-clean_${VERSION}-mint21-ubuntu22.04_amd64.deb" \
+            "proto-clean_${VERSION}-mint22-ubuntu24.04_amd64.deb" \
+            "proto-clean_${VERSION}-debian12_amd64.deb" \
+            "Proto-Clean-${VERSION}-linux-x86_64-portable.tar.gz" \
+            "Proto-Clean-${VERSION}-x86_64.flatpak" \
+            "Proto-Clean-${VERSION}-android-armeabi-v7a.apk" \
+            "Proto-Clean-${VERSION}-android-arm64-v8a.apk" \
+            | sort)"
+          # The published set is NOT all of dist/: download-artifact's
+          # merge-multiple brings the lantern-box residue into every
+          # run, and the six files: globs filter it out. Guard the
+          # glob-matched set only — exactly what the release step can
+          # upload. Duplicates are undetectable post-merge (dropped per
+          # D5); fail_on_unmatched_files already catches empty classes.
+          shopt -s nullglob
+          published_list="$(mktemp)"
+          for f in *.tar.gz *.deb *.flatpak *.zip *-setup.exe *.apk; do
+            printf '%s\n' "$f" >> "$published_list"
+          done
+          published="$(sort "$published_list")"
+          rm -f "$published_list"
+          if [ "$expected" != "$published" ]; then
+            echo "::error::Asset set mismatch - expected exactly the 13 release assets." >&2
+            echo "MISSING (expected but not published):" >&2
+            comm -23 <(printf '%s\n' "$expected") <(printf '%s\n' "$published") >&2 || true
+            echo "UNEXPECTED (published glob-matching files, not expected):" >&2
+            comm -13 <(printf '%s\n' "$expected") <(printf '%s\n' "$published") >&2 || true
+            exit 1
+          fi
+          echo "Asset set OK: exactly the 13 expected release assets present, no unexpected glob-matching files."
+          printf '%s\n' "$expected" > /tmp/expected-assets.txt
+
+      - name: Generate SHA-256 checksums (sorted, deterministic)
+        run: |
+          set -euo pipefail
+          cd dist
+          mapfile -t assets < /tmp/expected-assets.txt
+          sha256sum "${assets[@]}" > checksums.txt
+          # sha256sum itself fails on a missing file; belt-and-braces:
+          [ "$(wc -l < checksums.txt)" -eq 13 ] || {
+            echo "::error::checksums.txt does not carry exactly 13 lines" >&2
+            exit 1
+          }
+          echo "--- checksums.txt (13 sorted digests) ---"
+          cat checksums.txt
+
+      - name: Write release body with Checksums section
+        run: |
+          set -euo pipefail
+          cat > body.md <<'BODY_EOF'
+          New in v0.6.2: **default blocklists now match uBlock
+          Origin's out-of-the-box set** —
+
+          * **Same defaults as uBlock Origin**: content blocking now
+            ships with the exact filter lists uBlock Origin enables
+            by default — the five built-in uBlock filters lists
+            (Quick fixes, Privacy, Badware risks…), **EasyList**,
+            **EasyPrivacy**, the **Online Malicious URL Blocklist**
+            and **Peter Lowe's Ad servers** — replacing the single
+            StevenBlack hosts file, on desktop and Android alike.
+          * **Smarter filter engine**: a new parser understands hosts
+            files, per-line domain lists and Adblock/uBlock syntax —
+            extracting `||domain^` network rules and `@@||domain^`
+            exceptions while skipping browser-context rules (cosmetic,
+            scriptlet, HTML and URL-specific rules), so a URL-level
+            rule for a shared host can never block the whole shared
+            domain.
+          * **Exceptions done right**: DomainFilter now supports
+            exception rules with most-specific-wins semantics.
+          * **Safe migration**: settings still holding the old
+            single-list default switch to the new set on load;
+            customized lists are never touched, and removed defaults
+            stay re-addable from the presets.
+          * **Desktop fix**: expanding a region via the server tree's
+            arrow (or double-click) no longer desyncs the expansion
+            state — the next server-list refresh no longer collapses
+            regions you opened.
+
+          Also new in v0.6.1: **region-grouped server list + guest-mode
+          fixes + release-signed Android APKs** —
+
+          * **Server list, reworked**: servers are grouped under
+            collapsible **region headers** on every platform — press a
+            region to expand its servers, each showing its **live
+            load**; the headers show the region's server count and
+            average load (desktop Qt tree + Android Compose list).
+          * **Guest mode — loads fixed**: the server list now shows
+            real load percentages instead of 0% (the v1 logicals
+            endpoint carries live loads inline; when only the v2
+            endpoint is reachable, loads are merged from
+            `/vpn/v1/loads`).
+          * **Guest mode — connect fixed**: guest connections now use
+            the official certificate key flow — the request carries
+            the session's Ed25519 device public key as a PKIX PEM and
+            the WireGuard private key is derived from the same
+            keypair. This replaces the raw X25519 key that Proton
+            rejected with Code 2001 "unable to read the key, please
+            provide valid EC key".
+          * **Android**: the APKs are **release-signed** (v1+v2+v3
+            schemes, non-debuggable) so Google Play Protect no longer
+            flags them as unsafe debug builds during install.
+
+          Also new in v0.6.0: **Guest mode + Material Design 3 UI** —
+          "Continue as guest" via Proton's credentialless API flow
+          (no account, no CAPTCHA, no Playwright; free-tier servers,
+          auto-resume via refresh-token, WireGuard certs from the API
+          with the wg-quick config built locally), plus a full
+          **Material Design 3** interface: HCT tonal palettes
+          (CIELAB-backed), all 30+ MD3 color roles, MD3 widget styles
+          seeded from the Proto Clean pine-green, and a matching MD3
+          theme on Android.
+
+          The v0.6.0 builds also shipped the final hardening passes: a
+          **performance / stability / memory** pass across all
+          platforms — QUIC-obfs & salamander whitening 28× faster,
+          QUIC flow-control windows 1→8 MiB (≈10× on 150 ms-RTT
+          paths), 256 KiB relay chunks (~7× bulk throughput),
+          O(n²) SS/MASQUE decrypt buffers compacted to 74+ MB/s,
+          QUIC idle keepalive + TCP keepalive to survive NAT idle
+          drops, bounded child-output tails (no more pipe-full
+          tunnel deadlocks), zero thread/event-loop/socket leaks
+          across connect cycles, SOCKS5-UDP session lifecycle caps
+          — and a **final interop series**: 42 cross-feature tests
+          over the real production paths (chains, WARP hops, the
+          whole import universe, QR round-trips, guest-mode ↔
+          WireGuard, controller lifecycle) with 6 composition fixes
+          they flushed out. 684 tests passing.
+
+          ## Downloads
+          | Platform | File | Notes |
+          |---|---|---|
+          | **Windows 7+ x64** | `Proto-Clean-0.6.2-win7-x64-portable.zip` | Python 3.8 + Qt 5.15 legacy stack |
+          | **Windows 7+ x86 (32-bit)** | `Proto-Clean-0.6.2-win7-x86-portable.zip` | 32-bit Qt 5.15 legacy stack |
+          | **Windows 10/11 x64 (portable)** | `Proto-Clean-0.6.2-win-x64-portable.zip` | Qt 6 modern stack |
+          | **Windows 10/11 x64 (setup)** | `Proto-Clean-0.6.2-win-x64-setup.exe` | Inno Setup installer |
+          | **macOS 10.15 Catalina+ (Intel)** | `Proto-Clean-0.6.2-macos-10.15-catalina-x86_64-portable.zip` | Qt 6.2, runs on 10.14+ |
+          | **macOS 11+ (Apple Silicon)** | `Proto-Clean-0.6.2-macos-11.0-arm64-portable.zip` | native arm64, Qt 6 |
+          | **Linux Mint 21 / Ubuntu 22.04** | `proto-clean_0.6.2-mint21-ubuntu22.04_amd64.deb` | also LMDE-era compatible glibc |
+          | **Linux Mint 22 / Ubuntu 24.04** | `proto-clean_0.6.2-mint22-ubuntu24.04_amd64.deb` | |
+          | **LMDE 6 / Debian 12** | `proto-clean_0.6.2-debian12_amd64.deb` | |
+          | **Linux (portable)** | `Proto-Clean-0.6.2-linux-x86_64-portable.tar.gz` | built on Ubuntu 22.04; runs on Mint 21/22, LMDE 6 |
+          | **Linux (Flatpak)** | `Proto-Clean-0.6.2-x86_64.flatpak` | `flatpak install --user Proto-Clean-0.6.2-x86_64.flatpak` |
+          | **Android 8.0+ (armv7)** | `Proto-Clean-0.6.2-android-armeabi-v7a.apk` | release-signed APK |
+          | **Android 8.0+ (arm64)** | `Proto-Clean-0.6.2-android-arm64-v8a.apk` | release-signed APK |
+
+          Every package still bundles **lantern-box** (Lantern's GPL-3
+          sing-box fork — samizdat out of the box) and every platform
+          ships a **portable** build (extract & run).
+
+          ## Protocols (new)
+          * **Built-in engines** (no extra binaries): Shadowsocks AEAD,
+            Hysteria 2 (official wire protocol + salamander obfs), TUIC
+            v5, MASQUE CONNECT-UDP over HTTP/3, Cover-DTLS (DTLS 1.2
+            covert transport), IKEv2 (strongSwan / rasdial / Apple
+            profiles), Tor (bridges: obfs4, snowflake, webtunnel).
+          * **Through lantern-box**: VMess (ws/grpc/h2 + uTLS),
+            ShadowsocksR, NaïveProxy, AmneziaWG (junk packets + magic
+            headers), Reflex, WATER, Outline smart dialer, ALGeneva —
+            with automatic capability probing (`box check`).
+          * **Clash / V2ray / V2fly / sing-box**: import YAML/JSON
+            configs, or run any sing-box config verbatim (passthrough).
+            Subscription URLs auto-detect the format (plain links,
+            base64, Clash YAML, sing-box JSON).
+          * **Import**: clipboard, QR on screen, QR images, config
+            files (.conf/.ovpn/.yaml/.json/.txt), subscriptions. Share
+            any profile as a QR code.
+          * **Cloudflare WARP hops**: register with Cloudflare (the
+            oblivion / warp-plus way) and chain **WARP → protocol** or
+            **protocol → WARP** with one click.
+          * **Chains**: compose any engines (`client → VMess → Tor →
+            internet`); QUIC engines tunnel through SOCKS5 UDP relays,
+            Xray uses dialerProxy, lantern-box uses detour.
+          * Settings → **Protocols** (or the tray menu).
+
+          ## Also in this release
+          * v0.4.0's **link bonding** (multi-adapter Speedify-style),
+            samizdat bundling and the GPL-3 relicense carry over.
+          * 678 automated tests; Python 3.8 (Windows 7) to 3.12.
+
+          ## After install
+          * Log in with your own Proton account (credentials stay in your
+            system keyring; TOTP auto-fill optional).
+          * Linux/macOS: enable passwordless privileged verbs via the
+            helper + sudoers line (printed by the deb postinst / see
+            `scripts/install.sh`, `scripts/install_macos.sh`).
+          * Flatpak note: the sandbox cannot run the privileged
+            WireGuard/OpenVPN helper — use the protocol engines and
+            the DNS ad-blocker mode there.
+
+          ## Attribution
+          Built with **GLM**, an LLM by **Z.ai**. Uses PySide6/Qt,
+          Playwright, dnslib, httpx, keyring, aioquic, PyYAML,
+          zxing-cpp, segno, PyInstaller, Inno Setup, Xray-core and
+          lantern-box (getlantern, GPL-3) — see README
+          for the full attribution.
+
+          Not affiliated with or endorsed by Proton AG — see README.
+          BODY_EOF
+          # The Checksums section goes at the END of body.md (after
+          # the Downloads table and the attribution footer); the
+          # runbook requires the section in the body, and body.md is
+          # not uploaded as an asset (matches none of the files globs).
+          printf '\n## Checksums\n\n' >> body.md
+          printf '```\n' >> body.md
+          cat dist/checksums.txt >> body.md
+          printf '```\n' >> body.md
+          echo "--- body.md tail (the Checksums section) ---"
+          tail -n 17 body.md
+
       - name: Create / update release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}
           name: Proto Clean v${{ env.VERSION }}
-          body: |
-            New in v0.6.2: **default blocklists now match uBlock
-            Origin's out-of-the-box set** —
-
-            * **Same defaults as uBlock Origin**: content blocking now
-              ships with the exact filter lists uBlock Origin enables
-              by default — the five built-in uBlock filters lists
-              (Quick fixes, Privacy, Badware risks…), **EasyList**,
-              **EasyPrivacy**, the **Online Malicious URL Blocklist**
-              and **Peter Lowe's Ad servers** — replacing the single
-              StevenBlack hosts file, on desktop and Android alike.
-            * **Smarter filter engine**: a new parser understands hosts
-              files, per-line domain lists and Adblock/uBlock syntax —
-              extracting `||domain^` network rules and `@@||domain^`
-              exceptions while skipping browser-context rules (cosmetic,
-              scriptlet, HTML and URL-specific rules), so a URL-level
-              rule for a shared host can never block the whole shared
-              domain.
-            * **Exceptions done right**: DomainFilter now supports
-              exception rules with most-specific-wins semantics.
-            * **Safe migration**: settings still holding the old
-              single-list default switch to the new set on load;
-              customized lists are never touched, and removed defaults
-              stay re-addable from the presets.
-            * **Desktop fix**: expanding a region via the server tree's
-              arrow (or double-click) no longer desyncs the expansion
-              state — the next server-list refresh no longer collapses
-              regions you opened.
-
-            Also new in v0.6.1: **region-grouped server list + guest-mode
-            fixes + release-signed Android APKs** —
-
-            * **Server list, reworked**: servers are grouped under
-              collapsible **region headers** on every platform — press a
-              region to expand its servers, each showing its **live
-              load**; the headers show the region's server count and
-              average load (desktop Qt tree + Android Compose list).
-            * **Guest mode — loads fixed**: the server list now shows
-              real load percentages instead of 0% (the v1 logicals
-              endpoint carries live loads inline; when only the v2
-              endpoint is reachable, loads are merged from
-              `/vpn/v1/loads`).
-            * **Guest mode — connect fixed**: guest connections now use
-              the official certificate key flow — the request carries
-              the session's Ed25519 device public key as a PKIX PEM and
-              the WireGuard private key is derived from the same
-              keypair. This replaces the raw X25519 key that Proton
-              rejected with Code 2001 "unable to read the key, please
-              provide valid EC key".
-            * **Android**: the APKs are **release-signed** (v1+v2+v3
-              schemes, non-debuggable) so Google Play Protect no longer
-              flags them as unsafe debug builds during install.
-
-            Also new in v0.6.0: **Guest mode + Material Design 3 UI** —
-            "Continue as guest" via Proton's credentialless API flow
-            (no account, no CAPTCHA, no Playwright; free-tier servers,
-            auto-resume via refresh-token, WireGuard certs from the API
-            with the wg-quick config built locally), plus a full
-            **Material Design 3** interface: HCT tonal palettes
-            (CIELAB-backed), all 30+ MD3 color roles, MD3 widget styles
-            seeded from the Proto Clean pine-green, and a matching MD3
-            theme on Android.
-
-            The v0.6.0 builds also shipped the final hardening passes: a
-            **performance / stability / memory** pass across all
-            platforms — QUIC-obfs & salamander whitening 28× faster,
-            QUIC flow-control windows 1→8 MiB (≈10× on 150 ms-RTT
-            paths), 256 KiB relay chunks (~7× bulk throughput),
-            O(n²) SS/MASQUE decrypt buffers compacted to 74+ MB/s,
-            QUIC idle keepalive + TCP keepalive to survive NAT idle
-            drops, bounded child-output tails (no more pipe-full
-            tunnel deadlocks), zero thread/event-loop/socket leaks
-            across connect cycles, SOCKS5-UDP session lifecycle caps
-            — and a **final interop series**: 42 cross-feature tests
-            over the real production paths (chains, WARP hops, the
-            whole import universe, QR round-trips, guest-mode ↔
-            WireGuard, controller lifecycle) with 6 composition fixes
-            they flushed out. 684 tests passing.
-
-            ## Downloads
-            | Platform | File | Notes |
-            |---|---|---|
-            | **Windows 7+ x64** | `Proto-Clean-0.6.2-win7-x64-portable.zip` | Python 3.8 + Qt 5.15 legacy stack |
-            | **Windows 7+ x86 (32-bit)** | `Proto-Clean-0.6.2-win7-x86-portable.zip` | 32-bit Qt 5.15 legacy stack |
-            | **Windows 10/11 x64 (portable)** | `Proto-Clean-0.6.2-win-x64-portable.zip` | Qt 6 modern stack |
-            | **Windows 10/11 x64 (setup)** | `Proto-Clean-0.6.2-win-x64-setup.exe` | Inno Setup installer |
-            | **macOS 10.15 Catalina+ (Intel)** | `Proto-Clean-0.6.2-macos-10.15-catalina-x86_64-portable.zip` | Qt 6.2, runs on 10.14+ |
-            | **macOS 11+ (Apple Silicon)** | `Proto-Clean-0.6.2-macos-11.0-arm64-portable.zip` | native arm64, Qt 6 |
-            | **Linux Mint 21 / Ubuntu 22.04** | `proto-clean_0.6.2-mint21-ubuntu22.04_amd64.deb` | also LMDE-era compatible glibc |
-            | **Linux Mint 22 / Ubuntu 24.04** | `proto-clean_0.6.2-mint22-ubuntu24.04_amd64.deb` | |
-            | **LMDE 6 / Debian 12** | `proto-clean_0.6.2-debian12_amd64.deb` | |
-            | **Linux (portable)** | `Proto-Clean-0.6.2-linux-x86_64-portable.tar.gz` | built on Ubuntu 22.04; runs on Mint 21/22, LMDE 6 |
-            | **Linux (Flatpak)** | `Proto-Clean-0.6.2-x86_64.flatpak` | `flatpak install --user Proto-Clean-0.6.2-x86_64.flatpak` |
-            | **Android 8.0+ (armv7)** | `Proto-Clean-0.6.2-android-armeabi-v7a.apk` | release-signed APK |
-            | **Android 8.0+ (arm64)** | `Proto-Clean-0.6.2-android-arm64-v8a.apk` | release-signed APK |
-
-            Every package still bundles **lantern-box** (Lantern's GPL-3
-            sing-box fork — samizdat out of the box) and every platform
-            ships a **portable** build (extract & run).
-
-            ## Protocols (new)
-            * **Built-in engines** (no extra binaries): Shadowsocks AEAD,
-              Hysteria 2 (official wire protocol + salamander obfs), TUIC
-              v5, MASQUE CONNECT-UDP over HTTP/3, Cover-DTLS (DTLS 1.2
-              covert transport), IKEv2 (strongSwan / rasdial / Apple
-              profiles), Tor (bridges: obfs4, snowflake, webtunnel).
-            * **Through lantern-box**: VMess (ws/grpc/h2 + uTLS),
-              ShadowsocksR, NaïveProxy, AmneziaWG (junk packets + magic
-              headers), Reflex, WATER, Outline smart dialer, ALGeneva —
-              with automatic capability probing (`box check`).
-            * **Clash / V2ray / V2fly / sing-box**: import YAML/JSON
-              configs, or run any sing-box config verbatim (passthrough).
-              Subscription URLs auto-detect the format (plain links,
-              base64, Clash YAML, sing-box JSON).
-            * **Import**: clipboard, QR on screen, QR images, config
-              files (.conf/.ovpn/.yaml/.json/.txt), subscriptions. Share
-              any profile as a QR code.
-            * **Cloudflare WARP hops**: register with Cloudflare (the
-              oblivion / warp-plus way) and chain **WARP → protocol** or
-              **protocol → WARP** with one click.
-            * **Chains**: compose any engines (`client → VMess → Tor →
-              internet`); QUIC engines tunnel through SOCKS5 UDP relays,
-              Xray uses dialerProxy, lantern-box uses detour.
-            * Settings → **Protocols** (or the tray menu).
-
-            ## Also in this release
-            * v0.4.0's **link bonding** (multi-adapter Speedify-style),
-              samizdat bundling and the GPL-3 relicense carry over.
-            * 678 automated tests; Python 3.8 (Windows 7) to 3.12.
-
-            ## After install
-            * Log in with your own Proton account (credentials stay in your
-              system keyring; TOTP auto-fill optional).
-            * Linux/macOS: enable passwordless privileged verbs via the
-              helper + sudoers line (printed by the deb postinst / see
-              `scripts/install.sh`, `scripts/install_macos.sh`).
-            * Flatpak note: the sandbox cannot run the privileged
-              WireGuard/OpenVPN helper — use the protocol engines and
-              the DNS ad-blocker mode there.
-
-            ## Attribution
-            Built with **GLM**, an LLM by **Z.ai**. Uses PySide6/Qt,
-            Playwright, dnslib, httpx, keyring, aioquic, PyYAML,
-            zxing-cpp, segno, PyInstaller, Inno Setup, Xray-core and
-            lantern-box (getlantern, GPL-3) — see README
-            for the full attribution.
-
-            Not affiliated with or endorsed by Proton AG — see README.
+          body_path: body.md
           files: |
             dist/*.tar.gz
             dist/*.deb
