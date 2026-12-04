@@ -60,15 +60,49 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (**782+9
+- Verdicts are judged against the **current test baseline** (**853+13
   local** on an rsync-bearing machine at the time of writing — the
   769+9 Stage-6-closure baseline + the eight net PR #10
   bond-arrival-order regression lanes, verified at the merge commit
   `3e1bde2`, + the five ledger-#13 wrong-top-level-type settings
-  fallback lanes (the first S2.2 fix commit, 2026-12-04); 790 per
-  POSIX CI leg / 633+158 windows (the
-  785/628+158 PR #10 figures + 5 platform-independent lanes — CI
-  CONFIRMED at both S2.2 heads: runs 47287391987 at `4521cb6` and
+  fallback lanes (the first S2.2 fix commit, 2026-12-04), + the 56
+  S2.3 lanes (2026-12-04: the 34-lane `tests/test_painter_allowlist.py`
+  painter allow-list + raw-hex scanner battery + the 22
+  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py`), + the 14
+  S2.4 ledger-#3 lanes (2026-12-04: the accent-probe cache +
+  invalidation + `_restyle` listener-wiring battery in
+  `tests/test_material_you.py` — 10 headless lanes pass locally, the
+  4 Qt-gated flip lanes skip on the no-Qt sandbox), + the 1 S2.5
+  ledger-#4 lane (2026-12-05: the flatpak-manifest finish-args lint
+  `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in
+  `tests/test_harness_integrity.py` — JSON validity + the dconf
+  talk-name + the exact-set security-surface pin; platform-
+  independent, passes headless), + the 4 S2.6 lanes (2026-12-05: the
+  three-lane `tests/test_contrast.py` WCAG contrast property battery —
+  the reference-value pins, the corpus-shape determinism lane, the
+  4,800-check corpus lane — + the release-side version-agreement
+  extension `test_release_side_version_strings_agree` in the
+  integrity suite, the S-M3-i2 all-seven-files extension; all four
+  platform-independent, pure Python, Qt-free); 865 per
+  POSIX CI leg / 708+158 windows, CI CONFIRMED at the S2.6 heads:
+  runs 47402757871 at `cd71f56` (the S2.6 test commit) and 47403526282
+  at `b8ad514` (the checksum-workflow commit), both 7/7 legs, API +
+  job-list + per-leg verified, 865+1 on all four POSIX legs /
+  708+158 windows (the
+  861/704+158 S2.5 figures + 4 platform-independent lanes); the
+  S2.5 figures were CI CONFIRMED at the S2.5 head:
+  run 47392147316 at `d44ee87`, 7/7 legs, API + job-list + per-leg
+  verified, 861+1 on all four POSIX legs (the
+  860/703+158 S2.4 figures + 1 platform-independent lane); the
+  S2.4 figures were CI CONFIRMED at the S2.4 head:
+  run 47382122281 at `0e16b88`, 7/7 legs, API + job-list + per-leg
+  verified, 860+1 on all four POSIX legs (the
+  846/689+158 S2.3 figures + 14 platform-independent lanes; the
+  S2.3 figures were CI CONFIRMED at run
+  47335056198 at `ccf601c`, 7/7 legs, API + job-list + per-leg
+  verified, 846+1 on all four POSIX legs — the
+  790/633+158 S2.2 figures + 56 platform-independent lanes;
+  CI CONFIRMED at both S2.2 heads: runs 47287391987 at `4521cb6` and
   47288403315 at `293ff49`, both 7/7 legs, API + job-list verified,
   790+1 on all four POSIX legs; the 785
   figure was CI-verified on the PR head

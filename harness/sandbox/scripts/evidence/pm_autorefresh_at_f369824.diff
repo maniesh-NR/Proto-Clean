@@ -1,0 +1,25 @@
+diff --git a/PROJECT_MEMORY.md b/PROJECT_MEMORY.md
+index 071be48..b6244b6 100644
+--- a/PROJECT_MEMORY.md
++++ b/PROJECT_MEMORY.md
+@@ -82,6 +82,10 @@ Revert = restore those three lines from the upload. The script replaces everythi
+ ## Recent Progress & Git Activity
+ 
+ ```diff
++### Commit: f369824 - Execution 13 recovery close-out postscript (docs-only): PROJECT_MEMORY §3's CI bullet refreshed to the S2.4 line — latest confirmed runs now 47382122281 on 0e16b88 (the S2.4 #3 bundle head, 860+1 × 4 POSIX / 703+158 windows, the +14 derivation confirmed exactly) and 47383381667 on 15b8a10 (the Execution 13 recovery session close, 7/7 legs verified), demoting the S2.3 runs to prior — the same living-doc refresh the S2.2/S2.3 closes performed; integrity 18 re-run green. No code/test/ledger/workflow change; no version/tag/release/glyph change. (Z User, 2026-12-04)
++ PROJECT_MEMORY.md | 18 +++++++++---------
++ 1 file changed, 9 insertions(+), 9 deletions(-)
++
+ ### Commit: 15b8a10 - Session close for Execution 13 recovery (S2.4 complete): the CI confirmation recorded — run 47382122281 on 0e16b88, 7/7 legs, API + job-list + per-leg verified (860+1 × 4 POSIX legs incl. both 3.8 legacy legs — the #3 compatibility proof, 703+158 windows; the +14-lane derivation confirmed exactly on every leg — 846+14 / 689+14; wheel + Android green; no macOS variance flake this run; job ids 145212760712/145212760798/145212760856/145212760869/145212760952); the CI hedges in the S2.4 doc refresh replaced with the confirmed figures in all three baseline docs (adversarial-consensus parenthetical, 00-project-state top block + Test-baseline bullet, 02-lessons Baseline line) per the fix-cycle checklist's hedge-replacement rule; PROJECT_MEMORY S2 item's CI figure confirmed; NEW dated session log 2026-12-04-s2-impl-stage24.md (the FULL recovery preflight — every locate location searched and negative: origin/main at 1d8bcb5 with nothing after, all remote+local branch tips, sandbox/backups topping at the S2.2 backup, empty stash, fsck unreachables all Nov-era/PR-#10, the stale secondary clone at 38d887a mode-bit-noise-only, no s24 scripts, newest tool-results being Execution 12 reads — the prior completion claim UNSUBSTANTIATED, Path C selected and disclosed, nothing discarded (the PM auto-refresh preserved to evidence outside the repo), no history rewrite (ff-merge only); the baseline verification incl. the libEGL user-space recovery that let the 9 pre-existing Qt lanes run locally for the first time (both environment shapes recorded: 847+0/861+0 Qt-enabled, 848+13 standard no-Qt canonical); the stage-to-requirement mapping; the implementation evidence; the three EXECUTED negative proofs (no-cache 5/8, pre-S2.4 flip 3/8, no-notify 2/8); the prohibitions honored; NEXT = S2.5 (#4 Flatpak dconf + #1's Android QA record — the QA environment is a HARD BLOCKER for S2.8/S2.9, the halt branch)). Docs-only; no code/test/ledger/workflow change; rows #1/#4 remain open (+#5/#6/#8/#9/#10/#15/#17/#18 at their own gates; #19 excluded); no version/tag/release/glyph change. (Z User, 2026-12-04)
+  PROJECT_MEMORY.md                                  |  26 +-
+  harness/memory/00-project-state.md                 |  15 +-
+@@ -100,9 +104,5 @@ Revert = restore those three lines from the upload. The script replaces everythi
+  proto_clean/ui/theme.py                  | 154 +++++++++++-
+  tests/test_material_you.py               | 395 ++++++++++++++++++++++++++++++-
+  8 files changed, 650 insertions(+), 39 deletions(-)
+-
+-### Commit: 1d8bcb5 - Execution 12 close-out postscript (docs-only): PROJECT_MEMORY §3's CI bullet refreshed to the S2.3 line — latest confirmed runs now 47335056198 on ccf601c (the S2.3 bundle head, 846+1 × 4 POSIX / 689+158 windows, the +56 derivation confirmed exactly) and 47336079399 on 35a8d72 (the session close, same counts), demoting the S2.2 runs to prior — the same living-doc refresh the S2.2 close performed; integrity 18 re-run green. No code/test/ledger/workflow change; no version/tag/release/glyph change. (Z User, 2026-12-04)
+- PROJECT_MEMORY.md | 17 +++++++++--------
+- 1 file changed, 9 insertions(+), 8 deletions(-)
+ ```
+ 

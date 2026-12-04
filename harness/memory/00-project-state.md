@@ -1,6 +1,303 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-04, latest session (**S2 IMPLEMENTATION — stage
+Last updated: 2026-12-05, latest session (**S2.7 PRE-TAG VERIFICATION
+EXECUTED — ALL MANDATED ITEMS GREEN; THE LEDGER SWEEP 7/8 — FINDING #1
+OPEN, THE HALT BRANCH FIRES (Execution 16)**: baseline reproduced at
+`3705ef0` — suite **853 passed + 13 skipped / 0 failed** (140.2 s), integrity **20**,
+matrices **20/23/25/19/26/9 = 122/0** (serial). The full battery: all
+three green pre-tag; the D6.3 contrast negative-proof re-run EXECUTED
+(the floor raised 4.5 → 7.0 — the corpus lane fails at **6.4698:1**
+with full diagnostics, the reference lane fails the boundary pin;
+restored sha256-verified, 3 passed); the D5.5 guard dry-run battery
+re-run EXECUTED **33/33** against the workflow's OWN extracted step
+scripts (structural checks, Model A the real dist/ shape with the
+lantern-box residue — guard passes, 13 sorted digests independently
+verified, generation deterministic, body byte-verbatim + the fenced
+Checksums section at the END, checksums.txt/body.md match no
+`files:` glob, the body-table drift tripwire green; the corruption +
+substitution negatives — `sha256sum -c` FAILS; Model B the 12-file
+set — the guard FAILS naming the missing asset + generation fails;
+Model C the 14-glob-matching set — the guard FAILS naming the
+unexpected asset; Model D residue-class extras — the guard does NOT
+fail). **The ledger sweep: #13/#16 resolved-at-S2.2, #2/#7/#14
+resolved-at-S2.3, #3 resolved-at-S2.4, #4 resolved-at-S2.5 — 7 of 8;
+row #1 OPEN (its gate-before is the v0.6.3 tag); #19's exclusion
+stands per D2 — the S2.8 halt branch FIRES.** Environment verified:
+adb/emulator/sdkmanager/gradle/flatpak-builder all ABSENT in the
+sandbox; all seven version files still 0.6.2 (the version lane green
+— the bump-blocked state intact). S2.8 (the bump) and S2.9 (the tag)
+remain BLOCKED per D7 — no tag with ledger row #1 uncleared; the
+owner escalation stands (provide the Android QA environment, or an
+owner disposition re-scoping #1). Session-start incident disclosed:
+the local clone sat at `38d887a` with a stale origin/main ref (the
+ritual lacked a fetch step) — a redundant S2.2 re-execution was
+started and PR #13 opened before the duplication was caught at
+CI-poll time; fetch revealed origin/main at `3705ef0` with
+Executions 12–15 having landed S2.2–S2.6; PR #13 closed UNMERGED with
+the explanation, the branch deleted, local main reset to origin/main
+— zero repository effect (the duplicate commit never touched
+origin/main; no history rewrite). The FETCH-FIRST lesson recorded in
+`02-lessons.md`. Session log: `session-log/2026-12-05-s2-impl-stage27.md`.)
+CI CONFIRMED on the close commit: run **47419751790** at `91beb78`
+— completed **success, 7/7 jobs** (ubuntu/macos/windows 3.12, both
+3.8 legacy legs, wheel, Android compile — job list verified via the
+API; per-leg counts read from the job logs: **865+1 × 4 POSIX /
+708+158 windows**, identical to the S2.6 heads — a docs-only commit
+adds zero lanes; this run is the count-stamping source for the
+eventual S2.8 bump). Cron chain: 560054 → **561577** (this session)
+→ **562909** (the replacement, same name/expr/tz/priority, the brief
+updated to the S2.7 outcome + the FETCH-FIRST lesson + the
+owner-input check as mandated step 2; created BEFORE 561577 is
+deleted, per the chain discipline).
+
+[2026-12-05 prior session — the S2.6 record (Execution 15), retained
+as the snapshot's prior state: **S2 IMPLEMENTATION — stage S2.6
+COMPLETE (the contrast test + the checksum workflow + the S-M3-i2
+version-lane extension); FINDING #1's QA RECORD still BLOCKED — the
+halt branch holds**: baseline verified at `b1680cea` (local main
+fast-forwarded to origin/main after the fetch — 0 ahead / 0 behind;
+the tree's only delta the documented update_memory.py refresh,
+preserved to evidence outside the repo and reset; the S2.5 close-out
+confirmed — implementation `d44ee87` + close `fb7c0bc` + postscript
+`b1680ce` all on origin/main, CI runs 47392147316 (on `d44ee87`) and
+47393469909 (on `fb7c0bc`) both 7/7 in the close record) — full suite
+849+13 / integrity 19 / matrices 20/23/25/19/26/9 = 122/0 all
+reproduced BEFORE any edit. **The S2.6 test commit (S2-R12, plan
+D6/§11)**: NEW `tests/test_contrast.py` — three lanes, Qt-free
+(imports only `proto_clean.ui.md3`), fully deterministic: (1) the
+WCAG reference-value pins (21.0 black/white + operand symmetry; the
+#767676/#777777 AA-boundary crossing — 4.542 passes the 4.5 floor,
+4.478 fails; the colored coefficient pins #ff0000/#00ff00/#0000ff on
+white = 3.998/1.372/8.593 — coefficient errors cancel on grays, only
+the colored pins catch them); (2) the corpus-shape determinism lane
+(200 seeds rebuild identically; the two chroma families stay
+separated — every muted seed less chromatic than every vivid seed;
+≥ 100 distinct light/dark primaries — D6's documented distinctness
+property, the muted-collapse documented in the corpus docstring);
+(3) the 4,800-check corpus lane — 12 fixed CONTENT pairs (the 10
+enumerated + the two painted on_surface_variant pairs per the
+iteration-2 Arch-M2-i2 extension) × 200 seeds (100 hues × chroma
+{4.0, 48.0} at tone 50 via `hct_to_rgb` → `_rgb_to_hex`) × 2 modes,
+WCAG 2.x relative luminance `(L1+0.05)/(L2+0.05)` ≥ 4.5:1, the 4,800
+count itself asserted (silent pair/seed/mode loss fails), failure
+diagnostics carrying seed index + seed hex + mode + pair name + both
+hex values + the computed ratio; the corpus minimum re-derived at
+6.4144:1 (the G1-iter3 ad-hoc's recorded worst 6.42:1 — within 0.01
+of the record). FOUR EXECUTED negative proofs (each planted, FAILED
+the target lane, restored + sha256-verified): the RAISED floor 4.5 →
+7.0 (the RT-M1-i2 direction — the corpus lane fails at 6.4698:1 with
+full diagnostics); the planted broken scheme (`md3.py` dark
+on_primary tone 20 → 75 — the corpus lane fails at 1.1611:1); the
+planted wrong luminance exponent (2.4 → 2.2 — the reference lane
+fails at 4.05 vs the 4.542 pin while the corpus lane's headroom
+absorbs it, the lane division working as designed); the planted
+stale env.VERSION 0.6.2 → 0.6.1 (the new version lane fails). **The
+S-M3-i2 version-lane extension (the S2.6-window lane the iteration-2
+remediation ordered, integrity 19 → 20)**: NEW
+`test_release_side_version_strings_agree` in
+`tests/test_harness_integrity.py` — the three release-side bump
+files held to the pyproject version (build.gradle.kts `versionName`
+agreement + `versionCode` well-formedness — the counter has no
+counterpart to agree with, its 8 → 9 move is the bump commit's own
+review item per D8; the metainfo `<release version="…">` entry;
+release.yml `env.VERSION` — a stale env.VERSION would otherwise slip
+past the D5 asset guard, same ${VERSION} source);
+`test_version_strings_agree`'s docstring corrected to its real
+4-file scope (the S-M3-i2 overclaim fix). Local battery: suite
+853+13 / 0 failed (849 + 4 new lanes, 150.69 s; the standard no-Qt
+shape), integrity 20, matrices 20/23/25/19/26/9 = 122/0 pre- AND
+post-change (serial, under the global lock); 3.8-clean ast parse +
+byte-compile on both changed .py files. CI CONFIRMED at the S2.6
+heads: run 47402757871 at `cd71f56` (the test commit) and run
+47403526282 at `b8ad514` (the workflow commit), both 7/7 legs, API +
+job-list + per-leg verified — 865+1 × 4 POSIX / 708+158 windows (the
++4-lane derivation confirmed exactly on every leg). **Work item B
+(the checksum workflow, commit `b8ad514`)**: the release.yml publish
+job restructured per D5 — the asset-set guard step (the glob-matched
+published set diffed against the expected 13 names from ${VERSION};
+missing/unexpected fail exit 1 BEFORE release creation, both sides
+named via comm; duplicates undetectable post-merge, dropped per
+S-m4/Arch-m5; the lantern-box residue class does NOT fail — the
+RT-C1 model), the sorted deterministic sha256 generation (the guard's
+persisted expected list; the 13-line assert; checksums.txt inside
+dist/, matching none of the six files globs — NOT uploaded, the
+13-asset contract), and the body restructure (the VERBATIM body into
+body.md via a quoted heredoc + the fenced `## Checksums` section
+appended at the END after the attribution footer per RT-m3-i2;
+`body_path: body.md` wired to softprops/action-gh-release@v2; the
+six `files:` globs byte-identical; `fail_on_unmatched_files: true` +
+`generate_release_notes: true` + permissions untouched); the D5.5
+dry-run battery 20/20 EXECUTED pre-tag against the workflow's OWN
+step scripts extracted from the parsed YAML (Model A the real
+publish-job dist/ shape — 13 assets + the lantern-box residue —
+guard/generation/body all green, digests independently verified,
+generation deterministic, body byte-verbatim; the corruption +
+substitution negatives — a one-byte change or a byte swap FAILS
+`sha256sum -c`; Model B the planted 12-file set — the guard FAILS
+naming the missing asset, the generation fails on the missing file;
+Model C the planted 14-glob-matching set — the guard FAILS naming
+the unexpected asset; Model D planted non-glob-matching extras — the
+guard does NOT fail). Release-time acceptance (12/12 jobs at the
+tag, the body's Checksums section, the post-release spot check) =
+D5 items (2)-(4), S2.9 items NOT claimed now. Session log:
+`session-log/2026-12-05-s2-impl-stage26.md`. NEXT: S2.7 (pre-tag
+verification — the full battery + the ledger sweep + the guard
+dry-run re-run) — the #1 halt branch still governs S2.8/S2.9 (the
+owner escalation stands).]
+
+2026-12-05, prior session (**S2 IMPLEMENTATION — stage
+S2.5 COMPLETE FOR FINDING #4; FINDING #1's QA RECORD BLOCKED — the
+halt branch holds (Execution 14)**: baseline verified at `f369824`
+(local == origin/main; the tree's only delta the documented
+update_memory.py one-commit-lag refresh, preserved to evidence
+outside the repo and reset before the battery; CI 7/7 confirmed on
+the S2.4 heads — runs 47382122281 at `0e16b88`, 47383381667 at
+`15b8a10`, and the postscript head `f369824`; only the unrelated
+dependabot PR #3 open) — full suite 848+13 / integrity 18 / matrices
+20/23/25/19/26/9 = 122/0 all reproduced before any edit; the six
+authority docs + the S2.4 session log re-read in full. **The S2.5
+#4 implementation (one commit, plan §6.4 — BOTH prongs, the grant
+AND the disclosure)**: (1) `--talk-name=ca.desrt.dconf` appended to
+the finish-args of `packaging/flatpak/app.protoclean.ProtoClean.json`
+(grouped after the other three talk-names; 10 args); (2) the
+settings-UI disclosure sentence in the system-accent radio's help
+text (`settings_dialog.py:766-774`) with the RT-m5 breadth clause
+(the grant reaches the whole dconf settings service, not accent
+settings alone); (3) the Arch-m7 pre-tag manifest validity lint as a
+PERMANENT integrity lane in `tests/test_harness_integrity.py`
+(`test_flatpak_manifest_finish_args_carry_dconf_talk_name`): JSON
+validity + the talk-name assertion + the EXACT-set security-surface
+pin (any permission widening becomes a reviewed edit to the lane).
+Three EXECUTED negative proofs (the planted no-talk-name /
+invalid-JSON / extra-permission manifests each FAIL the lane;
+restored + byte-verified). Environment limits DISCLOSED per §6.4:
+flatpak-builder UNAVAILABLE in the sandbox (the release linux job's
+build at the tag, `release.yml:200`, is the build-validity check);
+the host-dconf read against a live GNOME 47+ host NOT executed (no
+such host) — §17.3 keeps it an OPEN OBSERVATION. Ledger row #4
+resolved-at-S2.5; the fix-cycle doc refresh (a)-(c) in-commit
+((d)-(f) S2 no-ops — zero backup surface touched). **#1 / S2-R1:
+the QA record is BLOCKED — no Android device/emulator/SDK in the
+executing sandbox (adb, emulator, sdkmanager, gradle all absent;
+§17.2: the repository cannot synthesize the environment). The
+independently verifiable part executed: the complete dynamic-color
+flow static trace (SettingsScreen.kt:38-43 the toggle →
+Settings.kt:336 the DataStore write, key :189, reads :242/:301 with
+`?: true` default → MainActivity.kt:41 → Theme.kt:152-159 the
+SDK>=S wallpaper branch + the Proto-palette fallback). Android code
+UNTOUCHED (D3: implementation NONE — the code is correct per the S1
+judgment; the gap is evidence; the instrumented-test alternative is
+NOT part of S2, Robolectric rejected as evidence-theater). Row #1
+UNRESOLVED; the D7 halt branch HOLDS: S2.8/S2.9 blocked until the
+QA record lands; the session escalates to the owner with the named
+options (provide the environment; or an owner disposition
+re-scoping #1).** **CI CONFIRMED at the S2.5 head: run 47392147316
+at `d44ee87`, 7/7 legs, API + job-list + per-leg verified — 861
+passed + 1 skipped on all four POSIX legs incl. both 3.8 legacy
+legs (860 + 1, the derivation confirmed exactly), 704 passed +
+158 skipped windows (703 + 1), wheel + Android compile green; no
+macOS variance flake this run.**
+Session log: `session-log/2026-12-05-s2-impl-stage25.md`. NEXT: S2.6
+(the contrast test + the checksum workflow — independent files, may
+proceed in parallel) + the #1 environment escalation to the owner.
+
+2026-12-04, prior session (**S2 IMPLEMENTATION — stage
+S2.4 COMPLETE (Execution 13 recovery, Path C — the prior completion
+claim could NOT be substantiated anywhere (main at `1d8bcb5` with
+nothing after it; no branch local/remote, no stash, no dangling
+commit, no working-tree delta beyond the update_memory.py refresh
+carried any S2.4 work; the recovery preflight preserved and documented
+all of it), so S2.4 was executed from the authorized plan: the ledger
+#3 accent-probe cache + invalidation + `_restyle` listener wiring
+landed, pushed; CI verification recorded below)**: baseline verified
+at `1d8bcb5` (local ff-synced to origin; CI 7/7 on the baseline head,
+run 47336927319; only the unrelated dependabot PR #3 open) — full
+suite 847+0 (Qt-enabled via a user-space libEGL — the 838+9 shape
+with the 9 Qt lanes green) / integrity 18 / matrices 122/0 all
+reproduced before any edit. **The S2.4 implementation (one commit)**:
+#3 / plan D4 — `theme.py`: `_system_accent_cache`/`_system_accent_probed`
+module state + `_clear_system_accent_cache()`; `_resolve_seed("system")`
+probes ONCE then serves the cache (None cached too — brand fallback);
+invalidation point (i) `set_accent("system")` (the settings re-apply
+path — the legacy-leg sentence made true), invalidation point (ii)
+`_on_scheme_changed` BEFORE the re-apply; the WEAK listener registry
+(`add_theme_listener`: WeakMethod/weakref entries, dead purged,
+duplicate-safe, exception-isolated — a raising listener DROPPED,
+the Qt-C++-deleted-widget RuntimeError contained); `main_window.py`
+`__init__` registers `self._restyle` (the third restyle path,
+G1-iter4 A-m9); the two docstrings the cache falsifies refreshed
+(apply_theme + _resolve_seed). 14 new lanes in
+`tests/test_material_you.py` (probe-once/cache-hit, re-probe DURING
+set_accent, None-cached fallback, non-system keeps cache, flip
+invalidates, flip notifies, MainWindow registration + flip reaches
+the live window, duplicate no-op, WeakMethod purge, raising dropped,
+non-callable TypeError, legacy-leg inert, signal wired once/disconnect).
+Three EXECUTED negative proofs: the no-cache plant fails 5 lanes; the
+pre-S2.4 flip plant fails 3; the no-notify flip plant fails 2. Local
+battery: suite 848+13 / 0 failed in the standard no-Qt sandbox shape
+(838+9 + 10 new passing + the 4 new Qt-gated flip lanes skipping; the
+SAME tree under the Qt-enabled environment: 861+0 — all 14 green),
+integrity 18, matrices 20/23/25/19/26/9 = 122/0 (pre- and
+post-change, serial); 3.8-clean ast parse + byte-compile on the three
+changed files. Ledger row #3 marked resolved-at-S2.4 (the residual
+recorded in the row: ONE time-boxed accent probe per settings/theme
+re-apply and per scheme flip — the per-re-apply re-probe is the row's
+own specified legacy-leg semantics); the fix-cycle doc refresh (a)-(c)
+in-commit ((d)-(f) S2 no-ops). **CI CONFIRMED at the S2.4 head:
+run 47382122281 on `0e16b88`, 7/7 legs, API + job-list + per-leg
+verified — 860 passed + 1 skipped × 4 POSIX legs incl. both 3.8
+legacy legs (846 + 14, the derivation confirmed exactly), 703 passed
++ 158 skipped windows (689 + 14), wheel + Android green; no macOS
+variance flake this run.** NO version bump,
+tag, release, glyph, workflow, or #19 change; S2.5-S2.11 NOT started;
+the #1 QA-environment halt branch still governs the bump/tag.
+Session log: `session-log/2026-12-04-s2-impl-stage24.md`. NEXT stage:
+S2.5 (#4, the Flatpak dconf fix + #1's Android QA record — the QA
+environment is a HARD BLOCKER for S2.8/S2.9).
+
+2026-12-04, prior session (**S2 IMPLEMENTATION — stage
+S2.3 COMPLETE (Execution 12, the owner-directed implementation session;
+the #2+#7+#14 bundle landed, pushed; CI verification recorded below)**:
+baseline verified at `49e32ff` (local == origin; the tree's only delta
+the documented update_memory.py one-commit-lag refresh, reset before
+the battery; CI 7/7 on the baseline head, run 47289344504; only the
+unrelated dependabot PR #3 open) — full suite 782+9 / integrity 18 /
+matrices 122/0 all reproduced before any edit; the six authority docs
+re-read in full; ledger dispositions reconciled with the pre-gate
+consensus (rows #2/#7/#14 open, #13/#16 resolved-at-S2.2, #19
+excluded per D2). **The S2.3 bundle (one commit, per ledger #14's
+own bundling instruction / RT-m3)**: #2 — NEW
+`tests/test_painter_allowlist.py` (AST scanner over every
+`proto_clean/ui/*.py`; six-name ImportFrom ban from md3/theme, aliased
++ wildcard included; allow-list `theme.py` only; synthetic-offender
+negative-proof lanes + the executed planted-import proof); #7 — plan
+D1: NEW `proto_clean/ui/semantic_colors.py` (six byte-identical named
+constants, the single sanctioned hex home) + `resources.py`'s six
+literal sites switched to the names + the shared-scanner raw-hex ban
+over the three painter modules (docstrings excluded; `grep '"#'` zero;
+planted-literal proof executed); #14 — `md3._hex_to_rgb` hardened
+(strip-then-lstrip, strict fullmatch 3/6 validation, per-class
+ValueError + non-str TypeError; 22 lanes in `tests/test_md3.py`;
+planted pre-S2.3 implementation fails 12 of them — negative proof
+executed). **Local battery at the S2.3 boundary: suite 838+9 / 0
+failed (139.55 s; 782 + the 56 new lanes — 34 allowlist-file + 22
+md3), integrity 18, matrices 20/23/25/19/26/9 = 122/0**; ledger rows
+#2/#7/#14 marked resolved-at-S2.3; the fix-cycle doc refresh (a)-(c)
+in-commit ((d)-(f) S2 no-ops). Plan §6.7 acceptance-example
+reconciliation recorded (the padded seed PARSES under strip-then-
+lstrip — the implementation spec governs; both public-boundary
+behaviors pinned). NO version bump, tag, release, glyph, workflow,
+or #19 change; S2.4–S2.11 NOT started; the #1 QA-environment halt
+branch still governs the bump/tag. **CI CONFIRMED at the S2.3 head:
+run 47335056198 on `ccf601c`, 7/7 legs, API + job-list + per-leg
+verified — 846 passed + 1 skipped × 4 POSIX legs (790 + 56, the
+derivation confirmed exactly), 689 passed + 158 skipped windows (633
++ 56), wheel + Android green; no macOS variance flake this run.**
+Session log: `session-log/2026-12-04-s2-impl-stage23.md` (CI CONFIRMED
+post-push: run 47335056198 on `ccf601c` + run 47336079399 on the
+session close `35a8d72`, both 7/7).
+
+2026-12-04, prior session (**S2 IMPLEMENTATION — stage
 S2.2 COMPLETE (Execution 11, the owner-directed implementation session;
 both fixes landed, pushed, and CI-verified)**: baseline verified at
 `38d887a` (local == origin, clean tree, CI 7/7; only the unrelated
@@ -638,8 +935,46 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **782 passed + 9 skipped** on an
-  rsync-bearing machine (the 769+9 Stage-6-closure baseline + the
+- **Test baseline**: local sandbox **853 passed + 13 skipped** on an
+  rsync-bearing machine (the S2.5-close 849+13 baseline + the 4 S2.6
+  lanes at the S2.6 test commit (2026-12-05, 0 failed, 150.69 s;
+  the standard no-Qt sandbox shape — the three-lane
+  `tests/test_contrast.py` WCAG contrast property battery
+  (reference-value pins / corpus-shape determinism / the
+  4,800-check corpus lane, 12 pairs × 200 seeds × 2 modes ≥ 4.5:1,
+  count asserted) + the release-side version-agreement extension
+  `test_release_side_version_strings_agree` in the integrity suite
+  (19 → 20; the S-M3-i2 all-seven-files extension); all four
+  platform-independent, pure Python, Qt-free);
+  CI CONFIRMED 865+1 × 4 POSIX legs, 708+158 windows
+  (runs 47402757871 at `cd71f56` and 47403526282 at `b8ad514`, both
+  7/7 legs, API + job-list + per-leg verified — the +4-lane
+  derivation confirmed exactly; the 861+1/704+158 S2.5 figures + 4
+  platform-independent lanes);
+  prior — the S2.4-close 848+13 baseline + the 1 S2.5
+  ledger-#4 lane at the S2.5 commit (2026-12-05, 0 failed, 145.31 s;
+  the standard no-Qt sandbox shape — the flatpak-manifest finish-args
+  lint `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in
+  `tests/test_harness_integrity.py`: JSON validity + the dconf
+  talk-name + the exact-set security-surface pin; platform-
+  independent; the SAME tree with a Qt binding enabled runs 862+0);
+  CI CONFIRMED 861+1 × 4 POSIX legs, 704+158 windows
+  (run 47392147316 at `d44ee87`, 7/7 legs, API + per-leg verified;
+  the 860+1/703+158 S2.4 figures + 1 platform-independent lane);
+  prior — the S2.3-close 838+9 baseline + the 14 S2.4
+  lanes at the S2.4 commit (2026-12-04, 0 failed, 141.48 s; the
+  standard no-Qt sandbox shape — 10 headless cache/registry lanes
+  pass, the 4 Qt-gated flip lanes skip; the SAME tree with a Qt
+  binding enabled runs 861+0, all 14 green): the accent-probe cache +
+  invalidation + `_restyle` listener-wiring battery in
+  `tests/test_material_you.py` — CI CONFIRMED
+  860+1 × 4 POSIX legs, 703+158 windows (run 47382122281 at
+  `0e16b88`, 7/7 legs, API + per-leg verified; the 846+1/689+158
+  S2.3 figures + 14 platform-independent lanes); prior — the S2.2-close
+  782+9 baseline + the 56 S2.3 lanes (CI CONFIRMED
+  846+1 × 4 POSIX legs, 689+158 windows (run 47335056198 at
+  `ccf601c`, 7/7 legs, API + per-leg verified)); prior — the 769+9
+  Stage-6-closure baseline + the
   eight net PR #10 bond-arrival-order regression lanes — seven net
   contract lanes in `tests/test_bondserver.py` (the member-zero-first
   contract lane retired) + the deterministic reversed-arrival e2e in

@@ -1,0 +1,30 @@
+diff --git a/PROJECT_MEMORY.md b/PROJECT_MEMORY.md
+index a61c96b..cbfc965 100644
+--- a/PROJECT_MEMORY.md
++++ b/PROJECT_MEMORY.md
+@@ -82,6 +82,14 @@ Revert = restore those three lines from the upload. The script replaces everythi
+ ## Recent Progress & Git Activity
+ 
+ ```diff
++### Commit: 49e32ff - Session close for Execution 11 (S2.2 complete): the CI confirmations recorded — runs 47288403315 on 293ff49 (7/7, #16) and 47287391987 on 4521cb6 (7/7, #13), both API + job-list + per-leg verified (790+1 x 4 POSIX legs, 633+158 windows; the +5-lane derivation confirmed exactly on both heads); the CI hedges in the fix-1 doc refresh replaced with the confirmed figures in all three baseline docs (adversarial-consensus parenthetical, 00-project-state top block + Test-baseline bullet, 02-lessons Baseline line) per the fix-cycle checklist's hedge-replacement rule; NEW dated session log 2026-12-04-s2-impl-stage22.md (baseline verification, the stage-numbering reconciliation — the plan's S2.1 IS the pre-gate, its S2.2 is the first implementation stage — both fixes' evidence, the negative proof, the prohibitions honored, NEXT = S2.3); PROJECT_MEMORY S2 item + CI bullet refreshed. Docs-only; no code/test/ledger/workflow change; rows #1/#2/#3/#4/#7/#14 remain open; no version/tag/release/glyph change. (Z User, 2026-12-04)
++ PROJECT_MEMORY.md                                  |  20 ++-
++ harness/memory/00-project-state.md                 |  63 +++++----
++ harness/memory/02-lessons.md                       |   6 +-
++ .../session-log/2026-12-04-s2-impl-stage22.md      | 152 +++++++++++++++++++++
++ harness/process/adversarial-consensus.md           |  10 +-
++ 5 files changed, 208 insertions(+), 43 deletions(-)
++
+ ### Commit: 293ff49 - S2.2 fix 2 (ledger #16 / S2-R8): the two cosmetic nits — (a) the dead color: on_surface_variant declaration deleted from the generated QLabel#Plan QSS rule (md3.py, the former :671; visual no-op by the QSS cascade rule — the on_secondary_container declaration that followed it wins; the md3_palette_qss mirror carries no QLabel#Plan entry, no mirror edit needed; grep-verified no committed test references the dead line), and (b) the STATE_COLORS comment corrected from the stale 3-tuple form to the actual 2-tuple (dot color, label) — state_colors returns (color_hex, label) and both consumers unpack two (main_window.py:489/:248). No new lanes required (plan §6.8); the suite's QSS lanes exercise the modified generator. Local suite 782+9 / 0 failed (142 s; lane count unchanged — #16 adds none), integrity 18; ledger row #16 marked resolved-at-S2.2. Ships in v0.6.3; no version/tag/release/workflow/glyph change; S2.2 complete (#13 + #16 both landed); S2.3 (#2+#7+#14) NOT started — next execution. (Z User, 2026-12-04)
+  PROJECT_MEMORY.md                   | 21 ++++++++++++++-------
+  harness/memory/deferred-findings.md |  2 +-
+@@ -97,10 +105,5 @@ Revert = restore those three lines from the upload. The script replaces everythi
+  proto_clean/settings.py                  |  5 +++++
+  tests/test_settings.py                   | 21 ++++++++++++++++++
+  6 files changed, 77 insertions(+), 15 deletions(-)
+-
+-### Commit: 38d887a - Session-log completion (cron job 560054, 2026-12-04): the closure CI recorded (run 47202734801 on dddea17, 7/7 legs, API-verified, job list verified), the backup section completed (manifest entry #53, backup commit 08f3469 on sandbox/backups, repo HEAD dddea17, main_push ok, streak 0, cleanroom reconciled BEFORE the run per the ordering lesson, the entry verified ON the backups branch) + the cron chain recorded (560054 -> 561577, the replacement created BEFORE the old one deleted per the chain discipline; the brief updated to the post-gate state with NEXT = S2 implementation per the amended plan, the #1 halt-branch caveat, the amended design facts, and the new outer/nested git-layout lesson). Docs-only. (Z User, 2026-12-03)
+- PROJECT_MEMORY.md                                  | 15 +++++++----
+- .../memory/session-log/2026-12-04-s2-pregate.md    | 29 ++++++++++++++--------
+- 2 files changed, 29 insertions(+), 15 deletions(-)
+ ```
+ 

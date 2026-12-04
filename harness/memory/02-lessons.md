@@ -4,6 +4,20 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
 
 ## Sandbox environment
 
+- **FETCH FIRST (2026-12-05, the 561577 session)**: the session-start
+  ritual MUST begin with `git fetch origin` + an explicit
+  ahead/behind check BEFORE any baseline verification or stage work.
+  A session that skips the fetch sees a stale `origin/main` ref, and
+  `git status -sb`'s "in sync" compares two stale refs — it proves
+  nothing. Cost of the miss: a redundant S2.2 re-execution landed as
+  a pushed branch + PR #13 before the duplication was caught at
+  CI-poll time (origin/main had already received Executions 12–15 =
+  S2.2–S2.6); unwound cleanly (PR closed unmerged, branch deleted,
+  local main reset to origin/main, zero repository effect) but it
+  spent the session's opening budget and put a redundant PR on the
+  public record. The 2026-12-04 pre-gate session DID fetch (and
+  caught `afc2aad..59c12b5` upstream) — the ritual regressed when the
+  brief's cached state looked authoritative.
 - The sandbox is recycled between prompts: installed pip packages
   vanish (INCLUDING optional extras — reinstall `aioquic dnslib segno
   zxing-cpp` too or 21 test modules fail to collect). Re-run
@@ -52,14 +66,60 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the first S2.2 fix commit — the ledger-#13
-  settings-loader dict-type guard, 2026-12-04): local **782 passed +
-  9 skipped** on an rsync-bearing machine (the 777+9 PR #10 baseline +
-  the five parametrized wrong-top-level-type fallback lanes in
-  tests/test_settings.py — `[]`/`null`/`"str"`/`42`/`true` all return
-  `Settings()` defaults; CI CONFIRMED 790+1 × 4 POSIX legs, 633+158
-  windows (runs 47287391987 at `4521cb6` and 47288403315 at
-  `293ff49`, both 7/7 legs); the prior PR #10 figures — after the bond
+- Baseline (after the S2.6 test commit — the S2-R12 WCAG contrast
+  property test + the S-M3-i2 release-side version-lane extension,
+  2026-12-05): local **853 passed + 13 skipped** on an rsync-bearing
+  machine in the standard no-Qt sandbox shape (the 849+13 S2.5
+  baseline + the 3-lane `tests/test_contrast.py` battery — the WCAG
+  reference-value pins (21.0 black/white, the #767676/#777777 AA
+  boundary crossing, the colored coefficient pins), the
+  corpus-shape determinism lane, and the 4,800-check corpus lane (12
+  content pairs × 200 seeds × 2 modes, ≥ 4.5:1, the count asserted)
+  — + the 1-lane release-side version-agreement extension
+  `test_release_side_version_strings_agree` in
+  `tests/test_harness_integrity.py` (the S-M3-i2 all-seven-files
+  extension: build.gradle.kts versionName + versionCode
+  well-formedness, the metainfo `<release>` entry, release.yml
+  env.VERSION); integrity 19 → 20; all four lanes
+  platform-independent, pure Python, Qt-free); CI CONFIRMED
+  at the S2.6 heads: runs 47402757871 at `cd71f56` (the test commit)
+  and 47403526282 at `b8ad514` (the workflow commit), both 7/7 legs,
+  API + job-list + per-leg verified, 865+1 × 4 POSIX / 708+158
+  windows (the 861+1/704+158
+  figures + 4); prior — the S2.5 commit (the #4 flatpak dconf finish-args
+  + settings-UI disclosure + the Arch-m7 manifest lint lane,
+  2026-12-05): local 849 passed + 13 skipped in the standard no-Qt
+  shape (the 848+13 S2.4
+  baseline + the 1-lane flatpak-manifest finish-args lint
+  `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in
+  `tests/test_harness_integrity.py` — JSON validity + the dconf
+  talk-name + the exact-set security-surface pin, platform-
+  independent; the same tree with Qt enabled runs 862+0); CI CONFIRMED
+  at the S2.5 head: run 47392147316 at `d44ee87`, 7/7 legs, API +
+  job-list + per-leg verified, 861+1 × 4 POSIX / 704+158 windows
+  (the 860+1/703+158 figures + 1); prior — the S2.4 commit (the #3
+  accent-probe cache + invalidation + `_restyle` listener wiring,
+  2026-12-04): local 848+13 (the 838+9 S2.3 baseline + the 14-lane
+  `tests/test_material_you.py` S2.4 battery — probe-once/cache-hit,
+  re-probe at set_accent("system"), flip invalidation, the listener
+  registry (WeakMethod purge, duplicate no-op, exception isolation),
+  the MainWindow `_restyle` registration + flip-reaches-live-window
+  lane; 10 headless lanes pass, the 4 Qt-gated flip lanes skip; the
+  same tree with Qt enabled runs 861+0 — all 14 green); CI CONFIRMED
+  at the S2.4 head: run 47382122281 at `0e16b88`, 7/7 legs, API +
+  job-list + per-leg verified, 860+1 × 4 POSIX / 703+158 windows
+  (the 846+1/689+158 figures + 14); prior — the
+  S2.3 bundle (CI CONFIRMED
+  846+1 × 4 POSIX legs, 689+158 windows (run 47335056198 at
+  `ccf601c`, 7/7 legs, API + per-leg verified)); prior: after the
+  first S2.2 fix commit — the
+  ledger-#13 settings-loader dict-type guard, 2026-12-04 — local
+  **782 passed + 9 skipped** on an rsync-bearing machine (the 777+9
+  PR #10 baseline + the five parametrized wrong-top-level-type
+  fallback lanes in tests/test_settings.py — `[]`/`null`/`"str"`/
+  `42`/`true` all return `Settings()` defaults; CI CONFIRMED 790+1 ×
+  4 POSIX legs, 633+158 windows (runs 47287391987 at `4521cb6` and
+  47288403315 at `293ff49`, both 7/7 legs); the prior PR #10 figures — after the bond
   arrival-order fix, merged at `3e1bde2` 2026-12-03 — were
   785+1 × 4 POSIX legs, 628+158 windows — runs 47065015819 /
   47066126281 / 47066889928 on the PR head + 47079311252 on merged
