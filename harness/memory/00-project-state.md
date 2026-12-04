@@ -1,6 +1,56 @@
 # Project State (living snapshot)
 
 Last updated: 2026-12-04, latest session (**S2 IMPLEMENTATION — stage
+S2.4 COMPLETE (Execution 13 recovery, Path C — the prior completion
+claim could NOT be substantiated anywhere (main at `1d8bcb5` with
+nothing after it; no branch local/remote, no stash, no dangling
+commit, no working-tree delta beyond the update_memory.py refresh
+carried any S2.4 work; the recovery preflight preserved and documented
+all of it), so S2.4 was executed from the authorized plan: the ledger
+#3 accent-probe cache + invalidation + `_restyle` listener wiring
+landed, pushed; CI verification recorded below)**: baseline verified
+at `1d8bcb5` (local ff-synced to origin; CI 7/7 on the baseline head,
+run 47336927319; only the unrelated dependabot PR #3 open) — full
+suite 847+0 (Qt-enabled via a user-space libEGL — the 838+9 shape
+with the 9 Qt lanes green) / integrity 18 / matrices 122/0 all
+reproduced before any edit. **The S2.4 implementation (one commit)**:
+#3 / plan D4 — `theme.py`: `_system_accent_cache`/`_system_accent_probed`
+module state + `_clear_system_accent_cache()`; `_resolve_seed("system")`
+probes ONCE then serves the cache (None cached too — brand fallback);
+invalidation point (i) `set_accent("system")` (the settings re-apply
+path — the legacy-leg sentence made true), invalidation point (ii)
+`_on_scheme_changed` BEFORE the re-apply; the WEAK listener registry
+(`add_theme_listener`: WeakMethod/weakref entries, dead purged,
+duplicate-safe, exception-isolated — a raising listener DROPPED,
+the Qt-C++-deleted-widget RuntimeError contained); `main_window.py`
+`__init__` registers `self._restyle` (the third restyle path,
+G1-iter4 A-m9); the two docstrings the cache falsifies refreshed
+(apply_theme + _resolve_seed). 14 new lanes in
+`tests/test_material_you.py` (probe-once/cache-hit, re-probe DURING
+set_accent, None-cached fallback, non-system keeps cache, flip
+invalidates, flip notifies, MainWindow registration + flip reaches
+the live window, duplicate no-op, WeakMethod purge, raising dropped,
+non-callable TypeError, legacy-leg inert, signal wired once/disconnect).
+Three EXECUTED negative proofs: the no-cache plant fails 5 lanes; the
+pre-S2.4 flip plant fails 3; the no-notify flip plant fails 2. Local
+battery: suite 848+13 / 0 failed in the standard no-Qt sandbox shape
+(838+9 + 10 new passing + the 4 new Qt-gated flip lanes skipping; the
+SAME tree under the Qt-enabled environment: 861+0 — all 14 green),
+integrity 18, matrices 20/23/25/19/26/9 = 122/0 (pre- and
+post-change, serial); 3.8-clean ast parse + byte-compile on the three
+changed files. Ledger row #3 marked resolved-at-S2.4 (the residual
+recorded in the row: ONE time-boxed accent probe per settings/theme
+re-apply and per scheme flip — the per-re-apply re-probe is the row's
+own specified legacy-leg semantics); the fix-cycle doc refresh (a)-(c)
+in-commit ((d)-(f) S2 no-ops). CI expected at the S2.4 push: 860+1
+POSIX / 703+158 windows (846+1 + 14 / 689+158 + 14). NO version bump,
+tag, release, glyph, workflow, or #19 change; S2.5-S2.11 NOT started;
+the #1 QA-environment halt branch still governs the bump/tag.
+Session log: `session-log/2026-12-04-s2-impl-stage24.md`. NEXT stage:
+S2.5 (#4, the Flatpak dconf fix + #1's Android QA record — the QA
+environment is a HARD BLOCKER for S2.8/S2.9).
+
+2026-12-04, prior session (**S2 IMPLEMENTATION — stage
 S2.3 COMPLETE (Execution 12, the owner-directed implementation session;
 the #2+#7+#14 bundle landed, pushed; CI verification recorded below)**:
 baseline verified at `49e32ff` (local == origin; the tree's only delta
@@ -38,8 +88,9 @@ run 47335056198 on `ccf601c`, 7/7 legs, API + job-list + per-leg
 verified — 846 passed + 1 skipped × 4 POSIX legs (790 + 56, the
 derivation confirmed exactly), 689 passed + 158 skipped windows (633
 + 56), wheel + Android green; no macOS variance flake this run.**
-Session log: `session-log/2026-12-04-s2-impl-stage23.md`. NEXT stage:
-S2.4 (#3, the cache + invalidation + `_restyle` listener wiring).
+Session log: `session-log/2026-12-04-s2-impl-stage23.md` (CI CONFIRMED
+post-push: run 47335056198 on `ccf601c` + run 47336079399 on the
+session close `35a8d72`, both 7/7).
 
 2026-12-04, prior session (**S2 IMPLEMENTATION — stage
 S2.2 COMPLETE (Execution 11, the owner-directed implementation session;
@@ -679,13 +730,19 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **838 passed + 9 skipped** on an
-  rsync-bearing machine (the S2.2-close 782+9 baseline + the 56 S2.3
-  lanes at the S2.3 commit (2026-12-04, 0 failed, 139.55 s): the
-  34-lane `tests/test_painter_allowlist.py` scanner battery + the 22
-  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py` — CI CONFIRMED
+- **Test baseline**: local sandbox **848 passed + 13 skipped** on an
+  rsync-bearing machine (the S2.3-close 838+9 baseline + the 14 S2.4
+  lanes at the S2.4 commit (2026-12-04, 0 failed, 141.48 s; the
+  standard no-Qt sandbox shape — 10 headless cache/registry lanes
+  pass, the 4 Qt-gated flip lanes skip; the SAME tree with a Qt
+  binding enabled runs 861+0, all 14 green): the accent-probe cache +
+  invalidation + `_restyle` listener-wiring battery in
+  `tests/test_material_you.py` — CI expected at the S2.4 push
+  860+1 × 4 POSIX legs, 703+158 windows (the 846+1/689+158 S2.3
+  figures + 14 platform-independent lanes); prior — the S2.2-close
+  782+9 baseline + the 56 S2.3 lanes (CI CONFIRMED
   846+1 × 4 POSIX legs, 689+158 windows (run 47335056198 at
-  `ccf601c`, 7/7 legs, API + per-leg verified); prior — the 769+9
+  `ccf601c`, 7/7 legs, API + per-leg verified)); prior — the 769+9
   Stage-6-closure baseline + the
   eight net PR #10 bond-arrival-order regression lanes — seven net
   contract lanes in `tests/test_bondserver.py` (the member-zero-first

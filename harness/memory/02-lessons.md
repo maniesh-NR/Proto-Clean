@@ -52,14 +52,18 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the S2.3 commit — the #2+#7+#14 painter allow-list
-  + raw-hex ban + `_hex_to_rgb` hardening bundle, 2026-12-04): local
-  **838 passed + 9 skipped** on an rsync-bearing machine (the 782+9
-  S2.2 baseline + the 34-lane `tests/test_painter_allowlist.py`
-  scanner battery — the six-name ImportFrom allow-list (theme.py
-  only), the three-module raw-hex ban, the synthetic-offender
-  negative proofs, the semantic_colors module contract — and the 22
-  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py`; CI CONFIRMED
+- Baseline (after the S2.4 commit — the #3 accent-probe cache +
+  invalidation + `_restyle` listener wiring, 2026-12-04): local
+  **848 passed + 13 skipped** on an rsync-bearing machine in the
+  standard no-Qt sandbox shape (the 838+9 S2.3 baseline + the 14-lane
+  `tests/test_material_you.py` S2.4 battery — probe-once/cache-hit,
+  re-probe at set_accent("system"), flip invalidation, the listener
+  registry (WeakMethod purge, duplicate no-op, exception isolation),
+  the MainWindow `_restyle` registration + flip-reaches-live-window
+  lane; 10 headless lanes pass, the 4 Qt-gated flip lanes skip; the
+  same tree with Qt enabled runs 861+0 — all 14 green); CI expected
+  at the S2.4 push 860+1 × 4 POSIX / 703+158 windows; prior — the
+  S2.3 bundle (CI CONFIRMED
   846+1 × 4 POSIX legs, 689+158 windows (run 47335056198 at
   `ccf601c`, 7/7 legs, API + per-leg verified)); prior: after the
   first S2.2 fix commit — the

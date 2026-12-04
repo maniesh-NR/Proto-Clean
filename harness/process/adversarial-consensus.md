@@ -60,7 +60,7 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (**838+9
+- Verdicts are judged against the **current test baseline** (**848+13
   local** on an rsync-bearing machine at the time of writing — the
   769+9 Stage-6-closure baseline + the eight net PR #10
   bond-arrival-order regression lanes, verified at the merge commit
@@ -68,11 +68,17 @@ MINOR:     [list or none]   — fix-or-file
   fallback lanes (the first S2.2 fix commit, 2026-12-04), + the 56
   S2.3 lanes (2026-12-04: the 34-lane `tests/test_painter_allowlist.py`
   painter allow-list + raw-hex scanner battery + the 22
-  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py`); 846 per
-  POSIX CI leg / 689+158 windows (the
-  790/633+158 S2.2 figures + 56 platform-independent lanes — CI
-  CONFIRMED at the S2.3 head: run 47335056198 at `ccf601c`, 7/7 legs,
-  API + job-list + per-leg verified, 846+1 on all four POSIX legs;
+  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py`), + the 14
+  S2.4 ledger-#3 lanes (2026-12-04: the accent-probe cache +
+  invalidation + `_restyle` listener-wiring battery in
+  `tests/test_material_you.py` — 10 headless lanes pass locally, the
+  4 Qt-gated flip lanes skip on the no-Qt sandbox); 860 per
+  POSIX CI leg / 703+158 windows expected at the S2.4 push (the
+  846/689+158 S2.3 figures + 14 platform-independent lanes; the
+  S2.3 figures were CI CONFIRMED at run
+  47335056198 at `ccf601c`, 7/7 legs, API + job-list + per-leg
+  verified, 846+1 on all four POSIX legs — the
+  790/633+158 S2.2 figures + 56 platform-independent lanes;
   CI CONFIRMED at both S2.2 heads: runs 47287391987 at `4521cb6` and
   47288403315 at `293ff49`, both 7/7 legs, API + job-list verified,
   790+1 on all four POSIX legs; the 785

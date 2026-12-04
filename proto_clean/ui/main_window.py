@@ -24,7 +24,8 @@ from .bridge import ControllerBridge
 from .login_dialog import LoginDialog
 from .settings_dialog import SettingsDialog
 from .theme import (
-    THEMES, THEME_LABELS, apply_saved_theme, effective_theme, state_color,
+    THEMES, THEME_LABELS, add_theme_listener, apply_saved_theme,
+    effective_theme, state_color,
 )
 
 
@@ -57,6 +58,16 @@ class MainWindow(QMainWindow):
 
         self._build_ui()
         self._wire_signals()
+
+        # S2.4 / ledger #3 (G1-iter4 A-m9): the third restyle path — a
+        # system light/dark flip re-applies the QSS (theme's
+        # `_on_scheme_changed`) and must also repaint the painted-from-theme
+        # surfaces (status dot, tray icon, load bars). The registry holds a
+        # WEAK reference: a destroyed window unregisters itself, and
+        # registering here cannot double-fire (the other two restyle paths —
+        # `_change_theme` and `_open_settings` — call `_restyle` directly
+        # and are untouched).
+        add_theme_listener(self._restyle)
 
         # kick off: auto-login with stored credentials, or ask for them
         QTimer.singleShot(300, self._startup_login)

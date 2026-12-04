@@ -73,6 +73,21 @@ _accent_source: str = "brand"
 _accent_custom: str = _BRAND_SEED
 _active_seed: str = _BRAND_SEED
 
+# System-accent probe cache (S2.4 / ledger #3): the OS accent probe is a
+# time-boxed subprocess call (2.0 s), so "system" resolves probe-ONCE and
+# serves the cache until invalidated — NOT on every apply (the pre-S2.4
+# behavior ran the probe inside every apply; worst case ~7 s of GUI-thread
+# freeze per re-apply, the ledger #3 defect class). Exactly TWO
+# invalidation points (plan D4): `set_accent("system")` — the explicit
+# settings re-apply path, which makes the legacy-leg sentence true ("a
+# settings re-apply picks up a changed accent") — and `_on_scheme_changed`
+# (Qt >= 6.5 `colorSchemeChanged`), BEFORE it re-applies. Legacy legs
+# (Qt < 6.5) have no flip signal: the cache is simply not invalidated at
+# runtime — the SPECIFIED legacy-leg semantics (G1-iter3-i2 Architect
+# minor, recorded in ledger #3).
+_system_accent_cache = None
+_system_accent_probed = False
+
 
 def system_prefers_dark() -> bool:
     """Best-effort desktop color-scheme detection."""
@@ -240,13 +255,31 @@ def _linux_accent_color():
     return None
 
 
+def _clear_system_accent_cache() -> None:
+    """Drop the cached OS-accent probe (invalidation points: the
+    ``set_accent("system")`` re-apply path and a desktop light/dark
+    flip) — the next "system" resolve re-probes the OS."""
+    global _system_accent_cache, _system_accent_probed
+    _system_accent_cache = None
+    _system_accent_probed = False
+
+
 def _resolve_seed(source: str = None) -> str:
-    """The seed for the configured accent source ("system" probes the OS)."""
+    """The seed for the configured accent source.
+
+    "system" probes the OS accent color ONCE and serves the cache until
+    an invalidation point (`_clear_system_accent_cache`); a ``None``
+    probe result is cached too and falls back to the brand seed. The
+    pre-S2.4 behavior re-probed on every apply (ledger #3)."""
+    global _system_accent_cache, _system_accent_probed
     src = source or _accent_source
     if src == "custom":
         return _accent_custom
     if src == "system":
-        return system_accent_color() or _BRAND_SEED
+        if not _system_accent_probed:
+            _system_accent_cache = system_accent_color()
+            _system_accent_probed = True
+        return _system_accent_cache or _BRAND_SEED
     return _BRAND_SEED
 
 
@@ -264,6 +297,11 @@ def set_accent(source: str, custom_hex: str = None) -> str:
     _accent_source = source if source in ACCENT_SOURCES else "brand"
     if custom_hex is not None:
         _accent_custom = normalize_hex_color(custom_hex)
+    if _accent_source == "system":
+        # Invalidation point (i) (plan D4): the explicit re-apply path —
+        # a stale cache is re-probed DURING this call (the legacy-leg
+        # "a settings re-apply picks up a changed accent" sentence).
+        _clear_system_accent_cache()
     return _resolve_seed()
 
 
@@ -322,8 +360,10 @@ def apply_theme(app, mode: str = "dark", *, seed: str = None) -> str:
     ``seed`` (optional) forces the Material You seed for this application
     (e.g. a live preview); by default the seed configured via
     :func:`set_accent` / the settings is (re)resolved — "system" probes
-    the OS accent color each time, so an accent change is picked up on
-    the next apply.
+    the OS accent color once and serves the cache until invalidated (at
+    ``set_accent("system")`` and on a desktop light/dark flip), so an
+    accent change is picked up on the next settings re-apply or scheme
+    flip (the S2.4 / ledger #3 probe cache).
     """
     global _requested, _effective
     from ..settings import normalize_hex_color
@@ -422,12 +462,116 @@ def _update_scheme_listener(app) -> None:
 
 
 def _on_scheme_changed(_scheme=None) -> None:
-    """The desktop switched light/dark — re-resolve in system mode."""
+    """The desktop switched light/dark — re-resolve in system mode.
+
+    Invalidation point (ii) (plan D4): the accent cache is cleared
+    BEFORE the re-apply so a concurrently-changed OS accent is picked
+    up together with the mode flip; the theme listeners (e.g.
+    ``MainWindow._restyle``) run AFTER it so painted surfaces (status
+    dot, tray icon, load bars) follow the flip — the third restyle
+    path (G1-iter4 A-m9 / ledger #3).
+    """
     from proto_clean.qtcompat import QApplication
 
     app = QApplication.instance()
     if app is not None and _requested == "system":
+        _clear_system_accent_cache()
         apply_theme(app, "system")
+        _notify_theme_listeners()
+
+
+# ------------------------------------------------- theme listener registry
+# S2.4 / ledger #3 (plan D4): a system light/dark flip re-applies the QSS
+# via `_on_scheme_changed` but (pre-S2.4) never repainted the tray icon /
+# status dot / load bars. Listener entries are WEAK — `weakref.WeakMethod`
+# for bound methods, `weakref.ref` for plain callables — so a destroyed
+# window's entry dies with it and is purged on the next invocation: the
+# registry cannot retain a destroyed window's widget graph and never
+# invokes a stale listener (the RT-M1/Arch-m8 remediation).
+_theme_listeners = []
+
+
+def _listener_ref(fn):
+    """A weak reference to ``fn`` (WeakMethod for bound methods, plain
+    weakref for other callables)."""
+    import weakref
+
+    try:
+        return weakref.WeakMethod(fn)
+    except TypeError:                          # not a bound method
+        return weakref.ref(fn)
+
+
+def _same_listener(a, b) -> bool:
+    """True when two callables are the same listener (bound methods
+    compare by (instance, function): a fresh bound-method object of the
+    same call equals an earlier one)."""
+    fa, fb = getattr(a, "__func__", None), getattr(b, "__func__", None)
+    if fa is not None and fb is not None:
+        return a.__self__ is b.__self__ and fa is fb
+    if fa is None and fb is None:
+        return a is b
+    return False
+
+
+def _purge_dead_listeners() -> None:
+    """Drop registry entries whose referent died (WeakMethod purge)."""
+    _theme_listeners[:] = [ref for ref in _theme_listeners
+                           if ref() is not None]
+
+
+def add_theme_listener(fn) -> bool:
+    """Register ``fn`` to be invoked after every system light/dark flip.
+
+    Entries are WEAK (no strong references): a listener whose owner is
+    garbage-collected is purged on the next invocation — no explicit
+    unregister is needed. Registering the same callable twice is a
+    no-op (duplicate registration cannot double-fire a flip). A
+    listener that RAISES is dropped from the registry: the flip path is
+    exception-isolated and always continues (PySide2 and PySide6
+    differ in slot-exception behavior across the legacy legs, and a
+    Qt-C++-deleted widget whose Python wrapper lingers raises
+    RuntimeError inside its slot — both contained here, plan D4
+    criterion 9). ``MainWindow.__init__`` registers ``self._restyle``
+    here (the third restyle path, ledger #3).
+
+    Returns True when newly registered, False for a duplicate.
+    Raises TypeError for a non-callable.
+    """
+    if not callable(fn):
+        raise TypeError("theme listener must be callable, got "
+                        + type(fn).__name__)
+    _purge_dead_listeners()
+    for ref in _theme_listeners:
+        live = ref()
+        if live is not None and _same_listener(live, fn):
+            return False                       # already registered
+    _theme_listeners.append(_listener_ref(fn))
+    return True
+
+
+def _notify_theme_listeners() -> None:
+    """Invoke the live theme listeners (exception-isolated; never
+    raises, so the flip path always completes).
+
+    Dead entries (destroyed windows) are purged; a listener that raises
+    is DROPPED — one broken listener cannot poison later flips (plan
+    D4 criterion 9)."""
+    for ref in list(_theme_listeners):
+        fn = ref()
+        if fn is None:                         # owner destroyed — purge
+            try:
+                _theme_listeners.remove(ref)
+            except ValueError:
+                pass
+            continue
+        try:
+            fn()
+        except Exception:                      # noqa: BLE001 — isolation
+            try:
+                _theme_listeners.remove(ref)
+            except ValueError:
+                pass
 
 
 # State → (dot color, label) — derived from the active MD3
