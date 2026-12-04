@@ -60,7 +60,7 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (**849+13
+- Verdicts are judged against the **current test baseline** (**853+13
   local** on an rsync-bearing machine at the time of writing — the
   769+9 Stage-6-closure baseline + the eight net PR #10
   bond-arrival-order regression lanes, verified at the merge commit
@@ -77,8 +77,16 @@ MINOR:     [list or none]   — fix-or-file
   `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in
   `tests/test_harness_integrity.py` — JSON validity + the dconf
   talk-name + the exact-set security-surface pin; platform-
-  independent, passes headless); 861 per
-  POSIX CI leg / 704+158 windows, CI CONFIRMED at the S2.5 head:
+  independent, passes headless), + the 4 S2.6 lanes (2026-12-05: the
+  three-lane `tests/test_contrast.py` WCAG contrast property battery —
+  the reference-value pins, the corpus-shape determinism lane, the
+  4,800-check corpus lane — + the release-side version-agreement
+  extension `test_release_side_version_strings_agree` in the
+  integrity suite, the S-M3-i2 all-seven-files extension; all four
+  platform-independent, pure Python, Qt-free); 865 per
+  POSIX CI leg / 708+158 windows expected at the S2.6 push (the
+  861/704+158 S2.5 figures + 4 platform-independent lanes); the
+  S2.5 figures were CI CONFIRMED at the S2.5 head:
   run 47392147316 at `d44ee87`, 7/7 legs, API + job-list + per-leg
   verified, 861+1 on all four POSIX legs (the
   860/703+158 S2.4 figures + 1 platform-independent lane); the

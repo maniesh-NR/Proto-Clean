@@ -52,10 +52,27 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the S2.5 commit — the #4 flatpak dconf finish-args
+- Baseline (after the S2.6 test commit — the S2-R12 WCAG contrast
+  property test + the S-M3-i2 release-side version-lane extension,
+  2026-12-05): local **853 passed + 13 skipped** on an rsync-bearing
+  machine in the standard no-Qt sandbox shape (the 849+13 S2.5
+  baseline + the 3-lane `tests/test_contrast.py` battery — the WCAG
+  reference-value pins (21.0 black/white, the #767676/#777777 AA
+  boundary crossing, the colored coefficient pins), the
+  corpus-shape determinism lane, and the 4,800-check corpus lane (12
+  content pairs × 200 seeds × 2 modes, ≥ 4.5:1, the count asserted)
+  — + the 1-lane release-side version-agreement extension
+  `test_release_side_version_strings_agree` in
+  `tests/test_harness_integrity.py` (the S-M3-i2 all-seven-files
+  extension: build.gradle.kts versionName + versionCode
+  well-formedness, the metainfo `<release>` entry, release.yml
+  env.VERSION); integrity 19 → 20; all four lanes
+  platform-independent, pure Python, Qt-free); 865+1 × 4 POSIX /
+  708+158 windows expected at the S2.6 push (the 861+1/704+158
+  figures + 4); prior — the S2.5 commit (the #4 flatpak dconf finish-args
   + settings-UI disclosure + the Arch-m7 manifest lint lane,
-  2026-12-05): local **849 passed + 13 skipped** on an rsync-bearing
-  machine in the standard no-Qt sandbox shape (the 848+13 S2.4
+  2026-12-05): local 849 passed + 13 skipped in the standard no-Qt
+  shape (the 848+13 S2.4
   baseline + the 1-lane flatpak-manifest finish-args lint
   `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in
   `tests/test_harness_integrity.py` — JSON validity + the dconf

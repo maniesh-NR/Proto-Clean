@@ -1,6 +1,72 @@
 # Project State (living snapshot)
 
 Last updated: 2026-12-05, latest session (**S2 IMPLEMENTATION — stage
+S2.6, WORK ITEM A LANDED (the S2-R12 contrast test) + the S-M3-i2
+version-lane extension; work item B (the checksum workflow) follows in
+its own commit — FINDING #1's QA RECORD still BLOCKED, the halt branch
+holds (Execution 15)**: baseline verified at `b1680cea` (local main
+fast-forwarded to origin/main after the fetch — 0 ahead / 0 behind;
+the tree's only delta the documented update_memory.py refresh,
+preserved to evidence outside the repo and reset; the S2.5 close-out
+confirmed — implementation `d44ee87` + close `fb7c0bc` + postscript
+`b1680ce` all on origin/main, CI runs 47392147316 (on `d44ee87`) and
+47393469909 (on `fb7c0bc`) both 7/7 in the close record) — full suite
+849+13 / integrity 19 / matrices 20/23/25/19/26/9 = 122/0 all
+reproduced BEFORE any edit. **The S2.6 test commit (S2-R12, plan
+D6/§11)**: NEW `tests/test_contrast.py` — three lanes, Qt-free
+(imports only `proto_clean.ui.md3`), fully deterministic: (1) the
+WCAG reference-value pins (21.0 black/white + operand symmetry; the
+#767676/#777777 AA-boundary crossing — 4.542 passes the 4.5 floor,
+4.478 fails; the colored coefficient pins #ff0000/#00ff00/#0000ff on
+white = 3.998/1.372/8.593 — coefficient errors cancel on grays, only
+the colored pins catch them); (2) the corpus-shape determinism lane
+(200 seeds rebuild identically; the two chroma families stay
+separated — every muted seed less chromatic than every vivid seed;
+≥ 100 distinct light/dark primaries — D6's documented distinctness
+property, the muted-collapse documented in the corpus docstring);
+(3) the 4,800-check corpus lane — 12 fixed CONTENT pairs (the 10
+enumerated + the two painted on_surface_variant pairs per the
+iteration-2 Arch-M2-i2 extension) × 200 seeds (100 hues × chroma
+{4.0, 48.0} at tone 50 via `hct_to_rgb` → `_rgb_to_hex`) × 2 modes,
+WCAG 2.x relative luminance `(L1+0.05)/(L2+0.05)` ≥ 4.5:1, the 4,800
+count itself asserted (silent pair/seed/mode loss fails), failure
+diagnostics carrying seed index + seed hex + mode + pair name + both
+hex values + the computed ratio; the corpus minimum re-derived at
+6.4144:1 (the G1-iter3 ad-hoc's recorded worst 6.42:1 — within 0.01
+of the record). FOUR EXECUTED negative proofs (each planted, FAILED
+the target lane, restored + sha256-verified): the RAISED floor 4.5 →
+7.0 (the RT-M1-i2 direction — the corpus lane fails at 6.4698:1 with
+full diagnostics); the planted broken scheme (`md3.py` dark
+on_primary tone 20 → 75 — the corpus lane fails at 1.1611:1); the
+planted wrong luminance exponent (2.4 → 2.2 — the reference lane
+fails at 4.05 vs the 4.542 pin while the corpus lane's headroom
+absorbs it, the lane division working as designed); the planted
+stale env.VERSION 0.6.2 → 0.6.1 (the new version lane fails). **The
+S-M3-i2 version-lane extension (the S2.6-window lane the iteration-2
+remediation ordered, integrity 19 → 20)**: NEW
+`test_release_side_version_strings_agree` in
+`tests/test_harness_integrity.py` — the three release-side bump
+files held to the pyproject version (build.gradle.kts `versionName`
+agreement + `versionCode` well-formedness — the counter has no
+counterpart to agree with, its 8 → 9 move is the bump commit's own
+review item per D8; the metainfo `<release version="…">` entry;
+release.yml `env.VERSION` — a stale env.VERSION would otherwise slip
+past the D5 asset guard, same ${VERSION} source);
+`test_version_strings_agree`'s docstring corrected to its real
+4-file scope (the S-M3-i2 overclaim fix). Local battery: suite
+853+13 / 0 failed (849 + 4 new lanes, 150.69 s; the standard no-Qt
+shape), integrity 20, matrices 20/23/25/19/26/9 = 122/0 pre- AND
+post-change (serial, under the global lock); 3.8-clean ast parse +
+byte-compile on both changed .py files. CI figures HEDGED in this
+commit (865+1 × 4 POSIX / 708+158 windows expected at the S2.6 push
+— the S2.5 figures + 4 platform-independent lanes); the
+session-close commit replaces the hedges with the confirmed figures.
+NEXT: work item B — the checksum workflow restructure of
+`release.yml` per D5 (the asset-set guard + the sorted sha256sum
+generation + the body_path/Checksums-section restructure) in its own
+commit, then the session close.
+
+2026-12-05, prior session (**S2 IMPLEMENTATION — stage
 S2.5 COMPLETE FOR FINDING #4; FINDING #1's QA RECORD BLOCKED — the
 halt branch holds (Execution 14)**: baseline verified at `f369824`
 (local == origin/main; the tree's only delta the documented
@@ -790,8 +856,20 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **849 passed + 13 skipped** on an
-  rsync-bearing machine (the S2.4-close 848+13 baseline + the 1 S2.5
+- **Test baseline**: local sandbox **853 passed + 13 skipped** on an
+  rsync-bearing machine (the S2.5-close 849+13 baseline + the 4 S2.6
+  lanes at the S2.6 test commit (2026-12-05, 0 failed, 150.69 s;
+  the standard no-Qt sandbox shape — the three-lane
+  `tests/test_contrast.py` WCAG contrast property battery
+  (reference-value pins / corpus-shape determinism / the
+  4,800-check corpus lane, 12 pairs × 200 seeds × 2 modes ≥ 4.5:1,
+  count asserted) + the release-side version-agreement extension
+  `test_release_side_version_strings_agree` in the integrity suite
+  (19 → 20; the S-M3-i2 all-seven-files extension); all four
+  platform-independent, pure Python, Qt-free);
+  865+1 × 4 POSIX legs, 708+158 windows expected at the S2.6 push
+  (the 861+1/704+158 S2.5 figures + 4 platform-independent lanes);
+  prior — the S2.4-close 848+13 baseline + the 1 S2.5
   ledger-#4 lane at the S2.5 commit (2026-12-05, 0 failed, 145.31 s;
   the standard no-Qt sandbox shape — the flatpak-manifest finish-args
   lint `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in

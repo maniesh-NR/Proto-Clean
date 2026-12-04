@@ -613,8 +613,13 @@ def test_backup_script_syntax():
 
 
 def test_version_strings_agree():
-    """The 7 release-files' version must agree with pyproject (stale
-    versions are the #1 release-runbook failure mode)."""
+    """Four of the 7 release files must agree with pyproject (stale
+    versions are the #1 release-runbook failure mode): pyproject,
+    ``__init__``, installer.iss and Info.plist. The three release-side
+    files (build.gradle.kts, the flatpak metainfo, release.yml
+    env.VERSION) are covered by test_release_side_version_strings_agree
+    — the S2.6-window extension to all seven per the pre-gate's
+    S-M3-i2 remediation."""
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     m = re.search(r'^version\s*=\s*"([^"]+)"', pyproject, re.M)
     assert m, "pyproject version missing"
@@ -630,6 +635,43 @@ def test_version_strings_agree():
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert pattern.replace("VERSION", version) in text, (
             f"{rel} does not carry version {version}")
+
+
+def test_release_side_version_strings_agree():
+    """The three release-side bump files must carry the same version
+    as pyproject (the S2.6-window extension of the version-agreement
+    coverage to ALL SEVEN bump files — the S2 pre-gate's
+    S-M3-i2/RT-m2-i2 remediation: a stale env.VERSION would otherwise
+    slip past the D5 asset-set guard too, which derives its expected
+    names from the same ${VERSION})."""
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    m = re.search(r'^version\s*=\s*"([^"]+)"', pyproject, re.M)
+    assert m, "pyproject version missing"
+    version = m.group(1)
+
+    gradle = (ROOT / "android" / "app" / "build.gradle.kts"
+              ).read_text(encoding="utf-8")
+    assert f'versionName = "{version}"' in gradle, (
+        "android/app/build.gradle.kts versionName does not carry "
+        f"version {version}")
+    # versionCode is a monotonically increasing counter with no
+    # counterpart to agree with (its 8 -> 9 move is the bump commit's
+    # own review item per plan D8) — pin presence + well-formedness
+    m_vc = re.search(r"versionCode\s*=\s*(\d+)", gradle)
+    assert m_vc and int(m_vc.group(1)) >= 1, (
+        "android/app/build.gradle.kts versionCode missing or not a "
+        "positive integer")
+
+    metainfo = (ROOT / "packaging" / "flatpak" /
+                "app.protoclean.ProtoClean.metainfo.xml"
+                ).read_text(encoding="utf-8")
+    assert f'<release version="{version}"' in metainfo, (
+        f"the flatpak metainfo carries no <release> entry for {version}")
+
+    workflow = (ROOT / ".github" / "workflows" / "release.yml"
+                ).read_text(encoding="utf-8")
+    assert f"VERSION: {version}" in workflow, (
+        f"release.yml env.VERSION does not carry version {version}")
 
 
 def test_flatpak_manifest_finish_args_carry_dconf_talk_name():
