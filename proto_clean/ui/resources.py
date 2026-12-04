@@ -9,6 +9,14 @@ from proto_clean.qtcompat import QPoint, QRectF, Qt
 from proto_clean.qtcompat import QBrush, QColor, QIcon, QPainter, QPainterPath, QPixmap, QPen
 
 from .theme import is_dark
+from .semantic_colors import (
+    CHECKMARK_FG,
+    LOAD_HIGH,
+    LOAD_OK,
+    LOAD_WARN,
+    TRACK_FALLBACK_DARK,
+    TRACK_FALLBACK_LIGHT,
+)
 from .md3 import PROTO_BRAND_SEED
 
 
@@ -33,7 +41,7 @@ def shield_icon(color: str = PROTO_BRAND_SEED, size: int = 64) -> QIcon:
     path.closeSubpath()
     p.fillPath(path, QColor(color))
     # check mark
-    pen = QPen(QColor("#ffffff"), size * 0.07)
+    pen = QPen(QColor(CHECKMARK_FG), size * 0.07)
     pen.setCapStyle(Qt.RoundCap)
     p.setPen(pen)
     p.drawLine(int(s * 0.32), int(s * 0.5), int(s * 0.45), int(s * 0.63))
@@ -64,16 +72,16 @@ def load_bar_pixmap(percent: float, width: int = 90, height: int = 10) -> QPixma
     try:
         track = effective_scheme().outline_variant
     except Exception:  # noqa: BLE001 — fallback when no scheme resolved yet
-        track = "#262a33" if is_dark() else "#dfe3ea"
+        track = TRACK_FALLBACK_DARK if is_dark() else TRACK_FALLBACK_LIGHT
     p.setBrush(QColor(track))
     p.drawRoundedRect(0, 0, width, height, 5, 5)
     frac = max(0.0, min(1.0, percent / 100.0))
     if percent < 50:
-        color = "#22c55e"
+        color = LOAD_OK
     elif percent < 75:
-        color = "#f59e0b"
+        color = LOAD_WARN
     else:
-        color = "#ef4444"
+        color = LOAD_HIGH
     p.setBrush(QBrush(QColor(color)))
     p.drawRoundedRect(0, 0, max(3, int(width * frac)), height, 5, 5)
     p.end()
@@ -1186,7 +1194,7 @@ def app_icon(size: int = 64) -> QIcon:
     return QIcon(pm)
 
 
-def bolt_icon(color: str = "#f59e0b", size: int = 64) -> QPixmap:
+def bolt_icon(color: str = LOAD_WARN, size: int = 64) -> QPixmap:
     pm = _pixmap(size)
     p = QPainter(pm)
     p.setRenderHint(QPainter.Antialiasing)

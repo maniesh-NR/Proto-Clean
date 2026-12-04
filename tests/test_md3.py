@@ -37,6 +37,70 @@ def _tone_of(hex_str: str) -> float:
     return rgb_to_hct(r, g, b)[2]
 
 
+# ------------------------------------------- hex input hardening (S2.3, #14)
+@pytest.mark.parametrize("value,expected", [
+    ("#0f8", (0, 255, 136)),        # 3-digit expansion
+    ("#2F6D3F", (47, 109, 63)),     # mixed case
+    ("2f6d3f", (47, 109, 63)),      # bare (no marker)
+    (" #2f6d3f", (47, 109, 63)),    # leading ws — the lstrip-before-strip
+                                    # defect class, remediated by strip-first
+    ("#2f6d3f ", (47, 109, 63)),    # trailing ws
+    ("\t#2f6d3f\n", (47, 109, 63)),  # tab/newline padding
+])
+def test_hex_to_rgb_valid_forms(value, expected):
+    """Valid and whitespace-padded forms parse to the exact triple."""
+    assert md3._hex_to_rgb(value) == expected
+
+
+@pytest.mark.parametrize("value", [
+    "0x2f6d3f",    # 0x-prefixed
+    "",            # empty
+    "#",           # bare marker
+    "   ",         # whitespace-only
+    "rgb(1,2,3)",  # css function form
+    "#2f6dzz",     # non-hex characters
+    "#2f 6d3f",    # embedded ws — silently MISPARSED to (47, 6, 211)
+                   # by the pre-S2.3 slicing
+    "#-2f6d3f",    # negative channel — parsed to (-2, 246, 211)
+                   # pre-S2.3
+    "#2f6d3",      # 5 digits — wrong length
+    "#2f6d3f4",    # 7 digits — wrong length
+    "2f6d3f#",     # trailing marker
+])
+def test_hex_to_rgb_rejects_malformed(value):
+    """Every malformed class raises a ValueError naming the input class."""
+    with pytest.raises(ValueError):
+        md3._hex_to_rgb(value)
+
+
+@pytest.mark.parametrize("value", [None, 47, (1, 2, 3), 0.5])
+def test_hex_to_rgb_rejects_non_string_types(value):
+    """Non-str input is rejected predictably with TypeError (the
+    pre-S2.3 code died with AttributeError instead)."""
+    with pytest.raises(TypeError):
+        md3._hex_to_rgb(value)
+
+
+def test_scheme_from_seed_public_boundary():
+    """The strict validation reaches the public API boundary (ledger #14:
+    ``scheme_from_seed`` calls ``_hex_to_rgb`` directly at md3.py:367).
+
+    Reconciliation note (session log): plan §6.7's acceptance example
+    names the whitespace-PADDED seed as the raising case, but the
+    plan's own implementation spec (``strip().lstrip("#")``, the
+    ledger's remedy wording — mirroring ``normalize_hex_color``'s own
+    strip-then-lstrip) makes padded input PARSE; the implementation
+    spec governs.  Both public-boundary behaviors are pinned here:
+    malformed input raises, padded input parses identically.
+    """
+    with pytest.raises(ValueError):
+        scheme_from_seed("#2f 6d3f", True)
+    with pytest.raises(ValueError):
+        scheme_from_seed("0x2f6d3f", False)
+    assert scheme_from_seed(" #2f6d3f", True).primary == \
+        scheme_from_seed("#2f6d3f", True).primary
+
+
 # ----------------------------------------------------------------- HCT core
 def test_hct_mid_gray():
     """HCT(0, 0, 50) is a near-mid gray (achromatic, L*≈50)."""

@@ -251,11 +251,45 @@ def _rgb_to_hex(rgb: Tuple[int, int, int]) -> str:
     )
 
 
+_HEX_DIGITS = frozenset("0123456789abcdefABCDEF")
+
+
 def _hex_to_rgb(hex_str: str) -> Tuple[int, int, int]:
-    """``#rrggbb`` (or ``#rgb``) → ``(r, g, b)`` integers."""
-    s = hex_str.lstrip("#").strip()
-    if len(s) == 3:
+    """``#rrggbb`` (or ``#rgb``) → ``(r, g, b)`` integers.
+
+    Strict validation (S2.3 / ledger #14): surrounding whitespace is
+    stripped first and a leading ``#`` is optional, but the remainder
+    must be exactly three or six hex digits — anything else raises
+    ``ValueError`` with a message naming the input class (the former
+    ``lstrip``-before-``strip`` ordering spuriously raised on padded
+    input, and the former slicing silently misparsed embedded-garbage
+    and negative-channel values).
+    """
+    if not isinstance(hex_str, str):
+        raise TypeError(
+            "hex color must be a str, got {}".format(
+                type(hex_str).__name__))
+    s = hex_str.strip().lstrip("#")
+    if not s:
+        raise ValueError(
+            "empty hex color: {!r}".format(hex_str))
+    if s[:2].lower() == "0x":
+        raise ValueError(
+            "0x-prefixed value is not a hex color: {!r}".format(hex_str))
+    if s.startswith("-"):
+        raise ValueError(
+            "negative hex color: {!r}".format(hex_str))
+    if len(s) == 3 and all(c in _HEX_DIGITS for c in s):
         s = "".join(ch * 2 for ch in s)
+    bad = [c for c in s if c not in _HEX_DIGITS]
+    if bad:
+        raise ValueError(
+            "non-hex characters {} in hex color: {!r}".format(
+                sorted(set(bad)), hex_str))
+    if len(s) != 6:
+        raise ValueError(
+            "hex color must be 3 or 6 hex digits, got {}: {!r}".format(
+                len(s), hex_str))
     return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
 
 

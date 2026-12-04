@@ -52,14 +52,24 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after the first S2.2 fix commit — the ledger-#13
-  settings-loader dict-type guard, 2026-12-04): local **782 passed +
-  9 skipped** on an rsync-bearing machine (the 777+9 PR #10 baseline +
-  the five parametrized wrong-top-level-type fallback lanes in
-  tests/test_settings.py — `[]`/`null`/`"str"`/`42`/`true` all return
-  `Settings()` defaults; CI CONFIRMED 790+1 × 4 POSIX legs, 633+158
-  windows (runs 47287391987 at `4521cb6` and 47288403315 at
-  `293ff49`, both 7/7 legs); the prior PR #10 figures — after the bond
+- Baseline (after the S2.3 commit — the #2+#7+#14 painter allow-list
+  + raw-hex ban + `_hex_to_rgb` hardening bundle, 2026-12-04): local
+  **838 passed + 9 skipped** on an rsync-bearing machine (the 782+9
+  S2.2 baseline + the 34-lane `tests/test_painter_allowlist.py`
+  scanner battery — the six-name ImportFrom allow-list (theme.py
+  only), the three-module raw-hex ban, the synthetic-offender
+  negative proofs, the semantic_colors module contract — and the 22
+  `_hex_to_rgb`-hardening lanes in `tests/test_md3.py`; 846+1 × 4
+  POSIX legs / 689+158 windows expected at the S2.3 push — CI
+  confirmation pending, recorded in 00-project-state.md at the
+  session close); prior: after the first S2.2 fix commit — the
+  ledger-#13 settings-loader dict-type guard, 2026-12-04 — local
+  **782 passed + 9 skipped** on an rsync-bearing machine (the 777+9
+  PR #10 baseline + the five parametrized wrong-top-level-type
+  fallback lanes in tests/test_settings.py — `[]`/`null`/`"str"`/
+  `42`/`true` all return `Settings()` defaults; CI CONFIRMED 790+1 ×
+  4 POSIX legs, 633+158 windows (runs 47287391987 at `4521cb6` and
+  47288403315 at `293ff49`, both 7/7 legs); the prior PR #10 figures — after the bond
   arrival-order fix, merged at `3e1bde2` 2026-12-03 — were
   785+1 × 4 POSIX legs, 628+158 windows — runs 47065015819 /
   47066126281 / 47066889928 on the PR head + 47079311252 on merged
