@@ -78,7 +78,9 @@ MINOR:     [list or none]   — fix-or-file
   `tests/test_harness_integrity.py` — JSON validity + the dconf
   talk-name + the exact-set security-surface pin; platform-
   independent, passes headless); 861 per
-  POSIX CI leg / 704+158 windows expected at the S2.5 push (the
+  POSIX CI leg / 704+158 windows, CI CONFIRMED at the S2.5 head:
+  run 47392147316 at `d44ee87`, 7/7 legs, API + job-list + per-leg
+  verified, 861+1 on all four POSIX legs (the
   860/703+158 S2.4 figures + 1 platform-independent lane); the
   S2.4 figures were CI CONFIRMED at the S2.4 head:
   run 47382122281 at `0e16b88`, 7/7 legs, API + job-list + per-leg

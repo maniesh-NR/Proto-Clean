@@ -60,9 +60,10 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   `test_flatpak_manifest_finish_args_carry_dconf_talk_name` in
   `tests/test_harness_integrity.py` — JSON validity + the dconf
   talk-name + the exact-set security-surface pin, platform-
-  independent; the same tree with Qt enabled runs 862+0); 861+1 × 4
-  POSIX / 704+158 windows expected at the S2.5 push (the
-  860+1/703+158 figures + 1); prior — the S2.4 commit (the #3
+  independent; the same tree with Qt enabled runs 862+0); CI CONFIRMED
+  at the S2.5 head: run 47392147316 at `d44ee87`, 7/7 legs, API +
+  job-list + per-leg verified, 861+1 × 4 POSIX / 704+158 windows
+  (the 860+1/703+158 figures + 1); prior — the S2.4 commit (the #3
   accent-probe cache + invalidation + `_restyle` listener wiring,
   2026-12-04): local 848+13 (the 838+9 S2.3 baseline + the 14-lane
   `tests/test_material_you.py` S2.4 battery — probe-once/cache-hit,

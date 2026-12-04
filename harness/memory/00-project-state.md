@@ -46,12 +46,15 @@ NOT part of S2, Robolectric rejected as evidence-theater). Row #1
 UNRESOLVED; the D7 halt branch HOLDS: S2.8/S2.9 blocked until the
 QA record lands; the session escalates to the owner with the named
 options (provide the environment; or an owner disposition
-re-scoping #1).** CI figures HEDGED in this commit (861+1 × 4 POSIX
-/ 704+158 windows expected at the S2.5 push — the S2.4 figures + 1
-platform-independent lane); the session-close commit replaces the
-hedges with the confirmed figures. NEXT: S2.6 (the contrast test +
-the checksum workflow — independent files, may proceed in parallel)
-+ the #1 environment escalation to the owner.
+re-scoping #1).** **CI CONFIRMED at the S2.5 head: run 47392147316
+at `d44ee87`, 7/7 legs, API + job-list + per-leg verified — 861
+passed + 1 skipped on all four POSIX legs incl. both 3.8 legacy
+legs (860 + 1, the derivation confirmed exactly), 704 passed +
+158 skipped windows (703 + 1), wheel + Android compile green; no
+macOS variance flake this run.**
+Session log: `session-log/2026-12-05-s2-impl-stage25.md`. NEXT: S2.6
+(the contrast test + the checksum workflow — independent files, may
+proceed in parallel) + the #1 environment escalation to the owner.
 
 2026-12-04, prior session (**S2 IMPLEMENTATION — stage
 S2.4 COMPLETE (Execution 13 recovery, Path C — the prior completion
@@ -795,8 +798,9 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   `tests/test_harness_integrity.py`: JSON validity + the dconf
   talk-name + the exact-set security-surface pin; platform-
   independent; the SAME tree with a Qt binding enabled runs 862+0);
-  861+1 × 4 POSIX legs, 704+158 windows expected at the S2.5 push
-  (the 860+1/703+158 S2.4 figures + 1 platform-independent lane);
+  CI CONFIRMED 861+1 × 4 POSIX legs, 704+158 windows
+  (run 47392147316 at `d44ee87`, 7/7 legs, API + per-leg verified;
+  the 860+1/703+158 S2.4 figures + 1 platform-independent lane);
   prior — the S2.3-close 838+9 baseline + the 14 S2.4
   lanes at the S2.4 commit (2026-12-04, 0 failed, 141.48 s; the
   standard no-Qt sandbox shape — 10 headless cache/registry lanes
