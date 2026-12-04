@@ -52,7 +52,12 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   close a loop that `is_running()` (macOS CI caught this, `bdefec5`).
 - Full suite runtime ≈ 80-90 s locally; `python -m pytest tests/ -q
   -p no:asyncio`.
-- Baseline (after PR #10 — the bond arrival-order fix, merged at
+- Baseline (at S2.2 — 2026-12-05): local **782 passed + 9 skipped**
+  on an rsync-bearing machine (the 777+9 post-PR-#10 baseline + the
+  five S2.2 #13 wrong-top-type regression lanes beside
+  `test_corrupt_file_falls_back_to_defaults`); the CI per-POSIX-leg
+  figure to be confirmed at the S2.2 stage run, recorded in the
+  session log. (After PR #10 — the bond arrival-order fix, merged at
   `3e1bde2` 2026-12-03): local **777 passed + 9 skipped** on an
   rsync-bearing machine (the 769+9 Stage-6-closure baseline + the
   eight net PR #10 regression lanes — the arrival-order contract

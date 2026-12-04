@@ -48,6 +48,19 @@ checksum workflow + the version-lane extension) → S2.7 pre-tag →
 S2.8 bump → S2.9 tag → S2.10 close-out → S2.11 results gate; the #1
 halt branch governs the bump/tag.)
 
+[S2.2 live update, 2026-12-05 (the S2-implementation session, cron
+561577): the stage landed as one commit, two lanes — ledger #13
+RESOLVED (the `isinstance(raw, dict)` guard in `load_settings` + five
+parametrized wrong-top-type lanes beside
+`test_corrupt_file_falls_back_to_defaults`; negative proof: guard
+stashed → all five lanes fail with the ledgered AttributeError class)
+and ledger #16 RESOLVED (the dead `QLabel#Plan` declaration deleted —
+visual no-op by the QSS cascade; the `theme.py` STATE_COLORS comment
+corrected to the true 2-tuple). Battery at the fix commit: suite
+**782 passed + 9 skipped** (135.7 s), integrity **18**, matrices
+**20/23/25/19/26/9 = 122/0** (serial). CI confirmation rides the
+stage run, recorded in the session log. NEXT: S2.3 (#2+#7+#14).]
+
 2026-12-03, prior session (**S2 EXECUTION PLAN AUTHORED
 — Execution 9, planning/docs-only: NEW
 `harness/process/s2-execution-plan.md` — the consolidated,
@@ -602,8 +615,13 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   (Linux / Windows / macOS desktop + Android)
 - **Repo**: `maniesh-NR/Proto-Clean`
 - **Version**: 0.6.2 (released) — see `03-release-runbook.md`
-- **Test baseline**: local sandbox **777 passed + 9 skipped** on an
-  rsync-bearing machine (the 769+9 Stage-6-closure baseline + the
+- **Test baseline**: local sandbox **782 passed + 9 skipped** on an
+  rsync-bearing machine (the 777+9 post-PR-#10 baseline + the five
+  S2.2 #13 wrong-top-type regression lanes beside
+  `test_corrupt_file_falls_back_to_defaults`, verified at the S2.2
+  fix commit, 135.7 s; CI per-POSIX-leg figure to be confirmed at the
+  S2.2 stage run, recorded in the session log; earlier history: the
+  777+9 post-PR-#10 baseline — the 769+9 Stage-6-closure baseline + the
   eight net PR #10 bond-arrival-order regression lanes — seven net
   contract lanes in `tests/test_bondserver.py` (the member-zero-first
   contract lane retired) + the deterministic reversed-arrival e2e in

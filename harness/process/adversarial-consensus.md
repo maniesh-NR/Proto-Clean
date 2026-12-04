@@ -60,8 +60,13 @@ MINOR:     [list or none]   — fix-or-file
   finding's resolution (fixed / deferred with ledger entry /
   accepted with reason). Deferred findings go to
   `memory/deferred-findings.md` and are re-examined at the next gate.
-- Verdicts are judged against the **current test baseline** (**777+9
-  local** on an rsync-bearing machine at the time of writing — the
+- Verdicts are judged against the **current test baseline** (**782+9
+  local** — the 777+9 post-PR-#10 baseline + the five S2.2 #13
+  wrong-top-type regression lanes, verified at the S2.2 fix commit
+  2026-12-05; the CI per-POSIX-leg figure to be confirmed at the S2.2
+  stage run and recorded in the session log; historical: the 777+9
+  local post-PR-#10 baseline on an rsync-bearing machine at the time
+  of writing — the
   769+9 Stage-6-closure baseline + the eight net PR #10
   bond-arrival-order regression lanes, verified at the merge commit
   `3e1bde2`; 785 per POSIX CI leg — CI-verified on the PR head

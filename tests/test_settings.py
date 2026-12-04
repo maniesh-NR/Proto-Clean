@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from proto_clean import settings as S
 
 
@@ -156,6 +158,30 @@ def test_corrupt_file_falls_back_to_defaults(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "SETTINGS_FILE", tmp_path / "settings.json")
     (tmp_path / "settings.json").write_text("{not json")
     assert S.load_settings().autoconnect_fastest is True
+
+
+@pytest.mark.parametrize(
+    "raw_json",
+    [
+        "[]",           # valid JSON, wrong top type: list
+        "null",         # valid JSON, wrong top type: null
+        '"a string"',   # valid JSON, wrong top type: str
+        "42",           # valid JSON, wrong top type: int
+        "true",         # valid JSON, wrong top type: bool
+    ],
+)
+def test_wrong_top_level_type_falls_back_to_defaults(
+        tmp_path, monkeypatch, raw_json):
+    # Ledger #13 (S1-closing RT M1): a valid-JSON document whose top
+    # level is not an object used to crash load_settings() with an
+    # AttributeError at raw.get(...) and fail app startup until the
+    # config file was removed. The isinstance(raw, dict) guard turns
+    # every one of these into the designed defaults fallback.
+    monkeypatch.setattr(S, "SETTINGS_FILE", tmp_path / "settings.json")
+    (tmp_path / "settings.json").write_text(raw_json)
+    s = S.load_settings()
+    assert s.autoconnect_fastest is True  # sentinel default field
+    assert s.username == ""               # and no poisoned values leak in
 
 
 def test_missing_nested_keys_use_defaults(tmp_path, monkeypatch):

@@ -501,6 +501,14 @@ def load_settings() -> Settings:
             raw = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, OSError):
             return Settings()
+        # Ledger #13 (S1-closing RT M1): a valid-JSON document whose top
+        # level is not an object ([]/null/str/int/bool) reached raw.get()
+        # and raised AttributeError through apply_saved_theme, failing
+        # app startup until the config file was removed. State the type
+        # contract instead of catching the symptom: fall back to
+        # defaults, exactly like the corrupt-file path above.
+        if not isinstance(raw, dict):
+            return Settings()
         theme = raw.get("theme")
         if theme is None:  # migrate the legacy boolean (False meant light)
             theme = "dark" if raw.get("prefer_dark_theme", True) else "light"
