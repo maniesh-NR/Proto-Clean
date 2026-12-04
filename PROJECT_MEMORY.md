@@ -82,6 +82,20 @@ Revert = restore those three lines from the upload. The script replaces everythi
 ## Recent Progress & Git Activity
 
 ```diff
+### Commit: 4521cb6 - S2.2 fix 1 (ledger #13 / S2-R6): the load_settings() dict-type guard — valid-JSON/wrong-top-type settings.json ([] / null / "str" / 42 / true) now falls back to Settings() defaults instead of an uncaught AttributeError at raw.get() propagating through apply_saved_theme to a failed startup (the S1-closing RT M1 class). The isinstance(raw, dict) guard lands after the json.loads try/except (the plan's preferred form — it states the type contract instead of catching a symptom) + five parametrized regression lanes beside test_corrupt_file_falls_back_to_defaults in tests/test_settings.py; negative proof executed locally (the planted un-guarded loader fails all five lanes; restored after). Local suite 782+9 / 0 failed (145 s; the 777+9 baseline + exactly the five new lanes), integrity 18; ledger row #13 marked resolved-at-S2.2; the fix-cycle doc refresh (a)-(c) in-commit (adversarial-consensus baseline parenthetical, 00-project-state top block + Test-baseline bullet, 02-lessons Baseline line; (d)-(f) S2 no-ops per the plan). Ships in v0.6.3; no version/tag/release/workflow/glyph change; S2.3+ untouched; #16 (S2-R8) next. (Z User, 2026-12-04)
+ harness/memory/00-project-state.md       | 38 +++++++++++++++++++++++++++-----
+ harness/memory/02-lessons.md             | 15 ++++++++-----
+ harness/memory/deferred-findings.md      |  2 +-
+ harness/process/adversarial-consensus.md | 11 ++++++---
+ proto_clean/settings.py                  |  5 +++++
+ tests/test_settings.py                   | 21 ++++++++++++++++++
+ 6 files changed, 77 insertions(+), 15 deletions(-)
+
+### Commit: 38d887a - Session-log completion (cron job 560054, 2026-12-04): the closure CI recorded (run 47202734801 on dddea17, 7/7 legs, API-verified, job list verified), the backup section completed (manifest entry #53, backup commit 08f3469 on sandbox/backups, repo HEAD dddea17, main_push ok, streak 0, cleanroom reconciled BEFORE the run per the ordering lesson, the entry verified ON the backups branch) + the cron chain recorded (560054 -> 561577, the replacement created BEFORE the old one deleted per the chain discipline; the brief updated to the post-gate state with NEXT = S2 implementation per the amended plan, the #1 halt-branch caveat, the amended design facts, and the new outer/nested git-layout lesson). Docs-only. (Z User, 2026-12-03)
+ PROJECT_MEMORY.md                                  | 15 +++++++----
+ .../memory/session-log/2026-12-04-s2-pregate.md    | 29 ++++++++++++++--------
+ 2 files changed, 29 insertions(+), 15 deletions(-)
+
 ### Commit: dddea17 - S2 pre-gate CLOSURE: CONSENSUS REACHED (iteration 2, 3 x PROCEED-WITH-FINDINGS, 0 critical) — the record's iteration-1 interim closure line rewritten to prose per the multi-iteration rule, the iteration-2 verdicts + the full disposition register recorded (every major FIXED: the D6 negative-proof direction corrected to RAISE, the D4 residual rewritten to the true one-probe-per-re-apply shape, the D6 corpus extended to 12 pairs/4,800 with the two painted on_surface_variant pairs, the header/§18.6/§20 governance state refreshed, the §10 duplicate residue removed, the version-lane extension to all seven bump files ordered; every minor FIXED or FILED with a recorded reason); the Ship Steward's #19 acceptance recorded per D2 criterion 3; the plan is the authorized S2 blueprint; the roadmap S2 glyph UNCHANGED (flips only at the S2.11 results gate); living docs + session log refreshed per the closure choreography. Docs-only; cap NOT exhausted; no release/tag/bump/ledger/source change. (Z User, 2026-12-03)
  PROJECT_MEMORY.md                                  |  28 +--
  harness/memory/00-project-state.md                 |  50 ++++-
@@ -90,12 +104,5 @@ Revert = restore those three lines from the upload. The script replaces everythi
  harness/process/s2-execution-plan.md               | 242 ++++++++++++++-------
  harness/roadmap.md                                 |  17 ++
  6 files changed, 551 insertions(+), 100 deletions(-)
-
-### Commit: eedcc24 - Merge PR #12: S2 pre-gate fix cycle 1 — the iteration-1 remediation (docs-only) (Maniesh Rama, 2026-12-04)
-### Commit: c6abbc6 - S2 pre-gate fix cycle 1 (docs-only): the iteration-1 remediation — D5 reworked per RT-C1 (the guard diffs the GLOB-MATCHED published set, not all of dist/; the lantern-box residue documented; duplicates dropped as undetectable post-merge; the dry-run negatives re-modeled with the residue present); D4 lifecycle per RT-M1/Arch-m8 (WeakMethod registry + hygiene lane) + Arch-m1 docstring refresh + the RT-m4/S-m7 criterion-2 rewording (re-probe at set_accent); D2 quotes ledger #19's two columns verbatim and resolves the tension on the record (RT-M2); D8/17.4 count stamped from the S2.7 pre-tag run (Arch-M1); D7/#16 the #1 halt branch before the bump (Arch-M2) + #14 moved into S2.3 per the ledger bundling instruction (RT-m3); D6 rationale corrected to the painted-UI facts (Arch-M3) + hue_deg fix + corpus-claim softening + 5-of-7-legs wording; the fix-cycle doc-refresh instruction added (S-M1); scanner limits + allow-list cleanup + dconf breadth disclosure + flatpak pre-tag lint + citation fixes + the S-m2 occurrence count; packet row-11 erratum (S-m6); PROJECT_MEMORY §3 CI bullet refreshed (S-m5). Docs-only; no scope change. (Z User, 2026-12-03)
- PROJECT_MEMORY.md                    |  21 ++-
- harness/process/s2-execution-plan.md | 337 ++++++++++++++++++++++++++---------
- harness/process/s2-pregate-packet.md |   2 +-
- 3 files changed, 264 insertions(+), 96 deletions(-)
 ```
 

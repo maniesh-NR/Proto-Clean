@@ -668,7 +668,6 @@ def md3_qss(scheme: MaterialScheme, *,
     # main window's header — "plan: free" / "guest mode — free servers").
     add("QLabel#Plan {")
     add("    font-size: 12px;")
-    add("    color: {};".format(scheme.on_surface_variant))
     add("    background-color: {};".format(scheme.secondary_container))
     add("    color: {};".format(scheme.on_secondary_container))
     add("    border: none;")

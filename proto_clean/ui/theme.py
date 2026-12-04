@@ -430,7 +430,7 @@ def _on_scheme_changed(_scheme=None) -> None:
         apply_theme(app, "system")
 
 
-# State → (dot color, text color, label) — derived from the active MD3
+# State → (dot color, label) — derived from the active MD3
 # scheme so the dots stay readable on both light and dark surfaces.
 # Kept as a module-level constant for backward compat with callers that
 # do ``from proto_clean.ui.theme import STATE_COLORS``; the lookup is
