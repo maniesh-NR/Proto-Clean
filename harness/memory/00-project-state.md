@@ -42,8 +42,12 @@ changed files. Ledger row #3 marked resolved-at-S2.4 (the residual
 recorded in the row: ONE time-boxed accent probe per settings/theme
 re-apply and per scheme flip — the per-re-apply re-probe is the row's
 own specified legacy-leg semantics); the fix-cycle doc refresh (a)-(c)
-in-commit ((d)-(f) S2 no-ops). CI expected at the S2.4 push: 860+1
-POSIX / 703+158 windows (846+1 + 14 / 689+158 + 14). NO version bump,
+in-commit ((d)-(f) S2 no-ops). **CI CONFIRMED at the S2.4 head:
+run 47382122281 on `0e16b88`, 7/7 legs, API + job-list + per-leg
+verified — 860 passed + 1 skipped × 4 POSIX legs incl. both 3.8
+legacy legs (846 + 14, the derivation confirmed exactly), 703 passed
++ 158 skipped windows (689 + 14), wheel + Android green; no macOS
+variance flake this run.** NO version bump,
 tag, release, glyph, workflow, or #19 change; S2.5-S2.11 NOT started;
 the #1 QA-environment halt branch still governs the bump/tag.
 Session log: `session-log/2026-12-04-s2-impl-stage24.md`. NEXT stage:
@@ -737,9 +741,10 @@ cycle in `7a13645` (CI run 44462797163, 7/7 legs job-log-verified).)
   pass, the 4 Qt-gated flip lanes skip; the SAME tree with a Qt
   binding enabled runs 861+0, all 14 green): the accent-probe cache +
   invalidation + `_restyle` listener-wiring battery in
-  `tests/test_material_you.py` — CI expected at the S2.4 push
-  860+1 × 4 POSIX legs, 703+158 windows (the 846+1/689+158 S2.3
-  figures + 14 platform-independent lanes); prior — the S2.2-close
+  `tests/test_material_you.py` — CI CONFIRMED
+  860+1 × 4 POSIX legs, 703+158 windows (run 47382122281 at
+  `0e16b88`, 7/7 legs, API + per-leg verified; the 846+1/689+158
+  S2.3 figures + 14 platform-independent lanes); prior — the S2.2-close
   782+9 baseline + the 56 S2.3 lanes (CI CONFIRMED
   846+1 × 4 POSIX legs, 689+158 windows (run 47335056198 at
   `ccf601c`, 7/7 legs, API + per-leg verified)); prior — the 769+9

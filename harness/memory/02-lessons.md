@@ -61,8 +61,10 @@ Hard-won gotchas. rediscovering these costs 10+ minutes each.
   registry (WeakMethod purge, duplicate no-op, exception isolation),
   the MainWindow `_restyle` registration + flip-reaches-live-window
   lane; 10 headless lanes pass, the 4 Qt-gated flip lanes skip; the
-  same tree with Qt enabled runs 861+0 — all 14 green); CI expected
-  at the S2.4 push 860+1 × 4 POSIX / 703+158 windows; prior — the
+  same tree with Qt enabled runs 861+0 — all 14 green); CI CONFIRMED
+  at the S2.4 head: run 47382122281 at `0e16b88`, 7/7 legs, API +
+  job-list + per-leg verified, 860+1 × 4 POSIX / 703+158 windows
+  (the 846+1/689+158 figures + 14); prior — the
   S2.3 bundle (CI CONFIRMED
   846+1 × 4 POSIX legs, 689+158 windows (run 47335056198 at
   `ccf601c`, 7/7 legs, API + per-leg verified)); prior: after the

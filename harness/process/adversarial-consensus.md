@@ -73,7 +73,9 @@ MINOR:     [list or none]   — fix-or-file
   invalidation + `_restyle` listener-wiring battery in
   `tests/test_material_you.py` — 10 headless lanes pass locally, the
   4 Qt-gated flip lanes skip on the no-Qt sandbox); 860 per
-  POSIX CI leg / 703+158 windows expected at the S2.4 push (the
+  POSIX CI leg / 703+158 windows, CI CONFIRMED at the S2.4 head:
+  run 47382122281 at `0e16b88`, 7/7 legs, API + job-list + per-leg
+  verified, 860+1 on all four POSIX legs (the
   846/689+158 S2.3 figures + 14 platform-independent lanes; the
   S2.3 figures were CI CONFIRMED at run
   47335056198 at `ccf601c`, 7/7 legs, API + job-list + per-leg
