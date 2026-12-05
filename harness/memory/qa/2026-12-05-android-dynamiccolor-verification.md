@@ -79,10 +79,24 @@ These remain device-QA items (§5).
 Execution venue: the development sandbox has NO gradle/Android SDK
 (re-verified this session: `gradle`, `adb`, `emulator`, `sdkmanager`
 all absent) — the tests CANNOT execute locally. They execute in CI on
-the android-compile job (`testDebugUnitTest`). The CI run at this
-record's commit is the execution evidence; the confirmed run id +
-per-job results are recorded in the ledger row and the session log at
-the close commit (the count-stamping discipline).
+the android-compile job (`testDebugUnitTest`). CONFIRMED EXECUTION
+EVIDENCE: run **47484259450** on the implementation commit `83abbc3`
+(android-compile job 145562119266) — `compileDebugUnitTestKotlin`
+compiled both new classes, `Task :app:testDebugUnitTest` EXECUTED
+fresh (59/59 actionable tasks; not UP-TO-DATE/SKIPPED/FROM-CACHE),
+BUILD SUCCESSFUL (gradle's test task fails the build on any test
+failure); and run **47484789003** on `1297fd5` (job 145563802313 —
+the commit that added per-test `testLogging` for exactly this
+evidence-quality need) — the job log lists all **37 unit tests
+PASSED BY NAME**, the 8 new lanes included:
+
+- SettingsStoreTest: freshInstallDefaultsToDynamicColorOn,
+  disablingPersistsAndIsReadBack, reEnablingFromDisabledPersists,
+  dynamicColorSurvivesDataStoreRecreationBothDirections,
+  updatePreservesDynamicColorWhenOtherFieldsChange — all PASSED
+- ThemeSelectionTest: dynamicSchemeOnAndroid12AndNewerWhenPreferenceOn,
+  belowAndroid12FallsBackToProtoPalette,
+  preferenceOffFallsBackEvenOnAndroid12Plus — all PASSED
 
 ## 3. Build verification (revised criterion 3)
 
@@ -90,19 +104,22 @@ The available Android build checks are exactly the CI android-compile
 job's steps (`ci.yml:146-176`): `gradle assembleDebug
 compileReleaseSources testDebugUnitTest` on JDK 17 / gradle 8.9 —
 compile of debug + release source sets, debug APK assembly, and the
-JVM unit tests (which now include the tests above). These run on the
-CI push of this record's commit; the confirmed result lands in the
-close-out records. No other Android build mechanism exists in this
-environment (no local SDK — disclosed above; the release APK build
-with signing is S2.9's release-time step, NOT performed here).
+JVM unit tests (which now include the tests above). CONFIRMED: the
+android-compile job completed SUCCESS on BOTH this session's heads —
+run 47484259450 on `83abbc3` (job 145562119266, BUILD SUCCESSFUL in
+1m 3s, the debug APK artifact uploaded) and run 47484789003 on
+`1297fd5` (job 145563802313, BUILD SUCCESSFUL in 58s). No other
+Android build mechanism exists in this environment (no local SDK —
+disclosed above; the release APK build with signing is S2.9's
+release-time step, NOT performed here).
 
 ## 4. Criteria met by this record (1)-(3) + (4)
 
 - Criterion 1 (source verification): §1 above — complete.
-- Criterion 2 (automated verification): §2 — the tests exist and
-  execute in CI; the confirmation is the CI run record at the close
-  commit.
-- Criterion 3 (build verification): §3 — same.
+- Criterion 2 (automated verification): §2 — SATISFIED; the 8 new
+  lanes PASSED BY NAME in CI (runs 47484259450 + 47484789003).
+- Criterion 3 (build verification): §3 — SATISFIED; the android
+  compile/build job green on both heads.
 - Criterion 4 (honest residual): §5 below — the explicit statement.
 - Criterion 5 (release acceptance): device/emulator QA is no longer a
   pre-release condition per decision #30; the release gate's

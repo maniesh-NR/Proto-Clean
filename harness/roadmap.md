@@ -412,10 +412,29 @@ its results before the NEXT stage proceeds. Status legend:
   extended to 12 pairs / 4,800 checks and the version-lane extension
   to all seven bump files; the Ship Steward ACCEPTED the #19
   exclusion per D2 criterion 3). Record:
-  memory/consensus-log/2026-12-04-s2-pre-gate.md. Glyph ☐ UNCHANGED —
-  it flips only at the S2.11 results gate. NEXT: S2 implementation
+  memory/consensus-log/2026-12-04-s2-pre-gate.md. NEXT: S2 implementation
   (S2.2 onward) per the amended plan; the #1 QA-environment halt
-  branch governs the bump/tag.
+  branch governs the bump/tag. **Stage progress (Executions 11-16,
+  2026-12-04/05; details in PROJECT_MEMORY §2 + the session logs):
+  S2.2→S2.6 ALL LANDED on main (#13/#16, #2/#7/#14, #3, #4, the
+  contrast test + the checksum workflow + the version-lane
+  extension); S2.7 pre-tag verification EXECUTED green (baseline
+  reproduced, ledger sweep 7/8) — the halt branch FIRED on row #1
+  and escalated.** **#1 RE-SCOPED BY OWNER DECISION #30 (2026-12-05,
+  the halt-branch escalation's option (b)): the mandatory
+  pre-release device/emulator QA is superseded by the five revised
+  criteria (source verification + automated JVM tests + build
+  checks + honest residual + device QA as a post-release
+  follow-up); all five satisfied at Execution 17 (evidence:
+  `harness/memory/qa/2026-12-05-android-dynamiccolor-verification.md`;
+  CI runs 47484259450 on `83abbc3` + 47484789003 on `1297fd5`, the
+  8 new unit-test lanes PASSED BY NAME in the android-compile job
+  log) — row #1 RESOLVED; the release gate is ELIGIBLE for
+  S2.8/S2.9, which remain to be EXECUTED per the amended plan (NOT
+  performed in Execution 17 per the owner's sequencing
+  restriction); the post-release device-QA follow-up stays open
+  (ledger row #1).** Glyph ☐ UNCHANGED — it flips only at the S2.11
+  results gate.
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before
