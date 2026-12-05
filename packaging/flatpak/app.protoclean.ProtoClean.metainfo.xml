@@ -23,6 +23,22 @@
   </description>
   <launchable type="desktop-id">app.protoclean.ProtoClean.desktop</launchable>
   <releases>
+    <release version="0.6.3" date="2026-12-05">
+      <description>
+        <p>Material You across all OSes: dynamic-color seeds on
+        desktop (brand green, your OS accent or a custom hex — the
+        full MD3 scheme re-derives and persists), OS accent detection
+        on GNOME 47+/Windows/macOS with the probe cached per apply,
+        and Android 12+ wallpaper dynamic color by default with the
+        brand palette as the pre-12 and opt-out fallback.</p>
+        <p>Link-bonding handshake arrival-order fix (the intermittent
+        macOS bond failure class), plus hardening: corrupt or
+        wrong-type settings files fall back to defaults instead of
+        crashing, strict color-seed hex validation, WCAG-AA contrast
+        verification across the generated palette corpus, and SHA-256
+        checksums for every release asset.</p>
+      </description>
+    </release>
     <release version="0.6.2" date="2026-11-06">
       <description>
         <p>Default blocklists now match uBlock Origin's out-of-the-box

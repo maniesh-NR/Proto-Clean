@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 0.6.2
+  VERSION: 0.6.3
   # lantern-box (Lantern's GPL-3 sing-box fork) — the samizdat engine we
   # bundle. Pinned tag; the port job builds it from source for every
   # target platform (official releases only publish linux binaries).
@@ -609,7 +609,32 @@ jobs:
         run: |
           set -euo pipefail
           cat > body.md <<'BODY_EOF'
-          New in v0.6.2: **default blocklists now match uBlock
+          New in v0.6.3: **Material You across all OSes** —
+
+          * **Dynamic-color seeds**: choose your accent in Settings —
+            the Proto brand green, your OS accent, or a custom hex
+            seed — and the full Material Design 3 scheme (HCT tonal
+            palettes, light and dark) re-derives from it, persisted
+            across restarts. Android 12+ follows the wallpaper's
+            dynamic color by default (toggle in Settings), with the
+            brand palette as the pre-12 and opt-out fallback.
+          * **OS accent detection**: the desktop reads the system
+            accent on GNOME 47+ (dconf), Windows (DWM AccentColor)
+            and macOS (AppleHighlightColor) — the probe result is
+            cached per apply, and the Flatpak build now grants the
+            dconf access the probe needs.
+          * **Link bonding — handshake arrival-order fix**: the
+            multi-adapter handshake no longer races on out-of-order
+            server hellos (the intermittent macOS bond failure
+            class).
+          * **Hardening (the S2 set)**: corrupt or wrong-type
+            settings files fall back to defaults instead of crashing
+            at startup; color-seed hex parsing is strictly validated;
+            every generated palette pair is WCAG-AA contrast-verified
+            (a 4,800-check seed corpus gates CI); release assets
+            ship SHA-256 checksums (see the Checksums section).
+
+          Also new in v0.6.2: **default blocklists now match uBlock
           Origin's out-of-the-box set** —
 
           * **Same defaults as uBlock Origin**: content blocking now
@@ -685,24 +710,24 @@ jobs:
           over the real production paths (chains, WARP hops, the
           whole import universe, QR round-trips, guest-mode ↔
           WireGuard, controller lifecycle) with 6 composition fixes
-          they flushed out. 684 tests passing.
+          they flushed out. 865 tests passing.
 
           ## Downloads
           | Platform | File | Notes |
           |---|---|---|
-          | **Windows 7+ x64** | `Proto-Clean-0.6.2-win7-x64-portable.zip` | Python 3.8 + Qt 5.15 legacy stack |
-          | **Windows 7+ x86 (32-bit)** | `Proto-Clean-0.6.2-win7-x86-portable.zip` | 32-bit Qt 5.15 legacy stack |
-          | **Windows 10/11 x64 (portable)** | `Proto-Clean-0.6.2-win-x64-portable.zip` | Qt 6 modern stack |
-          | **Windows 10/11 x64 (setup)** | `Proto-Clean-0.6.2-win-x64-setup.exe` | Inno Setup installer |
-          | **macOS 10.15 Catalina+ (Intel)** | `Proto-Clean-0.6.2-macos-10.15-catalina-x86_64-portable.zip` | Qt 6.2, runs on 10.14+ |
-          | **macOS 11+ (Apple Silicon)** | `Proto-Clean-0.6.2-macos-11.0-arm64-portable.zip` | native arm64, Qt 6 |
-          | **Linux Mint 21 / Ubuntu 22.04** | `proto-clean_0.6.2-mint21-ubuntu22.04_amd64.deb` | also LMDE-era compatible glibc |
-          | **Linux Mint 22 / Ubuntu 24.04** | `proto-clean_0.6.2-mint22-ubuntu24.04_amd64.deb` | |
-          | **LMDE 6 / Debian 12** | `proto-clean_0.6.2-debian12_amd64.deb` | |
-          | **Linux (portable)** | `Proto-Clean-0.6.2-linux-x86_64-portable.tar.gz` | built on Ubuntu 22.04; runs on Mint 21/22, LMDE 6 |
-          | **Linux (Flatpak)** | `Proto-Clean-0.6.2-x86_64.flatpak` | `flatpak install --user Proto-Clean-0.6.2-x86_64.flatpak` |
-          | **Android 8.0+ (armv7)** | `Proto-Clean-0.6.2-android-armeabi-v7a.apk` | release-signed APK |
-          | **Android 8.0+ (arm64)** | `Proto-Clean-0.6.2-android-arm64-v8a.apk` | release-signed APK |
+          | **Windows 7+ x64** | `Proto-Clean-0.6.3-win7-x64-portable.zip` | Python 3.8 + Qt 5.15 legacy stack |
+          | **Windows 7+ x86 (32-bit)** | `Proto-Clean-0.6.3-win7-x86-portable.zip` | 32-bit Qt 5.15 legacy stack |
+          | **Windows 10/11 x64 (portable)** | `Proto-Clean-0.6.3-win-x64-portable.zip` | Qt 6 modern stack |
+          | **Windows 10/11 x64 (setup)** | `Proto-Clean-0.6.3-win-x64-setup.exe` | Inno Setup installer |
+          | **macOS 10.15 Catalina+ (Intel)** | `Proto-Clean-0.6.3-macos-10.15-catalina-x86_64-portable.zip` | Qt 6.2, runs on 10.14+ |
+          | **macOS 11+ (Apple Silicon)** | `Proto-Clean-0.6.3-macos-11.0-arm64-portable.zip` | native arm64, Qt 6 |
+          | **Linux Mint 21 / Ubuntu 22.04** | `proto-clean_0.6.3-mint21-ubuntu22.04_amd64.deb` | also LMDE-era compatible glibc |
+          | **Linux Mint 22 / Ubuntu 24.04** | `proto-clean_0.6.3-mint22-ubuntu24.04_amd64.deb` | |
+          | **LMDE 6 / Debian 12** | `proto-clean_0.6.3-debian12_amd64.deb` | |
+          | **Linux (portable)** | `Proto-Clean-0.6.3-linux-x86_64-portable.tar.gz` | built on Ubuntu 22.04; runs on Mint 21/22, LMDE 6 |
+          | **Linux (Flatpak)** | `Proto-Clean-0.6.3-x86_64.flatpak` | `flatpak install --user Proto-Clean-0.6.3-x86_64.flatpak` |
+          | **Android 8.0+ (armv7)** | `Proto-Clean-0.6.3-android-armeabi-v7a.apk` | release-signed APK |
+          | **Android 8.0+ (arm64)** | `Proto-Clean-0.6.3-android-arm64-v8a.apk` | release-signed APK |
 
           Every package still bundles **lantern-box** (Lantern's GPL-3
           sing-box fork — samizdat out of the box) and every platform
@@ -736,7 +761,7 @@ jobs:
           ## Also in this release
           * v0.4.0's **link bonding** (multi-adapter Speedify-style),
             samizdat bundling and the GPL-3 relicense carry over.
-          * 678 automated tests; Python 3.8 (Windows 7) to 3.12.
+          * 865 automated tests; Python 3.8 (Windows 7) to 3.12.
 
           ## After install
           * Log in with your own Proton account (credentials stay in your

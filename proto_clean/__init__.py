@@ -8,5 +8,5 @@ alternative), split tunneling, a kill switch, NAT-PMP port forwarding
 and VPN Accelerator support.
 """
 
-__version__ = "0.6.2"
+__version__ = "0.6.3"
 APP_NAME = "ProtoClean"
