@@ -1,65 +1,96 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-05, latest session (**S2.8 COMPLETE — THE
-SEVEN-FILE v0.6.3 VERSION BUMP COMMITTED AND CI-VERIFIED; NO TAG OR
-RELEASE CREATED (Execution 18)**): the release gate verified green on
-all six conditions (row #1 RESOLVED under decision #30 with the
-post-release device-QA follow-up open; #13/#16 @S2.2, #2/#7/#14
-@S2.3, #3 @S2.4, #4 @S2.5 all resolved-at; #19 untouched; the S2.7
-pre-tag verification still valid — the four intervening commits
-Android/docs-only, each 7/7; no blockers). Preflight fetch-first:
-local == origin/main == `119956b` (0/0); the 139-file mode-bit noise
-restored before any work. Baseline reproduced BEFORE the bump: suite
-**853 passed + 13 skipped / 0 failed** (135.08 s), integrity **20**,
-matrices **20/23/25/19/26/9 = 122/0** (serial). **THE BUMP (commit
-`4d14ac5`, ONE commit per D8 / S2-R13+S2-R14 — the LAST code commit
-before the tag)**: pyproject 0.6.3; `__init__.py` `__version__`
-0.6.3; build.gradle.kts versionCode **8 → 9** + versionName 0.6.3;
-Info.plist 0.6.3; installer.iss 0.6.3; the metainfo APPENDS
-`<release version="0.6.3" date="2026-12-05">` (the release-cut date;
-S2.9 is the immediate next mandated execution; the v0.6.2 precedent:
-bump commit and tag the same date) with all six old entries KEPT;
-release.yml env.VERSION 0.6.3 + the body — the NEW "New in v0.6.3:
-Material You across all OSes" headline (seeds; OS accent detection
-incl. the probe cache + the Flatpak dconf grant; the bond
-arrival-order fix; the S2 hardening set one line each), the prior
-headline demoted to "Also new in v0.6.2:", BOTH stale counts
-re-stamped 684/678 → **865** (the S2.7 run 47419751790's per-POSIX-
-leg PASSED count per D8's stamping rule), and all 13 download-table
-filenames re-stamped (13 filenames, 14 table occurrences incl. the
-Flatpak Notes repeat). VERIFICATION: both version lanes green
-(integrity 20); TWO EXECUTED negative proofs (the planted stale
-installer.iss FAILS the 4-file lane; the planted stale env.VERSION
-FAILS the release-side lane; restored + sha256-verified); the D5.5
-dry-run battery **33/33** against the post-bump workflow's own step
-scripts (the guard derives the 0.6.3 names; the body-table drift
-tripwire green); YAML + metainfo XML valid; 3.8-clean; wheel
-`proto_clean-0.6.3-py3-none-any.whl` built + smoke-tested; full
-suite 853+13 / 0 failed (134.18 s) — IDENTICAL to baseline (zero
-lanes, the D8 property); matrices 122/0. **CI on the bump commit:
-run 47514465566 at `4d14ac5` — completed SUCCESS, 7/7 jobs,
-API + job-list + logs verified: 865+1 × 4 POSIX / 708+158 windows —
-IDENTICAL to the S2.7 run, the stamped 865 CONFIRMED by the bump's
-own run; the android job BUILD SUCCESSFUL with the 37 unit tests
-PASSED BY NAME (the 8 row-#1 lanes included); the wheel job green.**
-NO tag, NO release, NO assets, NO checksums published, NO S2.9+,
-NO glyph flip (S2 ☐ until S2.11), NO #19/#1-criteria change.
-**S2.9 (tag `v0.6.3` + the 12-job release watch + the checksum spot
-check) is the next mandated execution.** CI on the close commit
-CONFIRMED: run 47515167944 at `390ec35` — completed SUCCESS, 7/7
-jobs, the per-leg counts identical (docs-only, zero lanes). Backup:
-manifest entry **#57** (backup commit `b68eaa3` on sandbox/backups;
-repo HEAD `390ec35` on main, main_push ok, branch push ok; the
-cleanroom reconciled FIRST to `390ec35`; the entry verified ON the
-backups branch — seq 57, ts 2026-12-05T11:38:46Z). Cron chain:
-563281 (the Exec-17 replacement this session ran under) → **563687**
-(the new replacement, created 2026-12-05 AFTER the backup push —
-same name/schedule '0 0 20 * * ?' UTC/priority 10, the brief
-updated to the S2.8-complete state + S2.9/S2.10/S2.11 as the next
-mandated work + the Exec-18 lessons incl. the Dependabot-run poll
-filter and the d55_dryrun VERSION-constant note); 563281 deleted
-AFTER the replacement existed, per the chain discipline. Session log
-`session-log/2026-12-05-s2-impl-stage28.md`.
+Last updated: 2026-12-05, latest session (**S2.9 EXECUTED — THE
+v0.6.3 TAG CREATED AND PUSHED AT `d18b8fb`; THE RELEASE WORKFLOW
+FAILED ON THE LINUX JOB (UPSTREAM zxing-cpp DEPENDENCY DRIFT) — NO
+RELEASE PUBLISHED, OWNER REVIEW REQUIRED (Execution 19)**): the
+release gate verified green on all eight conditions (S2.8 recorded
+complete; all seven version files 0.6.3, versionCode 9; row #1
+RESOLVED under decision #30 with the post-release device-QA
+follow-up open; #19 untouched — zero backup-surface commits since
+the pre-gate audit; glyph ☐; no pre-existing tag/release). Preflight
+fetch-first: local == origin/main == `d18b8fb` (0/0); the 140-file
+mode-bit noise restored; integrity **20/20** green locally (both
+version lanes by name) + the head's own CI 47515674902 7/7. **THE
+TAG (runbook §3):** `git tag v0.6.3` at HEAD — target verified
+BEFORE the push (`d18b8fb` = HEAD = origin/main, the intended
+release commit; the two post-bump commits are docs-only) — pushed
+~13:47Z; remote verification: ls-remote + API `git/ref/tags/v0.6.3`
+→ `d18b8fb` (commit); release.yml triggered by the tag event — run
+**47526997265** ("Release" #36, event push, head_branch v0.6.3).
+**THE WATCH (§4): TERMINAL FAILURE — 10/11 executed jobs success,
+1 failure, 1 skipped (NOT the required 12/12):** lantern-box ×4,
+windows-modern, windows-legacy ×2, macos ×2 (BOTH macOS legs green
+attempt 1 — the S2-R17 variance protocol NOT applicable), android
+all SUCCESS; **Linux (portable + debs + flatpak) job 145695649510
+FAILED in 41 s**; Publish skipped (needs: linux). **ROOT CAUSE
+(the complete job log inspected): upstream dependency drift —
+zxing-cpp 3.2.1 (sdist uploaded 2026-12-03) and 3.2.0/3.2.0.post1
+publish ZERO cp310 manylinux x86_64 wheels (last wheel-bearing
+release 3.1.1, 2026-07-29); 3.2.1 requires-python >=3.10 matches
+the ubuntu:22.04 container's 3.10.12, so `pip install -r
+requirements.txt` (unpinned `zxing-cpp>=2.1`) resolves 3.2.1 →
+SDIST → scikit-build/CMake fails at find_package(Python
+Development.Module): `/usr/include/python3.10` absent (the container
+installs `libpython3.10`, no `python3.10-dev`). DETERMINISTIC
+(executed proof: `pip download --python-version 3.10 --abi cp310
+"zxing-cpp>=2.1"` fetches `zxing_cpp-3.2.1.tar.gz`; the same with
+--only-binary falls back to 3.1.1's wheel); v0.6.2 (2026-11-06)
+predates 3.2.0 — 3.1.1 was newest then (binary install, success);
+the CI legs (3.12/3.8) have wheels — why every run since stayed
+green and only the tag-triggered Linux job surfaced it. NO re-run
+executed (outside the S2-R17 macOS variance class; deterministic).
+Per the execution instruction's §2 the release STOPPED for owner
+review — NO authorized correction exists in the plan for this
+class; three options recorded in the session log (A: workflow-only
+pin + delete/re-create the tag; B: fix on main + workflow_dispatch
+publish, tag stays — provenance deviation; C: owner-directed
+alternative). NO release/assets/checksums published (API-verified:
+releases list still headed by v0.6.2/13; the D5.4 spot check not
+applicable); the tag NOT deleted/moved/replaced; NO workflow
+alteration; NO version change; NO glyph flip (S2 ☐ until S2.11);
+NO S2.10/S2.11 execution (S2.10 blocked behind the owner review);
+row #1 / decision #30 / row #19 untouched verbatim. Release-date
+deviation: the metainfo cut date 2026-12-05 matches the TAG date;
+the RELEASE date is now owner-dependent (record at the re-run).
+**NEXT: OWNER REVIEW of the remediation options → the authorized
+fix path in the next session (fetch-first; owner-input check
+first), the release watch re-run to 12/12 + the 13-asset/
+Checksums verification + the D5.4 spot check → S2.10 close-out →
+S2.11 the results gate.** Session log
+`session-log/2026-12-05-s2-impl-stage29.md`.
+
+[2026-12-05 prior session — the Execution 18 record, retained as the
+snapshot's prior state: **S2.8 COMPLETE — THE SEVEN-FILE v0.6.3
+VERSION BUMP COMMITTED AND CI-VERIFIED; NO TAG OR RELEASE CREATED**:
+the release gate green on all six conditions at `119956b`; baseline
+reproduced BEFORE the bump (suite 853+13 / 0 failed, integrity 20,
+matrices 122/0 serial); **the bump commit `4d14ac5`** — pyproject +
+`__init__` + build.gradle.kts versionCode 8→9 + versionName +
+Info.plist + installer.iss + the metainfo APPEND (dated 2026-12-05,
+all six old entries kept) + release.yml env.VERSION/body (the "New
+in v0.6.3: Material You across all OSes" headline; both stale counts
+re-stamped 865 from the S2.7 run 47419751790; all 13
+download-table filenames, 14 occurrences) in ONE commit per D8 —
+the LAST code commit before the tag; verification: both version
+lanes green, TWO executed negative proofs (planted stale
+installer.iss / planted stale env.VERSION each FAIL their lane,
+restored + sha256-verified), the D5.5 dry-run battery 33/33,
+YAML/metainfo valid, 3.8-clean, wheel proto_clean-0.6.3-py3-none-
+any.whl built + smoke-tested, full suite 853+13 / 0 failed
+IDENTICAL to baseline (zero lanes), matrices 122/0; **CI on the
+bump: run 47514465566 at `4d14ac5` — 7/7, per-leg 865+1 × 4 POSIX
+/ 708+158 windows identical to the S2.7 head (the stamped 865
+CONFIRMED), the android job 37 unit tests PASSED BY NAME (the 8
+row-#1 lanes included), the wheel job green.** Close docs at
+`390ec35` (CI 47515167944, 7/7); backup manifest entry #57 (backup
+commit `b68eaa3` on sandbox/backups, repo HEAD `390ec35`, the
+cleanroom reconciled first, the entry verified ON the backups
+branch); cron chain 563281 → 563687 (the replacement, brief updated
+to the S2.8-complete state + S2.9/S2.10/S2.11 as the next mandated
+work; 563281 deleted after the replacement existed). Session log
+`session-log/2026-12-05-s2-impl-stage28.md`.]
+
 
 [2026-12-05 prior session — the Execution 17 record, retained as the
 snapshot's prior state: **OWNER DISPOSITION DECISION #30 — FINDING #1

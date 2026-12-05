@@ -450,6 +450,27 @@ its results before the NEXT stage proceeds. Status legend:
   variance protocol + the post-release checksum spot check) is the
   next mandated execution. Glyph ☐ UNCHANGED — it flips only at the
   S2.11 results gate.**
+  **Stage progress (Execution 19, 2026-12-05; details in
+  PROJECT_MEMORY §2 + the session log
+  `session-log/2026-12-05-s2-impl-stage29.md`): S2.9 EXECUTED AS AN
+  AUTHORIZED RELEASE — the tag `v0.6.3` created at main HEAD
+  `d18b8fb` (target verified before the push; remote-verified via
+  ls-remote + API) and pushed; release.yml triggered (run
+  47526997265) but the watch reached TERMINAL FAILURE — 10/11
+  executed jobs success (lantern-box ×4, windows ×3, macos ×2
+  attempt-1 green — the S2-R17 variance protocol not applicable,
+  android), the **Linux job FAILED (upstream zxing-cpp dependency
+  drift: 3.2.1, sdist-only for cp310 since 2026-12-03, resolves for
+  the ubuntu:22.04 container's Python 3.10 → source build → missing
+  python3.10-dev headers; deterministic, proven; NOT a repo
+  regression — v0.6.2 predates the drift)**, Publish skipped —
+  NO release, NO assets, NO checksums published. Per the execution
+  instruction's §2 the release STOPPED for OWNER REVIEW (three
+  remediation options recorded in the session log; no authorized
+  in-execution correction exists for this class; the tag NOT
+  replaced; no workflow alteration; no re-run outside the variance
+  class). S2.10/S2.11 BLOCKED behind the owner review. Glyph ☐
+  UNCHANGED — it flips only at the S2.11 results gate.**
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before
