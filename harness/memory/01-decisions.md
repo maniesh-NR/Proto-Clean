@@ -514,3 +514,54 @@ Format: **decision** — context — date. Newest last.
    commit as this record's closure (the machine-enforced rule).
    NEXT: S2 (release v0.6.3), whose adversarial pre-gate has not run.
    (2026-12-03, the S8 STAGE-6 gate session, cron job 558475)
+
+30. **Owner disposition of the S2.7 halt-branch escalation — Finding
+    #1 RE-SCOPED under owner-approved revised acceptance criteria;
+    physical-device/emulator QA becomes a post-release follow-up, no
+    longer a mandatory pre-release condition (2026-12-05).** Presented
+    with the S2.7 halt-branch escalation (Execution 16, the 7/8
+    ledger sweep with row #1 open; record in
+    `session-log/2026-12-05-s2-impl-stage27.md` + the close commit
+    `91beb78`/postscript `8578acc`) and its two named options — (a)
+    provide the Android 12+ device/emulator QA environment so the D3
+    manual QA record can be executed and row #1 cleared before the
+    tag, or (b) an owner disposition re-scoping #1 — the owner
+    explicitly selected **option (b), "Option B"** (owner instruction,
+    2026-12-05, "Execution 17"): the original mandatory pre-release
+    device/emulator requirement for ledger row #1 is SUPERSEDED by
+    the following owner-approved revised acceptance criteria:
+    (1) **source-code verification** — trace and verify the actual
+    production code paths for Android dynamic-color acquisition, the
+    settings state and its default, DataStore persistence, settings
+    reload, theme application, and fallback behavior; (2)
+    **automated verification** — add or run automated tests covering
+    persistence, reload, enable/disable behavior, and fallback
+    behavior wherever the EXISTING Android test infrastructure
+    supports these checks (no new testing framework introduced merely
+    for this task); (3) **build verification** — the available Android
+    compile/build checks executed successfully; (4) **honest residual
+    documentation** — actual Android 12+ physical-device/emulator
+    behavior remains UNVERIFIED and must be explicitly documented as a
+    post-release follow-up; (5) **release acceptance** —
+    physical-device/emulator QA is NO LONGER a mandatory pre-release
+    condition; the remaining revised criteria above must still be
+    satisfied with evidence before Finding #1 can be closed.
+    Explicitly recorded: this is an owner-approved change to the
+    acceptance criteria, not an inference or an execution-agent
+    decision (re-scoping row #1's criteria is an OWNER action per the
+    halt-branch text); it does NOT constitute evidence that
+    physical-device QA occurred (none has occurred); the execution
+    agent is authorized to update the Finding #1 ledger entry and the
+    associated project records (project state, PROJECT_MEMORY,
+    roadmap/plan references, this decision chain) accordingly; all
+    historical records are preserved unrewritten (prior consensus
+    records, prior session logs, historical descriptions of the
+    original criteria). The carrying execution instruction scoped this
+    disposition's execution to the governance change + the
+    verification work ONLY: no version bump, no v0.6.3 tag, no
+    release, no S2 completion marking, no change to #19's disposition,
+    no weakening of integrity checks or release safeguards — the
+    release gate is REPORTED eligible to proceed to the next
+    prescribed stage (S2.8) once the revised criteria are satisfied,
+    but the next stage is NOT performed in that execution. (2026-12-05,
+    owner disposition on the S2.7 halt-branch escalation)

@@ -1,6 +1,8 @@
 package app.protoclean.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -149,8 +151,19 @@ data class AppSettings(
 /**
  * Persisted settings — mirrors the desktop settings.json so behaviour is
  * familiar across platforms.
+ *
+ * The DataStore constructor is the test seam for the JVM unit tests
+ * (they inject a file-backed PreferenceDataStoreFactory store; decision
+ * #30's automated-verification criterion). Production callers use the
+ * Context constructor.
  */
-class SettingsStore(private val context: Context) {
+class SettingsStore internal constructor(
+    private val dataStore: DataStore<Preferences>,
+) {
+    /** Production entry point: the process-wide DataStore singleton
+     * (files/datastore/proto_clean_settings.preferences_pb, created by
+     * the file-level preferencesDataStore delegate above). */
+    constructor(context: Context) : this(context.dataStore)
 
     private object Keys {
         val username = stringPreferencesKey("username")
@@ -205,7 +218,7 @@ class SettingsStore(private val context: Context) {
     private fun String.asUpstream(): String =
         if (this == "samizdat") "samizdat" else "bond"
 
-    val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
+    val settings: Flow<AppSettings> = dataStore.data.map { p ->
         AppSettings(
             username = p[Keys.username] ?: "",
             autoconnectFastest = p[Keys.autoconnectFastest] ?: true,
@@ -245,7 +258,7 @@ class SettingsStore(private val context: Context) {
 
     /** Blocklist registry stored as JSON (name+url+enabled), like the desktop. */
     val blocklistSources: Flow<List<BlocklistSource>> =
-        context.dataStore.data.map { p ->
+        dataStore.data.map { p ->
             val raw = p[Keys.blocklists]
             if (raw.isNullOrBlank()) {
                 defaultBlocklists()
@@ -264,7 +277,7 @@ class SettingsStore(private val context: Context) {
     suspend fun currentBlocklists(): List<BlocklistSource> = blocklistSources.first()
 
     suspend fun update(transform: (AppSettings) -> AppSettings) {
-        context.dataStore.edit { p ->
+        dataStore.edit { p ->
             val s = AppSettings(
                 username = p[Keys.username] ?: "",
                 autoconnectFastest = p[Keys.autoconnectFastest] ?: true,
@@ -340,6 +353,6 @@ class SettingsStore(private val context: Context) {
     suspend fun saveBlocklists(list: List<BlocklistSource>) {
         val arr = JSONArray()
         list.forEach { arr.put(it.toJson()) }
-        context.dataStore.edit { it[Keys.blocklists] = arr.toString() }
+        dataStore.edit { it[Keys.blocklists] = arr.toString() }
     }
 }

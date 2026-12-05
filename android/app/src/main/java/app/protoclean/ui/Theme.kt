@@ -140,6 +140,19 @@ private val LightColors = lightColorScheme(
     scrim = Color(0xFF000000),
 )
 
+/**
+ * True when the wallpaper-derived (Material You) scheme should be
+ * used: the dynamic-color preference is on AND the platform can
+ * supply a dynamic scheme (Android 12 / API 31+). Below S — or with
+ * the preference off — the app falls back to the static Proto
+ * palette. Extracted as a pure function (sdkInt passed in) so the
+ * fallback logic is unit-testable on the JVM; Build.VERSION_CODES.S
+ * is a compile-time constant, so the function makes no Android
+ * runtime call.
+ */
+fun useDynamicColorScheme(dynamicColor: Boolean, sdkInt: Int): Boolean =
+    dynamicColor && sdkInt >= Build.VERSION_CODES.S
+
 @Composable
 fun ProtoCleanTheme(
     dynamicColor: Boolean = true,
@@ -150,7 +163,7 @@ fun ProtoCleanTheme(
     // user's wallpaper accent (dynamic color); older versions (or the
     // opt-out) fall back to the Proto palette above.
     val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+        useDynamicColorScheme(dynamicColor, Build.VERSION.SDK_INT) -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context)
             else dynamicLightColorScheme(context)
