@@ -57,11 +57,20 @@ the S2.11 results gate), NO #19/backup-surface change. **The release
 gate is ELIGIBLE to proceed to S2.8 (the seven-file bump) per the
 amended plan's D8 — NOT performed in this execution per the owner's
 sequencing restriction; the post-release device-QA follow-up stays
-open (ledger row #1).** Cron chain: 561577 → **562909** (the
-Exec-16 job this session ran under) → the replacement created at
-this session's close (id in the session log + the close-out
-postscript; 562909 deleted AFTER the replacement exists, per the
-chain discipline).
+open (ledger row #1).** Backup: manifest entry **#56** (backup
+commit `849960a` on sandbox/backups; repo HEAD `357567b` on main,
+main_push ok, branch push ok; the cleanroom reconciled FIRST to
+`357567b`; the entry verified ON the backups branch). CI CONFIRMED
+on the close commit: run **47485692470** at `357567b` — completed
+SUCCESS, **7/7 jobs**, the android-compile job still carrying the
+37/37 per-test unit evidence; the per-leg Python counts identical
+to the implementation heads. Cron chain: 561577 → **562909** (the
+Exec-16 job this session ran under) → **563281** (the replacement,
+created 2026-12-05 AFTER the backup push — same name/schedule
+'0 0 20 * * ?' UTC/priority 10, the brief updated to the
+release-eligible state + S2.8/S2.9/S2.10/S2.11 as the next mandated
+work; 562909 deleted AFTER the replacement existed, per the chain
+discipline).
 
 [2026-12-05 prior session — the S2.7 record (Execution 16), retained
 as the snapshot's prior state: **S2.7 PRE-TAG VERIFICATION
