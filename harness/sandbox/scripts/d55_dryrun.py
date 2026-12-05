@@ -41,7 +41,7 @@ import yaml
 
 REPO = Path("/home/z/my-project/download/Proto-Clean")
 WF = REPO / ".github/workflows/release.yml"
-VERSION = "0.6.2"
+VERSION = "0.6.3"
 
 EXPECTED_13 = sorted([
     f"Proto-Clean-{VERSION}-win7-x64-portable.zip",
@@ -245,7 +245,7 @@ def main():
               tail_ok)
         # body-table cross-check (the D5 drift tripwire)
         table_names = sorted(set(re.findall(
-            r"`([A-Za-z0-9._-]+0\.6\.2[A-Za-z0-9._-]*)`",
+            r"`([A-Za-z0-9._-]+%s[A-Za-z0-9._-]*)`" % re.escape(VERSION),
             old_body.split("## Downloads")[1].split("## Protocols")[0])))
         check("Model A: body Downloads table == the expected 13 (drift tripwire)",
               table_names == EXPECTED_13, "%d names" % len(table_names))

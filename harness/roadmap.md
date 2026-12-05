@@ -435,6 +435,21 @@ its results before the NEXT stage proceeds. Status legend:
   restriction); the post-release device-QA follow-up stays open
   (ledger row #1).** Glyph ☐ UNCHANGED — it flips only at the S2.11
   results gate.
+  **Stage progress (Execution 18, 2026-12-05; details in
+  PROJECT_MEMORY §2 + the session log
+  `session-log/2026-12-05-s2-impl-stage28.md`): S2.8 EXECUTED — the
+  seven-file v0.6.3 version bump in ONE commit per D8 at `4d14ac5`
+  (versionCode 8 → 9; the metainfo APPEND with all old entries kept;
+  the release-body "New in v0.6.3" headline + both stale counts
+  re-stamped to 865 from the S2.7 run 47419751790 + all 13
+  download-table filenames) — CI-verified by its own run 47514465566
+  (7/7 legs; per-leg 865+1 × 4 POSIX / 708+158 windows, identical to
+  the S2.7 head — the stamped count confirmed; the android job's
+  37/37 per-test unit evidence intact). NO tag or release created —
+  S2.9 (tag `v0.6.3` + the 12-job release watch incl. the macOS
+  variance protocol + the post-release checksum spot check) is the
+  next mandated execution. Glyph ☐ UNCHANGED — it flips only at the
+  S2.11 results gate.**
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before

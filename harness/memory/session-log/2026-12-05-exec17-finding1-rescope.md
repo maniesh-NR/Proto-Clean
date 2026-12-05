@@ -177,11 +177,15 @@ documented verbatim instead.
 plan's D7 halt-branch addendum + the §17.2 risk row updated (dated,
 additive). Cleanroom reconciled FIRST, then the backup push
 (manifest entry in the backups chain). The replacement cron job
-created with the brief updated to this outcome AFTER the backup push,
-per the chain discipline; its confirmed id + the extended chain are
-recorded by the close-out postscript commit (the established
-stage27/8578acc pattern); 562909 deleted AFTER the replacement
-exists.
+created with the brief updated to this outcome AFTER the backup push
+(manifest entry #56, backup commit 849960a, the cleanroom reconciled
+to 357567b first): **job 563281** (created 2026-12-05, same
+schedule '0 0 20 * * ?' UTC, priority 10; the brief carries the
+release-eligible state + S2.8/S2.9/S2.10/S2.11 as the next mandated
+work + the Exec-17 environment lessons incl. the per-test
+testLogging evidence pattern); 562909 deleted AFTER the replacement
+existed, per the chain discipline. Chain: 555022 → 555461 → 557615
+→ 558475 → 560054 → 561577 → 562909 → **563281**.
 
 **NEXT (the next session's first work):** S2.8 — the seven-file
 version bump in ONE commit per the amended plan's D8 (counts stamped
