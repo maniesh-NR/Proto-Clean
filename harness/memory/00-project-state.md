@@ -58,7 +58,21 @@ fix path in the next session (fetch-first; owner-input check
 first), the release watch re-run to 12/12 + the 13-asset/
 Checksums verification + the D5.4 spot check → S2.10 close-out →
 S2.11 the results gate.** Session log
-`session-log/2026-12-05-s2-impl-stage29.md`.
+`session-log/2026-12-05-s2-impl-stage29.md`. CI on the close commit CONFIRMED: run 47528508209 at `673d389` — completed
+SUCCESS, 7/7 jobs (ids 145700290194/145700290329/145700290372/145700290404/
+145700290406/145700290420/145700290459), the per-leg counts verified from
+the job logs: 865+1 ubuntu / 708+158 windows — identical to the S2.8 heads
+(a docs-only commit adds zero lanes). NO backup this session (the runbook
+§5 close-out belongs to S2.10 and is BLOCKED behind the owner review —
+nothing to back up beyond the docs close, which rides the next entry).
+Cron chain: 563687 (the Exec-18 replacement, under whose brief-series this
+session's instruction arrived) → **563833** (the new replacement, created
+2026-12-05 AFTER the close push — same name/schedule '0 0 20 * * ?'
+UTC/priority 10; the brief updated to the S2.9-FAILED state: the owner
+review is the GATING step, the three remediation options carried verbatim,
+the no-owner-input branch = record-and-wait, NO tag move / workflow edit /
+re-run without authorization); 563687 deleted AFTER the replacement existed,
+per the chain discipline.
 
 [2026-12-05 prior session — the Execution 18 record, retained as the
 snapshot's prior state: **S2.8 COMPLETE — THE SEVEN-FILE v0.6.3
