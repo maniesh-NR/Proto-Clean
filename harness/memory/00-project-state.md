@@ -1,76 +1,82 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-05, latest session (**OWNER DISPOSITION
-DECISION #30 — FINDING #1 RE-SCOPED UNDER THE OWNER-APPROVED REVISED
-CRITERIA AND RESOLVED; THE RELEASE GATE ELIGIBLE FOR S2.8/S2.9 — NO
-RELEASE PERFORMED (Execution 17)**): the owner answered the S2.7
-halt-branch escalation by selecting its option (b) — the full
-disposition recorded as decision #30 in `01-decisions.md`: the
-original mandatory pre-release Android 12+ device/emulator QA for
-ledger row #1 is SUPERSEDED by five revised acceptance criteria
-(source-code verification of the actual production paths; automated
-tests wherever the EXISTING Android test infrastructure supports
-them; the available Android build checks; honest residual
-documentation with device QA as a POST-RELEASE follow-up; device QA
-no longer a release prerequisite — an owner action, NOT evidence
-that device QA occurred, none has). Preflight fetch-first: local ==
-origin/main == `8578acc` (0/0; the previously verified baseline; no
-intervening changes); the 135-file mode-bit noise (sandbox recycle
-artifact, 0644→0755, zero content delta) restored before any work.
-Baseline reproduced BEFORE changes: suite **853 passed + 13 skipped /
-0 failed** (134.57 s), integrity **20**, matrices
-**20/23/25/19/26/9 = 122/0** (serial). **The verification work**:
-(1) the complete production-code trace in
-`harness/memory/qa/2026-12-05-android-dynamiccolor-verification.md`
-§1 (SettingsScreen.kt:37-43 the toggle → AppViewModel.kt:683-685 →
-Settings.kt `update()` write :349 / read `p[Keys.dynamicColor] ?:
-true` :255 / default ON :148 / the process-wide
-`proto_clean_settings` DataStore :18; MainActivity.kt:39-41
-`collectAsState` → ProtoCleanTheme; Theme.kt:166-172 the Android-12
-gate + both static-Proto-palette fallbacks); (2) NEW JVM unit tests
-in the existing JUnit4 source set (no new framework) —
-`SettingsStoreTest` (5 lanes incl.
-`dynamicColorSurvivesDataStoreRecreationBothDirections`, the
-persistence-layer force-kill+relaunch simulation both directions)
-through the NEW `SettingsStore` DataStore-constructor seam
-(production entry unchanged) + `ThemeSelectionTest` (3 lanes on the
-extracted pure predicate `useDynamicColorScheme`); (3) the
-android-compile job's `assembleDebug compileReleaseSources
-testDebugUnitTest` green on both heads. Local battery post-change
-identical (853+13/20/122-0 — the Python side untouched). **CI: run
-47484259450 on `83abbc3` (the decision + implementation + tests +
-QA-record commit) and run 47484789003 on `1297fd5` (the testLogging
-evidence-legibility follow-up), both completed SUCCESS 7/7 legs,
-API + job-list verified**; the android-compile job log of 47484789003
-carries the PER-TEST evidence: **all 37 unit tests PASSED BY NAME**
-(the 8 new lanes included; testLogging added because gradle's default
-log cannot show WHICH tests ran — the aggregate-green-is-not-proof
-lesson); the Python legs **865+1 × 4 POSIX / 708+158 windows**,
-identical to the S2.6/S2.7 heads (zero Python lanes added —
-Android/docs-only commits). **Row #1 RESOLVED under the revised
-criteria with the evidence in the row**; roadmap S2 + the plan's D7
-halt-branch addendum + the §17.2 risk row updated (dated, additive —
-history preserved). Prohibitions honored: NO version bump (all seven
-version files still 0.6.2, the version lane green), NO v0.6.3 tag,
-NO release/assets, NO S2.8/S2.9 execution, NO S2 glyph flip (☐ until
-the S2.11 results gate), NO #19/backup-surface change. **The release
-gate is ELIGIBLE to proceed to S2.8 (the seven-file bump) per the
-amended plan's D8 — NOT performed in this execution per the owner's
-sequencing restriction; the post-release device-QA follow-up stays
-open (ledger row #1).** Backup: manifest entry **#56** (backup
-commit `849960a` on sandbox/backups; repo HEAD `357567b` on main,
-main_push ok, branch push ok; the cleanroom reconciled FIRST to
-`357567b`; the entry verified ON the backups branch). CI CONFIRMED
-on the close commit: run **47485692470** at `357567b` — completed
-SUCCESS, **7/7 jobs**, the android-compile job still carrying the
-37/37 per-test unit evidence; the per-leg Python counts identical
-to the implementation heads. Cron chain: 561577 → **562909** (the
-Exec-16 job this session ran under) → **563281** (the replacement,
-created 2026-12-05 AFTER the backup push — same name/schedule
-'0 0 20 * * ?' UTC/priority 10, the brief updated to the
-release-eligible state + S2.8/S2.9/S2.10/S2.11 as the next mandated
-work; 562909 deleted AFTER the replacement existed, per the chain
-discipline).
+Last updated: 2026-12-05, latest session (**S2.8 COMPLETE — THE
+SEVEN-FILE v0.6.3 VERSION BUMP COMMITTED AND CI-VERIFIED; NO TAG OR
+RELEASE CREATED (Execution 18)**): the release gate verified green on
+all six conditions (row #1 RESOLVED under decision #30 with the
+post-release device-QA follow-up open; #13/#16 @S2.2, #2/#7/#14
+@S2.3, #3 @S2.4, #4 @S2.5 all resolved-at; #19 untouched; the S2.7
+pre-tag verification still valid — the four intervening commits
+Android/docs-only, each 7/7; no blockers). Preflight fetch-first:
+local == origin/main == `119956b` (0/0); the 139-file mode-bit noise
+restored before any work. Baseline reproduced BEFORE the bump: suite
+**853 passed + 13 skipped / 0 failed** (135.08 s), integrity **20**,
+matrices **20/23/25/19/26/9 = 122/0** (serial). **THE BUMP (commit
+`4d14ac5`, ONE commit per D8 / S2-R13+S2-R14 — the LAST code commit
+before the tag)**: pyproject 0.6.3; `__init__.py` `__version__`
+0.6.3; build.gradle.kts versionCode **8 → 9** + versionName 0.6.3;
+Info.plist 0.6.3; installer.iss 0.6.3; the metainfo APPENDS
+`<release version="0.6.3" date="2026-12-05">` (the release-cut date;
+S2.9 is the immediate next mandated execution; the v0.6.2 precedent:
+bump commit and tag the same date) with all six old entries KEPT;
+release.yml env.VERSION 0.6.3 + the body — the NEW "New in v0.6.3:
+Material You across all OSes" headline (seeds; OS accent detection
+incl. the probe cache + the Flatpak dconf grant; the bond
+arrival-order fix; the S2 hardening set one line each), the prior
+headline demoted to "Also new in v0.6.2:", BOTH stale counts
+re-stamped 684/678 → **865** (the S2.7 run 47419751790's per-POSIX-
+leg PASSED count per D8's stamping rule), and all 13 download-table
+filenames re-stamped (13 filenames, 14 table occurrences incl. the
+Flatpak Notes repeat). VERIFICATION: both version lanes green
+(integrity 20); TWO EXECUTED negative proofs (the planted stale
+installer.iss FAILS the 4-file lane; the planted stale env.VERSION
+FAILS the release-side lane; restored + sha256-verified); the D5.5
+dry-run battery **33/33** against the post-bump workflow's own step
+scripts (the guard derives the 0.6.3 names; the body-table drift
+tripwire green); YAML + metainfo XML valid; 3.8-clean; wheel
+`proto_clean-0.6.3-py3-none-any.whl` built + smoke-tested; full
+suite 853+13 / 0 failed (134.18 s) — IDENTICAL to baseline (zero
+lanes, the D8 property); matrices 122/0. **CI on the bump commit:
+run 47514465566 at `4d14ac5` — completed SUCCESS, 7/7 jobs,
+API + job-list + logs verified: 865+1 × 4 POSIX / 708+158 windows —
+IDENTICAL to the S2.7 run, the stamped 865 CONFIRMED by the bump's
+own run; the android job BUILD SUCCESSFUL with the 37 unit tests
+PASSED BY NAME (the 8 row-#1 lanes included); the wheel job green.**
+NO tag, NO release, NO assets, NO checksums published, NO S2.9+,
+NO glyph flip (S2 ☐ until S2.11), NO #19/#1-criteria change.
+**S2.9 (tag `v0.6.3` + the 12-job release watch + the checksum spot
+check) is the next mandated execution.** Session log
+`session-log/2026-12-05-s2-impl-stage28.md`.
+
+[2026-12-05 prior session — the Execution 17 record, retained as the
+snapshot's prior state: **OWNER DISPOSITION DECISION #30 — FINDING #1
+RE-SCOPED UNDER THE OWNER-APPROVED REVISED CRITERIA AND RESOLVED;
+THE RELEASE GATE ELIGIBLE FOR S2.8/S2.9 — NO RELEASE PERFORMED**:
+the owner selected the halt-branch escalation's option (b) — the
+five revised criteria recorded verbatim as decision #30 in
+`01-decisions.md` (source verification; automated tests where the
+existing infrastructure supports them; build checks; honest residual
+with device QA as a POST-RELEASE follow-up; device QA no longer a
+release prerequisite — an owner action, NOT evidence any occurred).
+The verification work: the production trace in
+`harness/memory/qa/2026-12-05-android-dynamiccolor-verification.md`;
+the 8 new JVM unit-test lanes (SettingsStoreTest ×5 +
+ThemeSelectionTest ×3) in the existing JUnit4 set, executed IN CI
+with per-test evidence (runs 47484259450 on `83abbc3` + 47484789003
+on `1297fd5`, both 7/7; the android job 145563802313 listing all 37
+unit tests PASSED BY NAME); the build checks green on both heads;
+the residual documented verbatim. Local battery 853+13/20/122-0
+pre- and post-change. Row #1 RESOLVED; the roadmap S2 bullet + the
+plan's D7 halt-branch addendum + the §17.2 risk row updated (dated,
+additive); the release gate ELIGIBLE for S2.8 — NOT performed in
+that execution per the owner's sequencing restriction. Backup
+manifest entry #56 (backup commit `849960a` on sandbox/backups, repo
+HEAD `357567b`, the cleanroom reconciled first); CI on the close
+commit 47485692470 at `357567b` (7/7). Cron chain: 562909 → 563281
+(the replacement, brief updated to the release-eligible state +
+S2.8→S2.11 as the next mandated work; 562909 deleted after the
+replacement existed). Session log
+`session-log/2026-12-05-exec17-finding1-rescope.md`.]
 
 [2026-12-05 prior session — the S2.7 record (Execution 16), retained
 as the snapshot's prior state: **S2.7 PRE-TAG VERIFICATION
