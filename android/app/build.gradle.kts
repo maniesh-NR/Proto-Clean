@@ -133,3 +133,14 @@ dependencies {
     testImplementation("org.json:json:20240303")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
 }
+
+// Per-test result lines in the CI job log (decision #30's
+// evidence-quality requirement: a green "Task :app:testDebugUnitTest"
+// alone cannot show WHICH tests ran; this makes every unit test's
+// PASSED/SKIPPED/FAILED visible, matching the per-lane count
+// evidence discipline the Python CI legs already have).
+tasks.withType<Test>().configureEach {
+    testLogging {
+        events("passed", "skipped", "failed")
+    }
+}
