@@ -635,6 +635,28 @@ the named options (provide the environment; or an owner disposition
 re-scoping #1). Everything through S2.7 (all code fixes + both
 headline mechanics) proceeds normally and remains landed value.
 
+**[Owner disposition addendum, 2026-12-05 — the halt branch's
+condition is discharged by decision #30.]** The halt FIRED at S2.7
+(Execution 16: the environment verified absent, rows 7/8, escalation
+with the two named options). The owner selected option (b): decision
+#30 re-scopes ledger row #1's acceptance criteria (the five revised
+criteria recorded verbatim in `harness/memory/01-decisions.md`), with
+device/emulator QA becoming a post-release follow-up. All five
+revised criteria were satisfied at Execution 17 (2026-12-05): the
+source trace + automated JVM tests + build checks + the honest
+residual are recorded in
+`harness/memory/qa/2026-12-05-android-dynamiccolor-verification.md`,
+with the 8 new unit-test lanes PASSED BY NAME in CI (runs 47484259450
+on `83abbc3`, 47484789003 on `1297fd5`). Row #1 is RESOLVED — the
+"no tag with ledger row #1 uncleared" condition no longer blocks —
+and S2.8/S2.9 are eligible to proceed per the D7 sequence, starting
+with the NEXT execution session (the owner's carrying instruction
+scoped Execution 17 to the governance change + verification work
+ONLY; no bump/tag/release was performed in it). The D3 QA-record
+shape survives as the POST-RELEASE follow-up (QA record §5). This
+addendum amends the operative state only; the historical halt-branch
+text above is preserved unrewritten per the owner's instruction.
+
 ### D8 (version bump + release body) — the seven files, one commit; body content rules
 
 The seven files (runbook §1, anchors verified at `afc2aad`):
@@ -1072,7 +1094,7 @@ The dependency DAG (arrows = must precede):
 | # | Item | Status | Owner |
 |---|---|---|---|
 | 1 | Owner authorization to run the S2 pre-gate | RESOLVED 2026-12-04 — discharged by the owner's standing-directive cron brief (job 560054, the decision-#24 chain), which orders the pre-gate verbatim; the gate's iteration 1 ran the same day (record `memory/consensus-log/2026-12-04-s2-pre-gate.md`) | resolved by the owner's brief |
-| 2 | The Android QA execution environment (device/emulator, API 12+) | UNRESOLVED — the repository cannot synthesize it; the QA record (D3) is the deliverable, its execution needs the environment | the project owner / the LEAD session |
+| 2 | The Android QA execution environment (device/emulator, API 12+) | RESOLVED AS RE-SCOPED 2026-12-05 — the owner selected the halt-branch escalation's option (b): decision #30 supersedes the mandatory pre-release device/emulator requirement with the five revised acceptance criteria (source verification + automated tests + build checks + honest residual + device QA as post-release follow-up); all five satisfied at Execution 17 (the QA record + the CI per-test evidence; the residual honestly recorded: NO device/emulator QA executed or claimed) — the on-device follow-up pass remains open post-release (ledger row #1) | resolved by the owner's disposition (decision #30); follow-up execution: the post-release QA pass |
 | 3 | The flatpak host-dconf observation (does the talk-name deliver the host accent on GNOME 47+?) | OPEN OBSERVATION — the finish-args diff + build verification are the landed evidence; the host-side read is a manual QA observation, recorded if executed, disclosed if not (§6.4) | the S2 executing session |
 | 4 | Release-time test count | DERIVED AT S2.7/S2.8 — stamped from the S2.7 pre-tag run's actual per-leg count (identical test set: the bump adds zero lanes), confirmed by the bump commit's own run; never estimated in prose (the Arch-M1 remediation) | the S2 executing session |
 | 5 | macOS byte-blob variance recurrence at the tag | WATCHED — protocol §14; recurrence beyond one API re-run escalates | the S2 executing session → owner on escalation |

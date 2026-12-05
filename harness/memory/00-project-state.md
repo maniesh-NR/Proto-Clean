@@ -1,6 +1,70 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-05, latest session (**S2.7 PRE-TAG VERIFICATION
+Last updated: 2026-12-05, latest session (**OWNER DISPOSITION
+DECISION #30 — FINDING #1 RE-SCOPED UNDER THE OWNER-APPROVED REVISED
+CRITERIA AND RESOLVED; THE RELEASE GATE ELIGIBLE FOR S2.8/S2.9 — NO
+RELEASE PERFORMED (Execution 17)**): the owner answered the S2.7
+halt-branch escalation by selecting its option (b) — the full
+disposition recorded as decision #30 in `01-decisions.md`: the
+original mandatory pre-release Android 12+ device/emulator QA for
+ledger row #1 is SUPERSEDED by five revised acceptance criteria
+(source-code verification of the actual production paths; automated
+tests wherever the EXISTING Android test infrastructure supports
+them; the available Android build checks; honest residual
+documentation with device QA as a POST-RELEASE follow-up; device QA
+no longer a release prerequisite — an owner action, NOT evidence
+that device QA occurred, none has). Preflight fetch-first: local ==
+origin/main == `8578acc` (0/0; the previously verified baseline; no
+intervening changes); the 135-file mode-bit noise (sandbox recycle
+artifact, 0644→0755, zero content delta) restored before any work.
+Baseline reproduced BEFORE changes: suite **853 passed + 13 skipped /
+0 failed** (134.57 s), integrity **20**, matrices
+**20/23/25/19/26/9 = 122/0** (serial). **The verification work**:
+(1) the complete production-code trace in
+`harness/memory/qa/2026-12-05-android-dynamiccolor-verification.md`
+§1 (SettingsScreen.kt:37-43 the toggle → AppViewModel.kt:683-685 →
+Settings.kt `update()` write :349 / read `p[Keys.dynamicColor] ?:
+true` :255 / default ON :148 / the process-wide
+`proto_clean_settings` DataStore :18; MainActivity.kt:39-41
+`collectAsState` → ProtoCleanTheme; Theme.kt:166-172 the Android-12
+gate + both static-Proto-palette fallbacks); (2) NEW JVM unit tests
+in the existing JUnit4 source set (no new framework) —
+`SettingsStoreTest` (5 lanes incl.
+`dynamicColorSurvivesDataStoreRecreationBothDirections`, the
+persistence-layer force-kill+relaunch simulation both directions)
+through the NEW `SettingsStore` DataStore-constructor seam
+(production entry unchanged) + `ThemeSelectionTest` (3 lanes on the
+extracted pure predicate `useDynamicColorScheme`); (3) the
+android-compile job's `assembleDebug compileReleaseSources
+testDebugUnitTest` green on both heads. Local battery post-change
+identical (853+13/20/122-0 — the Python side untouched). **CI: run
+47484259450 on `83abbc3` (the decision + implementation + tests +
+QA-record commit) and run 47484789003 on `1297fd5` (the testLogging
+evidence-legibility follow-up), both completed SUCCESS 7/7 legs,
+API + job-list verified**; the android-compile job log of 47484789003
+carries the PER-TEST evidence: **all 37 unit tests PASSED BY NAME**
+(the 8 new lanes included; testLogging added because gradle's default
+log cannot show WHICH tests ran — the aggregate-green-is-not-proof
+lesson); the Python legs **865+1 × 4 POSIX / 708+158 windows**,
+identical to the S2.6/S2.7 heads (zero Python lanes added —
+Android/docs-only commits). **Row #1 RESOLVED under the revised
+criteria with the evidence in the row**; roadmap S2 + the plan's D7
+halt-branch addendum + the §17.2 risk row updated (dated, additive —
+history preserved). Prohibitions honored: NO version bump (all seven
+version files still 0.6.2, the version lane green), NO v0.6.3 tag,
+NO release/assets, NO S2.8/S2.9 execution, NO S2 glyph flip (☐ until
+the S2.11 results gate), NO #19/backup-surface change. **The release
+gate is ELIGIBLE to proceed to S2.8 (the seven-file bump) per the
+amended plan's D8 — NOT performed in this execution per the owner's
+sequencing restriction; the post-release device-QA follow-up stays
+open (ledger row #1).** Cron chain: 561577 → **562909** (the
+Exec-16 job this session ran under) → the replacement created at
+this session's close (id in the session log + the close-out
+postscript; 562909 deleted AFTER the replacement exists, per the
+chain discipline).
+
+[2026-12-05 prior session — the S2.7 record (Execution 16), retained
+as the snapshot's prior state: **S2.7 PRE-TAG VERIFICATION
 EXECUTED — ALL MANDATED ITEMS GREEN; THE LEDGER SWEEP 7/8 — FINDING #1
 OPEN, THE HALT BRANCH FIRES (Execution 16)**: baseline reproduced at
 `3705ef0` — suite **853 passed + 13 skipped / 0 failed** (140.2 s), integrity **20**,

@@ -582,6 +582,16 @@
       "git_branch": "main",
       "main_push": "ok",
       "prev_branch_push": "ok"
+    },
+    {
+      "seq": 56,
+      "timestamp": "2026-12-05T05:53:26Z",
+      "trigger": "event",
+      "message": "Execution 17: owner decision #30 \u2014 Finding #1 re-scoped (option B) and resolved under the revised criteria; the Android dynamic-color verification (source trace + 8 new JVM test lanes CI-executed with per-test evidence + build checks) at 83abbc3/1297fd5; rows 8/8 resolved pre-bump; the release gate eligible for S2.8 \u2014 no bump/tag/release performed; session log 2026-12-05-exec17-finding1-rescope.md",
+      "git_head": "357567b",
+      "git_branch": "main",
+      "main_push": "ok",
+      "prev_branch_push": "ok"
     }
   ],
   "merged_divergence": true
