@@ -74,6 +74,27 @@ the no-owner-input branch = record-and-wait, NO tag move / workflow edit /
 re-run without authorization); 563687 deleted AFTER the replacement existed,
 per the chain discipline.
 
+[2026-12-06 wait-state session (cron job 563833) — **NO OWNER INPUT;
+the release REMAINS stopped for owner review**: the brief's GATING step
+re-executed — `01-decisions.md` still ends at **#30** (no #31); no chat
+instruction (cron-triggered session); remote API-verified unchanged
+(fetch: local == origin/main == `942d546`, 0/0; releases still headed by
+v0.6.2/13 assets — NO v0.6.3 release or draft; tag `v0.6.3` → `d18b8fb`;
+no owner remediation branch; only the pre-existing Dependabot issue open).
+Baseline reproduced after the recycle: suite **853+13 / 0 failed**
+(134.44 s), integrity **20**, matrices **122/0** serial (the mode-bit
+noise neutralized; deps reinstalled; `update_memory.py` run). Upstream
+intelligence for the pending decision: zxing-cpp re-checked 2026-12-06 —
+**3.2.1 still publishes ZERO cp310 manylinux x86_64 wheels** (3.1.1
+remains the last wheel-bearing release) — the drift PERSISTS, the Linux
+failure stays deterministic, option C's defer-branch unscheduled.
+Disposition per the brief's no-owner-input branch: NO workflow edit, NO
+tag move/delete, NO release re-run, NO version change (all seven files
+0.6.3/versionCode 9), NO S2.10/S2.11, NO glyph flip, NO backup. The wait
+state recorded in the stage29 log addendum; the chain kept alive. The
+snapshot above (the Execution 19 record) remains the operative state —
+nothing changed except the passage of the wait.]
+
 [2026-12-05 prior session — the Execution 18 record, retained as the
 snapshot's prior state: **S2.8 COMPLETE — THE SEVEN-FILE v0.6.3
 VERSION BUMP COMMITTED AND CI-VERIFIED; NO TAG OR RELEASE CREATED**:
