@@ -45,7 +45,20 @@ PASSED BY NAME (the 8 row-#1 lanes included); the wheel job green.**
 NO tag, NO release, NO assets, NO checksums published, NO S2.9+,
 NO glyph flip (S2 ☐ until S2.11), NO #19/#1-criteria change.
 **S2.9 (tag `v0.6.3` + the 12-job release watch + the checksum spot
-check) is the next mandated execution.** Session log
+check) is the next mandated execution.** CI on the close commit
+CONFIRMED: run 47515167944 at `390ec35` — completed SUCCESS, 7/7
+jobs, the per-leg counts identical (docs-only, zero lanes). Backup:
+manifest entry **#57** (backup commit `b68eaa3` on sandbox/backups;
+repo HEAD `390ec35` on main, main_push ok, branch push ok; the
+cleanroom reconciled FIRST to `390ec35`; the entry verified ON the
+backups branch — seq 57, ts 2026-12-05T11:38:46Z). Cron chain:
+563281 (the Exec-17 replacement this session ran under) → **563687**
+(the new replacement, created 2026-12-05 AFTER the backup push —
+same name/schedule '0 0 20 * * ?' UTC/priority 10, the brief
+updated to the S2.8-complete state + S2.9/S2.10/S2.11 as the next
+mandated work + the Exec-18 lessons incl. the Dependabot-run poll
+filter and the d55_dryrun VERSION-constant note); 563281 deleted
+AFTER the replacement existed, per the chain discipline. Session log
 `session-log/2026-12-05-s2-impl-stage28.md`.
 
 [2026-12-05 prior session — the Execution 17 record, retained as the
