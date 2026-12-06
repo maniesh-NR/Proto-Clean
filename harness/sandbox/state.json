@@ -30,6 +30,7 @@
       "exec20-owner-review-v0.6.3-release-failure.md",
       "exec20a-dependency-compatibility-review.md",
       "exec21-zxing-cpp-remediation-and-release.md",
+      "exec22-s2.10-release-close-out.md",
       "md3_preview_dark.html",
       "md3_preview_dark.png",
       "md3_preview_light.html",
@@ -177,5 +178,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-12-06T09:43:44Z"
+  "timestamp": "2026-12-06T13:36:34Z"
 }
