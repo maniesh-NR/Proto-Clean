@@ -533,7 +533,15 @@ its results before the NEXT stage proceeds. Status legend:
   device-QA follow-up (row #1) stays open; #5/#15 → S5;
   #8/#17/#18 + the dependency-bump fold + row #20 → S6; #19 → the
   next module-touching gate. S3 NOT started (blocked by S6;
-  separate owner authorization required).**
+  separate owner authorization required). Post-push confirmed (the
+  postscript): CI **47655557406, 7/7 on `516d4f2`** (the ubuntu leg
+  865+1 from the job log); the event backup **entry #60** (backup
+  commit `9bebff9`, git_head `516d4f2`) after the in-session **#59
+  stale-cleanroom-head deviation was disclosed and remediated** (the
+  backup's cleanroom REPO operand had not been reconciled — the
+  entry-#48/#57 ordering-lesson class; the chain append-only, #59
+  preserved with the deviation disclosed in the #60 message); the
+  six matrices re-run **122/0**.**
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before

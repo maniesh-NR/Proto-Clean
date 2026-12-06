@@ -65,11 +65,29 @@ PROJECT_MEMORY §2's S2 completion + the §1/§3 baseline-contract
 refresh (Arch-F1) + ledger row #20 (Arch-F2) + the runbook §2
 re-stamp (Arch-F3) — docs-only, zero lanes; the modified tree
 re-validated before the commit (suite **853+13/0** identical,
-integrity **20/20**). The post-push confirmation (CI on the closure
-commit, the cleanroom reconcile, the opt-in event backup, the six
-matrices re-run, the new manifest entry) follows per the session
-log's §8 and is carried by the close-out postscript (the Exec-22
-shape). NO S3 work (blocked by S6; separate owner authorization
+integrity **20/20**). POST-PUSH CONFIRMATION EXECUTED (carried by
+this postscript): the closure commit **`516d4f2`** pushed
+(`45191b7..516d4f2`) and **CI-CONFIRMED — run 47655557406, 7/7 jobs
+all attempt 1** (the ubuntu leg **865 passed, 1 skipped** verified
+from the job log — docs-only zero lanes); the opt-in event backup
+per the choreography step (6) **with a DEVIATION disclosed and
+remediated in-session** (the entry-#48/#57 ordering-lesson class):
+the first run produced **manifest entry #59** (backup commit
+`6be679b`) with a **stale git_head `fa4a14b`** and without the
+closure docs — the backup's REPO operand is the CLEANROOM at
+`/home/z/my-project/cleanroom` (`scripts/sandbox_backup.sh:172`),
+which still sat at the Exec-22 close commit because the session's
+reconcile had touched only the production checkout; remediated: the
+cleanroom reconciled to `516d4f2` and the backup re-run with the
+disclosure in the message → **manifest entry #60** (backup commit
+**`9bebff9`**, ts 2026-12-06T13:37:44Z, **git_head `516d4f2`**,
+main_push ok, branch push ok — the closure docs carried onto the
+branch, 9 files / 875 insertions incl. the gate record + the
+flipped roadmap; the chain append-only: #58 `4e9f38a` → #59
+`6be679b` (the stale-head entry, preserved un-rewritten) → #60
+`9bebff9`); all six matrices re-run serially **20/23/25/19/26/9 =
+122/0, zero skips**; local == origin/main == `516d4f2`; the
+tag/release untouched; decisions end at #30. NO S3 work (blocked by S6; separate owner authorization
 required); NO tag/release/asset/checksum change; NO code/test/
 workflow change; no force-push; NO historical record rewritten;
 decision #30 unchanged, no new decision; row #1's post-release
