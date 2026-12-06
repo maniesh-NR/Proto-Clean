@@ -1,46 +1,98 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-06, latest session (**S2.10 RELEASE CLOSE-OUT
-(Execution 22) — the v0.6.3 publication state recorded in the living
-docs; the production backup + the six-matrices re-run follow per
-runbook §5's established choreography**): scope S2.10 ONLY (S2.11 NOT
-started; the glyph ☐ unchanged — it
-flips only at the S2.11 results gate). PREFLIGHT all green with zero
-discrepancy: `main` at the Execution 21 close commit **`953f5d6`**
-(local == origin/main, tree clean); the `v0.6.3` tag → the remediation
-commit **`9b9b9ad`** (local + remote + peeled); the release **id
-471001899** published 2026-12-06T07:56:39Z — not draft, not prerelease,
-target `9b9b9ad`, exactly 13 assets (ALL 13 SHA-256 verified at
-Execution 21; the D5.4 spot check PASS); the release workflow
-**47624290517** completed/success (12/12 incl. Publish); main CI
-**47623837172** completed/success (7/7); the original failed run
-**47526997265** preserved (completed/failure at `d18b8fb`, un-re-run,
-un-rewritten); the Exec-21 session log + this record intact; findings
-#1/#19 and decision #30 untouched (decisions still end at #30); the
-baseline reproduced at `953f5d6` BEFORE any change (deps restored after
-the recycle — zxing-cpp **3.1.1**; suite **853+13/0**, 135.25 s;
-integrity **20/20**). CLOSE-OUT per runbook §5 in the prescribed order:
-the 00-project-state header updated (this snapshot; the Exec-21 record
-demoted intact); the S2.10 session log appended
-(`session-log/2026-12-06-exec22-s2.10-release-close-out.md`);
-PROJECT_MEMORY §2/§3 + `update_memory.py` refreshed; the roadmap S2
-dated addendum appended; docs-only — the modified tree re-validated
-(suite **853+13/0** identical, integrity **20/20**) before the close
-commit. THE PRODUCTION BACKUP + the six matrices re-run follow the
-established choreography (the Exec-18 entry-#57 precedent; template
-rule 3 — memory BEFORE the backup): the close commit pushed and
-CI-confirmed FIRST, the cleanroom reconciled to it, then the exact
-runbook command `PC_BACKUP_ALLOW_PRODUCTION=1 scripts/sandbox_backup.sh
-"release v0.6.3"`, the backup verified (manifest entry + branch push +
-remote state), then `verify_backup_v5.sh`…`verify_backup_v10.sh`
-re-run serially — the confirmed results are recorded in the session
-log's §6–§8 (carried by the close-out postscript, the `d18b8fb` shape).
-NO S2.11 execution; NO glyph flip; NO tag/release/asset/checksum
-change; NO code/test/workflow/ledger change; row #1's post-release
+Last updated: 2026-12-06, latest session (**S2 COMPLETE — THE S2.11
+RESULTS GATE REACHED CONSENSUS (Execution 23): the glyph flipped
+☐→☑ in the SAME commit as the backing record; S2 CLOSED; S3 NOT
+started**): scope S2.11 ONLY (the final acceptance evaluation of
+milestone S2 — NOT a documentation close-out and NOT permission to
+begin S3). PREFLIGHT all green with zero discrepancy: `main` at the
+Execution 22 postscript **`45191b7`** (local == origin/main, 0/0;
+tree clean except the disclosed `update_memory.py` activity rotation
+— diff inspected, rotation-only); the `v0.6.3` tag → the remediation
+commit **`9b9b9ad`** (local + remote); the release **id 471001899**
+published, not draft/prerelease, exactly 13 assets, every asset
+digest matching the body Checksums; the backups-branch **entry #58**
+verified (seq 58, git_head `fa4a14b`, message "release v0.6.3",
+append-only, branch tip `4e9f38a`); S2.11 not previously executed
+(the only `Stage: S2` record = the 2026-12-04 pre-gate); the S2 glyph
+☐; decisions still end at #30; zero scripts/ commits across the
+33-commit S2 line. Baseline reproduced BEFORE any change (deps
+restored after the recycle — zxing-cpp **3.1.1**; suite
+**853+13/0**, 136.31 s; integrity **20/20**; matrix v10 spot 9/0).
+THE GATE per `harness/process/adversarial-consensus.md` (the
+authoritative S2.11 procedure — the roadmap preamble's
+results-covering gate; the plan's §5/§15/§16 definitions; the
+S1-closing-gate precedent): three independent roles launched in
+parallel, no shared context, verdict-blind briefs (launch-mechanics
+disclosure: the initial Architect/Steward launches exceeded the
+harness task deadline without returning reports — their orphaned
+scratch processes were observed and terminated, zero repository
+effect; both relaunched with identical briefs, the Red Team's verdict
+not disclosed). All three roles independently: reproduced the
+baseline (suite **853+13/0** ×3; integrity **20/20** ×3; the six
+matrices **122/0** — the Steward serially, the Red Team in battery);
+verified the release evidence end-to-end (run **47624290517 12/12**;
+**13 assets, 13/13 digest matches**; the **D5.4 spot check
+re-executed by download** by two roles — sha256 86371a4e… verified;
+the 15-run CI table; the Exec-17 android per-test evidence — 37 unit
+tests PASSED BY NAME incl. the 8 row-#1 lanes); re-attacked every
+ledger-row resolution with hostile batteries (all held — both
+planted-offender negative proofs re-executed); audited the
+33-commit S2 line for sneaked changes (zero scripts/ touches;
+`9b9b9ad` = exactly 2 files; the workflows limited to the two
+authorized commits); and confirmed no pre-recording (the census
+clean). VERDICTS: **Red Team PROCEED-WITH-FINDINGS (0 critical / 0
+major / 2 minor), Devil's Architect PROCEED-WITH-FINDINGS (0/1/2),
+Ship Steward PROCEED (0/0/0) — CONSENSUS REACHED at iteration 1,
+zero blocks, zero criticals** (the 2-iteration cap not approached).
+FINDINGS DISPOSITIONED: **Arch-F1/RT-m1** (PROJECT_MEMORY §1's
+"v0.6.2/684 tests" + §3's full-suite "777+9 @ `3e1bde2`" stale)
+**FIXED in the closing commit**; **Arch-F2** (the zxing-cpp
+cap-lift condition lives only in session-log prose; the 20A report
+not repo-resident) **FILED — ledger row #20 created (gate-before
+S6)**; **Arch-F3** (the runbook §2 transcribed set + count example
+two releases stale) **FIXED in the closing commit**; **RT-m2** (the
+bump commit `4d14ac5` carries the disclosed PM §4 riding refresh as
+an eighth file) **ACCEPTED with reason** (D8's operative requirement
+satisfied; the checklist phrasing corrected in the record). Record:
+**`memory/consensus-log/2026-12-06-s2-results-gate.md`** (Stage: S2;
+the date constraint 2026-12-06 > 2026-12-04 verified — no tie).
+CLOSURE CHOREOGRAPHY in ONE commit (the machine-enforced rule): the
+gate record + the roadmap S2 glyph flip ☐→☑ + this project-state
+record + the Execution 23 session log
+(`session-log/2026-12-06-exec23-s2.11-results-gate.md`) +
+PROJECT_MEMORY §2's S2 completion + the §1/§3 baseline-contract
+refresh (Arch-F1) + ledger row #20 (Arch-F2) + the runbook §2
+re-stamp (Arch-F3) — docs-only, zero lanes; the modified tree
+re-validated before the commit (suite **853+13/0** identical,
+integrity **20/20**). The post-push confirmation (CI on the closure
+commit, the cleanroom reconcile, the opt-in event backup, the six
+matrices re-run, the new manifest entry) follows per the session
+log's §8 and is carried by the close-out postscript (the Exec-22
+shape). NO S3 work (blocked by S6; separate owner authorization
+required); NO tag/release/asset/checksum change; NO code/test/
+workflow change; no force-push; NO historical record rewritten;
+decision #30 unchanged, no new decision; row #1's post-release
 device-QA follow-up remains open. **NEXT: owner review of the
-Execution 22 outcome → S2.11 the results gate (separate
-authorization).** Session log
-`session-log/2026-12-06-exec22-s2.10-release-close-out.md`.
+Execution 23 outcome → the next roadmap stage per the owner's
+separate authorization (S3 blocked by S6; S5/S6/S7 per the
+roadmap).**
+
+[2026-12-06 prior session — the Execution 22 record, retained as the
+prior operative state (full text:
+`session-log/2026-12-06-exec22-s2.10-release-close-out.md`): S2.10
+RELEASE CLOSE-OUT COMPLETE — the runbook §5 close-out of the
+published-and-verified v0.6.3: the living docs updated (docs-only,
+re-validated suite 853+13/0 + integrity 20/20); the close commit
+`fa4a14b` pushed + CI-confirmed (run 47632806163, 7/7, the ubuntu
+leg 865+1 from the job log); the cleanroom reconciled FIRST; the
+exact runbook command `PC_BACKUP_ALLOW_PRODUCTION=1
+scripts/sandbox_backup.sh "release v0.6.3"` → exit 0, **manifest
+entry #58** on `sandbox/backups` (backup commit `4e9f38a`, repo HEAD
+`fa4a14b`, main_push ok — verified ON the backups branch,
+append-only); all six matrices re-run serially **20/23/25/19/26/9 =
+122/0**, zero skips; S2.11 NOT started; glyph ☐ unchanged at that
+point; the postscript `45191b7` carried the confirmed records.]
 
 [2026-12-06 prior session — the Execution 21 record, retained as the
 prior operative state (full text:
