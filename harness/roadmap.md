@@ -450,6 +450,65 @@ its results before the NEXT stage proceeds. Status legend:
   variance protocol + the post-release checksum spot check) is the
   next mandated execution. Glyph ☐ UNCHANGED — it flips only at the
   S2.11 results gate.**
+  **Stage progress (Execution 19, 2026-12-05; details in
+  PROJECT_MEMORY §2 + the session log
+  `session-log/2026-12-05-s2-impl-stage29.md`): S2.9 EXECUTED AS AN
+  AUTHORIZED RELEASE — the tag `v0.6.3` created at main HEAD
+  `d18b8fb` (target verified before the push; remote-verified via
+  ls-remote + API) and pushed; release.yml triggered (run
+  47526997265) but the watch reached TERMINAL FAILURE — 10/11
+  executed jobs success (lantern-box ×4, windows ×3, macos ×2
+  attempt-1 green — the S2-R17 variance protocol not applicable,
+  android), the **Linux job FAILED (upstream zxing-cpp dependency
+  drift: 3.2.1, sdist-only for cp310 since 2026-12-03, resolves for
+  the ubuntu:22.04 container's Python 3.10 → source build → missing
+  python3.10-dev headers; deterministic, proven; NOT a repo
+  regression — v0.6.2 predates the drift)**, Publish skipped —
+  NO release, NO assets, NO checksums published. Per the execution
+  instruction's §2 the release STOPPED for OWNER REVIEW (three
+  remediation options recorded in the session log; no authorized
+  in-execution correction exists for this class; the tag NOT
+  replaced; no workflow alteration; no re-run outside the variance
+  class). S2.10/S2.11 BLOCKED behind the owner review. Glyph ☐
+  UNCHANGED — it flips only at the S2.11 results gate.**
+  **Stage progress (Execution 21, 2026-12-06; details in
+  PROJECT_MEMORY §2 + the session log
+  `session-log/2026-12-06-exec21-zxing-cpp-remediation-and-release.md`):
+  S2.9 RE-EXECUTED AND COMPLETE VIA THE OWNER-AUTHORIZED OPTION A
+  REMEDIATION — the cap `zxing-cpp>=2.1,<3.2` committed at
+  `9b9b9ad` (requirements.txt + pyproject.toml ONLY; validated: the
+  resolution matrix = Execution 20A confirmed with zero
+  contradiction, a real `pip install -e .` resolved 3.1.1, QR
+  interop 6/6 + the functional/regression battery 9/9 (the #1205
+  class does not reproduce on 3.1.1), full suite 853+13/0, integrity
+  20/20; main CI 47623837172 7/7 with the 3.1.1-wheel evidence in
+  the job logs), the v0.6.3 tag REPLACED at the remediation commit
+  (the original `d18b8fb` target + the failed run 47526997265
+  preserved un-rewritten in the records), and the replacement-tag
+  release run 47624290517 **12/12 SUCCESS — THE v0.6.3 RELEASE IS
+  PUBLISHED** (13 assets, not draft/prerelease; ALL 13 SHA-256
+  independently verified against the body's Checksums section; the
+  D5.4 spot check PASS; the Linux onedir's zxing-cpp non-bundling =
+  the unchanged accepted v0.6.2 shape). S2.10 (close-out + backup)
+  and S2.11 (the results gate) remain to be executed. Glyph ☐
+  UNCHANGED — it flips only at the S2.11 results gate.**
+  **Stage progress (Execution 22, 2026-12-06; details in
+  PROJECT_MEMORY §2 + the session log
+  `session-log/2026-12-06-exec22-s2.10-release-close-out.md`):
+  S2.10 IN EXECUTION (docs phase complete) — the release close-out
+  per runbook §5: the
+  project-state record updated to the published-and-verified v0.6.3
+  release; the S2.10 session log appended; the production backup +
+  the backup verification + all six standing matrices re-run follow
+  the established choreography (the Exec-18 entry-#57 precedent: the
+  close commit pushed and CI-confirmed FIRST, the cleanroom
+  reconciled to it, then the exact runbook command, then
+  `verify_backup_v5.sh`…`verify_backup_v10.sh` serially — the
+  release-runbook event-backup standing trigger; the confirmed
+  results carried by the close-out postscript + the session log's
+  §6–§8). S2.11 (the results gate) remains — separate owner
+  authorization required. Glyph ☐ UNCHANGED — it flips only at the
+  S2.11 results gate.**
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before

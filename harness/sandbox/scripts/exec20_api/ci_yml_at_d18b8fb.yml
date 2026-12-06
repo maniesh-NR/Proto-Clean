@@ -1,0 +1,176 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.12"]
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      # Full history: the hermetic backup-cycle test clones THIS
+      # checkout, and a shallow source makes its pushes fail with
+      # "shallow update not allowed" (caught on CI 2026-11-14).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # PR checkouts are DETACHED (the merge ref; no local main), so
+      # the hermetic lanes' `git clone` of THIS checkout produces a
+      # branchless clone and the backup script's "branch from main"
+      # dies with "invalid reference: main" (caught on CI
+      # 46425118036, the first PR-event run; push runs carry a local
+      # main). Attach HEAD to a local main at the checked-out commit
+      # so the clones see exactly the push-run shape (a bare `git
+      # branch main` was NOT enough - run 46427466195's legacy legs
+      # still cloned branchless with HEAD detached).
+      - name: Attach the checkout to a local main branch (PR checkouts detach HEAD)
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git checkout -q -B main
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Qt system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Byte-compile check
+        run: python -m compileall -q proto_clean
+
+      - name: Run tests
+        run: pytest tests/ -q
+
+  # Legacy stack (Python 3.8 — the Windows 7 / 32-bit toolchain) kept
+  # continuously green. setup-python no longer ships 3.8 on ubuntu-24.04,
+  # so these legs run in a python:3.8-slim container.
+  test-legacy:
+    name: Test legacy (Python 3.8, ${{ matrix.qt }})
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.8-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        qt: [PySide6-6.2, PySide2-Qt5]
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - name: Install Qt system libraries + git
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libxkbcommon0 libglib2.0-0 git rsync \
+            libfontconfig1 fontconfig fonts-dejavu-core \
+            libdbus-1-3 libx11-6 libxext6
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # hermetic backup test needs clonable history
+
+      # Same PR-detached-HEAD fix as the matrix job above: the
+      # hermetic lanes clone THIS checkout and branch from main.
+      - name: Attach the checkout to a local main branch (PR checkouts detach HEAD)
+        shell: bash
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git checkout -q -B main
+
+      - name: Install package (py3.8 pins, no resolver fights)
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+          pip install -r packaging/windows/requirements-legacy.txt
+          pip install -e . --no-deps
+
+      - name: Swap in PySide6 6.2 (the last Qt6 with py3.8 wheels)
+        if: matrix.qt == 'PySide6-6.2'
+        run: pip install PySide6==6.2.4
+
+      - name: Byte-compile check
+        run: python -m compileall -q proto_clean
+
+      - name: Run tests
+        run: python -m pytest tests/ -q
+
+  build:
+    name: Build wheel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist/
+
+      - name: Smoke-test wheel install
+        run: |
+          pip install dist/*.whl
+          python -c "import proto_clean, proto_clean.settings, proto_clean.vpn.wgconf, proto_clean.vpn.xrayconf, proto_clean.vpn.bondproto, proto_clean.vpn.bondserver; print('wheel OK:', proto_clean.__file__)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel
+          path: dist/*.whl
+
+  # Kotlin compile check for the Android app (bonding VPN + WireGuard
+  # tunnel + DNS filter) — catches breakage before the release build.
+  android-compile:
+    name: Android compile check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Compile, assemble + unit tests
+        working-directory: android
+        # testDebugUnitTest runs the JVM test sources (GuestApiTest,
+        # X25519Test with RFC 7748 vectors, Ed25519Test with
+        # Python-cryptography vectors, ImportParserTest) - this would
+        # have caught the broken X25519 port that slipped through a
+        # compile-only check. compileReleaseSources also exercises the
+        # release build type (signing config resolution) without
+        # needing the release keystore.
+        run: gradle assembleDebug compileReleaseSources testDebugUnitTest --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk

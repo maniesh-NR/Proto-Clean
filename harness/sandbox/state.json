@@ -1,6 +1,6 @@
 {
   "git_branch": "main",
-  "git_head": "390ec35",
+  "git_head": "fa4a14b",
   "main_push": "ok",
   "sandbox": {
     "download": [
@@ -27,6 +27,9 @@
       "cleanroom-ui-light-preview.png",
       "cleanroom-ui-preview.png",
       "cleanroom.bundle",
+      "exec20-owner-review-v0.6.3-release-failure.md",
+      "exec20a-dependency-compatibility-review.md",
+      "exec21-zxing-cpp-remediation-and-release.md",
       "md3_preview_dark.html",
       "md3_preview_dark.png",
       "md3_preview_light.html",
@@ -73,6 +76,16 @@
       "dtls_repro.py",
       "ed25519_verify",
       "evidence",
+      "exec20_api",
+      "exec20_api.py",
+      "exec20a_functional.sh",
+      "exec20a_pypi_inventory.py",
+      "exec20a_resolution.sh",
+      "exec21-qr-battery.py",
+      "exec21-resolution-matrix.sh",
+      "exec21-update-project-state.py",
+      "exec22_poll_ci.sh",
+      "exec22_preflight_runs.sh",
       "exec5_impl_review.py",
       "exec6_api",
       "exec6_phase_ab.sh",
@@ -85,6 +98,7 @@
       "extract_wg_section.py",
       "g1i6_mutation_probes.sh",
       "g1i6i2_probe_battery.sh",
+      "ghapi.sh",
       "hy2_debug.py",
       "inspect_page.py",
       "inspect_page2.py",
@@ -124,6 +138,7 @@
       "tnacl_mirror.py",
       "update_pm_suite_line.py",
       "update_pm_suite_line2.py",
+      "update_state_header_e19.py",
       "uptake_addendum_4a.py",
       "uptake_addendum_4b.py",
       "validate_s2_plan.py",
@@ -162,5 +177,5 @@
       "xlsx"
     ]
   },
-  "timestamp": "2026-12-05T11:38:46Z"
+  "timestamp": "2026-12-06T09:43:44Z"
 }
