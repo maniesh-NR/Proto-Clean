@@ -1,78 +1,81 @@
 # Project State (living snapshot)
 
-Last updated: 2026-12-05, latest session (**S2.9 EXECUTED — THE
-v0.6.3 TAG CREATED AND PUSHED AT `d18b8fb`; THE RELEASE WORKFLOW
-FAILED ON THE LINUX JOB (UPSTREAM zxing-cpp DEPENDENCY DRIFT) — NO
-RELEASE PUBLISHED, OWNER REVIEW REQUIRED (Execution 19)**): the
-release gate verified green on all eight conditions (S2.8 recorded
-complete; all seven version files 0.6.3, versionCode 9; row #1
-RESOLVED under decision #30 with the post-release device-QA
-follow-up open; #19 untouched — zero backup-surface commits since
-the pre-gate audit; glyph ☐; no pre-existing tag/release). Preflight
-fetch-first: local == origin/main == `d18b8fb` (0/0); the 140-file
-mode-bit noise restored; integrity **20/20** green locally (both
-version lanes by name) + the head's own CI 47515674902 7/7. **THE
-TAG (runbook §3):** `git tag v0.6.3` at HEAD — target verified
-BEFORE the push (`d18b8fb` = HEAD = origin/main, the intended
-release commit; the two post-bump commits are docs-only) — pushed
-~13:47Z; remote verification: ls-remote + API `git/ref/tags/v0.6.3`
-→ `d18b8fb` (commit); release.yml triggered by the tag event — run
-**47526997265** ("Release" #36, event push, head_branch v0.6.3).
-**THE WATCH (§4): TERMINAL FAILURE — 10/11 executed jobs success,
-1 failure, 1 skipped (NOT the required 12/12):** lantern-box ×4,
-windows-modern, windows-legacy ×2, macos ×2 (BOTH macOS legs green
-attempt 1 — the S2-R17 variance protocol NOT applicable), android
-all SUCCESS; **Linux (portable + debs + flatpak) job 145695649510
-FAILED in 41 s**; Publish skipped (needs: linux). **ROOT CAUSE
-(the complete job log inspected): upstream dependency drift —
-zxing-cpp 3.2.1 (sdist uploaded 2026-12-03) and 3.2.0/3.2.0.post1
-publish ZERO cp310 manylinux x86_64 wheels (last wheel-bearing
-release 3.1.1, 2026-07-29); 3.2.1 requires-python >=3.10 matches
-the ubuntu:22.04 container's 3.10.12, so `pip install -r
-requirements.txt` (unpinned `zxing-cpp>=2.1`) resolves 3.2.1 →
-SDIST → scikit-build/CMake fails at find_package(Python
-Development.Module): `/usr/include/python3.10` absent (the container
-installs `libpython3.10`, no `python3.10-dev`). DETERMINISTIC
-(executed proof: `pip download --python-version 3.10 --abi cp310
-"zxing-cpp>=2.1"` fetches `zxing_cpp-3.2.1.tar.gz`; the same with
---only-binary falls back to 3.1.1's wheel); v0.6.2 (2026-11-06)
-predates 3.2.0 — 3.1.1 was newest then (binary install, success);
-the CI legs (3.12/3.8) have wheels — why every run since stayed
-green and only the tag-triggered Linux job surfaced it. NO re-run
-executed (outside the S2-R17 macOS variance class; deterministic).
-Per the execution instruction's §2 the release STOPPED for owner
-review — NO authorized correction exists in the plan for this
-class; three options recorded in the session log (A: workflow-only
-pin + delete/re-create the tag; B: fix on main + workflow_dispatch
-publish, tag stays — provenance deviation; C: owner-directed
-alternative). NO release/assets/checksums published (API-verified:
-releases list still headed by v0.6.2/13; the D5.4 spot check not
-applicable); the tag NOT deleted/moved/replaced; NO workflow
-alteration; NO version change; NO glyph flip (S2 ☐ until S2.11);
-NO S2.10/S2.11 execution (S2.10 blocked behind the owner review);
-row #1 / decision #30 / row #19 untouched verbatim. Release-date
-deviation: the metainfo cut date 2026-12-05 matches the TAG date;
-the RELEASE date is now owner-dependent (record at the re-run).
-**NEXT: OWNER REVIEW of the remediation options → the authorized
-fix path in the next session (fetch-first; owner-input check
-first), the release watch re-run to 12/12 + the 13-asset/
-Checksums verification + the D5.4 spot check → S2.10 close-out →
-S2.11 the results gate.** Session log
-`session-log/2026-12-05-s2-impl-stage29.md`. CI on the close commit CONFIRMED: run 47528508209 at `673d389` — completed
-SUCCESS, 7/7 jobs (ids 145700290194/145700290329/145700290372/145700290404/
-145700290406/145700290420/145700290459), the per-leg counts verified from
-the job logs: 865+1 ubuntu / 708+158 windows — identical to the S2.8 heads
-(a docs-only commit adds zero lanes). NO backup this session (the runbook
-§5 close-out belongs to S2.10 and is BLOCKED behind the owner review —
-nothing to back up beyond the docs close, which rides the next entry).
-Cron chain: 563687 (the Exec-18 replacement, under whose brief-series this
-session's instruction arrived) → **563833** (the new replacement, created
-2026-12-05 AFTER the close push — same name/schedule '0 0 20 * * ?'
-UTC/priority 10; the brief updated to the S2.9-FAILED state: the owner
-review is the GATING step, the three remediation options carried verbatim,
-the no-owner-input branch = record-and-wait, NO tag move / workflow edit /
-re-run without authorization); 563687 deleted AFTER the replacement existed,
-per the chain discipline.
+Last updated: 2026-12-06, latest session (**S2.9 COMPLETE VIA THE
+OWNER-AUTHORIZED OPTION A REMEDIATION — THE v0.6.3 RELEASE IS
+PUBLISHED AND VERIFIED (Execution 21)**): the owner's chat
+instruction authorized exactly: the repo-wide cap
+`zxing-cpp>=2.1,<3.2` in `requirements.txt` + `pyproject.toml`
+(commit **`9b9b9ad142df8c8451cefb58ec73d43b2b02e62e`** — 2 files,
+2 insertions, 2 deletions; the py3.8 declaration, the Windows legacy
+`==2.2.0` pin, the Catalina omission and the Flatpak exclusion all
+preserved verbatim), validation, the replacement of the `v0.6.3` tag
+at the validated commit, and the tag-push release. VALIDATION: the
+live pip resolution matrix reproduced Execution 20A in full with
+zero contradiction (cp310 manylinux → the 3.1.1 WHEEL with sdists
+also allowed — no source build; the unpinned range still fetches the
+3.2.1 sdist — the failure reproduced live; cp312 win/mac + cp313 mac
+→ 3.1.1 wheels; cp38 NOT forced to 3.1.1 — 2.3.0 sdist / 2.2.0 wheel
+semantics identical to pre-change; the legacy pin's cp38 wheels
+verified on win32 + win_amd64; the FULL modified requirements.txt +
+pyinstaller resolves entirely to wheels on cp310 manylinux); a real
+`pip install -e .` resolved zxing-cpp 3.1.1; QR interop 6/6; the QR
+functional/regression battery 9/9 (round-trips exact; noise /
+low-res / finder-damaged / 1D-stripe / malformed inputs all degrade
+gracefully with NO exception — the 3.2.1 regression #1205 class
+does not reproduce on 3.1.1; the optional-dependency ProtocolErrors
+intact); full suite **853+13 / 0 failed** (134.91 s — the baseline,
+zero new lanes); integrity **20/20** (both version lanes by name).
+MAIN CI run **47623837172** at `9b9b9ad`: **7/7** SUCCESS, no
+skips, per-leg counts identical to the S2.8 heads (865+1 × 4 POSIX
+/ 708+158 windows), and the job logs show the cap working — every
+3.12 leg collected `zxing-cpp<3.2,>=2.1` and installed the **3.1.1
+wheel**; both 3.8 legs installed the pinned **2.2.0**. TAG
+REPLACEMENT (authorized): original `v0.6.3` → `d18b8fb`
+(lightweight; original failed run **47526997265** — conclusion
+failure, preserved un-re-run and un-rewritten) deleted local+remote,
+recreated at the remediation commit `9b9b9ad`, pushed,
+remote-verified (ls-remote + API git/ref); no other tag or release
+touched; `main` NOT force-pushed. RELEASE WORKFLOW run
+**47624290517** (tag-push event, head `9b9b9ad`): **12/12 jobs
+SUCCESS incl. Publish** — the previously-failing Linux job
+146002133254 green (its in-container smoke test printed 0.6.3); the
+publish job's D5 guard printed "Asset set OK: exactly the 13
+expected release assets". THE RELEASE
+(https://github.com/maniesh-NR/Proto-Clean/releases/tag/v0.6.3, id
+471001899, published 2026-12-06T07:56:39Z): not draft, not
+prerelease, target `9b9b9ad`, **exactly 13 assets** all uploaded
+(4 windows / 2 macos / 3 debs / linux portable tar.gz / flatpak / 2
+apks); the body's Checksums section carries exactly 13 SHA-256
+lines; **ALL 13 assets independently downloaded and `sha256sum -c`
+verified 13/13 OK** — the D5.4 spot check (the established
+procedure: the linux portable tar.gz line `86371a4e…` → OK)
+**PASS**; the published Linux binary runs `--version` → 0.6.3; the
+arm64 APK manifest carries versionName 0.6.3 (versionCode 9 from
+the tag's verified gradle). Observations recorded in the session
+log: the Linux onedir does not bundle zxing-cpp (IDENTICAL to the
+accepted v0.6.2 shape — graceful degradation by design, NOT a cap
+regression); the 20A §5.2 security-trade-off disclosure lives in
+the governance record (the release body is workflow-owned and
+Exec-21 authorizes no workflow edit); the cap-lift condition + the
+S5 locking item tracked separately; the post-release device-QA
+follow-up (row #1) remains open. NO S2.10/S2.11 executed; glyph ☐
+unchanged (flips only at S2.11); row #1/#19 and decision #30
+untouched. **NEXT: owner review of the Execution 21 outcome →
+S2.10 close-out (production backup + matrices re-run per runbook
+§5) → S2.11 the results gate.** Session log
+`session-log/2026-12-06-exec21-zxing-cpp-remediation-and-release.md`.
+
+[2026-12-05/06 prior sessions — the Execution 19 record, retained
+as the prior operative state (full text:
+`session-log/2026-12-05-s2-impl-stage29.md`): S2.9 first executed
+as an authorized release — the tag `v0.6.3` created at main HEAD
+`d18b8fb`, pushed; the release run 47526997265 reached TERMINAL
+FAILURE (the Linux job on upstream zxing-cpp drift — 3.2.1
+sdist-only for cp310; Publish skipped); NO release, assets or
+checksums published; the release STOPPED for owner review with the
+three remediation options A/B/C; the 2026-12-06 wait-state session
+then re-checked owner input (none) and the upstream drift
+(persistent) before the owner's Execution 21 authorization arrived.]
 
 [2026-12-06 wait-state session (cron job 563833) — **NO OWNER INPUT;
 the release REMAINS stopped for owner review**: the brief's GATING step

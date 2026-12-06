@@ -471,6 +471,27 @@ its results before the NEXT stage proceeds. Status legend:
   replaced; no workflow alteration; no re-run outside the variance
   class). S2.10/S2.11 BLOCKED behind the owner review. Glyph ☐
   UNCHANGED — it flips only at the S2.11 results gate.**
+  **Stage progress (Execution 21, 2026-12-06; details in
+  PROJECT_MEMORY §2 + the session log
+  `session-log/2026-12-06-exec21-zxing-cpp-remediation-and-release.md`):
+  S2.9 RE-EXECUTED AND COMPLETE VIA THE OWNER-AUTHORIZED OPTION A
+  REMEDIATION — the cap `zxing-cpp>=2.1,<3.2` committed at
+  `9b9b9ad` (requirements.txt + pyproject.toml ONLY; validated: the
+  resolution matrix = Execution 20A confirmed with zero
+  contradiction, a real `pip install -e .` resolved 3.1.1, QR
+  interop 6/6 + the functional/regression battery 9/9 (the #1205
+  class does not reproduce on 3.1.1), full suite 853+13/0, integrity
+  20/20; main CI 47623837172 7/7 with the 3.1.1-wheel evidence in
+  the job logs), the v0.6.3 tag REPLACED at the remediation commit
+  (the original `d18b8fb` target + the failed run 47526997265
+  preserved un-rewritten in the records), and the replacement-tag
+  release run 47624290517 **12/12 SUCCESS — THE v0.6.3 RELEASE IS
+  PUBLISHED** (13 assets, not draft/prerelease; ALL 13 SHA-256
+  independently verified against the body's Checksums section; the
+  D5.4 spot check PASS; the Linux onedir's zxing-cpp non-bundling =
+  the unchanged accepted v0.6.2 shape). S2.10 (close-out + backup)
+  and S2.11 (the results gate) remain to be executed. Glyph ☐
+  UNCHANGED — it flips only at the S2.11 results gate.**
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before
