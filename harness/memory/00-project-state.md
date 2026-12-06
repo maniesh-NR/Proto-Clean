@@ -1,11 +1,11 @@
 # Project State (living snapshot)
 
 Last updated: 2026-12-06, latest session (**S2.10 RELEASE CLOSE-OUT
-(Execution 22) — the v0.6.3 publication state recorded in the living
-docs; the production backup + the six-matrices re-run follow per
-runbook §5's established choreography**): scope S2.10 ONLY (S2.11 NOT
-started; the glyph ☐ unchanged — it
-flips only at the S2.11 results gate). PREFLIGHT all green with zero
+COMPLETE (Execution 22) — the v0.6.3 publication state recorded, the
+production backup created and verified, all six standing matrices
+re-run 122/0 per runbook §5**): scope S2.10 ONLY (S2.11 NOT started;
+the glyph ☐ unchanged — it flips only at the S2.11 results gate).
+PREFLIGHT all green with zero
 discrepancy: `main` at the Execution 21 close commit **`953f5d6`**
 (local == origin/main, tree clean); the `v0.6.3` tag → the remediation
 commit **`9b9b9ad`** (local + remote + peeled); the release **id
@@ -23,18 +23,30 @@ integrity **20/20**). CLOSE-OUT per runbook §5 in the prescribed order:
 the 00-project-state header updated (this snapshot; the Exec-21 record
 demoted intact); the S2.10 session log appended
 (`session-log/2026-12-06-exec22-s2.10-release-close-out.md`);
-PROJECT_MEMORY §2/§3 + `update_memory.py` refreshed; the roadmap S2
+PROJECT_MEMORY §2 + the `update_memory.py` refresh (§3's CI bullet
+extended by this postscript with the close commit's confirmed run);
+the roadmap S2
 dated addendum appended; docs-only — the modified tree re-validated
 (suite **853+13/0** identical, integrity **20/20**) before the close
-commit. THE PRODUCTION BACKUP + the six matrices re-run follow the
+commit. THE PRODUCTION BACKUP + the six matrices then executed per the
 established choreography (the Exec-18 entry-#57 precedent; template
-rule 3 — memory BEFORE the backup): the close commit pushed and
-CI-confirmed FIRST, the cleanroom reconciled to it, then the exact
-runbook command `PC_BACKUP_ALLOW_PRODUCTION=1 scripts/sandbox_backup.sh
-"release v0.6.3"`, the backup verified (manifest entry + branch push +
-remote state), then `verify_backup_v5.sh`…`verify_backup_v10.sh`
-re-run serially — the confirmed results are recorded in the session
-log's §6–§8 (carried by the close-out postscript, the `d18b8fb` shape).
+rule 3 — memory BEFORE the backup): the close commit
+**`fa4a14b`** pushed (`953f5d6..fa4a14b`) and CI-CONFIRMED (run
+**47632806163**, 7/7 jobs, the ubuntu leg 865+1 verified from the job
+log — docs-only zero lanes); the cleanroom reconciled FIRST
+(`checkout -B main fa4a14b`); then the exact runbook command
+`PC_BACKUP_ALLOW_PRODUCTION=1 scripts/sandbox_backup.sh "release
+v0.6.3"` → **exit 0, manifest entry #58** (backup commit
+**`4e9f38a`** on `sandbox/backups`, repo HEAD `fa4a14b` on main,
+main_push ok, branch push ok — verified ON the backups branch:
+seq 58, ts 2026-12-06T09:43:44Z, message "release v0.6.3", head
+`fa4a14b`; the remote branch tip = the backup commit, parent `b68eaa3`
+= the seq-57 entry — append-only; state.json refreshed at 09:43:44Z
+with git_head `fa4a14b`); then `verify_backup_v5.sh`…`verify_backup_v10.sh`
+re-run serially → **20/23/25/19/26/9 = 122/0, zero skips, zero
+warnings** (v9's E30 production-containment lane ran loudly). The
+confirmed records live in the session log's §6–§8 + this postscript
+commit (the `d18b8fb` shape).
 NO S2.11 execution; NO glyph flip; NO tag/release/asset/checksum
 change; NO code/test/workflow/ledger change; row #1's post-release
 device-QA follow-up remains open. **NEXT: owner review of the
