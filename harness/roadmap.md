@@ -492,6 +492,23 @@ its results before the NEXT stage proceeds. Status legend:
   the unchanged accepted v0.6.2 shape). S2.10 (close-out + backup)
   and S2.11 (the results gate) remain to be executed. Glyph ☐
   UNCHANGED — it flips only at the S2.11 results gate.**
+  **Stage progress (Execution 22, 2026-12-06; details in
+  PROJECT_MEMORY §2 + the session log
+  `session-log/2026-12-06-exec22-s2.10-release-close-out.md`):
+  S2.10 IN EXECUTION (docs phase complete) — the release close-out
+  per runbook §5: the
+  project-state record updated to the published-and-verified v0.6.3
+  release; the S2.10 session log appended; the production backup +
+  the backup verification + all six standing matrices re-run follow
+  the established choreography (the Exec-18 entry-#57 precedent: the
+  close commit pushed and CI-confirmed FIRST, the cleanroom
+  reconciled to it, then the exact runbook command, then
+  `verify_backup_v5.sh`…`verify_backup_v10.sh` serially — the
+  release-runbook event-backup standing trigger; the confirmed
+  results carried by the close-out postscript + the session log's
+  §6–§8). S2.11 (the results gate) remains — separate owner
+  authorization required. Glyph ☐ UNCHANGED — it flips only at the
+  S2.11 results gate.**
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before
