@@ -347,7 +347,7 @@ its results before the NEXT stage proceeds. Status legend:
   PROCEED-WITH-FINDINGS, 0 critical / 0 major). Record:
   memory/consensus-log/2026-12-03-s8-stage6.md. NEXT: S2 (its
   adversarial pre-gate has not run).**
-- ☐ **S2. Release v0.6.3** — ship Material You + bonding fixes
+- ☑ **S2. Release v0.6.3** — ship Material You + bonding fixes
   (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
   required before work starts — none has run yet**). Scope (folded in
   from old S3 per G1):
@@ -509,6 +509,31 @@ its results before the NEXT stage proceeds. Status legend:
   (the release-runbook event-backup standing trigger). S2.11 (the
   results gate) remains — separate owner authorization required.
   Glyph ☐ UNCHANGED — it flips only at the S2.11 results gate.**
+  **Stage progress (Execution 23, 2026-12-06; details in
+  PROJECT_MEMORY §2 + the session log
+  `session-log/2026-12-06-exec23-s2.11-results-gate.md`): S2.11
+  EXECUTED — THE S2 RESULTS GATE: CONSENSUS REACHED at iteration 1
+  (Red Team PROCEED-WITH-FINDINGS / Devil's Architect
+  PROCEED-WITH-FINDINGS / Ship Steward PROCEED; zero criticals, zero
+  blocks). Record:
+  `memory/consensus-log/2026-12-06-s2-results-gate.md`. All three
+  roles independently reproduced the baseline (suite 853+13/0,
+  integrity 20/20, matrices 122/0) and verified the release evidence
+  end-to-end (12/12, 13 assets, 13/13 digest matches, the D5.4 spot
+  check re-executed by download); every ledger-row resolution held
+  under hostile re-execution; the #19 exclusion held (zero scripts/
+  commits across the 33-commit S2 line); no pre-recording found.
+  Findings all dispositioned: the PROJECT_MEMORY baseline-contract
+  refresh FIXED in-commit (Arch-F1/RT-m1), ledger row #20 FILED for
+  the zxing-cpp cap-lift condition at S6 (Arch-F2), the runbook §2
+  transcription re-stamped (Arch-F3), the bump-commit eighth-file
+  phrasing corrected with reason (RT-m2). The glyph flipped ☐→☑ in
+  the SAME commit as the backing record per the closure
+  choreography. S2 CLOSED. Residuals tracked: the post-release
+  device-QA follow-up (row #1) stays open; #5/#15 → S5;
+  #8/#17/#18 + the dependency-bump fold + row #20 → S6; #19 → the
+  next module-touching gate. S3 NOT started (blocked by S6;
+  separate owner authorization required).**
 - ☐ **S3. Bond server packaging + docs** — one-command self-host
   (docker image or static binary), token guidance. **Blocked by S6**
   (security review): do not promote the attack surface before
