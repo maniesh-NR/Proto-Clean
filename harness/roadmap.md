@@ -348,9 +348,12 @@ its results before the NEXT stage proceeds. Status legend:
   memory/consensus-log/2026-12-03-s8-stage6.md. NEXT: S2 (its
   adversarial pre-gate has not run).**
 - ☑ **S2. Release v0.6.3** — ship Material You + bonding fixes
-  (runbook: `memory/03-release-runbook.md`; **adversarial pre-gate
-  required before work starts — none has run yet**). Scope (folded in
-  from old S3 per G1):
+  (runbook: `memory/03-release-runbook.md`; adversarial pre-gate
+  completed 2026-12-04 —
+  `memory/consensus-log/2026-12-04-s2-pre-gate.md`; S2.11 results
+  gate reached consensus 2026-12-06 —
+  `memory/consensus-log/2026-12-06-s2-results-gate.md`; **S2 CLOSED —
+  S3 NOT authorized or started**). Scope (folded in from old S3 per G1):
   Release-watch (S1-closing gate, Steward minor #1, 2026-11-25): the
   macOS-latest 3.12 CI leg flaked once on the documents-only `eb459b1`
   (run 44536786320, sole failing leg; recovered on the next push) —
